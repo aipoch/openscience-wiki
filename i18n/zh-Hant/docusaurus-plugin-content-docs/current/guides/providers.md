@@ -1,7 +1,7 @@
 ---
 title: "提供商與本地模型配置"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -10,9 +10,9 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## 選擇訪問方式 {/* #选择访问方式 */}
 
-![英文首次設定中的 Codex 訂閱連線](/img/open-science/walkthrough-2026-09-08/07-model-codex-subscription.webp)
+![Open-Science v1.3.5 的雲端與本地模型服務選擇](/img/open-science/v1.3.5/provider-picker.webp)
 
-`Provider type` 用來選擇訂閱登入、官方 API 或 `Custom Gateway`。訂閱選項受當前智慧體框架影響。Codex 的提供方選項包括 Codex subscription、xAI OAuth、官方 API 和 Custom Gateway；其他框架不一定顯示完全相同的選項。
+在 **Settings → Model → Add provider** 中，可選擇訂閱、官方 API、雲端網關、本地預設或 **Custom Gateway**。可選項取決於當前 Agent；有對應預設時優先選擇它，並在保存前檢查協議兼容性。
 
 | 選擇 | 需要準備 | 繼續前檢查 |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ API 格式選單包含：
 
 <p className="example-label"><strong>示例</strong> 透過 Ollama 接入本地 Qwen 模型</p>
 
-本地模型服務獨立於 Open-Science 執行。使用 **Custom Gateway** 接入相容端點，並選擇支援該 API 格式的 Agent。下例使用 Ollama 和 OpenCode；安裝 Python Notebook 直譯器不會同時安裝模型服務。
+本地模型服務獨立於 Open-Science 運行。新建連接時可使用對應的[本地預設](#gateway-local-presets)；下面保留使用 Ollama 與 OpenCode 的 **Custom Gateway** 配置案例。安裝 Python Notebook 解釋器不會安裝模型服務。
 
 ### 啟動服務並下載模型 {/* #启动服务并下载模型 */}
 
@@ -308,3 +308,21 @@ Anthropic 模型目錄還新增了支持 1M 上下文的 **Claude Fable 5.2**。
 CodeBuddy 在登入和重新整理模型目錄時發現各模型支援的推理強度。在 **Settings → Model** 開啟已連線的提供方，選擇 **Refresh model list**，再選擇目標模型。強度選擇器僅提供該模型報告支援的級別，切換模型後可用選項可能變化。如果缺少預期選項，檢查連線並重新整理，不要假設所有模型都支援相同級別。
 
 v1.3.4 的智譜官方目錄也加入 **GLM-5.4**。重新整理對應提供方目錄，檢查賬號實際可用的模型。目錄中出現模型仍不代表已經獲得相容的訪問權限或完成請求。
+
+## 雲端網關與本地模型預設 {/* #gateway-local-presets */}
+
+1. 打開 **Settings → Model → Add provider**，搜索服務名稱並選擇對應條目。訂閱選項會優先展示；條目是否可用仍取決於當前 Agent。
+2. 連接雲端服務時，填寫下表中的專用字段。保持憑據隱藏，保存前確認請求將發送到哪裏。
+3. 使用本地預設時，先獨立啓動模型服務，再選擇 **Ollama**、**LM Studio**、**llama.cpp**、**vLLM** 或 **Magpie**，並覈對 **Base URL**。選擇預設不會安裝服務軟件或下載模型。
+4. 有 **Refresh model list** 時可刷新列表，檢查準確的模型 ID、顯示名稱、上下文長度和推理設置。發現結果是端點報告的模型，不代表每個模型都能通過當前 Agent 運行。
+5. 點擊 **Save**，等待連接驗證，再爲所需角色選擇已保存的模型。正式研究前先發一個小請求；添加服務不要求替換已經可用的 Codex 主模型。
+
+| 服務 | 需要覈對的字段 |
+| --- | --- |
+| Cloudflare AI Gateway | **Connection mode**、**Account ID**、**Gateway ID** 及對應令牌。REST 使用具有 Workers AI Read 權限的令牌；Anthropic Messages 使用 AI Gateway Run 令牌，並需在 Cloudflare 配置已保存憑據或 Unified Billing |
+| AWS Bedrock | **Region**、**API format**、Bedrock API 憑據，以及該區域可用的模型或推理配置 ID；此表單不是 AWS access-key/secret-key 對 |
+| Microsoft Foundry | **Azure resource name or endpoint**、匹配的 API 格式、資源憑據及已部署的模型 ID |
+| Vectrust | **Endpoint**、**API format**、憑據及適合該路由的模型 |
+| 本地預設 | 實際服務地址、可用模型 ID，以及服務要求的憑據；loopback 指向運行 Open-Science 後端的計算機 |
+
+經雲端網關路由的模型請求會發送給該服務。本地預設也會向你配置的地址發請求；另一臺機器上的服務不屬於本機運行。模型不可用時先閱讀原因，處理對應條件後再試。

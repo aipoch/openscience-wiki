@@ -1441,6 +1441,17 @@
         "title": "Changelog",
         "chapters": [
           {
+            "id": "v135",
+            "title": "v1.3.5",
+            "scope": "Signed macOS updates, PDF passage and figure previews, provider presets and grouped agent tools.",
+            "currentDoc": "changelog/v1-3-5",
+            "proposedUrl": "/docs/changelog/v1-3-5/",
+            "kind": "existing",
+            "relatedDocs": [
+              "changelog/v1-3-4"
+            ]
+          },
+          {
             "id": "v134",
             "title": "v1.3.4",
             "scope": "Agent tracing, Windows update recovery, Notebook history and platform memory readings.",

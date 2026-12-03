@@ -1,7 +1,7 @@
 ---
 title: "Öffnen und Vorschauen von Dateien"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -282,3 +282,13 @@ OCR ist eine optionale lokale Komponente für Seiten ohne nutzbaren Text. Es erk
 ![OCR language choices and installed local recognition component](/img/open-science/v107/ocr-settings.webp)
 
 OCR hat Seiten- und Zeitlimits. Eine Seite mit erkanntem Text kann immer noch ungelesene Zahlen, Gleichungen oder Tabellenstruktur enthalten, so dass ein erfolgreiches Lesen kein Beweis für eine vollständige Extraktion ist. Wenn ein Download fehlschlägt, beheben Sie das angezeigte Download-/Speicherproblem und verwenden Sie **Retry**; gewöhnliche Text-PDFs können immer noch gelesen werden, ohne auf unbestimmte Zeit auf OCR zu warten. Siehe [PDF Anmerkungen](pdf-notes.md) zum Lesen von Notizen neben der Quelle.
+
+## Abbildungen über ihre Textverweise ansehen {/* #inline-figure-preview */}
+
+1. Aktivieren Sie im Original-PDF einen erkannten Verweis wie **Fig. 1** oder **Table 1**. Die Vorschau öffnet sich neben dem Text. Unterstützt werden auch Verweise, bei denen nur die Nummer verlinkt ist, und bestimmte Verweise ohne PDF-Link.
+2. Prüfen Sie Nummer und Beschriftung. Die Vorschau zeigt den passenden Ausschnitt oder bei fehlendem Ausschnitt die Zielseite. Vergrößern oder verschieben Sie die Ansicht bei Bedarf.
+3. Mit **Show in PDF** öffnen Sie die Quellseite samt Kontext. Schließen Sie die Vorschau oder drücken Sie **Escape**, um weiterzulesen.
+
+Ohne Vorschau können Sie die Originalseite oder [Figures & Tables](#pdf-extraction) verwenden. Prüfen Sie vor dem Zitieren Teilabbildungsbezeichnungen, Einheiten und Beschriftung.
+
+![Der Verweis Fig. 2 öffnet die Vorschau von Seite 4 neben dem Originaltext](/img/open-science/v1.3.5/inline-figure-preview.webp)

@@ -1,12 +1,20 @@
 ---
 title: "Traducir un PDF completo"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-03'
 ---
 
 # Traducir un PDF completo {/* #translate-a-full-pdf */}
 
 Lea un papel en otro idioma mientras retiene el original para la comparación. **Full-text translation** prepara el texto del documento, guarda los párrafos traducidos a medida que avanza el trabajo, y mantiene traducciones guardadas con el PDF. No reemplaza el PDF original ni verifica los hallazgos del papel.
+
+## Traducir solo el pasaje seleccionado {/* #translate-selection */}
+
+1. Seleccione un pasaje corto del PDF y pulse **Translate selection** en la barra de selección. Abrir el control inicia inmediatamente una solicitud con el modelo y el idioma de destino actuales.
+2. Lea el resultado en la ventana flotante. Cambiar **Target language** o **Model** envía otra solicitud. Los modelos Agent y API disponibles aparecen por separado.
+3. Compare terminología, negaciones, cifras y unidades con el original. Si aparece **Translation failed**, compruebe la conexión y use **Retry**. Cierre la ventana al terminar.
+
+El texto seleccionado se envía al modelo elegido. Esto no crea una edición completa guardada ni un PDF traducido exportado; para ello use el procedimiento inferior. En v1.3.5, un PDF bibliográfico de una página compuesta solo por una imagen puede ofrecer una capa OCR. Compare el texto reconocido con la imagen antes de traducir.
 
 ## Preparar el papel y el modelo {/* #prepare-translation */}
 
@@ -73,3 +81,5 @@ La traducción de la copia fija en v1.2.0 se mantiene con éxito en las páginas
 v1.3.2 y v1.3.3 mejoran la reconstrucción de texto nativo en torno a las roturas de línea, los límites de columna, las subtítulos y las fórmulas de inline. También mantienen el texto traducido del desplazamiento de notación nativa, etiquetas de formularios y gráficos adyacentes. Para una exportación problemática más antigua, mantenga el PDF original y guarde la traducción, actualice la aplicación, luego exporte y compare las páginas afectadas de nuevo. Si la fuente extraída en sí misma es incompleta, utilice **New translation** para la preparación fresca; esto puede hacer nuevas solicitudes de modelo.
 
 Verifique el orden de lectura a través de columnas, pares de figura/capción, símbolos matemáticos y referencias clicables. Un diseño reparado no valida la traducción o la reclamación científica subyacente.
+
+v1.3.5 mejora la segmentación científica y la escritura en el diseño original, y separa la verificación de la vista previa de la generación. Revise las columnas, leyendas y fórmulas afectadas anteriormente en el PDF exportado. Una traducción terminada aún requiere comparación con el original.

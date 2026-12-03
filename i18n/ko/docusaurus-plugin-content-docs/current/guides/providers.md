@@ -1,7 +1,7 @@
 ---
 title: "공급자 및 지역 모델 설정"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -10,9 +10,9 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## 액세스 방법 선택 {/* #choose-an-access-method */}
 
-![영어로 Codex 구독 연결 처음으로 설정](/img/open-science/walkthrough-2026-09-08/07-model-codex-subscription.webp)
+![Open-Science v1.3.5의 클라우드 및 로컬 모델 선택 항목](/img/open-science/v1.3.5/provider-picker.webp)
 
-`Provider type`은 구독 액세스, 공식 API 또는 `Custom Gateway`를 선택합니다. 사용 가능한 구독 선택은 활성 에이전트 프레임 워크에 달려 있습니다. 캡처 된 Codex 설정은 `Codex subscription`, XAI OAuth, 공식 API 및 사용자 정의 게이트웨이를 보여줍니다. 다른 프레임 워크가 동일한 선택을 제시하지 마십시오.
+**Settings → Model → Add provider**에서 구독, 공식 API, 클라우드 게이트웨이, 로컬 프리셋 또는 **Custom Gateway**를 선택합니다. 항목은 현재 Agent에 따라 달라집니다. 해당 프리셋이 있으면 우선 사용하고 저장 전에 프로토콜 호환성을 확인하세요.
 
 | 제품 정보 | 당신이 필요로 하는 무엇을 | 자주 묻는 질문 |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 <p className="example-label"><strong>예시</strong> Ollama를 통해 로컬 Qwen 모델을 연결</p>
 
-로컬 모델 서버는 Open-Science에서 별도로 실행됩니다. **Custom Gateway**을 호환 엔드포인트로 선택하고 API 형식을 지원하는 에이전트를 사용합니다. 아래 예제는 OpenCode과 Ollama를 사용합니다. Python Notebook 해석기는 모델 서버를 설치하지 않습니다.
+로컬 모델 서버는 Open-Science와 별도로 실행됩니다. 새 연결에는 해당 [로컬 프리셋](#gateway-local-presets)을 사용하세요. 아래에는 Ollama와 OpenCode의 **Custom Gateway** 연결 사례가 유지되어 있습니다. Python Notebook 인터프리터를 설치해도 모델 서버는 설치되지 않습니다.
 
 ### 서버를 시작하고 모델을 다운로드 {/* #start-the-server-and-download-the-model */}
 
@@ -308,3 +308,21 @@ Kilo 모델에 보내는 질문과 대화 자료는 Kilo 서비스로 전송됩�
 CodeBuddy은 Sign-in 및 model-catalog 상쾌한 동안 각 모델의 지원되는 이유를 발견합니다. **Settings → Model**에 연결된 공급자를 열고, **Refresh model list**을 사용하며, 그 후 의도한 모델을 선택하십시오. 그것의 노력 피커는 그 모형을 위해 보고된 수준만 제안합니다; 변화 모형은 유효한 선택을 바꿀 수 있습니다. 예상된 선택이 결석되면 연결과 새로 고침을 체크하십시오. 모든 모델은 동일한 수준을 지원합니다.
 
 공식 Zhipu 카탈로그는 또한 포함합니다 **GLM-5.4에** 으로 v1.3.4... 공급자의 카탈로그를 새로 고침하고 귀하의 계정에 사용할 수있는 모델을 확인하십시오. 나열된 모델은 여전히 호환 액세스 및 성공적인 요청을 필요로합니다.
+
+## 클라우드 게이트웨이와 로컬 프리셋 {/* #gateway-local-presets */}
+
+1. **Settings → Model → Add provider**에서 서비스 이름을 검색하고 선택합니다. 구독이 먼저 표시되지만 사용 가능 여부는 현재 Agent에 따라 달라집니다.
+2. 클라우드 연결은 아래 전용 필드를 입력합니다. 인증 정보를 공개하지 말고 저장 전에 요청 목적지를 확인하세요.
+3. 로컬 모델 서버를 별도로 실행한 뒤 **Ollama**, **LM Studio**, **llama.cpp**, **vLLM**, **Magpie** 중에서 선택하고 **Base URL**을 확인합니다. 프리셋 선택은 소프트웨어 설치나 모델 다운로드를 수행하지 않습니다.
+4. 제공되는 경우 **Refresh model list**로 목록을 갱신합니다. 정확한 모델 ID, 표시 이름, 컨텍스트 길이, 추론 설정을 확인하세요. 검색 결과는 엔드포인트가 보고한 목록이며 모든 모델의 Agent 호환성을 보장하지 않습니다.
+5. **Save** 후 연결 검증을 기다리고 필요한 역할의 모델을 선택합니다. 연구에 사용하기 전에 짧은 요청을 시험하세요. 서비스를 추가해도 정상 작동 중인 Codex 주 모델을 바꿀 필요는 없습니다.
+
+| 서비스 | 확인 항목 |
+| --- | --- |
+| Cloudflare AI Gateway | **Connection mode**, **Account ID**, **Gateway ID**, 해당 토큰. REST에는 Workers AI Read 권한이, Anthropic Messages에는 AI Gateway Run 토큰과 저장된 인증 정보 또는 Unified Billing이 필요합니다 |
+| AWS Bedrock | **Region**, **API format**, Bedrock API 인증 정보, 해당 리전의 모델 또는 추론 프로필 ID. AWS 액세스 키·비밀 키 쌍을 입력하는 양식이 아닙니다 |
+| Microsoft Foundry | **Azure resource name or endpoint**, 일치하는 API 형식, 리소스 인증 정보, 배포된 모델 ID |
+| Vectrust | **Endpoint**, **API format**, 인증 정보, 해당 경로와 호환되는 모델 |
+| 로컬 프리셋 | 실제 서버 주소, 모델 ID, 서버에서 요구하는 인증 정보. 루프백은 Open-Science 백엔드가 실행되는 컴퓨터를 가리킵니다 |
+
+클라우드 게이트웨이를 거치는 요청은 해당 서비스로 전송됩니다. 로컬 프리셋도 설정된 주소로 요청을 보내므로 다른 컴퓨터의 서버는 기기 내부 실행이 아닙니다. 모델을 사용할 수 없다면 표시된 원인을 해결한 뒤 재시도하세요.

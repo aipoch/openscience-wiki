@@ -1,7 +1,7 @@
 ---
 title: "Proveedor y configuración del modelo local"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -10,9 +10,9 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## Elija un método de acceso {/* #choose-an-access-method */}
 
-![Conexión de suscripción Codex en la configuración de primera vez en inglés](/img/open-science/walkthrough-2026-09-08/07-model-codex-subscription.webp)
+![Opciones de modelos locales y en la nube de Open-Science v1.3.5](/img/open-science/v1.3.5/provider-picker.webp)
 
-`Provider type` selecciona el acceso a la suscripción, un API, o `Custom Gateway`. Las opciones de suscripción disponibles dependen del marco de agente activo. La configuración de Codex capturada muestra `Codex subscription`, xAI OAuth, API oficiales y Gateway personalizado; no asuma otro marco presenta las mismas opciones.
+En **Settings → Model → Add provider**, elija una suscripción, API oficial, pasarela en la nube, preajuste local o **Custom Gateway**. Las opciones dependen del Agent activo. Use el preajuste correspondiente cuando exista y compruebe la compatibilidad del protocolo antes de guardar.
 
 | Elección | Lo que necesitas | Verificación antes de continuar |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Permitir **Thinking mode** para configurar los niveles de esfuerzo soportados. P
 
 <p className="example-label"><strong>Ejemplo</strong> Conectar un modelo Qwen local a través de Ollama</p>
 
-Un servidor de modelo local se ejecuta por separado de Open-Science. Elija **Custom Gateway** para un endpoint compatible, y use un Agente que apoye su formato API. El ejemplo a continuación utiliza Ollama con OpenCode. Instalar un intérprete Python Notebook no instala un servidor modelo.
+El servidor local de modelos se ejecuta por separado de Open-Science. Para una conexión nueva, use el [preajuste correspondiente](#gateway-local-presets). El ejemplo siguiente conserva la configuración **Custom Gateway** con Ollama y OpenCode. Instalar un intérprete Python Notebook no instala un servidor de modelos.
 
 ### Iniciar el servidor y descargar el modelo {/* #start-the-server-and-download-the-model */}
 
@@ -308,3 +308,21 @@ Las consultas y los materiales enviados a un modelo Kilo llegan al servicio de K
 CodeBuddy descubre los esfuerzos de razonamiento apoyados por cada modelo durante el inicio de sesión y el actualización de modelo-catalog. Abra el proveedor conectado en **Settings → Model**, utilice **Refresh model list**, luego seleccione el modelo indicado. Su recolector de esfuerzo ofrece sólo los niveles reportados para ese modelo; cambiar modelos puede cambiar las opciones disponibles. Si las opciones esperadas están ausentes, compruebe la conexión y refresque en lugar de asumir que cada modelo soporta el mismo nivel.
 
 El catálogo oficial Zhipu también incluye **GLM-5.4** en v1.3.4. Refrescar el catálogo de ese proveedor y comprobar el modelo disponible en su cuenta. Un modelo listado todavía necesita acceso compatible y una solicitud exitosa.
+
+## Pasarelas en la nube y preajustes locales {/* #gateway-local-presets */}
+
+1. Abra **Settings → Model → Add provider**, busque el servicio y selecciónelo. Las suscripciones aparecen primero; su disponibilidad depende del Agent activo.
+2. Para la nube, complete los campos de la tabla. Mantenga las credenciales ocultas y compruebe el destino antes de guardar.
+3. Inicie por separado el servidor local y elija **Ollama**, **LM Studio**, **llama.cpp**, **vLLM** o **Magpie**. Verifique **Base URL**. Elegir un preajuste no instala software ni descarga modelos.
+4. Use **Refresh model list** cuando esté disponible. Revise el ID exacto, nombre visible, ventana de contexto y opciones de razonamiento. La detección enumera lo que informa el servidor; no garantiza que todos los modelos funcionen con el Agent.
+5. Seleccione **Save**, espere la validación y elija el modelo para el rol deseado. Pruebe una solicitud pequeña antes de investigar. Añadir un servicio no exige reemplazar un modelo principal Codex que ya funciona.
+
+| Servicio | Campos que debe comprobar |
+| --- | --- |
+| Cloudflare AI Gateway | **Connection mode**, **Account ID**, **Gateway ID** y token adecuado. REST requiere Workers AI Read; Anthropic Messages requiere AI Gateway Run y credenciales almacenadas o Unified Billing |
+| AWS Bedrock | **Region**, **API format**, credencial API Bedrock e ID de modelo o perfil de inferencia disponible en esa región. No es un formulario para el par de clave de acceso y clave secreta de AWS |
+| Microsoft Foundry | **Azure resource name or endpoint**, formato API correspondiente, credencial del recurso e ID del modelo desplegado |
+| Vectrust | **Endpoint**, **API format**, credencial y modelo compatible con esa ruta |
+| Preajustes locales | Dirección real, ID de modelos y autenticación requerida. La dirección de bucle local corresponde al equipo que ejecuta el backend Open-Science |
+
+Las solicitudes dirigidas por una pasarela en la nube se envían a ese servicio. Un preajuste local también usa la dirección configurada; un servidor en otro equipo no se ejecuta en su dispositivo. Si el modelo no está disponible, lea la causa y resuelva el requisito antes de reintentar.

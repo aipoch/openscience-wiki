@@ -1930,5 +1930,11 @@
   },
   "docs.outline.reference.v134.scope": {
     "message": "에이전트 추적, Windows 업데이트 복구, Notebook 역사와 플랫폼 메모리 읽기."
+  },
+  "docs.outline.reference.v135.title": {
+    "message": "v1.3.5"
+  },
+  "docs.outline.reference.v135.scope": {
+    "message": "macOS 서명 델타 업데이트, PDF 구절 번역과 그림 미리보기, 모델 프리셋, 그룹별 Agent 도구."
   }
 }

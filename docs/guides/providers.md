@@ -1,7 +1,7 @@
 ---
 title: "Provider and local model setup"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -10,9 +10,9 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## Choose an access method
 
-![Codex subscription connection in the English first-time setup](/img/open-science/walkthrough-2026-09-08/07-model-codex-subscription.webp)
+![Cloud and local provider choices in Open-Science v1.3.5](/img/open-science/v1.3.5/provider-picker.webp)
 
-`Provider type` selects subscription access, an official API, or `Custom Gateway`. Available subscription choices depend on the active agent framework. The captured Codex setup shows `Codex subscription`, xAI OAuth, official APIs, and Custom Gateway; do not assume another framework presents the same choices.
+In **Settings → Model → Add provider**, choose a subscription, official API, cloud gateway, local preset or **Custom Gateway**. The available choices depend on the active Agent. Use the matching preset when one exists, and check protocol compatibility before saving.
 
 | Choice | What you need | Check before continuing |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Enable **Thinking mode** to configure supported effort levels. For **Chat Comple
 
 <p className="example-label"><strong>Example</strong> Connect a local Qwen model through Ollama</p>
 
-A local model server runs separately from Open-Science. Choose **Custom Gateway** for a compatible endpoint, and use an Agent that supports its API format. The example below uses Ollama with OpenCode. Installing a Python Notebook interpreter does not install a model server.
+A local model server runs separately from Open-Science. For a new connection, use the matching [local preset](#gateway-local-presets). The example below retains a compatible **Custom Gateway** setup with Ollama and OpenCode. Installing a Python Notebook interpreter does not install a model server.
 
 ### Start the server and download the model
 
@@ -308,3 +308,21 @@ Queries and conversation material sent to a Kilo model go to Kilo's service. A c
 CodeBuddy discovers each model's supported reasoning efforts during sign-in and model-catalog refresh. Open the connected provider in **Settings → Model**, use **Refresh model list**, then select the intended model. Its effort picker offers only the levels reported for that model; changing models can change the available choices. If the expected choices are absent, check the connection and refresh rather than assuming every model supports the same level.
 
 The official Zhipu catalog also includes **GLM-5.4** in v1.3.4. Refresh that provider's catalog and check the model available to your account. A listed model still needs compatible access and a successful request.
+
+## Cloud gateways and local presets {/* #gateway-local-presets */}
+
+1. Open **Settings → Model → Add provider**. Search for the service name and choose its entry. Subscription choices are shown first; an entry's availability still depends on the active Agent.
+2. For a cloud connection, fill the service-specific fields below. Keep credentials hidden and verify the destination before saving.
+3. For a local preset, start the model server separately, choose **Ollama**, **LM Studio**, **llama.cpp**, **vLLM** or **Magpie**, and check **Base URL** against that running server. Choosing a preset does not install its software or download a model.
+4. Use **Refresh model list** when offered. Review the exact model ID, display name, context window and reasoning settings. Discovery lists what the endpoint reports; it does not prove that each model can run with your Agent.
+5. Select **Save**, wait for connection validation, then choose the saved model for the intended role. Send a small request before using a new connection for research. Adding a service does not require replacing a working Codex Main model.
+
+| Service | Fields to check |
+| --- | --- |
+| Cloudflare AI Gateway | **Connection mode**, **Account ID**, **Gateway ID** and the matching token. REST uses a token with Workers AI Read; Anthropic Messages uses an AI Gateway Run token and configured stored credentials or Unified Billing |
+| AWS Bedrock | **Region**, **API format**, a Bedrock API credential and a model/inference-profile ID available in that region; this form is not an AWS access-key/secret-key pair |
+| Microsoft Foundry | **Azure resource name or endpoint**, the matching API format, resource credential and deployed model ID |
+| Vectrust | **Endpoint**, **API format**, credential and an offered model compatible with that route |
+| Local presets | Actual server address, available model IDs and any credential required by that server; loopback refers to the machine running the Open-Science backend |
+
+Cloud gateways receive the model requests routed through them. A local preset sends requests to the address you configure; a server on another machine is not an on-device connection. If a model is unavailable, read its stated cause and fix that requirement before retrying.

@@ -1,7 +1,7 @@
 ---
 title: "이미지 생성 및 편집"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # 이미지 생성 및 편집 {/* #generate-and-edit-images */}
@@ -11,11 +11,11 @@ last_update:
 ## 이미지 서비스 구성 {/* #configure */}
 
 1. **Settings → Model**를 열고 **Image generation**를 찾으십시오. **Image services → Add image service**를 엽니다.
-2. **Provider type**를 선택하십시오. **Custom HTTP service**를 위해, **Name**, **Base URL** 및 **API key**를 입력하고, 그 후에 정확한 **Model ID** 및 **공용영역 preset** 서비스를 지원했습니다. 사용자 정의 엔드포인트의 경우 **API format**와 서비스의 이미지 API와 일치합니다.
+2. 공식 서비스나 **Custom HTTP service**를 선택합니다. 사용자 정의 양식에는 **Name**, **Base URL**, **API key**, 정확한 **Model ID**, 지원되는 **Interface preset**을 입력합니다. **API format**을 이미지 API와 맞추세요. 서비스를 선택하는 것만으로 연결 설정이나 테스트가 완료되지는 않습니다.
 3. 서비스를 저장 한 다음 **Image generation model**에서 그것을 선택합니다. **Not configured**는 이미지 생성이 준비되어 있지 않습니다.
 4. 1개의 작은 이미지 요구로 시작하고 반환된 이미지를 검열하십시오. 새로운 이미지 설정은 다음 차례로 적용됩니다.
 
-![endpoint, API 형식, credential 및 모델 필드가있는 이미지 서비스 설정](/img/open-science/v130/image-service.webp)
+![공식 이미지 서비스와 Custom HTTP service 항목](/img/open-science/v1.3.5/image-service-picker.webp)
 
 Main, Vision, Image generation은 역할이 다릅니다. Main은 대화를 진행하고, Vision은 이미지를 읽으며, Image generation은 이미지를 생성하거나 편집합니다. Main에 Codex 구독을 사용해도 이미지 생성 API나 해당 사용량이 자동으로 제공되지는 않습니다. 현재 작동하는 Main 모델은 유지하고 이미지 서비스를 별도로 설정하세요.
 

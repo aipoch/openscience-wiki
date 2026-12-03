@@ -1,7 +1,7 @@
 ---
 title: "生成与编辑图片"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # 生成与编辑图片
@@ -11,11 +11,11 @@ last_update:
 ## 配置图像服务 {/* #configure */}
 
 1. 打开 **Settings → Model**，找到 **Image generation**，打开 **Image services → Add image service**。
-2. 选择 **Provider type**。使用 **Custom HTTP service** 时，填写 **Name**、**Base URL** 和 **API key**，再添加服务实际支持的 **Model ID** 与 **Interface preset**。使用自定义地址时，**API format** 必须与图像接口匹配。
+2. 从选择器选择官方服务，或选择 **Custom HTTP service**。自定义表单需要 **Name**、**Base URL**、**API key**，以及服务实际支持的 **Model ID** 和 **Interface preset**。让 **API format** 与图片 API 匹配；仅在选择器点击服务不会完成配置或连接测试。
 3. 保存服务，在 **Image generation model** 中选中它。显示 **Not configured** 表示图像生成尚未配置好。
 4. 先发出一个简单的图片请求，检查返回图片。新的图像设置从下一轮对话开始生效。
 
-![图像服务配置：地址、API 格式、凭据和模型字段](/img/open-science/v130/image-service.webp)
+![官方图片服务与 Custom HTTP service 入口](/img/open-science/v1.3.5/image-service-picker.webp)
 
 Main、Vision 和 Image generation 的职责不同：Main 驱动会话，Vision 读取图片，Image generation 生成或编辑图片。Main 使用 Codex 订阅，不代表已经拥有图像生成 API 或对应额度。配置图像服务时，可以保留当前可用的主模型。
 

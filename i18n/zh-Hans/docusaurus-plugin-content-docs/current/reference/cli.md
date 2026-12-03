@@ -1,7 +1,7 @@
 ---
 title: "CLI 与结构化输出"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -16,7 +16,7 @@ import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide
 
 ## 从终端完成首次设置 {/* #terminal-setup */}
 
-可安装桌面版命令入口、使用 v1.3.4 独立压缩包，或按 [npm 安装步骤](../guides/installation.md#npm-cli)操作。独立压缩包包含 Node、后端和 Web UI；下面的解压步骤适用于这些压缩包。
+可安装桌面版命令入口、使用 v1.3.5 独立压缩包，或按 [npm 安装步骤](../guides/installation.md#npm-cli)操作。独立压缩包包含 Node、后端和 Web UI；下面的解压步骤适用于这些压缩包。
 
 1. 选择与主机匹配的 macOS／Linux arm64 或 x64 包，或 Windows x64 包。
 2. 完整解压到可写目录，保留启动器、`backend` 与 `node-runtime` 的相对位置；只复制启动器会导致无法启动。
@@ -212,9 +212,9 @@ open-science artifacts download ARTIFACT_ID --output ./result.csv --json
 
 JSONL 可能包含 `run.progress` 和 `stream.resync-required`。重连后无法重放时，重新读取权威 Run 状态，不把事件流当作永久历史。服务命令另有参数限制，见[无界面服务](./server.md)。
 
-[CLI 实现](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/cli.mjs)、[上游命令指南](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md)。
+[CLI 实现](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/cli.mjs)、[上游命令指南](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md)。
 
-技术参考：[CLI 约定](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md).
+技术参考：[CLI 约定](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
 
 ## 无人值守运行 {/* #unattended-runs */}
 
@@ -230,7 +230,7 @@ open-science run --project "Sequence and PDF Research" \
 
 ## Windows 启动器路径 {/* #windows-launcher-paths */}
 
-v0.37.1 修复含非 ASCII 字符的桌面启动器路径。更新后打开新终端，检查 `Get-Command open-science` 与 `open-science --help`。若仍指向旧安装，使用 **Settings → General** 显示的入口。独立压缩包应保留完整目录。帮助命令成功不代表模型已就绪，之后运行 `doctor --json` 检查。
+从 v1.3.5 起，Windows 桌面安装程序也会安装 `open-science` 命令启动器，静默安装同样适用。打开新的 PowerShell 窗口，先运行 `Get-Command open-science`，再运行 `open-science --help`。若找不到命令或指向旧安装，使用 **Settings → General → Command line tool → Install command**，并按界面提示处理 PATH。提交任务前还要单独检查连接的后端及模型是否就绪。
 
 ## 不启动服务，检查本地 CLI {/* #local-information */}
 
@@ -245,26 +245,57 @@ open-science paths --profile /ABSOLUTE/PATH/TO/PROFILE --json
 
 ## 连接外部 MCP 客户端 {/* #external-mcp */}
 
-v1.3.1 CLI 通过 **stdio** 提供研究工具。适配器会为所选配置启动或复用兼容的本地服务，无需再单独手动启动。替换客户端配置中的两个绝对路径：
-
-```bash
-open-science mcp --help
-```
+从 v1.3.5 起，为同一配置实例设置三个本地 **stdio** 入口：**core** 负责配置与交付，**research** 负责项目、会话、运行和决策，**literature** 负责文献库操作。适配器启动或复用该实例的兼容服务。替换每个入口的程序路径和配置路径：
 
 ```json
 {
   "mcpServers": {
-    "open-science": {
+    "open-science-core": {
       "command": "/absolute/path/to/open-science",
-      "args": ["mcp", "--config-root", "/absolute/path/to/profile"]
+      "args": [
+        "mcp",
+        "--group",
+        "core",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
+    },
+    "open-science-research": {
+      "command": "/absolute/path/to/open-science",
+      "args": [
+        "mcp",
+        "--group",
+        "research",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
+    },
+    "open-science-literature": {
+      "command": "/absolute/path/to/open-science",
+      "args": [
+        "mcp",
+        "--group",
+        "literature",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
     }
   }
 }
 ```
 
-由客户端启动适配器。先用 **list_projects** 获取项目 ID，再交给 **start_run** 提交任务，通过 **get_run** 查看进度，使用 **list_artifacts** 查看文件。工具发现可能在服务启动期间先完成，第一次工具调用会等待服务就绪。实际调用使用已认证的本地服务，这不是远程 HTTP MCP 入口。
+让客户端发现各入口的工具。开始工作流前查看 **list_capabilities**、**describe_capability**，并阅读 **get_agent_guide** 或 `openscience://agent/guide`。使用返回的资源 ID，不要猜测名称。对应的 CLI 发现命令如下：
 
-客户端沿用该配置已有的权限，可以创建持久项目、修改配置，并发起会写文件或产生模型费用的任务。审批仍可能需要你在 Open-Science 中处理。请求超时后，先检查当前状态再重复写操作。关闭客户端或取消请求不会取消已接受的研究任务；需要停止任务时明确调用 **cancel_run**。详见[官方 MCP 工具与权限说明](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md#external-agents-through-mcp)。
+```bash
+open-science tools list --json
+open-science tools list setup --check-service --profile /absolute/path/to/profile --json
+open-science tools describe doctor --json
+open-science tools call get_agent_guide --json
+```
+
+`tools list` 和 `tools describe` 查看能力目录；`--check-service` 只探测已有服务，不会启动它。`tools call` 从标准输入接收 JSON 对象；如果所选能力支持写入，它可能执行写操作。提交后先查看原始回执和 Run 状态再重试。客户端请求取消不会取消已经接受的 Run，需要明确调用 **cancel_run**。这些连接是本地 stdio 服务，不是远程 MCP URL。
+
+客户端沿用该配置已有的权限，可以创建持久项目、修改配置，并发起会写文件或产生模型费用的任务。审批仍可能需要你在 Open-Science 中处理。请求超时后，先检查当前状态再重复写操作。关闭客户端或取消请求不会取消已接受的研究任务；需要停止任务时明确调用 **cancel_run**。详见[官方 MCP 工具与权限说明](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md#external-agents-through-mcp)。
 
 研究包命令见 [CLI 导入与导出](../guides/research-packages.md#local-package-transfer)。
 
@@ -275,7 +306,7 @@ MCP 客户端断开后，服务会保留持续运行状态。工作结束后，�
 如果 MCP 退出并提示 `Cannot find package '@modelcontextprotocol/sdk'`，或 CLI 提示 `Missing @aipoch/open-science-<platform>`，应修复客户端及对应平台运行包。安装匹配的当前版本，并明确包含可选依赖：
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.4
+npm install --global --include=optional @aipoch/open-science@1.3.5
 ```
 
 遇到 `startup_unconfirmed`，先检查 `open-science status --config-root /absolute/path/to/profile --json`，再运行 `open-science start --no-open --config-root /absolute/path/to/profile`，读取具体启动错误。若端口已占用，先确认归属哪个配置目录，再决定是否停止该服务。解决实际原因后重试 **list_projects**；能列出工具不等于后端已可用。

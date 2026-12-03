@@ -1,7 +1,7 @@
 ---
 title: "Create and share a research film"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # Create and share a research film
@@ -69,3 +69,7 @@ When a film is interrupted and the dialog offers **Retry**, resume to reuse vali
 - Use the film dialog's **More actions → Delete research film** only when you want to remove this branch's local film files. The confirmation explains that conversation content and separately saved copies are kept.
 
 See [session replay](session-replay.md) for inspecting the retained steps and [reproducibility](reproducibility.md) for executing a separate verification.
+
+## Remote narration for host integrations {/* #remote-narration */}
+
+v1.3.5 adds an opt-in remote HTTP speech backend to the [research-film library](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends). An integrating host can pass per-request speech settings using the audio-speech or chat-completions format; the service must return supported WAV audio. Omitting these settings keeps local narration. This library capability is not an image-service setting or a new desktop speech-service picker. Remote narration sends the spoken text to the configured endpoint and can incur provider charges.

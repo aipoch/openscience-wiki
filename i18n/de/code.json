@@ -1940,5 +1940,11 @@
   },
   "docs.outline.reference.v134.scope": {
     "message": "Agent Tracing, Windows Update Recovery, Notebook History und Platform Memory Readings."
+  },
+  "docs.outline.reference.v135.title": {
+    "message": "v1.3.5"
+  },
+  "docs.outline.reference.v135.scope": {
+    "message": "Signierte macOS-Deltas, PDF-Auswahlübersetzung und Abbildungsvorschau, Modellvoreinstellungen und gruppierte Agent-Werkzeuge."
   }
 }

@@ -1,7 +1,7 @@
 ---
 title: "Erstellen und Teilen eines Forschungsfilms"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # Erstellen und Teilen eines Forschungsfilms
@@ -69,3 +69,7 @@ Wenn ein Film unterbrochen wird und der Dialog **Retry** anbietet, setzen Sie fo
 - Verwenden Sie das **More actions → Delete research film** des Filmdialogs nur, wenn Sie die lokalen Filmdateien dieses Zweigs entfernen möchten. Die Bestätigung erklärt, dass Konversationsinhalte und separat gespeicherte Kopien aufbewahrt werden.
 
 Siehe [Session Replay](session-replay.md) zum Überprüfen der beibehaltenen Schritte und [Vergleichbarkeit](reproducibility.md) zum Ausführen einer separaten Überprüfung.
+
+## Entfernte Sprachausgabe für Integrationen {/* #remote-narration */}
+
+v1.3.5 ergänzt die [Forschungsfilm-Bibliothek](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends) um optionale entfernte HTTP-Sprachausgabe. Der integrierende Host kann pro Anfrage Einstellungen im Format audio-speech oder chat-completions übergeben. Der Dienst muss unterstütztes WAV-Audio zurückliefern. Ohne diese Einstellungen bleibt die Sprachausgabe lokal. Dies ist eine Bibliotheksfunktion, keine Bilddiensteinstellung und keine neue Desktop-Sprachauswahl. Der gesprochene Text wird an den konfigurierten Endpunkt gesendet; dabei können Gebühren entstehen.

@@ -2,7 +2,7 @@
 title: .science research packages
 description: Export a session with its files and evidence, then import and inspect the research record in another project.
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -209,3 +209,5 @@ To share your own session, open its research-package export dialog and review th
 Read the specific failure before retrying **Use Cases → Import**. A missing manifest or unavailable package needs a valid source package; repeated downloads do not create one. For a timeout, network or server error, check the connection and retry later. A verification failure requires a fresh official package. For disk-full or storage errors, check free space and access to the displayed destination.
 
 After an interrupted import, inspect the project list before importing again. Open the received session and its files after completion. For an export failure, wait for Notebook reads or other named work to settle, then retry the export; a partial file is not a completed research package.
+
+From v1.3.5, package operations place temporary working files under the configured data root. Check free space on that volume as well as the export destination before transferring a large package; free space on the system drive alone may not be sufficient.

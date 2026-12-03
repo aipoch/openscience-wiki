@@ -1,7 +1,7 @@
 ---
 title: "파일 열기 및 미리보기"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -282,3 +282,13 @@ OCR은 사용할 수 있는 텍스트가 없는 페이지를 위한 선택적 �
 ![OCR language choices and installed local recognition component](/img/open-science/v107/ocr-settings.webp)
 
 OCR에는 페이지 수와 처리 시간 제한이 있습니다. 글자를 인식한 페이지에도 읽지 못한 그림, 수식 또는 표 구조가 있을 수 있으므로 읽기 성공이 완전한 추출을 의미하지는 않습니다. 다운로드에 실패하면 표시된 다운로드·저장 문제를 해결하고 **Retry**를 선택하세요. 일반 텍스트 PDF는 OCR을 무기한 기다리지 않고 읽을 수 있습니다. 원문 옆에 메모를 남기는 방법: [PDF 주석](pdf-notes.md) .
+
+## 본문 참조에서 그림과 표 미리보기 {/* #inline-figure-preview */}
+
+1. 원본 PDF에서 **Fig. 1**, **Table 1** 같은 인식된 참조를 누르면 본문 옆에 미리보기가 열립니다. 번호에만 링크가 있는 참조와 PDF 링크가 없는 일부 참조도 지원합니다.
+2. 그림·표 번호와 캡션을 확인합니다. 정확한 잘라낸 영역이 없으면 대상 페이지 전체가 표시될 수 있습니다. 필요하면 확대하거나 이동하세요.
+3. **Show in PDF**로 원본 페이지와 주변 내용을 확인합니다. 닫거나 **Escape**를 눌러 본문으로 돌아갑니다.
+
+미리보기가 없으면 원본 페이지로 이동하거나 [Figures & Tables](#pdf-extraction)를 사용하세요. 인용하기 전에 패널 이름, 단위, 캡션을 확인해야 합니다.
+
+![Fig. 2 참조를 눌러 원문 옆에 4페이지 미리보기 열기](/img/open-science/v1.3.5/inline-figure-preview.webp)

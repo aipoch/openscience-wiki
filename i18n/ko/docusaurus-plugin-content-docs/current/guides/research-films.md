@@ -1,7 +1,7 @@
 ---
 title: "연구 필름 만들기"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # 연구 필름 만들기
@@ -69,3 +69,7 @@ v1.2.1에서 다른 세션으로 전환하는 것은 영화 발생을 멈추지 
 - 이 지점의 로컬 필름 파일을 제거 할 때만 영화 대화 상자의 **More actions → Delete research film**을 사용하십시오. 확인은 대화 내용과 별도로 저장된 사본이 보관된다는 것을 설명합니다.
 
 유지된 단계와 [관련 제품](reproducibility.md)를 검사하기 위해 [세션 재생](session-replay.md)을 참조하십시오.
+
+## 통합 호스트를 위한 원격 내레이션 {/* #remote-narration */}
+
+v1.3.5의 [연구 영상 라이브러리](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends)는 선택적 원격 HTTP 음성 백엔드를 추가합니다. 통합 호스트는 요청마다 audio-speech 또는 chat-completions 형식의 음성 설정을 전달할 수 있으며 서비스는 지원되는 WAV 오디오를 반환해야 합니다. 설정을 생략하면 로컬 내레이션을 유지합니다. 라이브러리 기능이며 이미지 서비스 설정이나 새 데스크톱 음성 서비스 선택 화면이 아닙니다. 원격 내레이션은 읽을 텍스트를 지정한 엔드포인트로 전송하며 요금이 발생할 수 있습니다.

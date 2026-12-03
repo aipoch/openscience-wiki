@@ -1925,5 +1925,11 @@
   },
   "docs.outline.reference.v134.scope": {
     "message": "エージェントのトレース、Windows更新回復、Notebook歴史とプラットフォームのメモリ読書。"
+  },
+  "docs.outline.reference.v135.title": {
+    "message": "v1.3.5"
+  },
+  "docs.outline.reference.v135.scope": {
+    "message": "macOS の署名付き差分更新、PDF 選択翻訳と図表プレビュー、モデルプリセット、グループ別 Agent ツール。"
   }
 }

@@ -1,7 +1,7 @@
 ---
 title: "Instalación y actualizaciones"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -12,7 +12,7 @@ La mayoría de los usuarios deben instalar el paquete de escritorio de GitHub Re
 
 <PlatformGuide />
 
-**Paquetes actuales:** [v1.3.4 Assets](https://github.com/aipoch/open-science/releases/tag/v1.3.4) incluye instaladores de escritorio, archivos CLI independientes y paquetes Linux CLI `.deb`/`.rpm`. Elija el tipo de instalación y la arquitectura previstos, a continuación, verifique la suma de comprobación de la misma versión. El lanzador de escritorio sigue disponible a través de **Settings → General → Command line tool → Install command**.
+**Paquetes actuales:** [v1.3.5 Assets](https://github.com/aipoch/open-science/releases/tag/v1.3.5) incluye instaladores de escritorio, archivos CLI independientes y paquetes Linux CLI `.deb`/`.rpm`. Elija el tipo de instalación y la arquitectura previstos, a continuación, verifique la suma de comprobación de la misma versión. El lanzador de escritorio sigue disponible a través de **Settings → General → Command line tool → Install command**.
 
 ## Elija un método de instalación {/* #choose-an-installation-method */}
 
@@ -67,7 +67,7 @@ Los instaladores oficiales de Windows se firman con código desde v0.33.2; v0.33
 | Ubuntu / Debian | `uname -m`: `x86_64` significa x64, `aarch64` significa ARM64 | Elija la coincidencia `.deb`, abrirlo con el instalador de paquetes del sistema, luego lanzar desde el menú de aplicación |
 | Otras distribuciones Linux apoyadas | Check `uname -m` | Elija la coincidencia `.AppImage`, permitir la ejecución en los permisos del archivo, y luego abrirlo; resolver cualquier error de dependencia reportado por la distribución |
 
-v1.3.4 proporciona paquetes Linux **x64 y ARM64** . Para ARM64, seleccione `aipoch-open-science-1.3.4-linux-arm64.AppImage` o `aipoch-open-science_1.3.4_arm64.deb`. Los contrapartes x64 son `aipoch-open-science-1.3.4-linux-x86_64.AppImage` y `aipoch-open-science_1.3.4_amd64.deb`. Descarga de los activos oficiales de la versión seleccionada y coincide con el resultado de `uname -m`.
+v1.3.5 proporciona paquetes Linux **x64 y ARM64** . Para ARM64, seleccione `aipoch-open-science-1.3.5-linux-arm64.AppImage` o `aipoch-open-science_1.3.5_arm64.deb`. Los contrapartes x64 son `aipoch-open-science-1.3.5-linux-x86_64.AppImage` y `aipoch-open-science_1.3.5_amd64.deb`. Descarga de los activos oficiales de la versión seleccionada y coincide con el resultado de `uname -m`.
 
 </PlatformContent>
 
@@ -75,7 +75,7 @@ La carpeta de instalación contiene la aplicación; **Data location**, en el asi
 
 ### Use el CLI independiente {/* #standalone-cli */}
 
-Para una instalación terminal/browser, descargar un standalone que coincida CLI archivo desde [v1.3.4](https://github.com/aipoch/open-science/releases/tag/v1.3.4). It packs Node, the backend and Web UI. Extraiga el directorio completo, luego siga [CLI setup](../reference/cli.md#terminal-setup). Mantenga el CLI y backend de la misma instalación juntos.
+Para una instalación terminal/browser, descargar un standalone que coincida CLI archivo desde [v1.3.5](https://github.com/aipoch/open-science/releases/tag/v1.3.5). It packs Node, the backend and Web UI. Extraiga el directorio completo, luego siga [CLI setup](../reference/cli.md#terminal-setup). Mantenga el CLI y backend de la misma instalación juntos.
 
 #### Homebrew CLI {/* #homebrew-cli */}
 
@@ -83,35 +83,35 @@ Instala o administra el Homebrew CLI con `brew install aipoch/tap/open-science`,
 
 #### Paquetes Linux CLI {/* #linux-cli-packages */}
 
-Para el uso de terminal/browser Linux, elija **open-science-cli**, por separado del paquete de escritorio **aipoch-open-science**. Descargue el paquete de coincidencia y `CLI-PACKAGE-SHA256SUMS.txt` de [v1.3.4 Assets](https://github.com/aipoch/open-science/releases/tag/v1.3.4), a continuación, verifique antes de instalar.
+Para el uso de terminal/browser Linux, elija **open-science-cli**, por separado del paquete de escritorio **aipoch-open-science**. Descargue el paquete de coincidencia y `CLI-PACKAGE-SHA256SUMS.txt` de [v1.3.5 Assets](https://github.com/aipoch/open-science/releases/tag/v1.3.5), a continuación, verifique antes de instalar.
 
-| Distribución / arquitectura | Activo v1.3.4 CLI |
+| Distribución / arquitectura | Activo v1.3.5 CLI |
 | --- | --- |
-| Debian / Ubuntu, x64 | `open-science-cli_1.3.4_amd64.deb` |
-| Debian / Ubuntu, ARM64 | `open-science-cli_1.3.4_arm64.deb` |
-| Fedora, x64 | `open-science-cli-1.3.4-1.x86_64.rpm` |
-| Fedora, ARM64 | `open-science-cli-1.3.4-1.aarch64.rpm` |
+| Debian / Ubuntu, x64 | `open-science-cli_1.3.5_amd64.deb` |
+| Debian / Ubuntu, ARM64 | `open-science-cli_1.3.5_arm64.deb` |
+| Fedora, x64 | `open-science-cli-1.3.5-1.x86_64.rpm` |
+| Fedora, ARM64 | `open-science-cli-1.3.5-1.aarch64.rpm` |
 
 Instala el archivo descargado con el administrador de paquetes adecuado. Estos ejemplos utilizan x64; utilice el nombre de archivo ARM64 cuando corresponda.
 
 ```bash
 # Debian / Ubuntu
-sudo apt install ./open-science-cli_1.3.4_amd64.deb
+sudo apt install ./open-science-cli_1.3.5_amd64.deb
 # Fedora: use this instead of the apt command
-sudo dnf install ./open-science-cli-1.3.4-1.x86_64.rpm
+sudo dnf install ./open-science-cli-1.3.5-1.x86_64.rpm
 ```
 
 Corre `open-science-cli start --no-open`, luego `open-science-cli status --json`. Una vez que se ejecuta, utilice `open-science-cli url` para abrir la interfaz web local autenticada; mantener esa URL privada. Continúe con [CLI setup](../reference/cli.md#terminal-setup) para la configuración del modelo y los cheques `doctor`, reemplazando `open-science` con `open-science-cli` en esos comandos.
 
 Los paquetes Node, el backend y Web UI. No instala Python/R ni crea un servicio de sistema iniciado automáticamente. Los requisitos de la tienda y de la caja de arena de OS todavía se aplican; ver [credenciales de Linux sin cabeza](../reference/server.md). Utilice `open-science-cli` explícitamente cuando un lanzador de escritorio también está instalado.
 
-Antes de actualizar o eliminar el paquete, terminar el trabajo y detener **cada perfil iniciado por ese paquete**. Instalar el siguiente paquete descargado a través de apt/dnf; no hay un repositorio AIPOCH apt/dnf configurado por esta instalación. La eliminación de paquetes preserva datos de investigación y credenciales. El [guía oficial del paquete](https://github.com/aipoch/open-science/blob/v1.3.4/docs/standalone-runtime.md#linux-cli-distribution-packages) describe conflictos de comandos y requisitos de plataforma.
+Antes de actualizar o eliminar el paquete, terminar el trabajo y detener **cada perfil iniciado por ese paquete**. Instalar el siguiente paquete descargado a través de apt/dnf; no hay un repositorio AIPOCH apt/dnf configurado por esta instalación. La eliminación de paquetes preserva datos de investigación y credenciales. El [guía oficial del paquete](https://github.com/aipoch/open-science/blob/v1.3.5/docs/standalone-runtime.md#linux-cli-distribution-packages) describe conflictos de comandos y requisitos de plataforma.
 
 ### Huir de la fuente {/* #run-from-source */}
 
 Necesitas Git, Node.js 24, npm, y la plataforma construye requisitos para Electron. Instala o selecciona un marco de agente en la aplicación. Durante la instalación, el repositorio genera el Cliente Prisma, aplica parches de aplicaciones y prepara dependencias nativas de Electron.
 
-Para una instalación de fuente reproducible, elija la etiqueta de lanzamiento prevista de [Cambio](../changelog/v1.3.4.md) antes de instalar dependencias. Un clon predeterminado sigue la rama en lugar de una liberación fija. Grabar las versiones seleccionadas de etiqueta, fuente commit y tiempo de ejecución para que otra persona pueda reproducir el ambiente.
+Para una instalación de fuente reproducible, elija la etiqueta de lanzamiento prevista de [Cambio](../changelog/v1.3.5.md) antes de instalar dependencias. Un clon predeterminado sigue la rama en lugar de una liberación fija. Grabar las versiones seleccionadas de etiqueta, fuente commit y tiempo de ejecución para que otra persona pueda reproducir el ambiente.
 
 Reemplazar `RELEASE_TAG` abajo con la etiqueta exacta mostrada en la versión seleccionada (incluyendo su `v`) líder. Para seguir el desarrollo en curso, omitir `--branch RELEASE_TAG --depth 1`; que el checkout seguirá la rama predeterminada.
 
@@ -128,7 +128,7 @@ Antes de empaquetar una producción, ejecute:
 npm run build
 ```
 
-Utilice el paquete de la etiqueta seleccionada.json y [guía de tiempo libre](https://github.com/aipoch/open-science/blob/v1.3.4/docs/standalone-runtime.md) para sus objetivos de construcción y dependencias. `npm run dev:web` desarrolla el punto de entrada Node/Web; `npm run dev` también prepara al cliente de escritorio. Utilice un directorio de configuración aislado para mantener los datos de prueba separados.
+Utilice el paquete de la etiqueta seleccionada.json y [guía de tiempo libre](https://github.com/aipoch/open-science/blob/v1.3.5/docs/standalone-runtime.md) para sus objetivos de construcción y dependencias. `npm run dev:web` desarrolla el punto de entrada Node/Web; `npm run dev` también prepara al cliente de escritorio. Utilice un directorio de configuración aislado para mantener los datos de prueba separados.
 
 ## Configuración completa por primera vez {/* #complete-first-time-setup */}
 
@@ -196,7 +196,7 @@ La interfaz actual y los nuevos paquetes utilizan **Open-Science** de forma cons
 Use Node.js **22.13 o más tarde** para el paquete CLI/backend publicado. En un terminal, instalar e inspeccionar la versión invocada:
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.4
+npm install --global --include=optional @aipoch/open-science@1.3.5
 open-science version --json
 open-science help
 ```
@@ -241,7 +241,7 @@ Si la instalación automática no está disponible, utilice el enlace de ayuda m
 
 ### macOS descargas diferenciales {/* #differential-updates */}
 
-Desde v1.2.0, una actualización compatible macOS puede descargar sólo bloques cambiados de la imagen de la aplicación. Si ese camino no está disponible o no puede ser validado, el actualizador se vuelve al paquete completo. Por lo tanto, una descarga más grande no es por sí misma un fracaso. Deja que la descarga termine, completa preparación de actualización y confirma la versión instalada después de relanzamiento. La instalación automática sigue el [plataforma y condiciones de canal](#update-progress).
+Desde v1.3.5, las actualizaciones integradas de macOS usan paquetes **Sparkle delta** firmados en lugar de blockmaps ZIP. El parche debe coincidir con la versión instalada y superar la verificación. Si falta un delta o no se puede preparar, no se descarga silenciosamente el paquete completo. Lea el error, reintente los fallos temporales o use el [instalador oficial](#manual-update). Tras reiniciar, compruebe la versión y los proyectos existentes. La instalación automática sigue sujeta a las [condiciones de plataforma y canal](#update-progress).
 
 ## Actualización desde v1.3.0 cuando la instalación está bloqueada {/* #update-from-130 */}
 

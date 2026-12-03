@@ -1,7 +1,7 @@
 ---
 title: "Notebook 与执行证据"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -309,6 +309,8 @@ Open-Science 会在执行前检查系统内存。如果请求因内存压力被�
 打开 **Compute → Notebook resources**，刷新列表，找到目标会话。选择 **Stop and release Notebook**，检查列出的本地任务后，再确认 **Stop and release**。这会停止列出的任务，丢失内存中的变量和连接；历史、已保存结果、文件和已安装环境会保留。之前写入的文件不会回滚，独立的远程 Compute 任务也不会停止。
 
 等待 **Notebook resources released**。清理不完整时，查看进度，并在可用时选择 **Retry cleanup**。导出、环境变更等正在进行的操作可能阻止释放，需要完成后刷新列表。界面的内存估计不代表一定能释放同等大小的 RAM。
+
+v1.3.5 在继续因内存受阻的桌面操作前，会重新检查可用内存。释放不再需要的工作后使用界面提供的继续操作；若再次被拒绝，说明内存要求仍未满足。长历史及已捕获图像按需加载，展开对应执行行可查看图像和保存的输出。
 
 ## 阅读 Compute 内存汇总 {/* #memory-summary */}
 

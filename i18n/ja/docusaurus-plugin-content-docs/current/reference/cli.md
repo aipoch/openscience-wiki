@@ -1,7 +1,7 @@
 ---
 title: "CLIと構造化された出力"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -16,7 +16,7 @@ import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide
 
 ## ターミナルからセットアップ {/* #terminal-setup */}
 
-デスクトップランチャーをインストールし、v1.3.4スタンドアローンのアーカイブを使用するか、[npmインストール手順](../guides/installation.md#npm-cli)に従う。 スタンドアローンは、バンドルノード、バックエンド、Web UI をアーカイブします。 抽出手順は、これらのアーカイブに適用されます。
+デスクトップランチャーをインストールし、v1.3.5スタンドアローンのアーカイブを使用するか、[npmインストール手順](../guides/installation.md#npm-cli)に従う。 スタンドアローンは、バンドルノード、バックエンド、Web UI をアーカイブします。 抽出手順は、これらのアーカイブに適用されます。
 
 1. macOS または Linux アーム64/x64 または Windows x64 を選択し、ホストにマッチします。
 2. 完全なアーカイブを書き込み可能な場所に抽出します。 `backend`と`node-runtime`を一緒に保持してください。 起動者のみをコピーすると起動が解除されます。
@@ -214,9 +214,9 @@ open-science artifacts download ARTIFACT_ID --output ./result.csv --json
 
 `run.progress` と `stream.resync-required` を含むことができます。 再接続後再再生が利用できなくなった場合、権限のある実行状態を再読み込みします。 イベントストリームは永続的な歴史であると仮定しません。 ライフサイクルコマンドは、[ヘッドレスサービス](./server.md) で説明するフラグの制限を分離しています。
 
-[CLI実装](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/cli.mjs), [上流コマンドガイド](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md).
+[CLI実装](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/cli.mjs), [上流コマンドガイド](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
 
-技術的な参照: [CLI契約](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md)。
+技術的な参照: [CLI契約](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md)。
 
 ## 無人走行 {/* #unattended-runs */}
 
@@ -232,7 +232,7 @@ open-science run --project "Sequence and PDF Research" \
 
 ## Windowsランチャーパス {/* #windows-launcher-paths */}
 
-v0.37.1は、非ASCII文字を含むデスクトップランチャーパスを修正しました。 更新後、新しいターミナルを開き、`Get-Command open-science`と`open-science --help`を確認してください。 コマンドがまだ古いインストールに解決しない場合は、**Settings → General** で示されているパスを使用します。 スタンドアローンのアーカイブディレクトリをそのまま保持します。 成功するヘルプコマンドはモデルの信頼性を確立しません。 `doctor --json` を次点検して下さい。
+v1.3.5 以降、Windows デスクトップインストーラーはサイレント実行時も `open-science` コマンドランチャーを導入します。新しい PowerShell で `Get-Command open-science`、続けて `open-science --help` を実行してください。見つからない、または古いインストールを指す場合は **Settings → General → Command line tool → Install command** と表示される PATH 手順を使います。作業を送信する前にバックエンドとモデルの準備状態も確認してください。
 
 ## サービスを起動せず CLI の情報を確認する {/* #local-information */}
 
@@ -247,26 +247,57 @@ open-science paths --profile /ABSOLUTE/PATH/TO/PROFILE --json
 
 ## 外部のMCPクライアントを接続 {/* #external-mcp */}
 
-v1.3.1 CLIは、**スティーディオ**上の研究ツールを公開しています。 アダプターは、選択したプロファイルの互換性のあるローカルサービスを開始または再利用します。 別の手動開始は要求しません。 このクライアント設定で絶対パスを置換します。
-
-```bash
-open-science mcp --help
-```
+v1.3.5 以降は同じプロファイルに対し、ローカル **stdio** の入口を 3 つ設定します。**core** は設定と成果物の受け渡し、**research** はプロジェクト・セッション・実行・判断、**literature** は文献ライブラリ操作を担当します。アダプターは互換サービスを起動または再利用します。各入口の実行ファイルとプロファイルのパスを置き換えてください。
 
 ```json
 {
   "mcpServers": {
-    "open-science": {
+    "open-science-core": {
       "command": "/absolute/path/to/open-science",
-      "args": ["mcp", "--config-root", "/absolute/path/to/profile"]
+      "args": [
+        "mcp",
+        "--group",
+        "core",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
+    },
+    "open-science-research": {
+      "command": "/absolute/path/to/open-science",
+      "args": [
+        "mcp",
+        "--group",
+        "research",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
+    },
+    "open-science-literature": {
+      "command": "/absolute/path/to/open-science",
+      "args": [
+        "mcp",
+        "--group",
+        "literature",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
     }
   }
 }
 ```
 
-クライアントがアダプターを起動してみましょう。 **list_projects**でプロジェクトを発見し、返されたプロジェクトIDで**start_run**を提出し、**get_run**に従うし、**list_artifacts**を点検して下さい。 スタートアップが進行中、ツールの発見は終了できます。 最初のツールコールは、サービスが待ちます。 コールは認証されたローカルサービスを使用します。 これは、リモートHTTP MCPエンドポイントではありません。
+クライアントで各入口のツールを検出します。作業前に **list_capabilities**、**describe_capability** を確認し、**get_agent_guide** または `openscience://agent/guide` を読んでください。推測した名前ではなく返されたリソース ID を使います。対応する CLI 検出コマンドは次のとおりです。
 
-クライアントは、プロフィールの既存の権限の下で動作します。 永続的なプロジェクトを作成したり、設定を変更したり、ファイルやインカーモデルのコストを記述する作業を開始したりできます。 Open-Science では、承認がまだアクションを必要とする場合があります。 書き込みを繰り返す前にタイムアウト後の現在の状態を調べます。 クライアントを閉じたり、リクエストをキャンセルしても、承認された研究をキャンセルしません。**cancel_run**は明示的に使用してください。 [公式MCPツールと権限の参照](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md#external-agents-through-mcp) を参照してください。
+```bash
+open-science tools list --json
+open-science tools list setup --check-service --profile /absolute/path/to/profile --json
+open-science tools describe doctor --json
+open-science tools call get_agent_guide --json
+```
+
+`tools list` と `tools describe` はカタログの確認用です。`--check-service` は既存サービスを調べるだけで起動しません。`tools call` は標準入力の JSON オブジェクトを受け取り、機能によっては書き込みを実行します。再試行前に元の受領記録と Run の状態を確認してください。クライアント要求の取り消しでは受理済み Run は止まりません。**cancel_run** を明示的に使用します。接続はローカル stdio であり、リモート MCP URL ではありません。
+
+クライアントは、プロフィールの既存の権限の下で動作します。 永続的なプロジェクトを作成したり、設定を変更したり、ファイルやインカーモデルのコストを記述する作業を開始したりできます。 Open-Science では、承認がまだアクションを必要とする場合があります。 書き込みを繰り返す前にタイムアウト後の現在の状態を調べます。 クライアントを閉じたり、リクエストをキャンセルしても、承認された研究をキャンセルしません。**cancel_run**は明示的に使用してください。 [公式MCPツールと権限の参照](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md#external-agents-through-mcp) を参照してください。
 
 パッケージのコマンドは、[CLI の輸入および輸出](../guides/research-packages.md#local-package-transfer) に従って下さい。
 
@@ -277,7 +308,7 @@ MCPクライアントが切断した後、サービスは永続的な保持を�
 MCP が `Cannot find package '@modelcontextprotocol/sdk'` で終了した場合、CLI は `Missing @aipoch/open-science-<platform>` を報告し、クライアントとそのプラットフォームパッケージを修復します。 マッチした現在のリリースをオプションの依存関係にインストールします。
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.4
+npm install --global --include=optional @aipoch/open-science@1.3.5
 ```
 
 `startup_unconfirmed` では、`open-science status --config-root /absolute/path/to/profile --json` を調べて、実際の起動エラーを読み取り、`open-science start --no-open --config-root /absolute/path/to/profile` を実行します。 ポートが既に占有されている場合は、どのプロファイルが何かを停止する前にそれを所有しているかを確認してください。 報告された原因を解決した後、**list_projects**をリトリートします。 ツールの発見だけでは、作業バックエンドが確認されません。

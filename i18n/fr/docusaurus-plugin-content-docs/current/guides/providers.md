@@ -1,7 +1,7 @@
 ---
 title: "Configuration du fournisseur et du modèle local"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -10,9 +10,9 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## Choisissez une méthode d'accès {/* #choose-an-access-method */}
 
-![Connexion d'abonnement Codex dans la configuration pour la première fois en anglais](/img/open-science/walkthrough-2026-09-08/07-model-codex-subscription.webp)
+![Choix de fournisseurs cloud et locaux dans Open-Science v1.3.5](/img/open-science/v1.3.5/provider-picker.webp)
 
-`Provider type` sélectionne l'accès à l'abonnement, un API officiel ou `Custom Gateway`. Les choix d'abonnement disponibles dépendent du cadre de l'agent actif. La configuration de Codex capturée affiche `Codex subscription`, xAI OAuth, API officielles et passerelle personnalisée; ne pas supposer qu'un autre cadre présente les mêmes choix.
+Dans **Settings → Model → Add provider**, choisissez un abonnement, une API officielle, une passerelle cloud, un préréglage local ou **Custom Gateway**. Les choix dépendent de l’Agent actif. Préférez le préréglage correspondant et vérifiez la compatibilité du protocole avant d’enregistrer.
 
 | Choix | Ce dont vous avez besoin | Vérifier avant de poursuivre |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Activez **Thinking mode** pour configurer les niveaux d'effort pris en charge. P
 
 <p className="example-label"><strong>Exemple</strong> Connectez un modèle local Qwen à Ollama</p>
 
-Un serveur modèle local fonctionne séparément de Open-Science. Choisissez **Custom Gateway** pour un paramètre compatible, et utilisez un Agent qui prend en charge son format API. L'exemple ci-dessous utilise Ollama avec OpenCode. L'installation d'un interprète Python Notebook n'installe pas de serveur modèle.
+Le serveur de modèles local fonctionne séparément d’Open-Science. Pour une nouvelle connexion, utilisez le [préréglage adapté](#gateway-local-presets). L’exemple ci-dessous conserve une configuration **Custom Gateway** avec Ollama et OpenCode. Installer un interpréteur Python Notebook n’installe pas de serveur de modèles.
 
 ### Démarrez le serveur et téléchargez le modèle {/* #start-the-server-and-download-the-model */}
 
@@ -308,3 +308,21 @@ Les questions et documents envoyés à un modèle Kilo sont transmis au service 
 CodeBuddy découvre les efforts de raisonnement supportés de chaque modèle lors de l'inscription et du rafraîchissement du catalogue de modèles. Ouvrez le fournisseur connecté dans **Settings → Model**, utilisez **Refresh model list**, puis sélectionnez le modèle prévu. Son outil de sélection des efforts n'offre que les niveaux indiqués pour ce modèle; changer les modèles peut changer les choix disponibles. Si les choix attendus sont absents, vérifiez la connexion et rafraîchissez plutôt que de supposer que chaque modèle supporte le même niveau.
 
 Le catalogue officiel Zhipu inclut également **GLM-5.4** dans v1.3.4. Rafraîchir le catalogue du fournisseur et vérifier le modèle disponible sur votre compte. Un modèle énuméré a encore besoin d'un accès compatible et d'une demande réussie.
+
+## Passerelles cloud et préréglages locaux {/* #gateway-local-presets */}
+
+1. Ouvrez **Settings → Model → Add provider**, recherchez le service et sélectionnez-le. Les abonnements apparaissent en premier ; leur disponibilité dépend de l’Agent actif.
+2. Pour le cloud, renseignez les champs du tableau. Gardez les identifiants confidentiels et vérifiez la destination avant l’enregistrement.
+3. Pour un préréglage local, démarrez séparément le serveur de modèles, choisissez **Ollama**, **LM Studio**, **llama.cpp**, **vLLM** ou **Magpie**, puis vérifiez **Base URL**. Le préréglage n’installe aucun logiciel et ne télécharge aucun modèle.
+4. Utilisez **Refresh model list** si proposé. Vérifiez l’ID exact, le nom affiché, la fenêtre de contexte et les paramètres de raisonnement. La détection rapporte les modèles annoncés par le serveur sans garantir leur compatibilité avec l’Agent.
+5. Sélectionnez **Save**, attendez la validation et affectez le modèle au rôle voulu. Essayez une petite requête avant la recherche. Ajouter un service n’impose pas de remplacer un modèle principal Codex fonctionnel.
+
+| Service | Champs à vérifier |
+| --- | --- |
+| Cloudflare AI Gateway | **Connection mode**, **Account ID**, **Gateway ID** et jeton adapté. REST exige Workers AI Read ; Anthropic Messages exige AI Gateway Run et des identifiants enregistrés ou Unified Billing |
+| AWS Bedrock | **Region**, **API format**, identifiant API Bedrock et ID de modèle ou de profil d’inférence disponible dans cette région. Le formulaire ne demande pas une paire clé d’accès/clé secrète AWS |
+| Microsoft Foundry | **Azure resource name or endpoint**, format API correspondant, identifiant de ressource et ID du modèle déployé |
+| Vectrust | **Endpoint**, **API format**, identifiant et modèle compatible avec cette route |
+| Préréglages locaux | Adresse réelle du serveur, ID des modèles et authentification requise. L’adresse de bouclage désigne l’ordinateur exécutant le backend Open-Science |
+
+Une passerelle cloud reçoit les requêtes qui lui sont adressées. Un préréglage local envoie également les requêtes à l’adresse configurée : un serveur sur une autre machine n’est pas une exécution sur votre appareil. Si un modèle est indisponible, lisez la cause et corrigez-la avant de réessayer.

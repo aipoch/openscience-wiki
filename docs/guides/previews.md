@@ -1,7 +1,7 @@
 ---
 title: "Opening and previewing files"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -282,3 +282,13 @@ OCR is an optional local component for pages without usable text. It recognizes 
 ![OCR language choices and installed local recognition component](/img/open-science/v107/ocr-settings.webp)
 
 OCR has page and time limits. A page with recognized text can still contain unread figures, equations or table structure, so a successful read is not evidence of complete extraction. If a download fails, resolve the displayed download/storage problem and use **Retry**; ordinary text PDFs can still be read without waiting indefinitely for OCR. See [PDF annotations](pdf-notes.md) for keeping reading notes beside the source.
+
+## Preview a figure from its reference {/* #inline-figure-preview */}
+
+1. Open the original PDF and find an in-text reference such as **Fig. 1** or **Table 1**. Activate the recognized reference to open its preview beside the passage. Recognition also handles references with only the number linked, and supported references without a PDF link.
+2. Check the figure/table number and caption. The preview can show the matched crop or the destination page when an exact crop is unavailable. Zoom or pan when needed.
+3. Choose **Show in PDF** to inspect the source page and surrounding text. Close the preview or press **Escape** to return to reading.
+
+If no preview is available, navigate to the original page or use [Figures & Tables](#pdf-extraction). A reference preview is a reading aid; verify panel labels, units and the caption before citing it.
+
+![The Fig. 2 reference opens a preview of page 4 beside the original text](/img/open-science/v1.3.5/inline-figure-preview.webp)

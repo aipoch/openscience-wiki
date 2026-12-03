@@ -1,7 +1,7 @@
 ---
 title: "Générer et modifier des images"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # Générer et modifier des images {/* #generate-and-edit-images */}
@@ -11,11 +11,11 @@ Créez une illustration à partir d'une invite, puis raffinez une image sélecti
 ## Configurer un service d'image {/* #configure */}
 
 1. Ouvrez **Settings → Model** et trouvez **Image generation**. Ouvrez **Image services → Add image service**.
-2. Choisissez **Provider type**. Pour **Custom HTTP service**, entrez **Name**, **Base URL** et **API key**, puis ajoutez les **Model ID** et **Préréglage de l'interface** exactement pris en charge par le service. Pour un paramètre personnalisé, correspondre à son **API format** à l'API image du service.
+2. Choisissez un service officiel ou **Custom HTTP service**. Le formulaire personnalisé demande **Name**, **Base URL**, **API key**, l’ID exact **Model ID** et le **Interface preset** pris en charge. Faites correspondre **API format** à l’API d’images. Sélectionner un service ne configure ni ne teste la connexion à lui seul.
 3. Sauvegardez le service, puis choisissez-le sous **Image generation model**. **Not configured** signifie que la génération d'images n'est pas prête.
 4. Commencez par une petite demande d'image et inspectez l'image retournée. Les nouveaux paramètres d'image s'appliquent à partir du tour suivant.
 
-![Configuration du service d'image avec les champs de paramètre, de format API, de justificatif et de modèle](/img/open-science/v130/image-service.webp)
+![Services d’images officiels et entrée Custom HTTP service](/img/open-science/v1.3.5/image-service-picker.webp)
 
 Main, Vision et génération d'images ont différents emplois. Principale dirige la conversation ; Vision lit des images ; génération d'images les crée ou les modifie. Un abonnement Codex pour Main ne fournit pas automatiquement une API de génération d'images ni son allocation de facturation. Gardez votre modèle principal de travail sélectionné lors de la configuration du service image séparément.
 

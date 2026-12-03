@@ -2007,5 +2007,11 @@
   },
   "docs.outline.reference.v134.scope": {
     "message": "Agent tracing, Windows update recovery, Notebook history and platform memory readings."
+  },
+  "docs.outline.reference.v135.title": {
+    "message": "v1.3.5"
+  },
+  "docs.outline.reference.v135.scope": {
+    "message": "Signed macOS updates, PDF passage and figure previews, provider presets and grouped agent tools."
   }
 }

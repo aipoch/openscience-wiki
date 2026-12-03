@@ -1,7 +1,7 @@
 ---
 title: "Ouverture et prévisualisation des fichiers"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -282,3 +282,13 @@ OCR est un composant local optionnel pour les pages sans texte utilisable. Il re
 ![OCR language choices and installed local recognition component](/img/open-science/v107/ocr-settings.webp)
 
 L'OCR a des limites de page et de temps. Une page avec un texte reconnu peut encore contenir des figures non lues, des équations ou une structure de tableau, de sorte qu'une lecture réussie n'est pas la preuve d'une extraction complète. Si un téléchargement échoue, résoudre le problème de téléchargement/stockage affiché et utiliser **Retry**; texte ordinaire Les PDF peuvent encore être lus sans attendre indéfiniment l'OCR. Voir [Annotations PDF](pdf-notes.md) pour garder les notes à côté de la source.
+
+## Prévisualiser une figure depuis sa référence {/* #inline-figure-preview */}
+
+1. Dans le PDF original, activez une référence reconnue telle que **Fig. 1** ou **Table 1**. L’aperçu s’ouvre près du passage. La reconnaissance prend aussi en charge les numéros seuls liés et certaines références sans lien PDF.
+2. Vérifiez le numéro et la légende. L’aperçu montre le recadrage correspondant, ou la page de destination si le recadrage exact manque. Zoomez ou déplacez la vue au besoin.
+3. Choisissez **Show in PDF** pour consulter la page source et son contexte. Fermez l’aperçu ou appuyez sur **Escape** pour revenir à la lecture.
+
+Sans aperçu, accédez à la page originale ou utilisez [Figures & Tables](#pdf-extraction). Avant de citer, vérifiez les étiquettes des panneaux, les unités et la légende.
+
+![La référence Fig. 2 ouvre un aperçu de la page 4 près du texte original](/img/open-science/v1.3.5/inline-figure-preview.webp)

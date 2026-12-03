@@ -1,7 +1,7 @@
 ---
 title: "Bilder erzeugen und bearbeiten"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # Bilder erzeugen und bearbeiten {/* #generate-and-edit-images */}
@@ -11,11 +11,11 @@ Erstellen Sie eine Illustration aus einer Eingabeaufforderung und verfeinern Sie
 ## Konfigurieren eines Bilddienstes {/* #configure */}
 
 1. Öffnen Sie **Settings → Model** und finden Sie **Image generation**. **Image services → Add image service** öffnen.
-2. Wählen Sie **Provider type**. Geben Sie für **Custom HTTP service** **Name**, **Base URL** und **API key** ein und fügen dann genau **Model ID** und **Schnittstellenvorgabe** hinzu, die vom Dienst unterstützt werden. Für einen benutzerdefinierten Endpunkt passen Sie dessen **API format** an die Image-API des Dienstes an.
+2. Wählen Sie einen offiziellen Dienst oder **Custom HTTP service**. Geben Sie im benutzerdefinierten Formular **Name**, **Base URL**, **API key**, die genaue **Model ID** und das unterstützte **Interface preset** ein. **API format** muss zur Bild-API passen. Die bloße Auswahl konfiguriert oder prüft keine Verbindung.
 3. Speichern Sie den Service und wählen Sie ihn dann unter **Image generation model**. **Not configured** bedeutet, dass die Bilderzeugung nicht bereit ist.
 4. Beginnen Sie mit einer kleinen Bildanforderung und prüfen Sie das zurückgegebene Bild. Neue Bildeinstellungen gelten ab der nächsten Runde.
 
-![Einrichtung von Image-Services mit Endpoint, API-Format, Credential und Modellfeldern](/img/open-science/v130/image-service.webp)
+![Offizielle Bilddienste und der Eintrag Custom HTTP service](/img/open-science/v1.3.5/image-service-picker.webp)
 
 Main, Vision und Image Generation haben unterschiedliche Jobs. Main leitet die konversation; vision liest bilder; image generation erstellt oder bearbeitet sie. Ein Codex-Abonnement für Main bietet nicht automatisch eine Bilderzeugungs-API oder deren Abrechnungszulage. Halten Sie Ihr funktionierendes Hauptmodell ausgewählt, während Sie den Bilddienst separat konfigurieren.
 

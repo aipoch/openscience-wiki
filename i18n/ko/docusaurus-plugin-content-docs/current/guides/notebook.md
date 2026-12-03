@@ -1,7 +1,7 @@
 ---
 title: "Notebook 및 실행 증거"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -318,6 +318,8 @@ Python 또는 R로 CSV를 읽고 변환해 새 파일을 내보낸 뒤, 출력�
 **Compute → Notebook resources**을 열고, 목록을 새로 고침하고 의도한 세션을 찾습니다. **Stop and release Notebook**을 선택하고 **Stop and release**을 확인하기 전에 나열된 로컬 작업을 검사합니다. 이 작업을 중지하고 라이브 변수와 연결을 discards. 기록, 저장된 산출, 파일 및 설치된 환경은 남아 있습니다; 이전 파일 쓰기는 undone이 아니며 독립적 인 원격 컴퓨터 작업은 멈추지 않습니다.
 
 **Notebook 리소스가 해제되었습니다**에 대한 대기. 클린업이 불완전한 경우에, 그것의 진전을 검사하고 사용할 때 **Retry cleanup**를 사용하십시오. 수출, 환경 변화 또는 다른 활동 가동은 방출을 막을 수 있습니다; 완료하고 목록을 새로 고침합니다. 메모리 견적은 얼마나 많은 RAM이 자유로울 것이라고 약속하지 않습니다.
+
+v1.3.5는 메모리 부족으로 중단된 데스크톱 작업을 계속하기 전에 여유 메모리를 다시 확인합니다. 불필요한 작업을 해제하고 화면의 계속 동작을 사용하세요. 다시 거절되면 필요한 메모리가 아직 부족합니다. 긴 기록과 저장된 그림은 필요할 때 로드되므로 해당 실행 행을 펼쳐 그림과 출력을 확인하세요.
 
 ## Compute Memory 요약 읽기 {/* #memory-summary */}
 
