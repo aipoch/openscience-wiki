@@ -1,7 +1,7 @@
 ---
 title: "Sitzungen und Verzweigungen"
 last_update:
-  date: '2026-11-09'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -9,6 +9,15 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 # Sitzungen und Verzweigungen {/* #sessions-and-branches */}
 
 Ein Projekt gruppiert verwandte Quellen und Arbeiten. Eine Sitzung ist ein Gespräch in ihm. Verwenden Sie eine neue Sitzung für eine separate Frage und eine Verzweigung, wenn die neue Frage einen ausgewählten Konversationsverlauf beibehalten soll. Weder ist ein ersatz für die Überprüfung, welche dateien und ausführungsaufzeichnungen die neue konversation tatsächlich zugreifen kann.
+
+
+## Sitzungen finden und sortieren {/* #session-list */}
+
+Im Projekt **Session view options** öffnen. **Last updated** zeigt jüngste Änderungen zuerst; **Title A–Z** sortiert sprachabhängig und behandelt Zahlen natürlich. **Show groups** bestimmt sichtbare Gruppen. **Search session titles** filtert Titel, keine Nachrichten. Suche leeren oder **Esc** drücken, um die Liste wiederherzustellen. **Collapse all / Expand all** klappt sichtbare Gruppen ein oder aus.
+
+Importierte Quellen stehen vor ihren Fortsetzungen. Die Titelsuche prüft beide unabhängig. Die ersten neun Sitzungskürzel richten sich nach den sichtbaren Gruppen.
+
+![Sortierung und Gruppen der Sitzungen](/img/open-science/v1.4.0/session-options.webp)
 
 ## Erstellen, Namen und Rückkehr zu einer Sitzung {/* #create-name-and-return-to-a-session */}
 

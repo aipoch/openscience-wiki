@@ -16,7 +16,7 @@ import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide
 
 ## 從終端完成首次設定 {/* #terminal-setup */}
 
-可安裝桌面版命令入口、使用 v1.3.5 獨立壓縮包，或按 [npm 安裝步驟](../guides/installation.md#npm-cli)操作。獨立壓縮包包含 Node、後端和 Web UI；下面的解壓步驟適用於這些壓縮包。
+可安裝桌面版命令入口、使用 v1.4.0 獨立壓縮包，或按 [npm 安裝步驟](../guides/installation.md#npm-cli)操作。獨立壓縮包包含 Node、後端和 Web UI；下面的解壓步驟適用於這些壓縮包。
 
 1. 選擇與主機匹配的 macOS／Linux arm64 或 x64 包，或 Windows x64 包。
 2. 完整解壓到可寫目錄，保留啟動器、`backend` 與 `node-runtime` 的相對位置；只複製啟動器會導致無法啟動。
@@ -212,9 +212,9 @@ open-science artifacts download ARTIFACT_ID --output ./result.csv --json
 
 JSONL 可能包含 `run.progress` 和 `stream.resync-required`。重連後無法重放時，重新讀取權威 Run 狀態，不把事件流當作永久歷史。服務命令另有引數限制，見[無介面服務](./server.md)。
 
-[CLI 實現](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/cli.mjs)、[上游命令指南](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md)。
+[CLI 實現](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/cli.mjs)、[上游命令指南](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md)。
 
-技術參考：[CLI 約定](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
+技術參考：[CLI 約定](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
 
 ## 無人值守執行 {/* #unattended-runs */}
 
@@ -295,7 +295,7 @@ open-science tools call get_agent_guide --json
 
 `tools list` 和 `tools describe` 查看能力目錄；`--check-service` 只探測已有服務，不會啓動它。`tools call` 從標準輸入接收 JSON 對象；如果所選能力支持寫入，它可能執行寫操作。提交後先查看原始回執和 Run 狀態再重試。客戶端請求取消不會取消已經接受的 Run，需要明確調用 **cancel_run**。這些連接是本地 stdio 服務，不是遠程 MCP URL。
 
-客戶端沿用該配置已有的權限，可以建立持久專案、修改配置，併發起會寫檔案或產生模型費用的任務。審批仍可能需要你在 Open-Science 中處理。請求超時後，先檢查當前狀態再重複寫操作。關閉客戶端或取消請求不會取消已接受的研究任務；需要停止任務時明確呼叫 **cancel_run**。詳見[官方 MCP 工具與權限說明](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md#external-agents-through-mcp)。
+客戶端沿用該配置已有的權限，可以建立持久專案、修改配置，併發起會寫檔案或產生模型費用的任務。審批仍可能需要你在 Open-Science 中處理。請求超時後，先檢查當前狀態再重複寫操作。關閉客戶端或取消請求不會取消已接受的研究任務；需要停止任務時明確呼叫 **cancel_run**。詳見[官方 MCP 工具與權限說明](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md#external-agents-through-mcp)。
 
 研究包命令見 [CLI 匯入與匯出](../guides/research-packages.md#local-package-transfer)。
 
@@ -306,7 +306,7 @@ MCP 客戶端斷開後，服務會保留持續執行狀態。工作結束後，�
 如果 MCP 退出並提示 `Cannot find package '@modelcontextprotocol/sdk'`，或 CLI 提示 `Missing @aipoch/open-science-<platform>`，應修復客戶端及對應平臺執行包。安裝匹配的當前版本，並明確包含可選依賴：
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.5
+npm install --global --include=optional @aipoch/open-science@1.4.0
 ```
 
 遇到 `startup_unconfirmed`，先檢查 `open-science status --config-root /absolute/path/to/profile --json`，再執行 `open-science start --no-open --config-root /absolute/path/to/profile`，讀取具體啟動錯誤。若埠已佔用，先確認歸屬哪個配置目錄，再決定是否停止該服務。解決實際原因後重試 **list_projects**；能列出工具不等於後端已可用。

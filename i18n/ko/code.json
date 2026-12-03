@@ -1936,5 +1936,11 @@
   },
   "docs.outline.reference.v135.scope": {
     "message": "macOS 서명 델타 업데이트, PDF 구절 번역과 그림 미리보기, 모델 프리셋, 그룹별 Agent 도구."
+  },
+  "docs.outline.reference.v140.title": {
+    "message": "v1.4.0"
+  },
+  "docs.outline.reference.v140.scope": {
+    "message": "첫 설정, 세션 탐색, PDF 검색과 모델 대상 공유"
   }
 }

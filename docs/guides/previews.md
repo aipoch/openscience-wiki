@@ -10,6 +10,17 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 Open a saved result to inspect its selected version. This page covers shared viewing controls and ordinary document formats. Use [Tables](../tools/tables.md) for data interpretation and [Scientific viewers](../tools/viewers.md) for sequence and structure controls.
 
+
+## Search the selected passage {/* #search-selection */}
+
+Select a word or single-line phrase in **Original PDF**, the translated PDF, or the translation sidebar, then press **⌘F** on macOS or **Ctrl+F** on Windows/Linux. Find starts with that selection; press **Enter** to advance through highlighted matches. You can edit the search field to look for another phrase.
+
+Search also matches phrases that wrap across lines in the source. If no match appears, check the selected reading surface and whether the page has searchable text. A result locates wording; it does not validate the paper’s claim.
+
+![Find using selected PDF text](/img/open-science/v1.4.0/pdf-selection-search.webp)
+
+[Lang et al., 2019](https://doi.org/10.1038/s41467-018-08136-3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Open, enlarge and return
 
 A generated-file card opens its preview. **Open … in split view beside the session** keeps the conversation visible. Select another tab to switch files, **Open full screen preview of …** to enlarge one, and **Close preview of …** to close that surface. **Collapse preview panel** hides the panel without deleting its open files. A full-screen preview and a full-screen Files library are different views.
@@ -168,6 +179,8 @@ Images, audio and video linked from a model response wait for you to activate lo
 
 Mermaid diagrams containing remote images can be blocked before loading; request an ordinary diagram without embedded images when needed. For images sent to a model, Open-Science removes ancillary metadata from the model-input copy while preserving the original file. This does not remove sensitive content visibly present in the image.
 
+Large static images are resized in the copy sent to the model to stay within model limits. Keep and inspect the original file when resolution matters for a scientific measurement.
+
 ## Verify the downloaded file
 
 Open the intended preview, choose **Download**, confirm the filename and location in the system save dialog, then save. Open the downloaded copy and check its content. Download saves the original file; switching TIFF page or Excel sheet does not restrict the download to that page or sheet.
@@ -292,3 +305,7 @@ OCR has page and time limits. A page with recognized text can still contain unre
 If no preview is available, navigate to the original page or use [Figures & Tables](#pdf-extraction). A reference preview is a reading aid; verify panel labels, units and the caption before citing it.
 
 ![The Fig. 2 reference opens a preview of page 4 beside the original text](/img/open-science/v1.3.5/inline-figure-preview.webp)
+
+## Extract figures through remote web access {/* #remote-pdf-extraction */}
+
+In a paired [remote browser](remote-access.md), open the PDF and use **Figures & Tables**. The reader now exposes extraction, cancellation, OCR language, model-resource management and cache clearing as on desktop. Downloads and extraction run on the computer hosting Open-Science; keep it running and connected. Cancel stops the requesting session’s operation. Inspect the source page and exported table or image before using a result.

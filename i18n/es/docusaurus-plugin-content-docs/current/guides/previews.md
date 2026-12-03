@@ -10,6 +10,17 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 Abra un resultado guardado para inspeccionar su versión seleccionada. Esta página cubre los controles de visualización compartidos y los formatos de documentos ordinarios. Utilice [Cuadros](../tools/tables.md) para la interpretación de datos y [Visores científicos](../tools/viewers.md) para controles de secuencia y estructura.
 
+
+## Buscar el pasaje seleccionado {/* #search-selection */}
+
+Seleccione una palabra o frase de una línea en **Original PDF**, el PDF traducido o el panel de traducción. Pulse **⌘F** (macOS) o **Ctrl+F** (Windows/Linux); **Enter** avanza al siguiente resultado. Puede editar el campo de búsqueda.
+
+También se encuentran frases partidas entre líneas. Sin resultados, revise la superficie activa y la disponibilidad de texto buscable. Encontrar palabras no valida una afirmación científica.
+
+![Buscar texto seleccionado en PDF](/img/open-science/v1.4.0/pdf-selection-search.webp)
+
+[Lang et al., 2019](https://doi.org/10.1038/s41467-018-08136-3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Abre, agranda y regresa {/* #open-enlarge-and-return */}
 
 Una tarjeta de archivo generada abre su vista previa. **Abierto ... en visión dividida al lado de la sesión** mantiene la conversación visible. Seleccione otra pestaña para cambiar archivos, **Abrir vista previa de pantalla completa de ...** para ampliar uno, y **Cerrar vista previa de ...** para cerrar esa superficie. **Collapse preview panel** esconde el panel sin borrar sus archivos abiertos. Una vista previa de pantalla completa y una biblioteca de archivos de pantalla completa son diferentes vistas.
@@ -168,6 +179,8 @@ Imágenes, audio y vídeo ligados a una respuesta modelo esperan que usted activ
 
 Los diagramas de sirenas que contienen imágenes remotas pueden ser bloqueados antes de cargar; solicitar un diagrama ordinario sin imágenes incrustadas cuando sea necesario. Para las imágenes enviadas a un modelo, Open-Science elimina los metadatos auxiliares de la copia de entrada modelo mientras preserva el archivo original. Esto no elimina el contenido sensible visiblemente presente en la imagen.
 
+Las imágenes estáticas grandes se redimensionan en la copia enviada al modelo. Conserve el original para medidas que requieran toda su resolución.
+
 ## Verificar el archivo descargado {/* #verify-the-downloaded-file */}
 
 Abra la vista previa prevista, seleccione **Download**, confirme el nombre de archivo y la ubicación en el sistema guardar diálogo, a continuación, guardar. Abra la copia descargada y compruebe su contenido. Descargar guarda el archivo original; cambiar la página TIFF o la hoja Excel no restringe la descarga a esa página o hoja.
@@ -292,3 +305,7 @@ OCR tiene límites de página y tiempo. Una página con texto reconocido todaví
 Si no hay vista previa, vaya a la página original o use [Figures & Tables](#pdf-extraction). Antes de citar, compruebe las etiquetas de los paneles, las unidades y la leyenda.
 
 ![La referencia Fig. 2 abre la vista previa de la página 4 junto al texto original](/img/open-science/v1.3.5/inline-figure-preview.webp)
+
+## Extraer figuras desde el navegador remoto {/* #remote-pdf-extraction */}
+
+En el [navegador emparejado](remote-access.md), abra **Figures & Tables**. Hay extracción, cancelación, idioma OCR, gestión de recursos y borrado de caché. Descargas y procesamiento ocurren en el equipo anfitrión; manténgalo encendido y conectado. Cancelar afecta a la sesión solicitante. Revise página original y archivos exportados antes de usarlos.
