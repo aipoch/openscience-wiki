@@ -1,7 +1,7 @@
 ---
 title: "Abrir y previsualizar archivos"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -282,3 +282,13 @@ OCR es un componente local opcional para páginas sin texto utilizable. Reconoce
 ![OCR language choices and installed local recognition component](/img/open-science/v107/ocr-settings.webp)
 
 OCR tiene límites de página y tiempo. Una página con texto reconocido todavía puede contener figuras, ecuaciones o estructura de mesa, por lo que una lectura exitosa no es evidencia de la extracción completa. Si una descarga falla, resuelva el problema de descarga / almacenamiento mostrado y el uso **Retry**; texto ordinario PDFs todavía se puede leer sin esperar indefinidamente para OCR. Véase [Anotaciones PDF](pdf-notes.md) para guardar notas de lectura al lado de la fuente.
+
+## Ver una figura desde su referencia {/* #inline-figure-preview */}
+
+1. En el PDF original, active una referencia reconocida como **Fig. 1** o **Table 1** para abrir la vista previa junto al pasaje. También se admiten referencias con solo el número enlazado y algunas sin enlace PDF.
+2. Compruebe el número y la leyenda. La vista muestra el recorte correspondiente o la página de destino si no hay un recorte exacto. Amplíe o desplace la vista si hace falta.
+3. Seleccione **Show in PDF** para consultar la página original y su contexto. Cierre la vista o pulse **Escape** para volver a leer.
+
+Si no hay vista previa, vaya a la página original o use [Figures & Tables](#pdf-extraction). Antes de citar, compruebe las etiquetas de los paneles, las unidades y la leyenda.
+
+![La referencia Fig. 2 abre la vista previa de la página 4 junto al texto original](/img/open-science/v1.3.5/inline-figure-preview.webp)

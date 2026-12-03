@@ -1,7 +1,7 @@
 ---
 title: "製作與分享研究影片"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # 製作與分享研究影片
@@ -69,3 +69,7 @@ v1.2.1 中，切換到其他會話不會停止影片生成。保持應用運行�
 - 只有準備刪除當前分支的本地影片檔案時，才選擇影片對話方塊裡的 **More actions → Delete research film**。確認框會說明原會話和另行儲存的副本將保留。
 
 檢視已記錄的步驟見[會話回放](session-replay.md)，單獨執行驗證見[可復現性](reproducibility.md)。
+
+## 供集成方使用的遠程旁白 {/* #remote-narration */}
+
+v1.3.5 的[研究影片庫](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends)增加可選遠程 HTTP 語音後端。集成方可逐次傳入 audio-speech 或 chat-completions 格式的語音配置，服務須返回支持的 WAV 音頻；省略配置仍使用本地旁白。這是庫接口能力，不是圖片服務設置，也不是新增的桌面語音服務選擇器。使用遠程旁白會把朗讀文本發送到配置的端點，並可能產生提供商費用。

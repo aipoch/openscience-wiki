@@ -1,12 +1,20 @@
 ---
 title: "Übersetzen eines vollständigen PDF"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-03'
 ---
 
 # Übersetzen eines vollständigen PDF {/* #translate-a-full-pdf */}
 
 Lesen Sie ein Papier in einer anderen Sprache, während Sie das Original zum Vergleich beibehalten. **Full-text translation** bereitet den Dokumenttext vor, speichert übersetzte Absätze im Laufe der Arbeit und speichert gespeicherte Übersetzungen mit dem verwalteten PDF. Es ersetzt nicht das ursprüngliche PDF oder überprüft die Ergebnisse des Papiers.
+
+## Nur die markierte Passage übersetzen {/* #translate-selection */}
+
+1. Markieren Sie einen kurzen PDF-Abschnitt und wählen Sie **Translate selection**. Schon das Öffnen startet eine Anfrage mit dem aktuellen Modell und der Zielsprache.
+2. Lesen Sie das Ergebnis im eingeblendeten Fenster. Jede Änderung von **Target language** oder **Model** sendet eine neue Anfrage. Verfügbare Agent- und API-Modelle werden getrennt aufgeführt.
+3. Vergleichen Sie Begriffe, Verneinungen, Zahlen und Einheiten mit der Quelle. Bei **Translation failed** prüfen Sie die Verbindung und wählen **Retry**. Schließen Sie das Fenster nach dem Lesen.
+
+Der markierte Text wird an das gewählte Modell gesendet. Es entsteht keine gespeicherte vollständige Übersetzung und kein exportiertes übersetztes PDF. Dafür verwenden Sie den folgenden Volltextablauf. In v1.3.5 kann ein einseitiges Literatur-PDF aus einem Bild eine OCR-Textebene bereitstellen. Prüfen Sie den erkannten Text vor der Übersetzung am Originalbild.
 
 ## Bereiten Sie das Papier und das Modell vor {/* #prepare-translation */}
 
@@ -73,3 +81,5 @@ Fixed-Layout-Übersetzung in v1.2.0 hält erfolgreich gerenderte Seiten, wenn ei
 v1.3.2 und v1.3.3 verbessern die native Textrekonstruktion um Zeilenumbrüche, Spaltengrenzen, Beschriftungen und Inline-Formeln. Sie halten auch übersetzten Text davon ab, native Notation, Formularbeschriftungen und angrenzende Grafiken zu verdrängen. Für einen älteren problematischen Export behalten Sie das ursprüngliche PDF und die gespeicherte Übersetzung bei, aktualisieren die App, exportieren und vergleichen die betroffenen Seiten erneut. Wenn die extrahierte Quelle selbst unvollständig ist, verwenden Sie **New translation** für die frische Zubereitung; Dies kann neue Modellanforderungen stellen.
 
 Überprüfen Sie die Lesereihenfolge über Spalten, Abbildungs-/Beschriftungspaare, mathematische Symbole und anklickbare Referenzen. Ein repariertes Layout bestätigt nicht die Übersetzung oder den zugrunde liegenden wissenschaftlichen Anspruch.
+
+v1.3.5 verbessert wissenschaftliche Textsegmentierung und Rückschreiben ins ursprüngliche Layout und trennt Vorschauprüfung und Generierung. Prüfen Sie zuvor betroffene Spalten, Beschriftungen und Formeln im exportierten PDF erneut. Auch eine abgeschlossene Übersetzung muss mit dem Original verglichen werden.

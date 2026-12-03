@@ -2797,5 +2797,11 @@
   },
   "docs.outline.reference.v134.scope": {
     "message": "Agent tracing、Windows 更新恢復、Notebook 歷史與各平臺記憶體顯示。"
+  },
+  "docs.outline.reference.v135.title": {
+    "message": "v1.3.5"
+  },
+  "docs.outline.reference.v135.scope": {
+    "message": "macOS 簽名差分更新、PDF 選段與圖表預覽、模型服務預設及分組 Agent 工具。"
   }
 }

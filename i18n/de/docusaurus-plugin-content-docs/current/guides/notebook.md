@@ -1,7 +1,7 @@
 ---
 title: "Notebook und Ausführungsnachweise"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -318,6 +318,8 @@ Vor der Ausführung überprüft Open-Science den Systemspeicher. Gedächtnisdruc
 Öffnen Sie **Compute → Notebook resources**, aktualisieren Sie die Liste und suchen Sie die beabsichtigte Sitzung. Wählen Sie **Stop and release Notebook** und prüfen Sie die aufgeführten lokalen Aufgaben, bevor Sie **Stop and release** bestätigen. Dies kann diese Aufgaben stoppen und lebende Variablen und Verbindungen verwerfen. Geschichte, gespeicherte Ausgaben, Dateien und installierte Umgebungen bleiben erhalten; Frühere Dateischreibvorgänge werden nicht rückgängig gemacht und unabhängige Remote-Compute-Jobs werden nicht gestoppt.
 
 Warten Sie auf **Notebook-Ressourcen freigegeben**. Wenn die Bereinigung unvollständig ist, überprüfen Sie den Fortschritt und verwenden Sie **Retry cleanup**, wenn verfügbar. Export, Umgebungsänderungen oder andere aktive Operationen können die Freigabe blockieren; Beenden Sie sie und aktualisieren Sie die Liste. Eine Speicherschätzung ist kein Versprechen, wie viel RAM freigesetzt wird.
+
+In v1.3.5 wird vor dem Fortsetzen eines blockierten Desktop-Vorgangs der verfügbare Arbeitsspeicher erneut geprüft. Beenden Sie nicht benötigte Arbeit und nutzen Sie die angebotene Fortsetzung. Eine erneute Ablehnung bedeutet, dass weiterhin Speicher fehlt. Lange Verläufe und erfasste Abbildungen laden bei Bedarf; klappen Sie die Ausführungszeile auf, um Abbildung und gespeicherte Ausgabe zu sehen.
 
 ## Lesen Sie die Compute Memory Zusammenfassung {/* #memory-summary */}
 

@@ -1,7 +1,7 @@
 ---
 title: "Notebook et preuves d'exécution"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -318,6 +318,8 @@ Avant l'exécution, Open-Science vérifie la mémoire du système. Les avis de p
 Ouvrez **Compute → Notebook resources**, rafraîchissez la liste et localisez la session prévue. Choisissez **Stop and release Notebook** et inspectez les tâches locales énumérées avant de confirmer **Stop and release**. Cela peut arrêter ces tâches et éliminer les variables et connexions en direct. L'historique, les sorties sauvegardées, les fichiers et les environnements installés restent; Les écritures de fichiers antérieures ne sont pas annulées, et les travaux indépendants de calcul à distance ne sont pas arrêtés.
 
 Attendez **Ressources Notebook libérées**. Si le nettoyage est incomplet, inspecter ses progrès et utiliser **Retry cleanup** lorsque disponible. L'exportation, les changements environnementaux ou d'autres opérations actives peuvent bloquer la libération; Finissez-les et rafraîchissez la liste. Une estimation de mémoire n'est pas une promesse de combien de RAM sera libéré.
+
+Dans v1.3.5, poursuivre une opération de bureau bloquée revérifie la mémoire disponible. Libérez les tâches inutiles, puis utilisez la commande de continuation proposée. Un nouveau refus signifie que la mémoire reste insuffisante. Les longs historiques et les figures capturées se chargent à la demande ; développez la ligne d’exécution pour consulter la figure et la sortie enregistrée.
 
 ## Lire le résumé de la mémoire de calcul {/* #memory-summary */}
 

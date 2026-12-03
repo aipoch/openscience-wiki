@@ -1940,5 +1940,11 @@
   },
   "docs.outline.reference.v134.scope": {
     "message": "Отслеживание агентов, восстановление обновлений Windows, история Notebook и показания памяти платформы."
+  },
+  "docs.outline.reference.v135.title": {
+    "message": "v1.3.5"
+  },
+  "docs.outline.reference.v135.scope": {
+    "message": "Подписанные дельты macOS, перевод фрагментов PDF, предпросмотр рисунков, профили моделей и группы инструментов Agent."
   }
 }

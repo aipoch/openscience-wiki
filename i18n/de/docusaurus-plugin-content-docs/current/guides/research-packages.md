@@ -2,7 +2,7 @@
 title: ".science-Forschungspakete"
 description: "Exportieren Sie eine Sitzung mit ihren Dateien und Beweisen, importieren und inspizieren Sie dann die Forschungsaufzeichnungen in einem anderen Projekt."
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -210,3 +210,5 @@ Um Ihre eigene Sitzung zu teilen, öffnen Sie den Exportdialog des Forschungspak
 Lesen Sie den spezifischen Fehler, bevor Sie **Use Cases → Import** erneut versuchen. Für ein fehlendes Manifest oder ein nicht verfügbares Paket ist ein gültiges Quellpaket erforderlich; Wiederholte Downloads erzeugen keinen. Für einen Timeout-, Netzwerk- oder Serverfehler überprüfen Sie die Verbindung und versuchen Sie es später erneut. Ein Verifizierungsfehler erfordert ein neues offizielles Paket. Bei Festplatten-Full- oder Speicherfehlern überprüfen Sie den freien Speicherplatz und den Zugriff auf das angezeigte Ziel.
 
 Überprüfen Sie nach einem unterbrochenen Import die Projektliste, bevor Sie erneut importieren. Öffnen Sie die empfangene Sitzung und ihre Dateien nach Abschluss. Warten Sie bei einem Exportfehler, bis Notebook-Reads oder andere benannte Arbeiten erledigt sind, und wiederholen Sie dann den Export; Eine Teildatei ist kein abgeschlossenes Forschungspaket.
+
+Ab v1.3.5 liegen temporäre Paketdateien unter dem konfigurierten Datenverzeichnis. Prüfen Sie vor großen Übertragungen den freien Platz auf diesem Datenträger und am Exportziel. Freier Platz nur auf dem Systemlaufwerk reicht möglicherweise nicht.

@@ -1,7 +1,7 @@
 ---
 title: "Notebook 與執行證據"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -310,6 +310,8 @@ Open-Science 會在執行前檢查系統記憶體。如果請求因記憶體壓�
 開啟 **Compute → Notebook resources**，重新整理列表，找到目標會話。選擇 **Stop and release Notebook**，檢查列出的本地任務後，再確認 **Stop and release**。這會停止列出的任務，丟失記憶體中的變數和連線；歷史、已儲存結果、檔案和已安裝環境會保留。之前寫入的檔案不會回滾，獨立的遠端 Compute 任務也不會停止。
 
 等待 **Notebook resources released**。清理不完整時，檢視進度，並在可用時選擇 **Retry cleanup**。匯出、環境變更等正在進行的操作可能阻止釋放，需要完成後重新整理列表。介面的記憶體估計不代表一定能釋放同等大小的 RAM。
+
+v1.3.5 在繼續因內存受阻的桌面操作前，會重新檢查可用內存。釋放不再需要的工作後使用界面提供的繼續操作；若再次被拒絕，說明內存要求仍未滿足。長曆史及已捕獲圖像按需加載，展開對應執行行可查看圖像和保存的輸出。
 
 ## 閱讀 Compute 記憶體彙總 {/* #memory-summary */}
 

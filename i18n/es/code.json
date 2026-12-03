@@ -1926,5 +1926,11 @@
   },
   "docs.outline.reference.v134.scope": {
     "message": "Localización de agentes, recuperación de actualización Windows, historia de Notebook y lecturas de memoria de plataforma."
+  },
+  "docs.outline.reference.v135.title": {
+    "message": "v1.3.5"
+  },
+  "docs.outline.reference.v135.scope": {
+    "message": "Deltas firmados de macOS, traducción de pasajes PDF, vistas de figuras, preajustes de modelos y herramientas Agent agrupadas."
   }
 }

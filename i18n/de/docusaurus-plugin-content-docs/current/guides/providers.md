@@ -1,7 +1,7 @@
 ---
 title: "Anbieter und lokales Modell-Setup"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -10,9 +10,9 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## Wählen Sie eine Zugangsmethode {/* #choose-an-access-method */}
 
-![Codex-Abonnementverbindung im englischen Erstaufbau](/img/open-science/walkthrough-2026-09-08/07-model-codex-subscription.webp)
+![Cloud- und lokale Modellanbieter in Open-Science v1.3.5](/img/open-science/v1.3.5/provider-picker.webp)
 
-`Provider type` wählt den Abonnementzugriff, einen offiziellen API oder `Custom Gateway` aus. Verfügbare Abonnement-Optionen hängen vom Active Agent Framework ab. Das erfasste Codex-Setup zeigt `Codex subscription`, xAI OAuth, offizielle APIs und Custom Gateway; Gehen Sie nicht davon aus, dass ein anderer Rahmen die gleichen Optionen bietet.
+Wählen Sie unter **Settings → Model → Add provider** ein Abonnement, eine offizielle API, ein Cloud-Gateway, eine lokale Voreinstellung oder **Custom Gateway**. Die Auswahl hängt vom aktiven Agent ab. Verwenden Sie die passende Voreinstellung und prüfen Sie die Protokollkompatibilität vor dem Speichern.
 
 | Wahlmöglichkeit | Was Sie brauchen | Prüfung vor Fortführung |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ Aktivieren Sie **Thinking mode**, um unterstützte Aufwandsstufen zu konfigurier
 
 <p className="example-label"><strong>Beispiel</strong> Verbinden Sie ein lokales Qwen-Modell über Ollama</p>
 
-Ein lokaler Modellserver läuft separat von Open-Science. Wählen Sie **Custom Gateway** für einen kompatiblen Endpunkt und verwenden Sie einen Agent, der das API-Format unterstützt. Das folgende Beispiel verwendet Ollama mit OpenCode. Durch die Installation eines Python Notebook-Interpreters wird kein Modellserver installiert.
+Ein lokaler Modellserver läuft unabhängig von Open-Science. Nutzen Sie für neue Verbindungen die passende [lokale Voreinstellung](#gateway-local-presets). Das folgende Beispiel behält die **Custom Gateway**-Verbindung mit Ollama und OpenCode bei. Ein Python-Notebook-Interpreter installiert keinen Modellserver.
 
 ### Starten Sie den Server und laden Sie das Modell {/* #start-the-server-and-download-the-model */}
 
@@ -308,3 +308,21 @@ An Kilo-Modelle gesendete Fragen und Gesprächsmaterialien gehen an den Kilo-Die
 CodeBuddy entdeckt die unterstützten Argumentationsbemühungen jedes Modells während der Anmeldung und der Aktualisierung des Modellkatalogs. Öffnen Sie den angeschlossenen Provider in **Settings → Model**, verwenden Sie **Refresh model list** und wählen Sie dann das gewünschte Modell aus. Sein effort picker bietet nur die für dieses modell gemeldeten niveaus an. Ändern von Modellen können die verfügbaren Optionen ändern. Wenn die erwarteten Optionen fehlen, überprüfen Sie die Verbindung und aktualisieren Sie, anstatt anzunehmen, dass jedes Modell die gleiche Ebene unterstützt.
 
 Der offizielle Zhipu-Katalog enthält auch **GLM-5.4** in v1.3.4. Aktualisieren Sie den Katalog dieses Anbieters und überprüfen Sie das für Ihr Konto verfügbare Modell. Ein gelistetes Modell benötigt noch kompatiblen Zugriff und eine erfolgreiche Anfrage.
+
+## Cloud-Gateways und lokale Voreinstellungen {/* #gateway-local-presets */}
+
+1. Öffnen Sie **Settings → Model → Add provider**, suchen Sie den Dienst und wählen Sie ihn aus. Abonnements erscheinen zuerst; ihre Verfügbarkeit hängt vom aktiven Agent ab.
+2. Tragen Sie bei Cloud-Verbindungen die Felder der Tabelle ein. Halten Sie Zugangsdaten verborgen und prüfen Sie das Ziel vor dem Speichern.
+3. Starten Sie den lokalen Modellserver separat. Wählen Sie **Ollama**, **LM Studio**, **llama.cpp**, **vLLM** oder **Magpie** und prüfen Sie **Base URL**. Eine Voreinstellung installiert keine Software und lädt kein Modell herunter.
+4. Verwenden Sie gegebenenfalls **Refresh model list**. Prüfen Sie Modell-ID, Anzeigename, Kontextfenster und Reasoning-Einstellungen. Die Erkennung zeigt die vom Endpunkt gemeldeten Modelle und garantiert keine Kompatibilität mit dem Agent.
+5. Wählen Sie **Save**, warten Sie auf die Verbindungsprüfung und weisen Sie das Modell der gewünschten Rolle zu. Testen Sie vor der Forschung eine kleine Anfrage. Ein funktionierendes Codex-Hauptmodell muss beim Hinzufügen eines Dienstes nicht ersetzt werden.
+
+| Dienst | Zu prüfende Felder |
+| --- | --- |
+| Cloudflare AI Gateway | **Connection mode**, **Account ID**, **Gateway ID** und passendes Token. REST erfordert Workers AI Read; Anthropic Messages erfordert AI Gateway Run sowie gespeicherte Zugangsdaten oder Unified Billing |
+| AWS Bedrock | **Region**, **API format**, Bedrock-API-Zugangsdaten und eine in dieser Region verfügbare Modell- oder Inferenzprofil-ID. Das Formular verwendet kein AWS-Zugriffsschlüssel/Geheimschlüssel-Paar |
+| Microsoft Foundry | **Azure resource name or endpoint**, passendes API-Format, Ressourcenzugangsdaten und ID des bereitgestellten Modells |
+| Vectrust | **Endpoint**, **API format**, Zugangsdaten und ein mit der Route kompatibles Modell |
+| Lokale Voreinstellungen | Tatsächliche Serveradresse, verfügbare Modell-IDs und erforderliche Authentifizierung. Loopback bezeichnet den Rechner mit dem Open-Science-Backend |
+
+Cloud-Gateways erhalten die über sie geleiteten Modellanfragen. Auch lokale Voreinstellungen senden an die konfigurierte Adresse; ein Server auf einem anderen Rechner ist keine Ausführung auf Ihrem Gerät. Lesen Sie bei Nichtverfügbarkeit den angegebenen Grund und beheben Sie ihn vor dem nächsten Versuch.

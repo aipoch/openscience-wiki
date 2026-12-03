@@ -1,7 +1,7 @@
 ---
 title: "Crear y compartir una película de investigación"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # Crear y compartir una película de investigación
@@ -69,3 +69,7 @@ Cuando se interrumpe una película y el diálogo ofrece **Retry**, vuelva a usar
 - Utilice el cuadro de diálogo de la película **More actions → Delete research film** sólo cuando desea eliminar los archivos de la película local de esta rama. La confirmación explica que el contenido de la conversación y copias guardadas por separado se guardan.
 
 Véase [sesión de reproducción](session-replay.md) para inspeccionar los pasos retenidos y [reproducibilidad](reproducibility.md) para ejecutar una verificación separada.
+
+## Narración remota para integraciones {/* #remote-narration */}
+
+v1.3.5 añade un backend de voz HTTP remoto opcional a la [biblioteca de películas de investigación](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends). El host puede pasar ajustes por solicitud en formato audio-speech o chat-completions; el servicio debe devolver audio WAV compatible. Omitir los ajustes conserva la narración local. Es una función de biblioteca, no una opción de imágenes ni un nuevo selector de voz de escritorio. El texto de la narración se envía al destino configurado y puede generar cargos.

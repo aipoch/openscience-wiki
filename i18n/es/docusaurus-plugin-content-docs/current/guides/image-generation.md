@@ -1,7 +1,7 @@
 ---
 title: "Generar y editar imágenes"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # Generar y editar imágenes {/* #generate-and-edit-images */}
@@ -11,11 +11,11 @@ Cree una ilustración de un prompt, luego refina una imagen seleccionada mientra
 ## Configurar un servicio de imagen {/* #configure */}
 
 1. Abre **Settings → Model** y encuentra **Image generation**. Abre **Image services → Add image service**.
-2. Elige **Provider type**. Para **Custom HTTP service**, introduzca **Name**, **Base URL** y **API key**, a continuación, agregue el **Model ID** exacto y **Interface preset** apoyado por el servicio. Para un endpoint personalizado, coincida con su **API format** a la API de imagen del servicio.
+2. Elija un servicio oficial o **Custom HTTP service**. En el formulario personalizado, introduzca **Name**, **Base URL**, **API key**, el **Model ID** exacto y el **Interface preset** compatible. Ajuste **API format** a la API de imágenes. Seleccionar un servicio no configura ni comprueba por sí solo la conexión.
 3. Guardar el servicio, luego elegirlo bajo **Image generation model**. **Not configured** significa que la generación de imagen no está lista.
 4. Comience con una pequeña solicitud de imagen e inspeccione la imagen devuelta. Los nuevos ajustes de imagen se aplican desde el siguiente turno.
 
-![Configuración de servicio de imagen con endpoint, formato API, campos de credencial y modelo](/img/open-science/v130/image-service.webp)
+![Servicios oficiales de imágenes y opción Custom HTTP service](/img/open-science/v1.3.5/image-service-picker.webp)
 
 La generación principal, Visión e Imagen tiene diferentes empleos. Principal dirige la conversación; Vision lee imágenes; Generación de imágenes crea o edita. Una suscripción a Codex para Main no proporciona automáticamente una API de generación de imágenes o su subsidio de facturación. Mantenga su modelo principal seleccionado mientras configura el servicio de imagen por separado.
 

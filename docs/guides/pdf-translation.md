@@ -1,12 +1,20 @@
 ---
 title: "Translate a full PDF"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-03'
 ---
 
 # Translate a full PDF
 
 Read a paper in another language while retaining the original for comparison. **Full-text translation** prepares the document text, saves translated paragraphs as work progresses, and keeps saved translations with the managed PDF. It does not replace the original PDF or verify the paper's findings.
+
+## Translate only the selected passage {/* #translate-selection */}
+
+1. Open the PDF, select a short passage and choose **Translate selection** in the selection toolbar. Opening this control starts a translation request with the current model and target language.
+2. Read the result in the popover without leaving the page. Use **Target language** or **Model** to change the choice; either change sends a new request. Available Agent and API models are listed separately.
+3. Compare terminology, negation, numbers and units with the selected source. If **Translation failed** appears, check the model connection and use **Retry**. Close the popover when finished.
+
+The selected text is sent to the chosen model. This translates a passage; it does not create a saved full-document edition or an exported translated PDF. For those, follow the full-text workflow below. A single-page image-only literature PDF can provide an OCR text layer in v1.3.5; check recognized text against the image before translating it.
 
 ## Prepare the paper and model {/* #prepare-translation */}
 
@@ -73,3 +81,5 @@ Fixed-layout translation in v1.2.0 keeps successfully rendered pages when anothe
 v1.3.2 and v1.3.3 improve native text reconstruction around line breaks, column boundaries, captions and inline formulas. They also keep translated text from displacing native notation, form labels and adjacent graphics. For an older problematic export, keep the original PDF and saved translation, update the app, then export and compare the affected pages again. If the extracted source itself is incomplete, use **New translation** for fresh preparation; this can make new model requests.
 
 Check reading order across columns, figure/caption pairs, mathematical symbols and clickable references. A repaired layout does not validate the translation or the underlying scientific claim.
+
+v1.3.5 further improves scientific-text segmentation and native-layout writeback, and separates preview verification from generation. Recheck any previously affected columns, captions and formulas in the exported PDF; a completed translation still needs comparison with the original.

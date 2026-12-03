@@ -1,12 +1,20 @@
 ---
 title: "Traduire un PDF complet"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-03'
 ---
 
 # Traduire un PDF complet {/* #translate-a-full-pdf */}
 
 Lisez un article dans une autre langue tout en conservant l'original pour comparaison. **Full-text translation** prépare le texte du document, enregistre les paragraphes traduits au fur et à mesure que le travail progresse, et conserve les traductions sauvegardées avec le PDF géré. Il ne remplace pas le PDF original ni ne vérifie les conclusions du papier.
+
+## Traduire uniquement le passage sélectionné {/* #translate-selection */}
+
+1. Dans le PDF, sélectionnez un court passage puis **Translate selection** dans la barre de sélection. L’ouverture du contrôle lance immédiatement une requête avec le modèle et la langue cible actuels.
+2. Lisez le résultat dans la fenêtre flottante. Modifier **Target language** ou **Model** envoie une nouvelle requête. Les modèles Agent et API disponibles sont présentés séparément.
+3. Comparez les termes, négations, nombres et unités avec la source. Si **Translation failed** apparaît, vérifiez la connexion et utilisez **Retry**. Fermez la fenêtre après lecture.
+
+Le texte sélectionné est envoyé au modèle choisi. Cette opération ne crée ni traduction intégrale enregistrée ni PDF traduit exporté ; utilisez pour cela le parcours ci-dessous. Dans v1.3.5, un PDF de littérature d’une page constituée uniquement d’une image peut fournir une couche OCR. Comparez le texte reconnu à l’image avant de le traduire.
 
 ## Préparer le papier et le modèle {/* #prepare-translation */}
 
@@ -73,3 +81,5 @@ La traduction fixe dans v1.2.0 conserve les pages rendues avec succès quand une
 v1.3.2 et v1.3.3 améliorent la reconstruction du texte natif autour des ruptures de lignes, des limites des colonnes, des légendes et des formules inline. Ils gardent également le texte traduit de la mention native déplacée, des étiquettes de forme et des graphiques adjacents. Pour une exportation problématique plus ancienne, conservez la traduction originale PDF et sauvegardée, mettez à jour l'application, puis exportez et comparez à nouveau les pages touchées. Si la source extraite elle-même est incomplète, utiliser **New translation** pour la préparation fraîche; cela peut faire de nouvelles demandes de modèle.
 
 Vérifiez l'ordre de lecture des colonnes, des paires de figures/captions, des symboles mathématiques et des références cliquables. Une mise en page réparée ne valide pas la traduction ou l'allégation scientifique sous-jacente.
+
+v1.3.5 améliore la segmentation scientifique et la restitution de la mise en page native, et sépare la vérification de l’aperçu de la génération. Revérifiez les colonnes, légendes et formules précédemment touchées dans le PDF exporté. Une traduction terminée doit toujours être comparée à l’original.

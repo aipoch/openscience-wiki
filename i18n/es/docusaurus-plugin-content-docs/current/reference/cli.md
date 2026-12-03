@@ -1,7 +1,7 @@
 ---
 title: "CLI y salida estructurada"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -16,7 +16,7 @@ Utilice `open-science` para inspeccionar el estado de aplicación, ejecutar tare
 
 ## Configuración desde una terminal {/* #terminal-setup */}
 
-Instala el lanzador de escritorio, utiliza un archivo independiente v1.3.4 o sigue el [npm pasos de instalación](../guides/installation.md#npm-cli). Paquete de archivos independientes Node, el backend y la interfaz de usuario web; los pasos de extracción a continuación se aplican a esos archivos.
+Instala el lanzador de escritorio, utiliza un archivo independiente v1.3.5 o sigue el [npm pasos de instalación](../guides/installation.md#npm-cli). Paquete de archivos independientes Node, el backend y la interfaz de usuario web; los pasos de extracción a continuación se aplican a esos archivos.
 
 1. Elija macOS o Linux arm64/x64, o Windows x64, que coincida con el host.
 2. Extraiga el archivo completo en un lugar de trabajo. Mantenga el lanzador, `backend` y `node-runtime` juntos; copiar sólo el lanzador romperá el arranque.
@@ -214,9 +214,9 @@ Se reprodujo localmente la siguiente respuesta inválida:
 
 JSONL puede incluir `run.progress` y `stream.resync-required`. Si la repetición no está disponible después de la reconexión, vuelva a leer el estado de funcionamiento autorizado; no asuma que el flujo del evento es una historia permanente. Los comandos de ciclo de vida tienen restricciones de bandera separadas descritas en [Servicio sin cabeza](./server.md).
 
-[Ejecución de la CLI](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/cli.mjs), [Guía de comandos](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md).
+[Ejecución de la CLI](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/cli.mjs), [Guía de comandos](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
 
-Referencia técnica: [Contrato CLI](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md).
+Referencia técnica: [Contrato CLI](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
 
 ## Carreras no solicitadas {/* #unattended-runs */}
 
@@ -232,7 +232,7 @@ La opción sólo se aplica a esta invocación y no se guarda como una preferenci
 
 ## Rutas de lanzamiento Windows {/* #windows-launcher-paths */}
 
-v0.37.1 fija las rutas de lanzamiento de escritorio que contienen caracteres no ASCII. Después de actualizar, abra una nueva terminal y compruebe `Get-Command open-science` y `open-science --help`. Si el comando todavía se resuelve a una instalación más antigua, utilice el camino mostrado en **Settings → General**. Mantenga intacto todo el directorio de archivos independiente. Un comando de ayuda exitoso no establece la preparación del modelo; Comprueba `doctor --json` después.
+Desde v1.3.5, el instalador de Windows incluye el lanzador `open-science`, también en modo silencioso. En una ventana nueva de PowerShell, ejecute `Get-Command open-science` y después `open-science --help`. Si falta o apunta a una instalación antigua, use **Settings → General → Command line tool → Install command** y siga las indicaciones de PATH. Compruebe por separado el backend y el modelo antes de enviar trabajo.
 
 ## Inspeccione el CLI instalado sin iniciar un servicio {/* #local-information */}
 
@@ -247,26 +247,57 @@ Estos comandos funcionan sin un backend. `version` reporta la instalación invoc
 
 ## Conectar un cliente MCP externo {/* #external-mcp */}
 
-El v1.3.1 CLI expone herramientas de investigación sobre **Idiota.**. El adaptador inicia o reutiliza un servicio local compatible para el perfil seleccionado; ya no se requiere un inicio manual separado. Reemplazar ambos caminos absolutos en esta configuración del cliente:
-
-```bash
-open-science mcp --help
-```
+Desde v1.3.5, configure tres entradas locales **stdio** para el mismo perfil: **core** para configuración y entrega, **research** para proyectos, sesiones, ejecuciones y decisiones, y **literature** para la biblioteca. El adaptador inicia o reutiliza el servicio compatible del perfil. Reemplace las rutas del ejecutable y del perfil en cada entrada:
 
 ```json
 {
   "mcpServers": {
-    "open-science": {
+    "open-science-core": {
       "command": "/absolute/path/to/open-science",
-      "args": ["mcp", "--config-root", "/absolute/path/to/profile"]
+      "args": [
+        "mcp",
+        "--group",
+        "core",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
+    },
+    "open-science-research": {
+      "command": "/absolute/path/to/open-science",
+      "args": [
+        "mcp",
+        "--group",
+        "research",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
+    },
+    "open-science-literature": {
+      "command": "/absolute/path/to/open-science",
+      "args": [
+        "mcp",
+        "--group",
+        "literature",
+        "--config-root",
+        "/absolute/path/to/profile"
+      ]
     }
   }
 }
 ```
 
-Deja que el cliente inicie el adaptador. Descubra proyectos con **list_projects**, envíe **start_run** con el ID de proyecto devuelto, siga **get_run**, e inspeccione **list_artifacts**. El descubrimiento de herramientas puede terminar mientras se está en marcha la puesta en marcha; la primera llamada de herramienta espera el servicio. Las llamadas utilizan el servicio local autenticado; este no es un punto final HTTP MCP remoto.
+Deje que el cliente descubra las herramientas. Consulte **list_capabilities**, **describe_capability** y **get_agent_guide** o `openscience://agent/guide` antes de un flujo. Use los ID de recursos devueltos, no nombres supuestos. Los comandos CLI equivalentes son:
 
-El cliente actúa bajo los permisos existentes del perfil. Puede crear proyectos persistentes, cambiar la configuración y comenzar el trabajo que escribe archivos o incurre en costos de modelo. Las aprobaciones todavía pueden requerir acción en Open-Science. Inspeccione el estado actual después de un tiempo fuera antes de repetir una escritura. Cerrar el cliente o cancelar su solicitud no cancela la investigación aceptada: use **cancel_run** explícitamente. Vea el [herramienta MCP oficial y referencia de permiso](https://github.com/aipoch/open-science/blob/v1.3.4/packages/open-science/CLI.md#external-agents-through-mcp).
+```bash
+open-science tools list --json
+open-science tools list setup --check-service --profile /absolute/path/to/profile --json
+open-science tools describe doctor --json
+open-science tools call get_agent_guide --json
+```
+
+`tools list` y `tools describe` consultan el catálogo; `--check-service` comprueba el servicio existente sin iniciarlo. `tools call` acepta un objeto JSON por la entrada estándar y puede realizar escrituras si la capacidad lo permite. Antes de reintentar, consulte el recibo original y el estado del Run. Cancelar la solicitud del cliente no cancela un Run aceptado: use **cancel_run**. Estas conexiones son servicios stdio locales, no URL MCP remotas.
+
+El cliente actúa bajo los permisos existentes del perfil. Puede crear proyectos persistentes, cambiar la configuración y comenzar el trabajo que escribe archivos o incurre en costos de modelo. Las aprobaciones todavía pueden requerir acción en Open-Science. Inspeccione el estado actual después de un tiempo fuera antes de repetir una escritura. Cerrar el cliente o cancelar su solicitud no cancela la investigación aceptada: use **cancel_run** explícitamente. Vea el [herramienta MCP oficial y referencia de permiso](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md#external-agents-through-mcp).
 
 Para los comandos del paquete, siga [Importación y exportación de CLI](../guides/research-packages.md#local-package-transfer).
 
@@ -277,7 +308,7 @@ El servicio mantiene una retención persistente después de que el cliente MCP s
 Si MCP sale con `Cannot find package '@modelcontextprotocol/sdk'`, o el CLI reporta `Missing @aipoch/open-science-<platform>`, reparar el cliente y su paquete de plataforma. Instala la versión actual con dependencias opcionales incluidas:
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.4
+npm install --global --include=optional @aipoch/open-science@1.3.5
 ```
 
 Para `startup_unconfirmed`, inspeccione `open-science status --config-root /absolute/path/to/profile --json`, ejecute `open-science start --no-open --config-root /absolute/path/to/profile` para leer el error de inicio real. Si el puerto ya está ocupado, compruebe qué perfil lo posee antes de detener cualquier cosa. Retry **list_projects** después de resolver la causa reportada. El descubrimiento de herramientas por sí solo no confirma un backend de trabajo.

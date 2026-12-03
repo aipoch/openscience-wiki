@@ -1,7 +1,7 @@
 ---
 title: "画像の生成と編集"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # 画像の生成と編集 {/* #generate-and-edit-images */}
@@ -11,11 +11,11 @@ last_update:
 ## 画像サービスの設定 {/* #configure */}
 
 1. **Settings → Model**を開き、**Image generation**を見つけます。 **Image services → Add image service** を開きます。
-2. **Provider type**を選ぶ **Custom HTTP service** では、**Name**、**Base URL**、**API key** を入力し、**Model ID** と **インターフェイスプリセット** をサービスでサポートしています。 カスタムエンドポイントでは、**API format** をサービスイメージ API に合わせます。
+2. 公式サービス、または **Custom HTTP service** を選びます。カスタム設定では **Name**、**Base URL**、**API key**、正確な **Model ID**、対応する **Interface preset** を入力し、**API format** を画像 API に合わせます。サービスの選択だけでは接続設定やテストは完了しません。
 3. サービスを保存し、**Image generation model**で選択します。 **Not configured**はイメージ生成が準備されていないことを意味します。
 4. 1つの小さな画像リクエストから始めて、返された画像を検査します。 新しい画像設定は、次の順番から適用されます。
 
-![エンドポイント、API 形式、クレデンシャル、モデルフィールドによる画像サービス設定](/img/open-science/v130/image-service.webp)
+![公式画像サービスと Custom HTTP service の入口](/img/open-science/v1.3.5/image-service-picker.webp)
 
 Main、Vision、Image generation は役割が異なります。Main は会話を進め、Vision は画像を読み取り、Image generation は画像を生成・編集します。Main で Codex サブスクリプションを使っていても、画像生成 API やその利用枠が自動で付くわけではありません。現在利用できる Main モデルを選んだまま、画像サービスを別に設定してください。
 

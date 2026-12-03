@@ -1,7 +1,7 @@
 ---
 title: "Generate and edit images"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 # Generate and edit images
@@ -11,11 +11,11 @@ Create an illustration from a prompt, then refine a selected image while retaini
 ## Configure an image service {/* #configure */}
 
 1. Open **Settings → Model** and find **Image generation**. Open **Image services → Add image service**.
-2. Choose **Provider type**. For **Custom HTTP service**, enter **Name**, **Base URL** and **API key**, then add the exact **Model ID** and **Interface preset** supported by the service. For a custom endpoint, match its **API format** to the service's image API.
+2. Choose an official service from the picker, or select **Custom HTTP service**. For the custom form, enter **Name**, **Base URL** and **API key**, then add the exact **Model ID** and **Interface preset** supported by the service. Match **API format** to its image API; the picker itself does not configure or test a connection.
 3. Save the service, then choose it under **Image generation model**. **Not configured** means image generation is not ready.
 4. Start with one small image request and inspect the returned image. New image settings apply from the next turn.
 
-![Image service setup with endpoint, API format, credential and model fields](/img/open-science/v130/image-service.webp)
+![Official image services and the Custom HTTP service entry](/img/open-science/v1.3.5/image-service-picker.webp)
 
 Main, Vision and Image generation have different jobs. Main directs the conversation; Vision reads images; Image generation creates or edits them. A Codex subscription for Main does not automatically provide an image-generation API or its billing allowance. Keep your working Main model selected while configuring the image service separately.
 

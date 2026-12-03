@@ -1,7 +1,7 @@
 ---
 title: "開啟與預覽檔案"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -284,3 +284,13 @@ OCR 是可選的本地組件，用於識別沒有可用文本的頁面。它從�
 ![OCR 語言選項及已安裝的本地識別組件](/img/open-science/v107/ocr-settings.webp)
 
 OCR 有頁數和處理時間限制。有文字的頁面仍可能包含未讀出的圖形、公式或表格結構，因此一次讀取成功不代表完整提取。下載失敗時，根據提示處理下載或存儲問題，再點擊 **Retry**；普通文本 PDF 不需要無限等待 OCR 下載。需要在原文旁保存閱讀記錄時，參見 [PDF 批註](pdf-notes.md)。
+
+## 從正文引用預覽圖表 {/* #inline-figure-preview */}
+
+1. 打開原始 PDF，找到 **Fig. 1** 或 **Table 1** 一類正文引用，點擊已識別的引用，在段落旁打開預覽。識別也支持只給數字加鏈接的引用，以及部分沒有 PDF 鏈接的引用。
+2. 覈對圖表編號和圖注。預覽可能展示匹配的裁剪圖；無法取得準確裁剪時，也可能展示目標整頁。需要時縮放或拖動。
+3. 點擊 **Show in PDF** 查看原始頁及上下文。關閉預覽或按 **Escape** 回到閱讀。
+
+無法預覽時，直接翻到原始頁，或使用 [Figures & Tables](#pdf-extraction)。引用預覽是閱讀輔助；引用前仍應檢查面板標籤、單位和圖注。
+
+![點擊 Fig. 2 後，在原文旁預覽目標第 4 頁](/img/open-science/v1.3.5/inline-figure-preview.webp)

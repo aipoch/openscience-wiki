@@ -2,7 +2,7 @@
 title: "Paquets de recherche .science"
 description: "Exporter une séance avec ses dossiers et ses preuves, puis importer et inspecter le dossier de recherche dans un autre projet."
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -210,3 +210,5 @@ Pour partager votre propre session, ouvrez sa boîte de dialogue d'exportation r
 Lire l'échec spécifique avant de réessayer **Use Cases → Import**. Un manifeste manquant ou un paquet non disponible nécessite un paquet source valide; téléchargements répétés ne créent pas un. Pour une erreur de timeout, de réseau ou de serveur, vérifiez la connexion et réessayez plus tard. Une défaillance de vérification nécessite un nouveau colis officiel. Pour les erreurs de stockage ou de stockage, vérifiez l'espace libre et l'accès à la destination affichée.
 
 Après une importation interrompue, consultez la liste des projets avant d'importer à nouveau. Ouvrez la session reçue et ses fichiers après l'achèvement. Pour un échec d'exportation, attendez que Notebook lit ou autre travail nommé pour régler, puis réessayer l'exportation; un dossier partiel n'est pas un dossier de recherche complet.
+
+Depuis v1.3.5, les fichiers de travail temporaires des paquets se trouvent sous la racine de données configurée. Vérifiez l’espace libre sur ce volume et sur la destination avant un transfert volumineux ; l’espace du disque système seul peut ne pas suffire.

@@ -1,7 +1,7 @@
 ---
 title: "ファイルの開きとプレビュー"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -282,3 +282,13 @@ OCR は利用可能なテキストのないページ向けの任意のローカ�
 ![OCR language choices and installed local recognition component](/img/open-science/v107/ocr-settings.webp)
 
 OCR にはページ数と処理時間の制限があります。文字が認識されたページでも図、数式、表の構造を読めているとは限りません。ダウンロード失敗時は表示された通信・保存先の問題を解消して **Retry**を選択します。通常のテキスト PDF は OCR を無期限に待たずに読めます。原文のそばにメモを残す方法： [PDF注釈](pdf-notes.md) 。
+
+## 本文の参照から図表をプレビューする {/* #inline-figure-preview */}
+
+1. 元の PDF を開き、**Fig. 1** や **Table 1** などの認識された参照を選びます。本文の横にプレビューが開きます。番号だけにリンクが付いた参照や、PDF リンクのない一部の参照にも対応します。
+2. 図表番号とキャプションを確認します。プレビューには対応する切り抜き、または切り抜きがない場合は移動先のページ全体が表示されます。必要に応じて拡大や移動を行ってください。
+3. **Show in PDF** で元のページと前後の文章を確認します。閉じるか **Escape** を押して読書に戻ります。
+
+プレビューできない場合は元のページに移動するか、[Figures & Tables](#pdf-extraction)を使います。引用前にパネルのラベル、単位、キャプションを確認してください。
+
+![Fig. 2 の参照から本文の横に 4 ページ目のプレビューを開く](/img/open-science/v1.3.5/inline-figure-preview.webp)

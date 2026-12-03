@@ -1,7 +1,7 @@
 ---
 title: "プロバイダーとローカルモデルのセットアップ"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -10,9 +10,9 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## アクセス方法の選択 {/* #choose-an-access-method */}
 
-![Codex サブスクリプション接続は、英語の初回設定で行います。](/img/open-science/walkthrough-2026-09-08/07-model-codex-subscription.webp)
+![Open-Science v1.3.5 のクラウドとローカルモデルの選択肢](/img/open-science/v1.3.5/provider-picker.webp)
 
-`Provider type` は、サブスクリプションアクセス、API、または `Custom Gateway` を選択します。 利用可能なサブスクリプションの選択肢は、アクティブなエージェントフレームワークに依存します。 キャプチャされたCodexセットアップは、`Codex subscription`、xAI OAuth、公式API、カスタムゲートウェイを示しています。 別のフレームワークが同じ選択肢を提示しないと仮定しないでください。
+**Settings → Model → Add provider** でサブスクリプション、公式 API、クラウドゲートウェイ、ローカルプリセット、**Custom Gateway** を選びます。選択肢は現在の Agent によります。対応するプリセットを優先し、保存前にプロトコルの互換性を確認してください。
 
 | おすすめ商品 | 必要なもの | 続行前のチェック |
 | --- | --- | --- |
@@ -125,7 +125,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 <p className="example-label"><strong>例</strong> Ollama でローカル Qwen モデルを接続する</p>
 
-ローカルモデルサーバはOpen-Scienceとは別に実行されます。 **Custom Gateway** は互換性のあるエンドポイントで、API フォーマットをサポートする Agent を使用します。 以下の例では、OpenCode で Ollama を使用します。 Python Notebook インタープリタのインストールは、モデルサーバをインストールしません。
+ローカルモデルサーバーは Open-Science とは別に動作します。新規接続には対応する[ローカルプリセット](#gateway-local-presets)を使います。以下は Ollama と OpenCode の **Custom Gateway** 接続例です。Python Notebook のインタープリターを入れてもモデルサーバーはインストールされません。
 
 ### サーバを起動し、モデルをダウンロード {/* #start-the-server-and-download-the-model */}
 
@@ -308,3 +308,21 @@ Kilo モデルに送る質問や会話資料は Kilo のサービスに渡りま
 CodeBuddyは、各モデルの対応する推論の取り組みをサインインとモデルカタログリフレッシュ中に発見します。 **Settings → Model** で接続されたプロバイダを開き、**Refresh model list** を使用して、意図したモデルを選択します。 その努力ピッカーは、そのモデルのために報告されたレベルだけを提供しています。 モデルは、利用可能な選択肢を変更することができます。 想定される選択肢が不在の場合、各モデルが同じレベルをサポートするのではなく、接続とリフレッシュをチェックしてください。
 
 公式Zhipuカタログも含まれています **GLM-5.4の特長** でん v1.3.4. . . . プロバイダーのカタログを刷新し、アカウントに利用可能なモデルを確認してください。 リストされたモデルは、互換性のあるアクセスと成功したリクエストを必要とします。
+
+## クラウドゲートウェイとローカルプリセット {/* #gateway-local-presets */}
+
+1. **Settings → Model → Add provider** を開き、サービス名を検索して選びます。サブスクリプションが先に表示されますが、利用可否は現在の Agent によります。
+2. クラウド接続では下表の専用項目を入力します。認証情報を公開せず、保存前に送信先を確認してください。
+3. ローカル接続ではモデルサーバーを別途起動し、**Ollama**、**LM Studio**、**llama.cpp**、**vLLM**、**Magpie** から選びます。稼働中のサーバーと **Base URL** を照合してください。プリセットを選んでもソフトウェアやモデルはインストールされません。
+4. 表示される場合は **Refresh model list** で更新します。正確なモデル ID、表示名、コンテキスト長、推論設定を確認してください。検出は接続先の報告に基づき、すべてのモデルが現在の Agent で動くことを保証しません。
+5. **Save** で接続検証を待ち、目的の役割にモデルを選びます。研究に使う前に短い要求を試してください。サービス追加のために、動作中の Codex 主モデルを変更する必要はありません。
+
+| サービス | 確認する項目 |
+| --- | --- |
+| Cloudflare AI Gateway | **Connection mode**、**Account ID**、**Gateway ID** と対応トークン。REST には Workers AI Read 権限、Anthropic Messages には AI Gateway Run 権限と保存済み認証情報または Unified Billing が必要です |
+| AWS Bedrock | **Region**、**API format**、Bedrock API 認証情報、そのリージョンで使えるモデルまたは推論プロファイルの ID。このフォームは AWS アクセスキーとシークレットキーの組ではありません |
+| Microsoft Foundry | **Azure resource name or endpoint**、対応する API 形式、リソースの認証情報、デプロイ済みモデル ID |
+| Vectrust | **Endpoint**、**API format**、認証情報、その経路に対応するモデル |
+| ローカルプリセット | 実際のサーバーアドレス、利用可能なモデル ID、必要な認証情報。ループバックは Open-Science バックエンドが動くコンピューターを指します |
+
+クラウドゲートウェイを使う要求はそのサービスに送信されます。ローカルプリセットも設定されたアドレスに送信するため、別のコンピューター上のサーバーは端末内実行ではありません。モデルが使えない場合は表示された理由を確認し、条件を満たしてから再試行してください。

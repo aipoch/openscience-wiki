@@ -1,7 +1,7 @@
 ---
 title: "Notebook y pruebas de ejecución"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -318,6 +318,8 @@ Antes de la ejecución, Open-Science revisa la memoria del sistema. Los avisos d
 Abrir **Compute → Notebook resources**, refrescar la lista y localizar la sesión prevista. Elija **Stop and release Notebook** e inspeccione las tareas locales listadas antes de confirmar **Stop and release**. Esto puede detener esas tareas y descartar variables y conexiones en vivo. La historia, las salidas guardadas, los archivos y los entornos instalados permanecen; Los escritos anteriores no son deshechos, y los trabajos independientes de Compute remoto no se detienen.
 
 Espera a **Recursos de Notebook liberados**. Si la limpieza es incompleta, inspeccione su progreso y utilice **Retry cleanup** cuando esté disponible. La exportación, los cambios ambientales u otras operaciones activas pueden bloquear la liberación; terminarlos y actualizar la lista. Una estimación de memoria no es una promesa de cuánto RAM será liberada.
+
+En v1.3.5, continuar una operación de escritorio bloqueada vuelve a comprobar la memoria disponible. Libere trabajo innecesario y use el control de continuación. Un nuevo rechazo significa que sigue sin haber memoria suficiente. Los historiales largos y las figuras capturadas se cargan bajo demanda; expanda la fila de ejecución para ver la figura y la salida guardada.
 
 ## Leer el resumen de memoria Compute {/* #memory-summary */}
 

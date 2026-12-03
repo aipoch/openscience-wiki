@@ -1,7 +1,7 @@
 ---
 title: "Notebook and execution evidence"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -317,6 +317,8 @@ Before execution, Open-Science checks system memory. Memory-pressure notices are
 Open **Compute → Notebook resources**, refresh the list and locate the intended session. Choose **Stop and release Notebook** and inspect the listed local tasks before confirming **Stop and release**. This can stop those tasks and discards live variables and connections. History, saved outputs, files and installed environments remain; earlier file writes are not undone, and independent remote Compute jobs are not stopped.
 
 Wait for **Notebook resources released**. If cleanup is incomplete, inspect its progress and use **Retry cleanup** when available. Export, environment changes or other active operations can block release; finish them and refresh the list. A memory estimate is not a promise of how much RAM will be freed.
+
+In v1.3.5, continuing a blocked desktop operation checks available memory again. Release unneeded work, then use the offered continuation control; a fresh refusal means the memory requirement is still unmet. Long histories and captured figures load on demand, so expand the relevant execution row to inspect its figure and saved output.
 
 ## Read the Compute memory summary {/* #memory-summary */}
 

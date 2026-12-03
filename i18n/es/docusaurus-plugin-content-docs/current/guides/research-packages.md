@@ -2,7 +2,7 @@
 title: "Paquetes de investigación .science"
 description: "Exportar una sesión con sus archivos y pruebas, luego importar e inspeccionar el registro de investigación en otro proyecto."
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -210,3 +210,5 @@ Para compartir su propia sesión, abra su diálogo de exportación de paquetes d
 Lea el fallo específico antes de reintentar **Use Cases → Import**. Un paquete que falta de manifiesto o no está disponible necesita un paquete de fuente válido; descargas repetidas no crean una. Para un tiempo de salida, error de red o servidor, revise la conexión y vuelva a entrar más tarde. Una falla de verificación requiere un paquete oficial nuevo. Para errores de disco-full o almacenamiento, consulte el espacio libre y el acceso al destino mostrado.
 
 Después de una importación interrumpida, inspeccione la lista de proyectos antes de importar de nuevo. Abra la sesión recibida y sus archivos después de su terminación. Para un fracaso de exportación, espere a que Notebook lea u otro trabajo llamado para establecerse, y luego vuelva a entrar en la exportación; un archivo parcial no es un paquete de investigación completado.
+
+Desde v1.3.5, los archivos temporales de los paquetes se ubican bajo la raíz de datos configurada. Antes de transferir un paquete grande, compruebe el espacio en ese volumen y en el destino; el espacio libre del disco del sistema puede no ser suficiente.
