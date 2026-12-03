@@ -1,7 +1,7 @@
 ---
 title: "Sessions et sections"
 last_update:
-  date: '2026-11-09'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -9,6 +9,15 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 # Sessions et sections {/* #sessions-and-branches */}
 
 Un projet regroupe des sources et des travaux connexes. Une session est une conversation à l'intérieur. Utilisez une nouvelle séance pour une question distincte, et une section où la nouvelle question devrait conserver un historique de conversation sélectionné. Il n'y a pas non plus de remplacement pour vérifier les fichiers et les enregistrements d'exécution auxquels la nouvelle conversation peut effectivement accéder.
+
+
+## Trouver et trier les sessions {/* #session-list */}
+
+Dans un projet, ouvrez **Session view options**. **Last updated** place les mises à jour récentes en premier ; **Title A–Z** applique un tri localisé avec ordre numérique naturel. **Show groups** sélectionne les groupes visibles. **Search session titles** filtre les titres, pas les messages ; effacez la saisie ou appuyez sur **Esc** pour revenir à la liste. **Collapse all / Expand all** replie ou déplie les groupes visibles.
+
+Une source importée précède ses continuations ; leurs titres sont recherchés séparément. Les neuf premiers raccourcis suivent les groupes visibles.
+
+![Options de la liste des sessions](/img/open-science/v1.4.0/session-options.webp)
 
 ## Créer, nommer et retourner à une session {/* #create-name-and-return-to-a-session */}
 

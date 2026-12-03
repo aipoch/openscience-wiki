@@ -2880,5 +2880,11 @@
   },
   "docs.outline.reference.v135.scope": {
     "message": "macOS 签名差分更新、PDF 选段与图表预览、模型服务预设及分组 Agent 工具。"
+  },
+  "docs.outline.reference.v140.title": {
+    "message": "v1.4.0"
+  },
+  "docs.outline.reference.v140.scope": {
+    "message": "首次配置、会话导航、PDF 查找与模型地址共享"
   }
 }

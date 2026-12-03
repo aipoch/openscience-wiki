@@ -1,7 +1,7 @@
 ---
 title: "Períodos de sesiones y ramas"
 last_update:
-  date: '2026-11-09'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -9,6 +9,15 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 # Períodos de sesiones y ramas {/* #sessions-and-branches */}
 
 A project groups related sources and work. Una sesión es una conversación dentro de ella. Utilice una nueva sesión para una pregunta separada, y una rama cuando la nueva pregunta debe conservar un historial de conversación seleccionado. Tampoco es un reemplazo para comprobar qué archivos y la ejecución registran la nueva conversación en realidad puede acceder.
+
+
+## Buscar y ordenar sesiones {/* #session-list */}
+
+En un proyecto, abra **Session view options**. **Last updated** coloca primero lo más reciente; **Title A–Z** ordena según el idioma con comparación numérica natural. **Show groups** selecciona grupos visibles. **Search session titles** busca títulos, no mensajes; borre la búsqueda o pulse **Esc** para recuperar la lista. **Collapse all / Expand all** contrae o expande los grupos visibles.
+
+Las fuentes importadas preceden a sus continuaciones, cuyos títulos se buscan independientemente. Los primeros nueve atajos dependen de los grupos visibles.
+
+![Ordenación y grupos de sesiones](/img/open-science/v1.4.0/session-options.webp)
 
 ## Crear, nombrar y volver a una sesión {/* #create-name-and-return-to-a-session */}
 

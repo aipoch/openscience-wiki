@@ -1,7 +1,7 @@
 ---
 title: "세션 및 지점"
 last_update:
-  date: '2026-11-09'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -9,6 +9,15 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 # 세션 및 지점 {/* #sessions-and-branches */}
 
 프로젝트 그룹 관련 소스 및 작업. 세션은 하나의 대화입니다. 별도의 질문에 대한 새로운 세션을 사용, 새로운 질문이 선택한 대화 기록을 유지해야 할 분지. Neither는 파일 및 실행이 새로운 대화를 실제로 액세스 할 수 있는지 확인하기위한 교체입니다.
+
+
+## 세션 찾기와 정렬 {/* #session-list */}
+
+프로젝트에서 **Session view options**를 엽니다. **Last updated**는 최근 변경 순, **Title A–Z**는 언어에 맞는 제목 순이며 숫자를 자연스럽게 비교합니다. **Show groups**로 표시 그룹을 정합니다. **Search session titles**는 메시지가 아닌 제목을 검색합니다. 검색을 지우거나 **Esc**를 누르면 목록이 돌아옵니다. **Collapse all / Expand all**로 보이는 그룹을 접거나 펼칩니다.
+
+가져온 원본 세션은 후속 세션보다 앞서며 두 제목은 독립적으로 검색됩니다. 첫 아홉 개 단축키는 현재 보이는 그룹을 따릅니다.
+
+![세션 정렬과 그룹 옵션](/img/open-science/v1.4.0/session-options.webp)
 
 ## 만들기, 이름 및 세션으로 돌아가기 {/* #create-name-and-return-to-a-session */}
 

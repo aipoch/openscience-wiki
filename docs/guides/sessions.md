@@ -1,7 +1,7 @@
 ---
 title: "Sessions and branches"
 last_update:
-  date: '2026-11-09'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -9,6 +9,18 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 # Sessions and branches
 
 A project groups related sources and work. A session is one conversation within it. Use a new session for a separate question, and a branch when the new question should retain a selected conversation history. Neither is a replacement for checking which files and execution records the new conversation can actually access.
+
+
+## Find and order sessions {/* #session-list */}
+
+1. Open a project and select **Session view options** above its session list.
+2. Choose **Last updated** for newest first, or **Title A–Z** for locale-aware title order with numbers sorted naturally. **Show groups** controls which groups appear.
+3. Select **Search session titles**, type part of a title, and open the matching session. Clear the search or press **Esc** to restore the list. This filter searches titles, not message bodies.
+4. Use **Collapse all / Expand all** to fold or unfold the visible groups.
+
+Imported source sessions stay before their continuations. A source and its continuations match a title query independently. The first nine session shortcuts follow the visible groups, so check the current list after changing filters.
+
+![Session sorting and group controls](/img/open-science/v1.4.0/session-options.webp)
 
 ## Create, name and return to a session
 

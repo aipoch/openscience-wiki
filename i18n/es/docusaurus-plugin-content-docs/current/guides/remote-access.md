@@ -1,7 +1,7 @@
 ---
 title: "Acceso remoto al navegador"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
 
 # Acceso remoto al navegador {/* #remote-browser-access */}
@@ -79,3 +79,5 @@ Para los despliegues sin cabeza Linux sin un llavero de sistema operativo utiliz
 ## Pareja y revocación en v0.31.1 {/* #pairing-v0311 */}
 
 Las solicitudes de emparejamiento pendientes aparecen antes de **Trusted browsers**, con tiempo restante y placas urgentes. Coincide con el código mostrado en el dispositivo solicitante antes de conceder acceso; una solicitud caducada debe comenzar de nuevo. Un navegador de confianza puede revocarse: esperar su acceso protegido a fin y par de nuevo si el acceso es necesario más adelante. **Off**, el acceso temporal y la confianza de revocación siguen siendo diferentes acciones.
+
+Los navegadores remotos también admiten [extracción PDF y gestión de recursos](previews.md#remote-pdf-extraction). El anfitrión realiza el procesamiento y debe seguir conectado.

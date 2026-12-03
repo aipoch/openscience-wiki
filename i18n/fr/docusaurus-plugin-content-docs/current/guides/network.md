@@ -1,7 +1,7 @@
 ---
 title: "Rétroviseurs de réseau, de proxies et de paquets"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 # Rétroviseurs de réseau, de proxies et de paquets {/* #network-proxies-and-package-mirrors */}
@@ -104,7 +104,7 @@ Un miroir de paquet change la source du paquet. Confirmez le format root/index r
 
 Les noms d'hôte miroir Conda, PyPI et CRAN configurés reçoivent un accès temporaire pour l'opération de gestion de paquets. Cela ne les ajoute pas à la liste permanente des domaines Notebook ou n'accorde pas le même accès au code ordinaire Notebook. Les réorientations ont besoin d'un accès à leurs destinations réelles. En mode Strict, ajoutez chaque protocole/hôte/port requis à la liste blanche; une subvention temporaire pour l'opération de paquet ne la contourne pas.
 
-Utilisez une URL miroir HTTP(S) prise en charge sans identifiants intégrés, espace blanc, hôte local ou une adresse IP brute. Un réglage de miroir accepté ne corrige pas un serveur non disponible ou un nom d'hôte résolvant à une adresse réservée. Si l'installation échoue, inspecter cette opération est la destination réelle et l'erreur avant de réessayer. Les paramètres **model** distants ont un [Exigences de HTTPS](providers.md#custom-gateway-every-visible-field) séparé.
+Utilisez une URL miroir HTTP(S) prise en charge sans identifiants intégrés, espace blanc, hôte local ou une adresse IP brute. Un réglage de miroir accepté ne corrige pas un serveur non disponible ou un nom d'hôte résolvant à une adresse réservée. Si l'installation échoue, inspecter cette opération est la destination réelle et l'erreur avant de réessayer. Les fournisseurs personnalisés suivent leurs propres [règles de destination](#model-destinations).
 
 ## Informations à conserver lorsqu'une demande échoue {/* #information-to-keep-when-a-request-fails */}
 
@@ -129,3 +129,11 @@ Dans v0.31.1, Notebook affiche un avertissement en ligne lorsque la protection r
 **Full access** supprime les cartes d'autorisation d'agent manuelles applicables, mais ne contourne pas la liste blanche des carnets Strict. Vérifiez **Settings → Network → Manage access** lorsqu'une demande est refusée. En mode Relax, le protocole et la destination déterminent si une autorisation ou une exception sauvegardée est nécessaire. Les qualifications des fournisseurs et les restrictions de service s'appliquent toujours.
 
 Changer les règles du réseau peut fermer les connexions protégées existantes. Réessayer sous le mode résultant, puis inspecter la réponse réelle. Voir [modes d ' homologation](approval-modes.md) pour les permissions de conversation.
+
+## Examiner ou révoquer une destination de modèle {/* #model-destinations */}
+
+En v1.4.0, enregistrer un **Custom Gateway** HTTP distant validé autorise son **protocole, hôte et port** pour le modèle de l’Agent et le Notebook, en modes **Strict** et **Relaxed**. L’avertissement indique que clés et trafic circulent en clair ; préférez HTTPS.
+
+**Test connection** ne vaut que pour la sonde. Enregistrez le fournisseur validé pour conserver l’accès ; pour une ancienne adresse absente de la liste, vérifiez-la et enregistrez-la dans **Settings → Model**.
+
+Supprimer le fournisseur ou modifier son URL ne révoque pas l’ancienne adresse. Retirez-la explicitement dans **Settings → Network → Manage access → Agent & Notebook network**. Les autres ports, protocoles et redirections ne sont pas couverts. Les règles propres à MCP et aux services de classification restent inchangées.

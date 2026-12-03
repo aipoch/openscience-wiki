@@ -1,7 +1,7 @@
 ---
 title: "會話與分支"
 last_update:
-  date: '2026-11-09'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -9,6 +9,18 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 # 會話與分支 {/* #会话与分支 */}
 
 專案組織相關輸入和研究工作，會話是專案中的一段對話。獨立問題使用新會話，需要繼承指定歷史時使用分支。無論哪種方式，都要檢查新對話實際能夠訪問哪些檔案和執行記錄。
+
+
+## 查找與排列會話 {/* #session-list */}
+
+1. 打開項目，在會話列表上方選擇 **Session view options**。
+2. **Last updated** 按最近更新優先排列；**Title A–Z** 按當前語言的標題順序排序，並自然比較數字。**Show groups** 控制顯示哪些分組。
+3. 點擊 **Search session titles**，輸入部分標題並打開匹配會話。清空搜索或按 **Esc** 恢復列表。這裏篩選的是標題，不是消息正文。
+4. 使用 **Collapse all / Expand all** 摺疊或展開可見分組。
+
+導入的來源會話排在其續接會話之前；搜索時，來源與續接會話分別匹配標題。前九個會話快捷鍵隨可見分組變化，修改篩選後應重新查看列表。
+
+![會話排序與分組顯示選項](/img/open-science/v1.4.0/session-options.webp)
 
 ## 新建、命名與返回 {/* #新建命名与返回 */}
 

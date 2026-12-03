@@ -1,7 +1,7 @@
 ---
 title: "セッションとブランチ"
 last_update:
-  date: '2026-11-09'
+  date: '2026-12-03'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -9,6 +9,15 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 # セッションとブランチ {/* #sessions-and-branches */}
 
 プロジェクトグループに関連したソースと仕事があります。 セッションは、その中の1つの会話です。 別の質問に新しいセッションを使用し、新しい質問が選択した会話履歴を保持する際のブランチを使用します。 Neither は、どのファイルや実行が新しい会話を実際にアクセスできるかをチェックするための置換です。
+
+
+## セッションの検索と並べ替え {/* #session-list */}
+
+プロジェクトの **Session view options** を開きます。**Last updated** は更新の新しい順、**Title A–Z** は現在の言語と自然な数字順で並べます。**Show groups** は表示グループを選択します。**Search session titles** は本文ではなくタイトルを検索します。入力を消すか **Esc** で元の一覧に戻り、**Collapse all / Expand all** で表示グループを折り畳み・展開できます。
+
+取り込んだ元セッションは継続セッションの前に並び、タイトルは独立に検索されます。最初の九つのショートカットは表示グループに従います。
+
+![セッションの並べ替えとグループ](/img/open-science/v1.4.0/session-options.webp)
 
 ## セッションの作成、名前、戻り {/* #create-name-and-return-to-a-session */}
 

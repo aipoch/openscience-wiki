@@ -16,7 +16,7 @@ import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide
 
 ## Настройка из терминала {/* #terminal-setup */}
 
-Установите десктопную пусковую установку, используйте отдельный архив v1.3.5 или следуйте за [npm инсталляция](../guides/installation.md#npm-cli). автономный пакет архивов Node, backend и Web UI; Следующие этапы извлечения относятся к этим архивам.
+Установите десктопную пусковую установку, используйте отдельный архив v1.4.0 или следуйте за [npm инсталляция](../guides/installation.md#npm-cli). автономный пакет архивов Node, backend и Web UI; Следующие этапы извлечения относятся к этим архивам.
 
 1. Выберите macOS или Linux arm64/x64, или Windows x64, соответствующий хосту.
 2. Извлеките полный архив в письменное место. Держите пусковую установку, `backend` и `node-runtime` вместе. Копирование только пусковой установки сломает стартап.
@@ -214,9 +214,9 @@ open-science artifacts download ARTIFACT_ID --output ./result.csv --json
 
 JSONL может включать `run.progress` и `stream.resync-required`. Если повторное воспроизведение недоступно после повторного подключения, перечитайте авторитетное состояние запуска; Не думайте, что поток событий — это постоянная история. Команды жизненного цикла имеют отдельные ограничения флага, описанные в [Безголовый сервис](./server.md).
 
-[Реализация CLI](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/cli.mjs), [Руководитель командной строки](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
+[Реализация CLI](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/cli.mjs), [Руководитель командной строки](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
 
-Технический справочник: [CLI контракт](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
+Технический справочник: [CLI контракт](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
 
 ## Без присмотра бегут {/* #unattended-runs */}
 
@@ -297,7 +297,7 @@ open-science tools call get_agent_guide --json
 
 `tools list` и `tools describe` просматривают каталог; `--check-service` проверяет существующий сервис, не запуская его. `tools call` принимает JSON-объект через стандартный ввод и может выполнять запись, если возможность это допускает. Перед повтором проверьте исходную квитанцию и состояние Run. Отмена запроса клиента не отменяет принятый Run; используйте **cancel_run**. Это локальные stdio-сервисы, а не удалённые MCP URL.
 
-Клиент действует в соответствии с существующими разрешениями профиля. Он может создавать постоянные проекты, изменять конфигурацию и начинать работу, которая записывает файлы или несет расходы на модели. Для получения разрешения может потребоваться действие в Open-Science. Проверьте текущее состояние после тайм-аута, прежде чем повторять запись. Закрытие клиента или отмена его запроса не отменяет принятые исследования: используйте **cancel_run** явно. Смотрите [Официальный инструмент MCP и ссылка на разрешение](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md#external-agents-through-mcp).
+Клиент действует в соответствии с существующими разрешениями профиля. Он может создавать постоянные проекты, изменять конфигурацию и начинать работу, которая записывает файлы или несет расходы на модели. Для получения разрешения может потребоваться действие в Open-Science. Проверьте текущее состояние после тайм-аута, прежде чем повторять запись. Закрытие клиента или отмена его запроса не отменяет принятые исследования: используйте **cancel_run** явно. Смотрите [Официальный инструмент MCP и ссылка на разрешение](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md#external-agents-through-mcp).
 
 Для команд пакетов следуйте [CLI импорт и экспорт](../guides/research-packages.md#local-package-transfer).
 
@@ -308,7 +308,7 @@ open-science tools call get_agent_guide --json
 Если MCP выходит с `Cannot find package '@modelcontextprotocol/sdk'`, или CLI сообщает о `Missing @aipoch/open-science-<platform>`, отремонтируйте клиент и его пакет платформы. Установите соответствующий текущий выпуск с дополнительными зависимостями, включая:
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.5
+npm install --global --include=optional @aipoch/open-science@1.4.0
 ```
 
 Для `startup_unconfirmed` проверьте `open-science status --config-root /absolute/path/to/profile --json`, затем запустите `open-science start --no-open --config-root /absolute/path/to/profile`, чтобы прочитать фактическую ошибку запуска. Если порт уже занят, проверьте, какой профиль ему принадлежит, прежде чем останавливать что-либо. Повторите **list_projects** после устранения заявленной причины. Одно только обнаружение инструмента не подтверждает рабочий бэкэнд.

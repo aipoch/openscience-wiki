@@ -10,6 +10,17 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 Ouvrez un résultat enregistré pour inspecter la version sélectionnée. Cette page couvre les contrôles de visionnage partagés et les formats de documents ordinaires. Utilisez [Tableaux](../tools/tables.md) pour l'interprétation des données et [Vérificateurs scientifiques](../tools/viewers.md) pour les commandes de séquence et de structure.
 
+
+## Rechercher le passage sélectionné {/* #search-selection */}
+
+Sélectionnez un mot ou une expression sur une ligne dans **Original PDF**, le PDF traduit ou le volet de traduction. Appuyez sur **⌘F** (macOS) ou **Ctrl+F** (Windows/Linux), puis **Enter** pour le résultat suivant. Le champ reste modifiable.
+
+La recherche reconnaît aussi les expressions coupées entre les lignes du document. Sans résultat, vérifiez la surface active et la présence de texte exploitable. Localiser un passage ne valide pas son affirmation.
+
+![Recherche du texte PDF sélectionné](/img/open-science/v1.4.0/pdf-selection-search.webp)
+
+[Lang et al., 2019](https://doi.org/10.1038/s41467-018-08136-3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Ouvrir, agrandir et retourner {/* #open-enlarge-and-return */}
 
 Une carte de fichier généré ouvre son aperçu. **Ouvrir ... en vue scindée à côté de la session** garde la conversation visible. Sélectionnez un autre onglet pour changer les fichiers, **Ouvrir l'aperçu plein écran de ...** pour en agrandir un, et **Fermer l'aperçu de ...** pour fermer cette surface. **Collapse preview panel** cache le panneau sans supprimer ses fichiers ouverts. Un aperçu plein écran et une bibliothèque de fichiers plein écran sont des vues différentes.
@@ -168,6 +179,8 @@ Images, audio et vidéo reliés à partir d'une réponse de modèle attendent qu
 
 Les diagrammes de sirène contenant des images distantes peuvent être bloqués avant le chargement; demander un diagramme ordinaire sans images intégrées au besoin. Pour les images envoyées à un modèle, Open-Science supprime les métadonnées auxiliaires de la copie d'entrée du modèle tout en préservant le fichier original. Ceci ne supprime pas le contenu sensible visiblement présent dans l'image.
 
+Les grandes images statiques sont redimensionnées dans la copie envoyée au modèle. Gardez l’original pour toute mesure nécessitant sa résolution.
+
 ## Vérifier le fichier téléchargé {/* #verify-the-downloaded-file */}
 
 Ouvrez l'aperçu prévu, choisissez **Download**, validez le nom du fichier et l'emplacement dans la boîte de dialogue de sauvegarde du système, puis enregistrez. Ouvrez la copie téléchargée et vérifiez son contenu. Télécharger enregistre le fichier original; Changer de page TIFF ou de feuille Excel ne limite pas le téléchargement à cette page ou feuille.
@@ -292,3 +305,7 @@ L'OCR a des limites de page et de temps. Une page avec un texte reconnu peut enc
 Sans aperçu, accédez à la page originale ou utilisez [Figures & Tables](#pdf-extraction). Avant de citer, vérifiez les étiquettes des panneaux, les unités et la légende.
 
 ![La référence Fig. 2 ouvre un aperçu de la page 4 près du texte original](/img/open-science/v1.3.5/inline-figure-preview.webp)
+
+## Extraire les figures depuis le navigateur distant {/* #remote-pdf-extraction */}
+
+Dans le [navigateur appairé](remote-access.md), ouvrez **Figures & Tables**. Extraction, annulation, langue OCR, gestion des ressources et effacement du cache sont disponibles. Le traitement et les téléchargements s’exécutent sur l’ordinateur hôte ; gardez-le allumé et connecté. L’annulation vise la session demandeuse. Vérifiez toujours la page source et les fichiers exportés.

@@ -1,7 +1,7 @@
 ---
 title: "Netzwerk, Proxies und Paketspiegel"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 # Netzwerk, Proxies und Paketspiegel {/* #network-proxies-and-package-mirrors */}
@@ -104,7 +104,7 @@ Ein Paketspiegel ändert die Paketquelle. Bestätigen Sie das erforderliche Root
 
 Konfigurierte Conda-, PyPI- und CRAN-Spiegel-Hostnamen erhalten temporären Zugriff für die Paketverwaltung. Dies fügt sie nicht zur permanenten Notebook-Domänenliste hinzu oder gewährt dem gewöhnlichen Notebook-Code denselben Zugriff. Umleitungen benötigen Zugang zu ihren tatsächlichen Zielen. Fügen Sie im strikten Modus jedes erforderliche Protokoll / Host / Port zur Whitelist hinzu; ein temporäres Paketoperations-Grant umgeht es nicht.
 
-Verwenden Sie eine unterstützte HTTP(S)-Spiegel-URL ohne eingebettete Anmeldeinformationen, Whitespace, Localhost oder eine rohe IP-Adresse. Eine akzeptierte Spiegeleinstellung behebt keinen nicht verfügbaren Server oder einen Hostnamen, der auf eine reservierte Adresse aufgelöst wird. Wenn die Installation fehlschlägt, überprüfen Sie den tatsächlichen Zielort und den Fehler dieser Operation, bevor Sie erneut versuchen. Remote **model**-Endpunkte haben einen separaten [HTTPS Anforderung](providers.md#custom-gateway-every-visible-field).
+Verwenden Sie eine unterstützte HTTP(S)-Spiegel-URL ohne eingebettete Anmeldeinformationen, Whitespace, Localhost oder eine rohe IP-Adresse. Eine akzeptierte Spiegeleinstellung behebt keinen nicht verfügbaren Server oder einen Hostnamen, der auf eine reservierte Adresse aufgelöst wird. Wenn die Installation fehlschlägt, überprüfen Sie den tatsächlichen Zielort und den Fehler dieser Operation, bevor Sie erneut versuchen. Für benutzerdefinierte Modellanbieter gelten eigene [Zielregeln](#model-destinations).
 
 ## Informationen, die zu speichern sind, wenn eine Anfrage fehlschlägt {/* #information-to-keep-when-a-request-fails */}
 
@@ -129,3 +129,11 @@ In v0.31.1 zeigt Notebook eine Inline-Warnung an, wenn der Netzwerkschutz einen 
 **Full access** entfernt anwendbare manuelle Agentenberechtigungskarten, umgeht jedoch nicht die Strict Notebook Whitelist. Überprüfen Sie **Settings → Network → Manage access**, wenn eine Anfrage abgelehnt wird. Im entspannten Modus bestimmen Protokoll und Ziel, ob eine Autorisierung oder eine gespeicherte Ausnahme erforderlich ist. Anmeldeinformationen und Servicebeschränkungen des Anbieters gelten weiterhin.
 
 Ändern von Netzwerkregeln können bestehende geschützte Verbindungen schließen. Versuchen Sie es erneut unter dem resultierenden Modus und überprüfen Sie dann die tatsächliche Antwort. Siehe [Genehmigungsarten](approval-modes.md) für Konversationsberechtigungen.
+
+## Modellziele prüfen oder Zugriff widerrufen {/* #model-destinations */}
+
+Ab v1.4.0 erlaubt ein gespeicherter, validierter entfernter HTTP-**Custom Gateway** Zugriff auf **Protokoll, Host und Port** für Agent-Modelltransport und Notebook, in **Strict** und **Relaxed**. Der Hinweis warnt vor unverschlüsselten Schlüsseln und Daten; HTTPS vorziehen.
+
+**Test connection** erlaubt nur die Prüfung. Den validierten Anbieter speichern, um Zugriff beizubehalten. Bei einer fehlenden alten HTTP-Freigabe den Anbieter unter **Settings → Model** prüfen und erneut speichern.
+
+Löschen des Anbieters oder Ändern der URL entfernt das alte Ziel nicht. Unter **Settings → Network → Manage access → Agent & Notebook network** ausdrücklich entfernen. Andere Ports, Protokolle und Weiterleitungen sind nicht mitfreigegeben. Eigene URL-Regeln für MCP und Klassifizierungsdienste bleiben bestehen.

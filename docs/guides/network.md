@@ -1,7 +1,7 @@
 ---
 title: "Network, proxies, and package mirrors"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 # Network, proxies, and package mirrors
@@ -103,7 +103,7 @@ A package mirror changes the package source. Confirm the mirror's required root/
 
 Configured Conda, PyPI and CRAN mirror hostnames receive temporary access for the package-management operation. This does not add them to the permanent Notebook domain list or grant ordinary Notebook code the same access. Redirects need access to their actual destinations. In Strict mode, add every required protocol/host/port to the whitelist; a temporary package-operation grant does not bypass it.
 
-Use a supported HTTP(S) mirror URL without embedded credentials, whitespace, localhost or a raw IP address. An accepted mirror setting does not fix an unavailable server or a hostname resolving to a reserved address. If installation fails, inspect that operation’s actual destination and error before retrying. Remote **model** endpoints have a separate [HTTPS requirement](providers.md#custom-gateway-every-visible-field).
+Use a supported HTTP(S) mirror URL without embedded credentials, whitespace, localhost or a raw IP address. An accepted mirror setting does not fix an unavailable server or a hostname resolving to a reserved address. If installation fails, inspect that operation’s actual destination and error before retrying. Custom model providers have their own [destination rules](#model-destinations).
 
 ## Information to keep when a request fails
 
@@ -128,3 +128,11 @@ In v0.31.1, Notebook shows an inline warning when network protection blocks an R
 **Full access** removes applicable manual Agent permission cards, but does not bypass the Strict Notebook whitelist. Check **Settings → Network → Manage access** when a request is denied. In Relaxed mode, the protocol and destination determine whether authorization or a saved exception is needed. Provider credentials and service restrictions still apply.
 
 Changing network rules can close existing protected connections. Retry under the resulting mode, then inspect the actual response. See [approval modes](approval-modes.md) for conversation permissions.
+
+## Review or revoke a model destination {/* #model-destinations */}
+
+From v1.4.0, saving a validated **Custom Gateway** with a remote HTTP base URL adds that **protocol, host and port** to Agent model transport and Notebook access in both **Strict** and **Relaxed** modes. The form warns that API keys and model traffic are not encrypted in transit. Prefer HTTPS.
+
+**Test connection** grants access only for that probe; save the validated provider to keep the destination. If an old HTTP provider reports a missing allowlist entry, review and save it in **Settings → Model** before retrying.
+
+Deleting a provider or changing its URL does **not** revoke the old destination. Open **Settings → Network → Manage access → Agent & Notebook network**, review the saved address and remove it explicitly when no longer needed. Access to one address does not allow other ports, protocols or redirected destinations. This change applies to custom model providers; it does not relax separate MCP or classification-service URL requirements.

@@ -1947,5 +1947,11 @@
   },
   "docs.outline.reference.v135.scope": {
     "message": "Deltas macOS signés, traduction de passages PDF, aperçus de figures, préréglages de modèles et outils Agent groupés."
+  },
+  "docs.outline.reference.v140.title": {
+    "message": "v1.4.0"
+  },
+  "docs.outline.reference.v140.scope": {
+    "message": "Configuration initiale, navigation, recherche PDF et destinations des modèles"
   }
 }

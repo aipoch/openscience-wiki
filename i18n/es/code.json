@@ -1932,5 +1932,11 @@
   },
   "docs.outline.reference.v135.scope": {
     "message": "Deltas firmados de macOS, traducción de pasajes PDF, vistas de figuras, preajustes de modelos y herramientas Agent agrupadas."
+  },
+  "docs.outline.reference.v140.title": {
+    "message": "v1.4.0"
+  },
+  "docs.outline.reference.v140.scope": {
+    "message": "Configuración inicial, navegación, búsqueda PDF y destinos de modelos"
   }
 }

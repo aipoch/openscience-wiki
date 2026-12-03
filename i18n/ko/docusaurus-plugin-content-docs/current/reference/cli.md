@@ -16,7 +16,7 @@ import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide
 
 ## 터미널에서 설정 {/* #terminal-setup */}
 
-데스크톱 실행기를 설치하고 v1.3.5 독립 아카이브를 사용하거나 [npm 설치 단계](../guides/installation.md#npm-cli)을 따르십시오. 독립 아카이브 번들 노드, 백엔드 및 웹 UI; 아래 추출 단계는 그 아카이브에 적용.
+데스크톱 실행기를 설치하고 v1.4.0 독립 아카이브를 사용하거나 [npm 설치 단계](../guides/installation.md#npm-cli)을 따르십시오. 독립 아카이브 번들 노드, 백엔드 및 웹 UI; 아래 추출 단계는 그 아카이브에 적용.
 
 1. macOS 또는 Linux arm64/x64 또는 Windows x64를 선택하여 호스트와 일치합니다.
 2. 완전한 아카이브를 writable 위치로 추출하십시오. 발사기, `backend` 및 `node-runtime`를 함께 유지하십시오; 시작자만 복사하면 스타트가 시작됩니다.
@@ -214,9 +214,9 @@ open-science artifacts download ARTIFACT_ID --output ./result.csv --json
 
 JSONL은 `run.progress` 및 `stream.resync-required`을 포함 할 수 있습니다. 재전송 후 재전송이 불가능한 경우, 재전송이 실행 상태; 이벤트 스트림은 영구적 인 역사를 가정하지 마십시오. Lifecycle 명령은 [헤드리스 서비스](./server.md)에 설명된 별도의 플래그 제한이 있습니다.
 
-[CLI 구현](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/cli.mjs), [upstream 명령 가이드](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
+[CLI 구현](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/cli.mjs), [upstream 명령 가이드](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
 
-기술적인 참고: [CLI 계약](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
+기술적인 참고: [CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
 
 ## 무력한 실행 {/* #unattended-runs */}
 
@@ -297,7 +297,7 @@ open-science tools call get_agent_guide --json
 
 `tools list`와 `tools describe`는 기능 목록을 확인합니다. `--check-service`는 기존 서비스를 조회하며 시작하지 않습니다. `tools call`은 표준 입력으로 JSON 객체를 받고 선택한 기능에 따라 쓰기를 수행할 수 있습니다. 재시도 전에 원래 접수 기록과 Run 상태를 확인하세요. 클라이언트 요청 취소는 수락된 Run을 취소하지 않습니다. **cancel_run**을 사용해야 합니다. 이 연결은 로컬 stdio이며 원격 MCP URL이 아닙니다.
 
-클라이언트는 프로파일의 기존 허가를 수행한다. 그것은 지속적 프로젝트를 만들 수 있습니다, 구성 변경 및 파일을 작성하는 작업을 시작 또는 incurs 모델 비용. 승인은 여전히 Open-Science에서 동작을 필요로 할 수 있습니다. 쓰기 반복하기 전에 timeout 후에 현재 국가를 검열하십시오. 클라이언트를 닫거나 요청을 취소하지 않는 것은 허용되지 않습니다 연구 : **cancel_run**을 명시적으로 사용합니다. [공식 MCP 도구 및 권한 참조](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md#external-agents-through-mcp) 참조.
+클라이언트는 프로파일의 기존 허가를 수행한다. 그것은 지속적 프로젝트를 만들 수 있습니다, 구성 변경 및 파일을 작성하는 작업을 시작 또는 incurs 모델 비용. 승인은 여전히 Open-Science에서 동작을 필요로 할 수 있습니다. 쓰기 반복하기 전에 timeout 후에 현재 국가를 검열하십시오. 클라이언트를 닫거나 요청을 취소하지 않는 것은 허용되지 않습니다 연구 : **cancel_run**을 명시적으로 사용합니다. [공식 MCP 도구 및 권한 참조](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md#external-agents-through-mcp) 참조.
 
 패키지 명령의 경우 [CLI 수입 및 수출](../guides/research-packages.md#local-package-transfer)을 따르십시오.
 
@@ -308,7 +308,7 @@ MCP 클라이언트가 차단한 후 지속적인 보유를 유지한다. `open-
 MCP이 `Cannot find package '@modelcontextprotocol/sdk'`로 종료되거나 CLI는 `Missing @aipoch/open-science-<platform>`를 보고하고 클라이언트와 플랫폼 패키지를 수리합니다. 일치하는 현재 방출을 옵션 의존성 포함:
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.5
+npm install --global --include=optional @aipoch/open-science@1.4.0
 ```
 
 `startup_unconfirmed`의 경우 `open-science status --config-root /absolute/path/to/profile --json`을 검사하고 `open-science start --no-open --config-root /absolute/path/to/profile`를 실행하여 실제 시작 오류를 읽습니다. 포트가 이미 점유된 경우, 프로파일이 모든 것을 중지하기 전에 그것을 소유 한 체크. 보고된 원인을 해결한 후 재량 **list_projects**. Tool discovery alone는 작업 백엔드를 확인하지 않습니다.

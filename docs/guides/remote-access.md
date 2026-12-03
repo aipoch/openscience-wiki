@@ -1,7 +1,7 @@
 ---
 title: "Remote browser access"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
 
 # Remote browser access
@@ -79,3 +79,5 @@ For Linux headless deployments without a usable OS keyring, read the [credential
 ## Pairing and revocation in v0.31.1 {/* #pairing-v0311 */}
 
 Pending pairing requests appear before **Trusted browsers**, with remaining time and urgent badges. Match the code shown on the requesting device before granting access; an expired request must be started again. A trusted browser can revoke itself: expect its protected access to end and pair again if access is needed later. **Off**, temporary access and revoking trust remain different actions.
+
+Remote browsers also support [PDF figure/table extraction and model-resource controls](previews.md#remote-pdf-extraction). Processing uses the host computer, which must remain running and connected.

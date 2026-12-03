@@ -10,6 +10,17 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 打开保存结果，检查所选版本。本页说明通用查看控件与普通文档格式。数据解释见[表格](../tools/tables.md)，序列与结构专用控件见[科学查看器](../tools/viewers.md)。
 
+
+## 查找选中的段落 {/* #search-selection */}
+
+在 **Original PDF**、译文 PDF 或翻译侧栏中选中单词或单行短语，macOS 按 **⌘F**，Windows/Linux 按 **Ctrl+F**。查找框会使用选中文字，按 **Enter** 继续查看高亮匹配；也可以直接修改查找框中的内容。
+
+搜索还可以匹配原文中跨行的短语。没有结果时，确认当前阅读区域及页面是否具有可搜索文本。找到文字只说明定位成功，不等于论文论断成立。
+
+![使用选中的 PDF 文本查找](/img/open-science/v1.4.0/pdf-selection-search.webp)
+
+[Lang et al., 2019](https://doi.org/10.1038/s41467-018-08136-3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## 打开、放大和返回
 
 点击生成文件卡片打开预览。**Open … in split view beside the session** 将文件放在对话旁。切换标签查看其他文件，**Open full screen preview of …** 放大单个文件，**Close preview of …** 关闭相应视图。**Collapse preview panel** 隐藏面板，不删除文件。文件预览全屏与 Files 文件库全屏是不同视图。
@@ -166,6 +177,8 @@ PDF 上下文只关联当前任务需要的论文，后续不应使用时取消�
 
 含远程图片的 Mermaid 图可能在加载前被阻止；需要时可要求生成不含嵌入图片的普通图。图片发送给模型时，Open-Science 会移除模型输入副本的附加元数据，原文件保留。这不会移除图片画面中直接可见的敏感内容。
 
+大尺寸静态图片发送给模型前，会缩放模型接收的副本以满足尺寸限制。科研测量需要原始分辨率时，保留并检查原文件。
+
 ## 下载后核对原文件
 
 打开目标预览，选择 **Download**，在系统保存窗口确认文件名和位置，然后保存。重新打开下载副本，检查内容。下载保存的是原文件；TIFF 翻到第二页或 Excel 切换工作表不会把下载限制为当前页或工作表。
@@ -294,3 +307,7 @@ OCR 有页数和处理时间限制。有文字的页面仍可能包含未读出�
 无法预览时，直接翻到原始页，或使用 [Figures & Tables](#pdf-extraction)。引用预览是阅读辅助；引用前仍应检查面板标签、单位和图注。
 
 ![点击 Fig. 2 后，在原文旁预览目标第 4 页](/img/open-science/v1.3.5/inline-figure-preview.webp)
+
+## 在远程网页提取 PDF 图表 {/* #remote-pdf-extraction */}
+
+在已配对的[远程浏览器](remote-access.md)中打开 PDF，选择 **Figures & Tables**。现在可使用与桌面端对应的提取、取消、OCR 语言、模型资源管理及缓存清理操作。下载和提取在运行 Open-Science 的主机上执行，主机须保持运行与连接；取消仅针对发起请求的会话。使用结果前，核对原始页面及导出的表格或图片。
