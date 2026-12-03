@@ -1946,5 +1946,11 @@
   },
   "docs.outline.reference.v135.scope": {
     "message": "Подписанные дельты macOS, перевод фрагментов PDF, предпросмотр рисунков, профили моделей и группы инструментов Agent."
+  },
+  "docs.outline.reference.v140.title": {
+    "message": "v1.4.0"
+  },
+  "docs.outline.reference.v140.scope": {
+    "message": "Первый запуск, навигация, поиск PDF и общие адреса моделей"
   }
 }

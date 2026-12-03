@@ -1946,5 +1946,11 @@
   },
   "docs.outline.reference.v135.scope": {
     "message": "Signierte macOS-Deltas, PDF-Auswahlübersetzung und Abbildungsvorschau, Modellvoreinstellungen und gruppierte Agent-Werkzeuge."
+  },
+  "docs.outline.reference.v140.title": {
+    "message": "v1.4.0"
+  },
+  "docs.outline.reference.v140.scope": {
+    "message": "Ersteinrichtung, Sitzungsnavigation, PDF-Suche und gemeinsame Modellziele"
   }
 }

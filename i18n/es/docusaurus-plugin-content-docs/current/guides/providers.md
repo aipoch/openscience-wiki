@@ -70,7 +70,7 @@ Empieza seleccionando `Custom Gateway`. Cambiar el tipo de proveedor puede prese
 | --- | --- |
 | `Provider type` | Selecciona la familia proveedora y cambia la forma visible |
 | `Name` / `Provider name` | Nombre de la pantalla opcional, como `Lab gateway`; no un identificador modelo |
-| `Base URL` | Dirección de base de gateway requerida. Los puntos finales remotos del modelo requieren HTTPS; HTTP está permitido para direcciones localeshost y loopback. Utilice la dirección real de su operador, no el no trabajo `https://gateway.example` Titular de posición. |
+| `Base URL` | Dirección base obligatoria. Prefiera HTTPS. HTTP remoto validado se admite para proveedores personalizados, con aviso de texto sin cifrar y acceso Agent/Notebook compartido al guardar. Use la dirección real del operador. |
 | `API format` | Seleccione Compleciones de Chat, Mensajes o Respuestas; la ruta mostrada ayuda a identificar el protocolo correspondiente |
 | `API key` | Requerido para pasarelas remotas; opcional para una puerta de vuelta local que no necesita autenticación. Ingrese una verdadera credencial si su servidor local requiere uno |
 | Ojo `Show API key` | Toggles visibilidad of the current key input; mantenerlo escondido antes de capturar o compartir la pantalla |
@@ -93,7 +93,7 @@ Estas son opciones de protocolo, no instrucciones para anexar cada ruta lista a 
 <ToolOperationGroup>
 <summary>Campos avanzados y controles condicionales</summary>
 
-Una configuración remota HTTP más antigua sigue siendo editable pero no puede enviar solicitudes. Obtenga un punto final HTTPS del operador de servicio, guardarlo y probar de nuevo. Un servidor de modelo local puede mantener su dirección HTTP; un servidor LAN remoto todavía necesita HTTPS.
+Para HTTP remoto, lea el aviso, valide y guarde el proveedor. Si falta el destino en la lista permitida, revíselo y guárdelo de nuevo. [Alcance y revocación](network.md#model-destinations).
 
 ### Campos avanzados y controles condicionales {/* #advanced-fields-and-conditional-controls */}
 
@@ -161,7 +161,7 @@ Abrir **Settings → Model → Add provider** y entrar:
 
 ![Dirección de modelo local, formato API e ID de modelo exacto](/img/open-science/non-workflow-completion/08-local-provider-form.webp)
 
-El formulario anexa `/v1` a la raíz de la puerta de entrada. Open-Science acepta una clave API en blanco para direcciones de retroceso como `localhost`, `127.0.0.1` y `[::1]`; la captura de pantalla anterior puede mostrar un marcador de lugar. Una puerta de entrada remota o LAN todavía requiere HTTPS y una tecla API. Utilice el formato API que soporta su servidor local.
+El formulario añade `/v1`. Un servidor de bucle local (`localhost`, `127.0.0.1`, `[::1]`) sin autenticación puede omitir la clave API. Los remotos aún requieren clave. Prefiera HTTPS; guardar HTTP remoto tiene un [efecto de acceso compartido](network.md#model-destinations). Elija el formato API compatible.
 
 Establece un presupuesto de salida que deja espacio para la historia de entrada y conversación. OpenCode se reserva un presupuesto de salida cuando este campo está en blanco; una gran reserva puede causar compactación repetida en una pequeña ventana de contexto. La ventana de contexto declarada también necesita coincidir con la asignación del servidor modelo. Cambiar el formulario por sí solo no cambia la configuración de tiempo de ejecución de Ollama.
 

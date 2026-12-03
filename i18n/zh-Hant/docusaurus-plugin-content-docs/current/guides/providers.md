@@ -70,7 +70,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 | --- | --- |
 | `Provider type` | 選擇提供方型別，並改變後續表單 |
 | `Name`／`Provider name` | 可選顯示名，例如 `Lab gateway`，不是模型標識 |
-| `Base URL` | 必填的閘道器基礎地址。遠端模型端點必須使用 HTTPS；localhost 和迴環地址可以使用 HTTP。填寫運營方提供的真實地址，不要使用不可連線的 `https://gateway.example` 佔位地址 |
+| `Base URL` | 必填網關根地址。優先使用 HTTPS；通過校驗的自定義提供方支持遠程 HTTP，但有明文傳輸提示，保存後會共享 Agent/Notebook 網絡許可。填寫運營方提供的真實地址 |
 | `API format` | 選擇 Chat Completions、Messages 或 Responses，旁邊的路由幫助識別協議 |
 | `API key` | 遠端閘道器需要填寫；無需認證的本地迴環閘道器可留空。如果本地服務啟用了認證，仍需填寫真實憑據 |
 | 眼睛／`Show API key` | 切換當前輸入的可見性；截圖和分享前保持隱藏 |
@@ -93,7 +93,7 @@ API 格式選單包含：
 <ToolOperationGroup>
 <summary>高階欄位與條件顯示</summary>
 
-舊的遠端 HTTP 配置仍可編輯，但不能傳送請求。向服務運營方取得 HTTPS 地址，儲存後重新測試。本機迴環地址的模型服務可以繼續使用 HTTP；區域網中的遠端伺服器仍需 HTTPS。
+遠程 HTTP 自定義網關需要先閱讀提示、校驗連接並保存提供方。若提示允許列表中缺少目標地址，檢查並重新保存後再試。訪問範圍和撤銷方式見[共享模型地址](network.md#model-destinations)。
 
 ### 高階欄位與條件顯示 {/* #高级字段与条件显示 */}
 
@@ -161,7 +161,7 @@ OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:0.6b
 
 ![本地地址、介面格式與準確模型 ID](/img/open-science/non-workflow-completion/08-local-provider-form.webp)
 
-表單會在閘道器根地址後補充 `/v1`。Open-Science 允許 `localhost`、`127.0.0.1`、`[::1]` 等迴環地址的 API key 留空，舊截圖中可能仍顯示佔位值。遠端或區域網閘道器仍需要 HTTPS 和 API key；API 格式應與本地服務支援的格式一致。
+表單會爲網關根地址補上 `/v1`。`localhost`、`127.0.0.1`、`[::1]` 等迴環服務若無需認證，可留空 API key；遠程網關仍需 API key。優先使用 HTTPS；保存通過校驗的遠程 HTTP 會[共享網絡許可](network.md#model-destinations)。選擇服務器實際支持的 API 格式。
 
 輸出預算需要為輸入和會話歷史留下空間。Maximum output tokens 留空時，OpenCode 會自行預留輸出預算；對於較小的上下文視窗，過大的預留可能造成反覆壓縮。表單中的上下文大小也應與模型服務實際分配一致，僅修改表單不會改變 Ollama 的執行配置。
 

@@ -2013,5 +2013,11 @@
   },
   "docs.outline.reference.v135.scope": {
     "message": "Signed macOS updates, PDF passage and figure previews, provider presets and grouped agent tools."
+  },
+  "docs.outline.reference.v140.title": {
+    "message": "v1.4.0"
+  },
+  "docs.outline.reference.v140.scope": {
+    "message": "First-run setup, session navigation, PDF search and shared model destinations"
   }
 }

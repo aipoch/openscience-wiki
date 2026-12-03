@@ -1,7 +1,7 @@
 ---
 title: "Redes, proxies y espejos de paquete"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 # Redes, proxies y espejos de paquete {/* #network-proxies-and-package-mirrors */}
@@ -104,7 +104,7 @@ Un espejo de paquete cambia la fuente del paquete. Confirme el formato de root/i
 
 Configured Conda, PyPI y CRAN espejo hostnames reciben acceso temporal para la operación de gestión de paquetes. Esto no los añade a la lista de dominio de Notebook permanente o otorga el mismo acceso al código de Notebook ordinario. Los redirigidos necesitan acceso a sus destinos reales. En modo Strict, agregue todos los protocolos/host/port requeridos a la lista blanca; una beca temporal de operaciones de paquetes no lo pasa.
 
-Utilice una URL de espejo compatible HTTP(S) sin credenciales incrustadas, espacio blanco, localhost o una dirección IP cruda. Un ajuste de espejo aceptado no fija un servidor no disponible o un nombre de host que se resuelva a una dirección reservada. Si la instalación falla, inspeccione el destino y error real de la operación antes de reintentar. Los puntos finales remotos **model** tienen un [Requisitos HTTPS](providers.md#custom-gateway-every-visible-field).
+Utilice una URL de espejo compatible HTTP(S) sin credenciales incrustadas, espacio blanco, localhost o una dirección IP cruda. Un ajuste de espejo aceptado no fija un servidor no disponible o un nombre de host que se resuelva a una dirección reservada. Si la instalación falla, inspeccione el destino y error real de la operación antes de reintentar. Los proveedores personalizados tienen sus propias [reglas de destino](#model-destinations).
 
 ## Información para guardar cuando una solicitud falla {/* #information-to-keep-when-a-request-fails */}
 
@@ -129,3 +129,11 @@ En v0.31.1, Notebook muestra una advertencia en línea cuando la protección de 
 **Full access** elimina las tarjetas de permiso manual aplicables del agente, pero no pasa por la lista blanca Strict Notebook. Chequee **Settings → Network → Manage access** cuando se niega una solicitud. En modo Relajado, el protocolo y el destino determinan si se necesita autorización o una excepción guardada. Todavía se aplican credenciales de proveedor y restricciones de servicio.
 
 Cambiar las reglas de red puede cerrar las conexiones protegidas existentes. Retroceder bajo el modo resultante, luego inspeccionar la respuesta real. Vea [modos de aprobación](approval-modes.md) para permisos de conversación.
+
+## Revisar o revocar un destino del modelo {/* #model-destinations */}
+
+Desde v1.4.0, guardar un **Custom Gateway** HTTP remoto validado autoriza **protocolo, host y puerto** para el modelo del Agent y Notebook en **Strict** y **Relaxed**. La advertencia indica claves y tráfico sin cifrar; prefiera HTTPS.
+
+**Test connection** solo autoriza la prueba. Guarde el proveedor validado para mantener el acceso. Si falta un destino HTTP antiguo en la lista permitida, revíselo y guárdelo en **Settings → Model**.
+
+Eliminar el proveedor o cambiar la URL no revoca la dirección anterior. Retírela explícitamente en **Settings → Network → Manage access → Agent & Notebook network**. Otros puertos, protocolos y redirecciones no quedan autorizados. Los requisitos específicos de MCP y clasificación siguen vigentes.

@@ -70,7 +70,7 @@ Beginnen Sie mit der Auswahl von `Custom Gateway`. Durch Ändern des Anbietertyp
 | --- | --- |
 | `Provider type` | Wählen Sie die Anbieterfamilie aus und ändern Sie die sichtbare Form |
 | `Name` / `Provider name` | Optionaler Anzeigename wie z.B. `Lab gateway`; keine Modellkennung |
-| `Base URL` | Erforderliche Gateway-Basisadresse. Remote-Modell-Endpunkte erfordern HTTPS; HTTP ist für Localhost- und Loopback-Adressen erlaubt. Verwenden sie die tatsächliche adresse ihres betreibers, nicht die nicht funktionierende. `https://gateway.example` Platzhalter. |
+| `Base URL` | Erforderliche Basisadresse des Gateways. HTTPS bevorzugen. Validiertes entferntes HTTP ist mit Klartextwarnung möglich; Speichern teilt den Zugriff mit Agent/Notebook. Tatsächliche Betreiberadresse verwenden. |
 | `API format` | Wählen Sie Chat-Komplettionen, Nachrichten oder Antworten aus; die angezeigte Route hilft, das entsprechende Protokoll zu identifizieren |
 | `API key` | Erforderlich für Remote-Gateways; optional für ein lokales Loopback-Gateway, das keine Authentifizierung benötigt. Geben Sie einen echten Anmeldenachweis ein, wenn Ihr lokaler Server einen benötigt |
 | Auge/ `Show API key` | die Sichtbarkeit der aktuellen Schlüsseleingabe umschaltet; Halten Sie es verborgen, bevor Sie den Bildschirm erfassen oder teilen |
@@ -93,7 +93,7 @@ Dies sind Protokollauswahlen, keine Anweisungen zum Anfügen jeder aufgelisteten
 <ToolOperationGroup>
 <summary>Fortgeschrittene Felder und bedingte Kontrollen</summary>
 
-Eine ältere Remote-HTTP-Konfiguration bleibt editierbar, kann aber keine Anfragen senden. Erhalten Sie einen HTTPS-Endpunkt vom Dienstbetreiber, speichern Sie ihn und testen Sie ihn erneut. Ein lokaler Loopback-Modellserver kann seine HTTP-Adresse behalten; Ein Remote-LAN-Server benötigt immer noch HTTPS.
+Bei entferntem HTTP Hinweis prüfen, Verbindung validieren und Anbieter speichern. Bei fehlender Freigabe erneut prüfen und speichern. [Zugriff und Widerruf](network.md#model-destinations).
 
 ### Fortgeschrittene Felder und bedingte Kontrollen {/* #advanced-fields-and-conditional-controls */}
 
@@ -161,7 +161,7 @@ Warten Sie, bis der Download abgeschlossen ist. Wenn der Server läuft, aber das
 
 ![Lokale Modelladresse, API-Format und genaue Modell-ID](/img/open-science/non-workflow-completion/08-local-provider-form.webp)
 
-Das Formular fügt `/v1` an die Gateway-Root an. Open-Science akzeptiert einen leeren API-Schlüssel für Loopback-Adressen wie `localhost`, `127.0.0.1` und `[::1]`; Der ältere Screenshot kann einen Platzhalter zeigen. Ein Remote- oder LAN-Gateway benötigt weiterhin HTTPS und einen API-Schlüssel. Verwenden Sie das API-Format, das Ihr lokaler Server unterstützt.
+Das Formular ergänzt `/v1`. Ein lokaler Loopback-Server (`localhost`, `127.0.0.1`, `[::1]`) ohne Authentifizierung darf ohne API-Schlüssel bleiben. Entfernte Gateways benötigen einen Schlüssel. HTTPS bevorzugen; gespeichertes entferntes HTTP hat [gemeinsame Netzwerkfreigaben](network.md#model-destinations). Passendes API-Format wählen.
 
 Legen Sie ein Output-Budget fest, das Raum für Input- und Konversationshistorie lässt. OpenCode reserviert ein Ausgabebudget, wenn dieses Feld leer ist; Eine große Reserve kann eine wiederholte Verdichtung in einem kleinen Kontextfenster verursachen. Das deklarierte Kontextfenster muss auch mit der Zuweisung des Modellservers übereinstimmen. Das Ändern des Formulars allein ändert nicht die Laufzeitkonfiguration von Ollama.
 

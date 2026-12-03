@@ -1,7 +1,7 @@
 ---
 title: "Remote-Browserzugriff"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
 
 # Remote-Browserzugriff {/* #remote-browser-access */}
@@ -79,3 +79,5 @@ Für Linux-Headless-Bereitstellungen ohne verwendbaren OS-Keyring lesen Sie den 
 ## Pairing und Widerruf in v0.31.1 {/* #pairing-v0311 */}
 
 Ausstehende Pairing-Anfragen erscheinen vor **Trusted browsers**, mit verbleibender Zeit und dringenden Abzeichen. den auf dem anfordernden Gerät angezeigten Code vor der Gewährung des Zugriffs zuordnen; Eine abgelaufene Anfrage muss erneut gestartet werden. Ein vertrauenswürdiger Browser kann sich selbst widerrufen: Erwarten Sie, dass sein geschützter Zugriff beendet und wieder gekoppelt wird, wenn der Zugriff später benötigt wird. **Off**, temporärer Zugang und Vertrauensentzug bleiben unterschiedliche Aktionen.
+
+Entfernte Browser unterstützen auch [PDF-Extraktion und Ressourcenverwaltung](previews.md#remote-pdf-extraction). Der verarbeitende Host muss eingeschaltet und verbunden bleiben.

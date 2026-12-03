@@ -70,7 +70,7 @@ Commencez par sélectionner `Custom Gateway`. Changer le type de fournisseur peu
 | --- | --- |
 | `Provider type` | Sélectionne la famille de fournisseurs et change la forme visible |
 | `Name` / `Provider name` | Nom d'affichage optionnel, tel que `Lab gateway`; pas d'identificateur de modèle |
-| `Base URL` | Adresse de base de passerelle requise. Les paramètres du modèle à distance nécessitent HTTPS; HTTP est autorisé pour les adresses localhost et loopback. Utilisez l'adresse réelle de votre opérateur, pas le non-travailleur `https://gateway.example` titulaire de place. |
+| `Base URL` | Adresse de base obligatoire. Préférez HTTPS. Un fournisseur personnalisé HTTP distant validé est accepté avec avertissement de transmission en clair et accès partagé Agent/Notebook après enregistrement. Utilisez l’adresse réelle du service. |
 | `API format` | Sélectionnez la fin de la discussion, les messages ou les réponses; la route affichée aide à identifier le protocole correspondant |
 | `API key` | Requis pour les passerelles distantes; optionnel pour une passerelle loopback locale qui n'a pas besoin d'authentification. Saisissez un vrai titre de compétence si votre serveur local en a besoin |
 | Oeil / `Show API key` | b) Élimine la visibilité de l ' entrée principale actuelle; garder caché avant de capturer ou de partager l'écran |
@@ -93,7 +93,7 @@ Ce sont des choix de protocole, pas des instructions pour ajouter chaque route l
 <ToolOperationGroup>
 <summary>Champs avancés et contrôles conditionnels</summary>
 
-Une ancienne configuration HTTP distante reste modifiable mais ne peut pas envoyer de requêtes. Obtenez un paramètre HTTPS de l'opérateur de service, enregistrez-le et testez à nouveau. Un serveur de modèle loopback local peut conserver son adresse HTTP; un serveur LAN distant a encore besoin de HTTPS.
+Pour HTTP distant, lisez l’avertissement, validez et enregistrez le fournisseur. Si l’adresse manque dans la liste autorisée, vérifiez et enregistrez à nouveau. [Portée et révocation](network.md#model-destinations).
 
 ### Champs avancés et contrôles conditionnels {/* #advanced-fields-and-conditional-controls */}
 
@@ -161,7 +161,7 @@ Ouvrez **Settings → Model → Add provider** et entrez  :
 
 ![Adresse du modèle local, format API et identifiant du modèle exact](/img/open-science/non-workflow-completion/08-local-provider-form.webp)
 
-Le formulaire ajoute `/v1` à la racine de la passerelle. Open-Science accepte une clé API vide pour les adresses loopback telles que `localhost`, `127.0.0.1` et `[::1]`; l'ancienne capture d'écran peut afficher un détenteur de place. Une passerelle distante ou LAN nécessite toujours HTTPS et une clé API. Utilisez le format API de votre serveur local.
+Le formulaire ajoute `/v1` à la racine. Un serveur de boucle locale (`localhost`, `127.0.0.1`, `[::1]`) sans authentification peut omettre la clé API. Un serveur distant exige une clé. Préférez HTTPS ; HTTP distant enregistré a un [effet sur les accès partagés](network.md#model-destinations). Choisissez le format API compatible.
 
 Établir un budget de sortie qui laisse la place à l'historique des entrées et des conversations. OpenCode réserve un budget de sortie lorsque ce champ est vide; une grande réserve peut provoquer un compactage répété dans une petite fenêtre contextuelle. La fenêtre contextuelle déclarée doit également correspondre à l'allocation du serveur modèle. Modifier le formulaire seul ne change pas la configuration d'exécution d'Ollama.
 
