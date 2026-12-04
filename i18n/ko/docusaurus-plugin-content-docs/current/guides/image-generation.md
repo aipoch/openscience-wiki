@@ -62,3 +62,5 @@ v1.3.1에서 이미지 서비스 양식은 필요한 필드와 모델이 채워�
 Bailian의 경우, credential과 일치하는 workspace URL 및 지역을 사용하십시오. 중국 연결 자격 증명 사용 중국 카탈로그. 연결 또는 작업 공간 변경은 카탈로그를 다시 확인해야합니다. 다른 지역에서 볼 수있는 모델은 여기에 액세스의 증거가 없습니다.
 
 ![OpenAI image service: supported models and Refresh model list](/img/open-science/v1.3.3/image-catalog.webp)
+
+v1.4.1 지역 이미지 카탈로그에 **MiniMax H3 Image Highspeed**가 추가되었습니다. 카탈로그를 새로 고치고 올바른 지역의 모델을 선택하세요. 별도의 유효한 이미지 서비스 API 자격 증명이 필요하며 Codex 대화 구독으로 이미지 서비스 권한이 제공되지는 않습니다.

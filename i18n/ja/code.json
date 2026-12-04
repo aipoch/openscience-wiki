@@ -1931,5 +1931,17 @@
   },
   "docs.outline.reference.v135.scope": {
     "message": "macOS の署名付き差分更新、PDF 選択翻訳と図表プレビュー、モデルプリセット、グループ別 Agent ツール。"
+  },
+  "docs.outline.reference.v140.title": {
+    "message": "v1.4.0"
+  },
+  "docs.outline.reference.v140.scope": {
+    "message": "初回設定、セッション操作、PDF 検索とモデル接続先の共有"
+  },
+  "docs.outline.reference.v141.title": {
+    "message": "v1.4.1"
+  },
+  "docs.outline.reference.v141.scope": {
+    "message": "3D・ブラウザー映画、セッション成果物、概観マップと研究の引き継ぎ"
   }
 }

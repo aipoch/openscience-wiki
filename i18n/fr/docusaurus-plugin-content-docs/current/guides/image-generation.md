@@ -62,3 +62,5 @@ La liste mise à jour correspond aux résultats du fournisseur par rapport aux m
 Pour Bailian, utilisez l'URL de l'espace de travail et la région correspondant au titre. Les références liées à la Chine utilisent le catalogue de la Chine. Modifier une connexion ou un espace de travail nécessite de vérifier à nouveau son catalogue; un modèle visible dans une autre région n'est pas une preuve d'accès ici.
 
 ![OpenAI image service: supported models and Refresh model list](/img/open-science/v1.3.3/image-catalog.webp)
+
+Les catalogues d'images régionaux v1.4.1 ajoutent **MiniMax H3 Image Highspeed**. Rafraîchir le catalogue, confirmer la bonne région et choisir le modèle offert. Il a encore besoin de ses propres identifiants de service d'image API disponibles; un abonnement de conversation Codex ne fournit pas d'accès à la génération d'images.

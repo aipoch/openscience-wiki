@@ -4,13 +4,15 @@ last_update:
   date: '2026-12-03'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # 연구 필름 만들기
 
 그룹 회의 또는 프로젝트 Handoff에 대한 짧은 월별 발표로 완료 대화를 켭니다. Open-Science는 세션의 언 레코드에서 영화를 구축하고 현지의 영어 narration를 생성합니다. 영화 제작자는 아직도 당신의 형성한 모형을 사용합니다. 결과는 기존 작업을 설명합니다. 분석이 다시 실행되지 않거나 결론을 증명하지 않습니다.
 
 ## 세션과 달 준비 {/* #prepare-film */}
 
-1. 사용 방법 **데스크탑 앱** 현재 원하는 세션과 지점을 엽니다. 현재 응답을 첫째로 완료하십시오. 블랭크 세션 또는 여전히 응답을 기다리고 영화 생성 할 수 없습니다.
+1. 데스크톱 앱 또는 인증된 로컬 웹 앱에서 대상 세션과 분기를 엽니다. 현재 응답이 완료될 때까지 기다리세요. 빈 세션이나 응답 중인 세션에서는 영상을 생성할 수 없습니다.
 2. 기록된 입력, 결과 및 제한을 확인합니다. 시작 전에 공유하려는 소스에서 민감한 자료를 제거하십시오. 배포하기 전에 생성 된 필름을 별도로 검토하십시오.
 3. 내 계정 **Settings → Model**, 호환성 주요 모형 및 작동 credentials를 확인하십시오. Codex 구독은 Codex runtime으로 선택될 수 있습니다.
 4. 기타 **Local capabilities → Research narration → Install**· 오시는 길 **Installed**· 이 자료는 영어 연설을 제공하고 나중에 영화에 재사용됩니다. 대안으로, 영화 대화 상자 제안 **Install and generate** narration가 누락될 때.
@@ -20,12 +22,12 @@ last_update:
 ## 생성 및 시계 {/* #generate-film */}
 
 1. **Session actions → Generate research film**를 엽니다. 재생에서는, 동일한 활동은 **더 많은 작업**의 밑에 유효합니다.
-2. **Film mode → Research explanation**를 선택하여 문제, 방법 및 발견, 또는 **Operation replay**를 설명하여 대화 행동과 결과를 순서로 표시합니다. 모델 사용 설명, 어떤 누락 된 모델, 자격 또는 narration 리소스를 해결, 다음 **Start generation**를 선택.
+2. 연구 질문·방법·결과를 설명하려면 **Film mode → Research explanation**, 대화의 작업 과정을 재생하려면 **Operation replay**, 준비된 3D 장면을 사용하려면 **Scene video**를 선택합니다. 모델 사용 안내와 준비 조건을 확인한 뒤 **Start generation**을 누릅니다. [3D 장면 준비](#scene-video)를 참고하세요.
 3. 글과 미디어 세대를 따르십시오. 당신은 계속 세대 동안 대화를 닫을 수 있습니다, 다음 **View generation progress**를 다시 열 수 있습니다. **Cancel**는 영화 작업을 중지, 소스 대화.
 4. **Research film ready**가 나타나면 제목과 기간을 검사하고 **Play research film**를 선택하십시오.
 5. 전체 영화보기. 번호, 단위, 설명, 시각, 문헌 및 소스 세션에 대한 명시된 한계를 확인합니다. 갑상선 예제 또는 예비 결과가 여전히 같은 것과 같이 설명되는지 여부에 대한 특정주의를 지불하십시오.
 
-![시작하기 전에 연구 설명 또는 가동 재생을 선택하십시오](/img/open-science/v130/film-mode.webp)
+<Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation·Operation replay·Scene video 모드" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation·Operation replay·Scene video 모드" />
 
 각 대화 지점은 자체 필름 출력을 유지합니다. 필름을 생성하거나보고하기 전에 의도 된 지점을 엽니 다. 한 분기에 필름은 다른 필름을 자동으로하지 않습니다. narration가 로컬로 실행되는 경우에도 모델 토큰을 소모합니다.
 
@@ -51,11 +53,30 @@ v1.2.1에서 다른 세션으로 전환하는 것은 영화 발생을 멈추지 
 
 ## 검토 된 필름 수출 {/* #export-film */}
 
-생성된 플레이어를 미리보기에서 엽니다. **More actions → Download**를 선택하면 브라우저에서 재생할 수 있는 휴대용 HTML 플레이어를 저장할 수 있습니다. 동영상 파일을 만들려면 미리보기에서 **Export MP4**를 선택합니다. 구성 요소 설치가 필요하면 **Install and export**를 선택한 다음 데스크톱 저장 대화상자에서 저장 위치를 지정합니다. 내레이션 리소스와 MP4 내보내기 구성 요소는 별도로 다운로드됩니다.
+예시에서 생성한 플레이어를 열고 **More actions → Download**로 독립 실행 HTML 플레이어를 저장합니다. 동영상 파일은 **Export MP4**를 선택하고 필요한 경우 **Install and export**를 누릅니다. 데스크톱 저장 창 또는 브라우저 다운로드로 저장한 뒤 결과 파일을 확인하세요. 내레이션 리소스와 MP4 내보내기 구성 요소는 별도 다운로드입니다.
 
 수출을 위해 끝내기 위하여, 그 후에 저장한 파일을 Open-Science 밖에 다시 엽니다. 재생, 소리, 캡션 및 종료를 확인합니다. 저장 대화 상자를 취소하면 수출 된 파일을 생성하지 않습니다. 원래 세션을 유지하거나 [`.science` 연구 패키지](research-packages.md) 수의자는 불완전한 증거를 검사해야 할 때; MP4 혼자는 발표입니다.
 
 ![연구 영화 선수와 MP4 수출 통제](/img/open-science/v120/film-player.webp)
+
+## 3D 장면 영상 준비 {/* #scene-video */}
+
+1. 대상 분기에서 Agent에게 **3d-assets**로 기존 연구 산출물을 활용한 영상용 장면을 만들고 산출물로 게시하도록 요청합니다. 사용할 그림·모델·설명을 지정하고 장면과 근거를 확인하세요.
+2. 응답이 끝나면 **Generate research film → Film mode → Scene video**를 엽니다.
+3. **This branch needs a film-ready 3D scene.**이 표시되면 같은 분기에서 장면을 준비하거나 수정합니다. 모드 선택만으로 장면이 만들어지지는 않습니다.
+4. 조건을 충족한 뒤 생성합니다. 전체 재생·내레이션·장면 탐색을 확인하고 내보내세요. 3D 표현은 새로운 실험 근거를 추가하지 않습니다.
+
+대화 상자의 요청 예시를 자신의 자료에 맞게 수정할 수 있습니다:
+
+```text
+Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
+```
+
+## 브라우저에서 생성하고 공유하기 {/* #web-film */}
+
+인증된 로컬 웹 앱은 연구 영상 생성과 내보내기를 지원합니다. 처음 사용할 때 약 **100 MB**의 렌더링용 브라우저 구성 요소를 호스트 컴퓨터에 다운로드하고 캐시합니다. 다운로드할 때 인터넷 연결이 필요하며 생성·내보내기 중에는 호스트가 실행 중이어야 합니다. 이 다운로드는 세션을 업로드하지 않습니다. 영상 내용 작성에는 구성된 모델 제공자를 사용합니다.
+
+페어링한 브라우저에서도 데스크톱 세션 화면을 바꾸지 않고 생성·재생할 수 있습니다. 격리된 플레이어는 외부 네트워크 요청, 폼, 팝업과 앱 제어를 허용하지 않습니다. 독립적인 사본이 필요하면 HTML 플레이어를 내보내고 공유 전에 다시 열어 확인하세요. 연구 영상 지원이 다른 데스크톱 전용 기능까지 웹에 제공하는 것은 아닙니다.
 
 ## 재생 또는 복구 {/* #film-recovery */}
 

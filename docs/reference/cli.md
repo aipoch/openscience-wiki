@@ -16,7 +16,7 @@ Use `open-science` to inspect application status, run tasks, manage Connectors a
 
 ## Set up from a terminal {/* #terminal-setup */}
 
-Install the desktop launcher, use a v1.3.5 standalone archive, or follow the [npm installation steps](../guides/installation.md#npm-cli). Standalone archives bundle Node, the backend and Web UI; the extraction steps below apply to those archives.
+Install the desktop launcher, use a v1.4.1 standalone archive, or follow the [npm installation steps](../guides/installation.md#npm-cli). Standalone archives bundle Node, the backend and Web UI; the extraction steps below apply to those archives.
 
 1. Choose macOS or Linux arm64/x64, or Windows x64, matching the host.
 2. Extract the complete archive into a writable location. Keep the launcher, `backend` and `node-runtime` together; copying only the launcher will break startup.
@@ -214,9 +214,9 @@ The following invalid-option response was reproduced locally:
 
 JSONL can include `run.progress` and `stream.resync-required`. If replay is unavailable after reconnection, reread authoritative run state; do not assume the event stream is a permanent history. Lifecycle commands have separate flag restrictions described in [Headless service](./server.md).
 
-[CLI implementation](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/cli.mjs), [upstream command guide](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
+[CLI implementation](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/cli.mjs), [upstream command guide](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
 
-Technical reference: [CLI contract](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
+Technical reference: [CLI contract](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
 
 ## Unattended runs {/* #unattended-runs */}
 
@@ -247,7 +247,7 @@ These commands work without a running backend. `version` reports the invoked ins
 
 ## Connect an external MCP client {/* #external-mcp */}
 
-From v1.3.5, configure three local **stdio** entries against the same profile: **core** for setup and delivery, **research** for projects, sessions, runs and decisions, and **literature** for library operations. The adapter starts or reuses that profile's compatible service. Replace the executable and profile paths in each entry:
+Configure three local **stdio** entries against the same profile: **core** for setup and delivery, **research** for projects, sessions, runs and decisions, and **literature** for library operations. In v1.4.1, initialization registers the profile without starting a backend. Replace the executable and profile paths in each entry:
 
 ```json
 {
@@ -286,6 +286,8 @@ From v1.3.5, configure three local **stdio** entries against the same profile: *
 }
 ```
 
+After initialization, call **get_service_status**. If the intended profile has no running service and you want to start it, call **start_service** explicitly. A newly started service uses an OS-assigned port by default; an existing service retains its port. The local agent guide and capability catalog remain available while the backend is stopped. Closing the MCP client does not stop a service you explicitly started; stop it deliberately after work is finished.
+
 Let the client discover each entry's tools. Inspect **list_capabilities** and **describe_capability**, and read **get_agent_guide** or `openscience://agent/guide` before a workflow. Use returned resource IDs, not guessed names. The equivalent CLI discovery commands are:
 
 ```bash
@@ -297,18 +299,16 @@ open-science tools call get_agent_guide --json
 
 `tools list` and `tools describe` inspect the catalog; `--check-service` probes the existing service without starting it. `tools call` accepts a JSON object on standard input and can execute a write when the chosen capability allows one. After submitting work, inspect its original receipt and Run state before retrying. Cancellation of a client request does not cancel an accepted Run; use **cancel_run** for that. These connections are local stdio services, not remote MCP URLs.
 
-The client acts under the profile's existing permissions. It can create persistent projects, change configuration and start work that writes files or incurs model costs. Approvals may still require action in Open-Science. Inspect current state after a timeout before repeating a write. Closing the client or cancelling its request does not cancel accepted research: use **cancel_run** explicitly. See the [official MCP tool and permission reference](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md#external-agents-through-mcp).
+The client acts under the profile's existing permissions. It can create persistent projects, change configuration and start work that writes files or incurs model costs. Approvals may still require action in Open-Science. Inspect current state after a timeout before repeating a write. Closing the client or cancelling its request does not cancel accepted research: use **cancel_run** explicitly. See the [official MCP tool and permission reference](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md#external-agents-through-mcp).
 
 For package commands, follow [CLI import and export](../guides/research-packages.md#local-package-transfer).
-
-The service retains a persistent hold after the MCP client disconnects. Use `open-science stop --config-root /absolute/path/to/profile --json` to release that hold when work is finished; connected Apps may still keep it running. See [service ownership](server.md#backend-ownership).
 
 ### CLI package recovery {/* #mcp-installation-recovery */}
 
 If MCP exits with `Cannot find package '@modelcontextprotocol/sdk'`, or the CLI reports `Missing @aipoch/open-science-<platform>`, repair the client and its platform package. Install the matching current release with optional dependencies included:
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.5
+npm install --global --include=optional @aipoch/open-science@1.4.1
 ```
 
 For `startup_unconfirmed`, inspect `open-science status --config-root /absolute/path/to/profile --json`, then run `open-science start --no-open --config-root /absolute/path/to/profile` to read the actual startup error. If the port is already occupied, check which profile owns it before stopping anything. Retry **list_projects** after resolving the reported cause. Tool discovery alone does not confirm a working backend.
@@ -357,3 +357,9 @@ open-science run --project <project-id> --prompt-file ./task.md --otel-traces --
 `--otel-traces` also works when resuming with `--session <session-id>`. It enables tracing for that Run even when the project's switch is off, without changing the saved project or session. Omit the flag to use the project's setting at dispatch time.
 
 The host must advertise `run-otel-traces`, use the built-in Agent and have a valid exporter configuration. An external framework or missing receiver configuration fails Run preparation. After dispatch, a delivery failure is reported through upload diagnostics while the Run can continue. Inspect the receiver separately from the Run result.
+
+## Inspect the expanded local control surface {/* #local-controls */}
+
+Use **list_capabilities**, then **describe_capability** for the exact arguments of your installed version. v1.4.1 covers session opening and branch history, versioned project files and uploads, Notebook runs and bounded output pages, provider setup and SSH-host management. Read the current branch revision before switching branches and use returned IDs for subsequent calls.
+
+For a `.science` handoff, follow [import → inspect → authorized Fork](../guides/research-packages.md#cli-package-transfer). For an installation change, run the [upgrade preflight](server.md#guarded-upgrade) before stopping anything. SSH passwords belong in the hidden local prompt offered by the credential handoff, not in chat, command arguments or logs.

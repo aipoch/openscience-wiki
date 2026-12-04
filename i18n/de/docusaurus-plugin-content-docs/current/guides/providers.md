@@ -70,7 +70,7 @@ Beginnen Sie mit der Auswahl von `Custom Gateway`. Durch Ändern des Anbietertyp
 | --- | --- |
 | `Provider type` | Wählen Sie die Anbieterfamilie aus und ändern Sie die sichtbare Form |
 | `Name` / `Provider name` | Optionaler Anzeigename wie z.B. `Lab gateway`; keine Modellkennung |
-| `Base URL` | Erforderliche Gateway-Basisadresse. Remote-Modell-Endpunkte erfordern HTTPS; HTTP ist für Localhost- und Loopback-Adressen erlaubt. Verwenden sie die tatsächliche adresse ihres betreibers, nicht die nicht funktionierende. `https://gateway.example` Platzhalter. |
+| `Base URL` | Erforderliche Basisadresse des Gateways. HTTPS bevorzugen. Validiertes entferntes HTTP ist mit Klartextwarnung möglich; Speichern teilt den Zugriff mit Agent/Notebook. Tatsächliche Betreiberadresse verwenden. |
 | `API format` | Wählen Sie Chat-Komplettionen, Nachrichten oder Antworten aus; die angezeigte Route hilft, das entsprechende Protokoll zu identifizieren |
 | `API key` | Erforderlich für Remote-Gateways; optional für ein lokales Loopback-Gateway, das keine Authentifizierung benötigt. Geben Sie einen echten Anmeldenachweis ein, wenn Ihr lokaler Server einen benötigt |
 | Auge/ `Show API key` | die Sichtbarkeit der aktuellen Schlüsseleingabe umschaltet; Halten Sie es verborgen, bevor Sie den Bildschirm erfassen oder teilen |
@@ -93,7 +93,7 @@ Dies sind Protokollauswahlen, keine Anweisungen zum Anfügen jeder aufgelisteten
 <ToolOperationGroup>
 <summary>Fortgeschrittene Felder und bedingte Kontrollen</summary>
 
-Eine ältere Remote-HTTP-Konfiguration bleibt editierbar, kann aber keine Anfragen senden. Erhalten Sie einen HTTPS-Endpunkt vom Dienstbetreiber, speichern Sie ihn und testen Sie ihn erneut. Ein lokaler Loopback-Modellserver kann seine HTTP-Adresse behalten; Ein Remote-LAN-Server benötigt immer noch HTTPS.
+Bei entferntem HTTP Hinweis prüfen, Verbindung validieren und Anbieter speichern. Bei fehlender Freigabe erneut prüfen und speichern. [Zugriff und Widerruf](network.md#model-destinations).
 
 ### Fortgeschrittene Felder und bedingte Kontrollen {/* #advanced-fields-and-conditional-controls */}
 
@@ -161,7 +161,7 @@ Warten Sie, bis der Download abgeschlossen ist. Wenn der Server läuft, aber das
 
 ![Lokale Modelladresse, API-Format und genaue Modell-ID](/img/open-science/non-workflow-completion/08-local-provider-form.webp)
 
-Das Formular fügt `/v1` an die Gateway-Root an. Open-Science akzeptiert einen leeren API-Schlüssel für Loopback-Adressen wie `localhost`, `127.0.0.1` und `[::1]`; Der ältere Screenshot kann einen Platzhalter zeigen. Ein Remote- oder LAN-Gateway benötigt weiterhin HTTPS und einen API-Schlüssel. Verwenden Sie das API-Format, das Ihr lokaler Server unterstützt.
+Das Formular ergänzt `/v1`. Ein lokaler Loopback-Server (`localhost`, `127.0.0.1`, `[::1]`) ohne Authentifizierung darf ohne API-Schlüssel bleiben. Entfernte Gateways benötigen einen Schlüssel. HTTPS bevorzugen; gespeichertes entferntes HTTP hat [gemeinsame Netzwerkfreigaben](network.md#model-destinations). Passendes API-Format wählen.
 
 Legen Sie ein Output-Budget fest, das Raum für Input- und Konversationshistorie lässt. OpenCode reserviert ein Ausgabebudget, wenn dieses Feld leer ist; Eine große Reserve kann eine wiederholte Verdichtung in einem kleinen Kontextfenster verursachen. Das deklarierte Kontextfenster muss auch mit der Zuweisung des Modellservers übereinstimmen. Das Ändern des Formulars allein ändert nicht die Laufzeitkonfiguration von Ollama.
 
@@ -215,7 +215,7 @@ Anbieter-Edits werden getestet, bevor sie festgelegt werden. Wählen Sie **Save*
 
 ## StepFun und Regionsauswahl {/* #stepfun-regions */}
 
-Wählen Sie **StepFun** im Anbieterkatalog, bestätigen Sie **China** oder **Global**, wählen Sie dann ein Modell aus und geben Sie Anmeldeinformationen für diese Region an. v0.32.0 fügt **Step-5 Preview** hinzu, mit multimodalen und 1M-Kontext-Katalog-Metadaten. Der tatsächliche Modellzugriff, die Kontingent- und Eingabeunterstützung hängen weiterhin vom Anbieterkonto und der Kompatibilität des ausgewählten Agenten ab.
+Wählen Sie **StepFun** oder **Step Plan**, bestätigen Sie die erforderliche Region und Anmeldeinformationen und prüfen Sie dann den Modellkatalog. v1.4.1 bietet standardmäßig neue Optionen für das freigegebene **Step 5**-Modell mit 1M-Kontext, 64K maximaler Ausgabe, Bildeingabe und fünf Überlegungen. **Step-5 Preview** bleibt eine separate Auswahl. Der tatsächliche Zugriff und die nutzbaren Funktionen hängen vom Konto, Endpunkt und aktiven Agent ab.
 
 Speichern und überprüfen sie die verbindung, bevor sie sie in einer konversation auswählen. Bestehende Provider-Konfigurationen behalten ihren vorherigen Endpunkt bei; Die Aktualisierung der App ändert nicht ihre Region oder das Main-Modell.
 
@@ -326,3 +326,5 @@ Der offizielle Zhipu-Katalog enthält auch **GLM-5.4** in v1.3.4. Aktualisieren 
 | Lokale Voreinstellungen | Tatsächliche Serveradresse, verfügbare Modell-IDs und erforderliche Authentifizierung. Loopback bezeichnet den Rechner mit dem Open-Science-Backend |
 
 Cloud-Gateways erhalten die über sie geleiteten Modellanfragen. Auch lokale Voreinstellungen senden an die konfigurierte Adresse; ein Server auf einem anderen Rechner ist keine Ausführung auf Ihrem Gerät. Lesen Sie bei Nichtverfügbarkeit den angegebenen Grund und beheben Sie ihn vor dem nächsten Versuch.
+
+Überprüfen Sie für **Magpie** die von seinem Modellkatalog zurückgegebenen Funktionen: Kontextgröße, maximale Ausgabe, Argumentationsaufwand und Bildeingabe können je nach Modell unterschiedlich sein. Schließen Sie diese Funktionen nicht aus dem voreingestellten Namen ab. Speichern Sie die tatsächliche Verbindung und überprüfen Sie das ausgewählte Modell, bevor Sie Arbeit senden.

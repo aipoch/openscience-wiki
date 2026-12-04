@@ -1,7 +1,7 @@
 ---
 title: "Headless service and browser access"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 # Headless service and browser access
@@ -126,4 +126,21 @@ The standalone web workspace exposes **Compute** when its backend provides the r
 
 ## Packages and external tool clients {/* #local-research-tools */}
 
-Authenticated local Web sessions can [upload and download research packages](../guides/research-packages.md#local-package-transfer); remote Web sessions do not gain this transfer capability. To connect an external tool client on the same machine, configure the [stdio MCP adapter](cli.md#external-mcp). From v1.3.1, it starts or reuses the selected profile's service and keeps a persistent hold after the client disconnects. It uses that profile's permissions; it does not create a remote MCP URL.
+Authenticated local Web sessions can [upload and download research packages](../guides/research-packages.md#local-package-transfer); remote Web sessions do not gain that capability. For an external client on the same computer, configure the [stdio MCP adapter](cli.md#external-mcp). In v1.4.1, initialization only registers the chosen profile: inspect **get_service_status** and explicitly use **start_service** when needed. It follows that profile’s permissions and does not create a remote MCP URL. An explicitly started service remains running after the client disconnects.
+
+## Check before restarting or upgrading a CLI service {/* #guarded-upgrade */}
+
+First identify the installation and profile. These read-only commands inspect readiness; they do not install an update:
+
+```bash
+open-science status --profile /absolute/path/to/profile --json
+open-science tools call check_service_upgrade --profile /absolute/path/to/profile --json
+```
+
+Compare the invoked CLI, backend and observed **core / research / literature** MCP versions. Add **--check-updates** to `status` only when you want an npm update lookup. Follow the preflight's blockers before changing a service.
+
+For an npm upgrade, finish active work and stop every affected profile from that installation with **stop --require-idle**, after confirming the intended targets. Proceed only when the preflight reports **ready_for_npm**. Use the same npm installation scope/prefix as before, then reload all three MCP entries in the host client. For archives, Homebrew and Linux packages, use their own installation method instead.
+
+For an authorized restart, the replacement CLI supports **restart --no-open --profile …**. It preserves recorded port policy and credential-store mode. Missing startup options, active work or an uncertain work state can refuse a restart before stopping the service. Inspect the reason rather than adding a force option automatically. MCP **restart_service** requires the verified instance returned by **get_service_status**; do not guess it.
+
+Afterward, check status and readiness again, open the correct workspace and inspect its saved work. A local command completing is not proof that another device can reach the service.

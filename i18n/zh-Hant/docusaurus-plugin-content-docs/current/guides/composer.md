@@ -1,8 +1,10 @@
 ---
 title: "對話與排隊請求"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 對話與排隊請求 {/* #对话与排队请求 */}
 
@@ -10,16 +12,17 @@ Composer 向當前會話傳送指令與輸入引用，並允許在執行期間�
 
 ## 從研究任務建議開始 {/* #research-starters */}
 
-空白會話頁在輸入區旁提供 **Analyze data**、**Compare papers**、**Find literature**、**Create charts** 等任務建議。使用箭頭可以檢視更多選項。
+空會話提供 **Find literature**、**Deep paper reading**、**Statistical analysis**、**Scientific plotting** 等快捷任務。使用箭頭或橫向滾動查看更多。
 
-1. 在目標專案中點選 **New**。
-2. 選擇 **Explain a paper** 等建議。它會把可編輯的請求填入輸入區，不會直接傳送。
-3. 附上實際論文或資料，等待上傳完成，再把通用請求改成自己的問題和預期輸出。
-4. 檢查模型、附件及請求後傳送。收到回答後，開啟來源和結果檔案核對。
+1. 在目標項目中打開 **New**。先保存需要保留的草稿：點擊快捷任務會替換當前草稿，包括先前填入的模板。
+2. 懸停在任務上預覽完整提示詞；移開鼠標後恢復原草稿。懸停不會發送請求。
+3. 點擊任務將模板放入輸入框。填寫高亮佔位項，例如時間範圍和研究主題；用 **Tab / Shift+Tab** 切換佔位項，也可以修改其他文字。
+4. 附加實際論文或數據，等待上傳完成。按自己的問題調整方法、對象與交付要求；模板不會提供證據或示例文件。
+5. 檢查完整請求、附件和所選模型，再發送。接受結果前，打開返回的來源與文件覈對。
 
-![新會話中的研究任務建議與緊湊的研究包匯入入口](/img/open-science/v0351/new-conversation.webp)
+**Import previous research** 是導入 `.science` 研究包的獨立入口。
 
-**Import previous research** 是獨立的 `.science` 研究包匯入入口。選擇任務建議不會匯入研究包，也不會自動提供示例資料。
+<Screenshot src="/img/open-science/v141/quick-task.webp" alt="Find literature 提示詞中的主題與時間範圍佔位項" width={1440} height={1000} windowBounds={[460, 360, 770, 365]} href="/docs/img/open-science/v141/quick-task.webp" linkLabel="Find literature 提示詞中的主題與時間範圍佔位項" />
 
 ## 準備可驗收的請求 {/* #准备可验收的请求 */}
 

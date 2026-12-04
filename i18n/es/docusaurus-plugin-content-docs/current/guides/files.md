@@ -1,7 +1,7 @@
 ---
 title: "Archivos, artefactos y versiones"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -12,6 +12,17 @@ import Screenshot from '@site/src/components/Screenshot';
 Mantenga el archivo original, copia subida y el artefacto generado distinto. Esta página cubre la propiedad, encontrar archivos y guardar revisiones. Ver [Avances](previews.md) para ver los controles y [Sesiones](sessions.md) para los paquetes de exportación.
 
 <PlatformGuide />
+
+## Encontrar los artefactos de una sesión {/* #session-artifacts */}
+
+1. En la sesión deseada, seleccione **Session actions → View artifacts**. La pestaña **Artifacts** muestra los resultados asociados a los turnos que los generaron.
+2. Utilice **Search artifacts…** para filtrar por nombre de archivo. Interruptor entre **Grid view** para tarjetas visuales y **List view** para nombres y detalles.
+3. Abrir un archivo para previsualizarlo, luego compararlo con el giro de producción. Un archivo guardado no es prueba de que su contenido es correcto; comprobar su versión y evidencia antes de reutilizar.
+4. En escritorio, **Download all** abre la selección de exportación: revísela antes de guardar. En el navegador, descargue los archivos por separado. Reabra las copias fuera de la aplicación; el filtro de búsqueda no define por sí solo la selección de exportación.
+
+Utilice la vista del proyecto **Files** abajo para entradas y resultados a través de sesiones. Limpiar una búsqueda restaura los resultados ocultos; no recrea archivos borrados. Si indexar reporta un fracaso, reintente antes de concluir que la sesión no tiene artefactos.
+
+<Screenshot src="/img/open-science/v141/session-artifacts.webp" alt="Archivos de la sesión con búsqueda y descargas individuales" width={1440} height={1000} windowBounds={[72, 50, 1296, 260]} href="/docs/img/open-science/v141/session-artifacts.webp" linkLabel="Archivos de la sesión con búsqueda y descargas individuales" />
 
 ## Adjuntar una entrada o hacer referencia a una carpeta {/* #attach-an-input-or-reference-a-folder */}
 

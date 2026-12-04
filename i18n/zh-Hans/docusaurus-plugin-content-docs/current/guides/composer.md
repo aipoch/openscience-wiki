@@ -1,8 +1,10 @@
 ---
 title: "对话与排队请求"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 对话与排队请求
 
@@ -10,16 +12,17 @@ Composer 向当前会话发送指令与输入引用，并允许在执行期间�
 
 ## 从研究任务建议开始 {/* #research-starters */}
 
-空白会话页在输入区旁提供 **Analyze data**、**Compare papers**、**Find literature**、**Create charts** 等任务建议。使用箭头可以查看更多选项。
+空会话提供 **Find literature**、**Deep paper reading**、**Statistical analysis**、**Scientific plotting** 等快捷任务。使用箭头或横向滚动查看更多。
 
-1. 在目标项目中点击 **New**。
-2. 选择 **Explain a paper** 等建议。它会把可编辑的请求填入输入区，不会直接发送。
-3. 附上实际论文或数据，等待上传完成，再把通用请求改成自己的问题和预期输出。
-4. 检查模型、附件及请求后发送。收到回答后，打开来源和结果文件核对。
+1. 在目标项目中打开 **New**。先保存需要保留的草稿：点击快捷任务会替换当前草稿，包括先前填入的模板。
+2. 悬停在任务上预览完整提示词；移开鼠标后恢复原草稿。悬停不会发送请求。
+3. 点击任务将模板放入输入框。填写高亮占位项，例如时间范围和研究主题；用 **Tab / Shift+Tab** 切换占位项，也可以修改其他文字。
+4. 附加实际论文或数据，等待上传完成。按自己的问题调整方法、对象与交付要求；模板不会提供证据或示例文件。
+5. 检查完整请求、附件和所选模型，再发送。接受结果前，打开返回的来源与文件核对。
 
-![新会话中的研究任务建议与紧凑的研究包导入入口](/img/open-science/v0351/new-conversation.webp)
+**Import previous research** 是导入 `.science` 研究包的独立入口。
 
-**Import previous research** 是独立的 `.science` 研究包导入入口。选择任务建议不会导入研究包，也不会自动提供示例数据。
+<Screenshot src="/img/open-science/v141/quick-task.webp" alt="Find literature 提示词中的主题与时间范围占位项" width={1440} height={1000} windowBounds={[460, 360, 770, 365]} href="/docs/img/open-science/v141/quick-task.webp" linkLabel="Find literature 提示词中的主题与时间范围占位项" />
 
 ## 准备可验收的请求
 

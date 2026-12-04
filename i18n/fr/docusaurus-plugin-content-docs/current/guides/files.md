@@ -1,7 +1,7 @@
 ---
 title: "Fichiers, artefacts et versions"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -12,6 +12,17 @@ import Screenshot from '@site/src/components/Screenshot';
 Conserver le fichier original, la copie téléchargée et l'artefact généré distinctement. Cette page couvre la propriété, la recherche de fichiers et les révisions sauvegardées. Voir [Aperçus](previews.md) pour les commandes de visualisation et [Sessions](sessions.md) pour les paquets d'exportation.
 
 <PlatformGuide />
+
+##  Trouver une session d'artefacts {/* #session-artifacts */}
+
+1. Dans la session voulue, choisissez **Session actions → View artifacts**. L’onglet **Artifacts** présente les résultats associés aux tours qui les ont produits.
+2. Utilisez **Search artifacts…** pour filtrer par nom de fichier. Changez entre **Grid view** pour les cartes visuelles et **List view** pour les noms et les détails.
+3. Ouvrez un fichier pour le prévisualiser, puis comparez-le avec le tour de production. Un fichier sauvegardé n'est pas la preuve que son contenu est correct ; vérifiez sa version et les preuves avant de les réutiliser.
+4. Sur le bureau, **Download all** ouvre la sélection à exporter : vérifiez-la avant de sauvegarder. Dans le navigateur, téléchargez les fichiers individuellement. Rouvrez les copies hors de l’application. Le filtre de recherche ne suffit pas à définir la sélection d’exportation.
+
+ Utilisez la vue du projet **Files** ci-dessous pour les entrées et les résultats à travers les sessions. Effacer une recherche restaure les correspondances cachées; il ne recrée pas les fichiers supprimés. Si l'indexage signale un échec, reessayez-le avant de conclure que la session n'a pas d'artefacts.
+
+<Screenshot src="/img/open-science/v141/session-artifacts.webp" alt="Liste des fichiers de la session, recherche et téléchargements individuels" width={1440} height={1000} windowBounds={[72, 50, 1296, 260]} href="/docs/img/open-science/v141/session-artifacts.webp" linkLabel="Liste des fichiers de la session, recherche et téléchargements individuels" />
 
 ## Joindre une entrée ou une référence un dossier {/* #attach-an-input-or-reference-a-folder */}
 

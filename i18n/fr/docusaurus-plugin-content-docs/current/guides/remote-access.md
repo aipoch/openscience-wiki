@@ -1,7 +1,7 @@
 ---
 title: "Accès au navigateur à distance"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
 
 # Accès au navigateur à distance {/* #remote-browser-access */}
@@ -79,3 +79,7 @@ Pour les déploiements sans tête Linux sans clé OS utilisable, lisez le [optio
 ## Jumelage et révocation dans v0.31.1 {/* #pairing-v0311 */}
 
 Les demandes d'appariement en attente apparaissent devant **Trusted browsers**, avec le temps restant et les badges urgents. correspondre au code affiché sur l'appareil demandeur avant d'accorder l'accès; une demande expirée doit être reprise. Un navigateur de confiance peut se révoquer : s'attendre à ce que l'accès protégé se termine et se jumele à nouveau si l'accès est nécessaire plus tard. **Off**, l'accès temporaire et la révocation de la confiance restent des actions différentes.
+
+Le navigateur distant prend aussi en charge les [figures PDF et la gestion de leurs ressources](previews.md#remote-pdf-extraction). L’hôte effectue le traitement et doit rester connecté.
+
+La génération et la lecture de films de recherche sont également disponibles sur les surfaces web. Gardez l'hôte en marche; lecture de navigateurs appariés utilise un visionneur isolé. Voir[ génération et exportation de films de navigateur](research-films.md#web-film)pour le téléchargement de rendu de première utilisation et le handoff de lecteur portable.

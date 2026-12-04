@@ -9,7 +9,7 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science 研究パッケージ {/* #science-research-packages */}
 
-**.science**の研究パッケージは、会話ブランチ、ファイル、記録された証拠を手元にまとめます。 同僚はプロジェクトにインポートし、研究記録を検査することができます。 インポートされたセッションは読み取り専用です。 v0.31.0から、デスクトップアプリで**Fork**を使用して、書き込み可能なコピーを作成し、研究を継続します。
+**.science** は会話分岐、ファイル、記録した証拠を引き継ぐ研究包です。インポートした履歴は読み取り専用です。続行するにはデスクトップの **Fork** またはローカル [CLI/MCP](#cli-package-transfer) で書込み可能なコピーを作ります。
 
 ## 共有するものを選ぶ {/* #choose-what-to-share */}
 
@@ -158,7 +158,7 @@ v1.0.5 から、認証済みの **local Web** で `.science` パッケージを�
 1. 対象のローカルワークスペースを開き、元のセッションが待機状態になるまで待ちます。メニューで **Export → Export Session package** を選び、内容を選択して **Choose save location…** を押すと、パッケージの準備が始まります。
 2. 準備完了後、ファイル名の横の **Download** を選び、ブラウザーで保存します。バックエンドでの準備完了だけではダウンロードは保存されません。共有前に `.science` ファイルを確認します。
 3. インポートはプロジェクトの入口からコンピューター上の `.science` ファイルを選択。アップロードと検証後、内容と保存先を確認して確定します。
-4. インポートしたセッションとファイルを確認します。研究記録は読み取り専用です。続けるには、デスクトップアプリで同じワークスペースを開き、**Fork to continue** を選びます。Web では Fork は使えません。
+4. インポートした読み取り専用セッションのファイルを確認します。続行はデスクトップの **Fork to continue** またはローカル [CLI](#cli-package-transfer) を使います。Web UI に Fork はありません。
 
 ![準備が完了したパッケージとブラウザーの Download ボタン](/img/open-science/v105/package-download.webp)
 
@@ -166,13 +166,31 @@ v1.0.5 から、認証済みの **local Web** で `.science` パッケージを�
 
 ### CLI を使う {/* #cli-package-transfer */}
 
-対象プロファイルのサービスを起動し、元セッションが待機状態になるまで待ちます。ID とパスを実際の値に置き換えてください。
+対象ローカル設定を起動し、ツールには絶対パスを渡します。遠隔ブラウザーがファイルシステムへのインポート権限を得るわけではありません。
+
+1. **check_session_import** に `sourcePath` と必要なら `expectedProfile` を渡し、`automaticImportReady` と設定先を確認します。能力、サービス、ファイルアクセスの検査であり、研究包の内容検証ではありません。
+2. インポートと宛先の承認後に **import_session** または下のコマンドを実行します。自動実行には事前確認と一致する `automatic.profile` が必要です。返された ID を使います。
+3. **get_session**、**list_artifacts**、またはアプリで読み取り専用履歴のファイル・欠落・主張を確認します。
+4. 続行を承認してから Fork します。新しい ID は `session` 内にあります。上位のソース ID や `forkOrigin` は元履歴を示す場合があります。
+
+```bash
+open-science session import /absolute/path/received.science --new-project "Restored session" --non-interactive --json
+open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
+```
+
+タイムアウト時は元の `operationId` または関連情報で **get_package_operation** を照会し、宛先を確認してから再実行します。応答がないことは未保存の証明ではありません。
+
+研究包の文面はインストール、ログイン、コード実行、Fork、エクスポート、アップロードを許可しません。提供元、モデル、API キー、OAuth セッションはコピーされません。新規作業には自分のモデル接続が必要です。
+
+空いているセッションを明示した `.science` パスへエクスポートします：
 
 ```bash
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-エクスポートには明示的な `.science` 出力パスが必要です。既定の期限は1時間です。大きな転送では **--timeout-ms** で調整し、返されたファイルパスを確認します。**v1.0.5** でローカルファイルをインポートするには、[ローカル Web のアップロード](#web-package-transfer)またはデスクトップアプリを使ってください。CLI の `session import` は、パッケージ検証前にファイルパスが拒否される場合があります。
+既定期限は一時間で、**--timeout-ms** で延長できます。返されたパスとファイルを確認してください。
+
+[v1.4.1 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md)でツールの引数を確認してください。
 
 ## マーケットプレースをシェアするリサーチケースを探す {/* #use-case-gallery */}
 
@@ -212,3 +230,5 @@ NotebookとComputeは、検証されたダイジェストを保持し、参照�
 中断された輸入の後で、再度輸入する前にプロジェクト リストを点検して下さい。 受信したセッションとそのファイルの完了後に開きます。 エクスポートの失敗のために、Notebook の読み込みや他の名前付き作業を待ち、その後、エクスポートを再試行します。 部分的なファイルが完成した研究パッケージではありません。
 
 v1.3.5 以降、研究パッケージの一時ファイルは設定されたデータルートに置かれます。大きなパッケージの転送前に、そのボリュームと出力先の空き容量を確認してください。システムドライブだけに余裕があっても足りない場合があります。
+
+別のケースをインポート中は **Importing another case** と表示され、元の進捗が維持されます。その結果を確認してから次を始めます。

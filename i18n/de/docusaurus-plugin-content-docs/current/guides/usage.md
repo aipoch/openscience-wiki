@@ -1,7 +1,7 @@
 ---
 title: "Token Nutzung und Aktivität"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-03'
 ---
 
 # Token Nutzung und Aktivität {/* #token-usage-and-activity */}
@@ -54,3 +54,11 @@ Quelle: [Bedienelemente des Nutzungspanels und der Karten](https://github.com/ai
 ## Angrenzende Tage inspizieren {/* #inspect-daily-usage */}
 
 Bewegen Sie sich durch das **Daily token usage**-Diagramm, um aufeinanderfolgende Daten und deren Input-, Cache- und Output-Aufgliederung zu überprüfen. Für den Tastaturzugriff verwenden Sie **Tab / Shift + Tab**, um einen Tag zu fokussieren, und **Flucht**, um das Detail zu schließen. Vergleichen Sie das angezeigte Datum und die angezeigten Komponenten; Dieses Diagramm deckt noch die letzten 30-Tage ab und rekonstruiert die fehlende Anbieter-Telemetrie nicht.
+
+## Lesen Sie Lab Punkte und Modellkosten {/* #lab-points */}
+
+Nach [Verbinden eines Lab-Accounts](providers.md#lab-account) überprüfen Sie **Models** und **Usage**. Das Display unterscheidet die Punkteskala, die Organisationsguthaben, die Mitgliedslimit und den effektiven Saldo. Verwenden Sie den effektiven Saldo für den Betrag, der derzeit für dieses Mitglied verfügbar ist. Die Organisationsguthaben allein ist keine persönliche Zulage. Überprüfen Sie den Preismultiplikator jedes Modells, bevor Sie es auswählen.
+
+Ein Modell, das der aktuelle Agent nicht unterstützt, bleibt mit einem Grund sichtbar. Wählen Sie ein kompatibles Modell oder ändern Sie bewusst die Agent, dann überprüfen Sie die Verbindung. Sichtbarkeit im Katalog stellt keine Verfügbarkeit für die aktuelle Sitzung fest.
+
+Unterstützte Claude-Routen können wiederholte prompte Präfixe zwischenspeichern. Cache-Reads und -Schreiben können die gemeldete Nutzung und Kosten beeinflussen; gehen Sie nicht davon aus, dass jede Anfrage zwischengespeichert ist oder den gleichen Rabatt hat.

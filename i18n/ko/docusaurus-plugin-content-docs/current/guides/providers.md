@@ -70,7 +70,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 | --- | --- |
 | `Provider type` | 공급자 가족을 선택하고 눈에 보이는 양식을 변경하십시오. |
 | `Name` / `Provider name` | 선택적인 전시 이름과 같은 `Lab gateway`; 모델 식별자가 아닌 |
-| `Base URL` | 필수 Gateway 기본 주소. 먼 모형 엔드포인트는 HTTPS를 요구합니다; HTTP은 localhost 및 루프백 주소로 허용됩니다. 연산자의 실제 주소를 사용, 작동하지 않는 `https://gateway.example` 회사연혁 |
+| `Base URL` | 필수 게이트웨이 기본 주소입니다. HTTPS를 권장합니다. 검증한 원격 HTTP 사용자 지정 제공업체는 평문 경고와 함께 허용되며 저장 후 Agent/Notebook 접근을 공유합니다. 운영자의 실제 주소를 쓰세요. |
 | `API format` | 채팅 완료, 메시지, 또는 응답을 선택하십시오. 표시된 경로는 해당 프로토콜을 식별하는 데 도움이됩니다. |
 | `API key` | 원격 게이트에 필요한; 인증이 필요없는 로컬 루프백 게이트웨이에 대한 선택. 로컬 서버가 1개가 필요한 경우 실제 자격 증명을 입력하십시오. |
 | 눈 / `Show API key` | 현재 키 입력의 가시성; 화면을 캡처하거나 공유하기 전에 숨겨진 유지 |
@@ -93,7 +93,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 <ToolOperationGroup>
 <summary>고급 필드 및 조건 제어</summary>
 
-이전 원격 HTTP 구성은 편집 가능하지만 요청을 보낼 수 없습니다. 서비스 운영자에서 HTTPS 엔드포인트를 취득하고, 저장하고 다시 테스트합니다. 로컬 루프백 모델 서버는 HTTP 주소를 유지할 수 있습니다. 원격 LAN 서버는 여전히 HTTPS을 필요로 합니다.
+원격 HTTP는 경고를 확인하고 연결을 검증한 뒤 저장하세요. 대상이 허용 목록에 없다면 다시 확인하고 저장합니다. [범위와 취소](network.md#model-destinations).
 
 ### 고급 필드 및 조건 제어 {/* #advanced-fields-and-conditional-controls */}
 
@@ -161,7 +161,7 @@ OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:0.6b
 
 ![로컬 모델 주소, API 형식 및 정확한 모델 ID](/img/open-science/non-workflow-completion/08-local-provider-form.webp)
 
-양식은 게이트웨이 루트에 `/v1`을 추가합니다. Open-Science는 `localhost`, `127.0.0.1` 및 `[::1]`와 같은 루프백 주소를 위한 공백 API 열쇠를 받아들입니다; 이전 스크린 샷은 placeholder를 보여줄 수 있습니다. 원격 또는 LAN 게이트웨이는 여전히 HTTPS과 API 키가 필요합니다. API 형식의 로컬 서버 지원.
+양식은 루트에 `/v1`을 추가합니다. 인증 없는 `localhost`, `127.0.0.1`, `[::1]`은 API 키를 비울 수 있습니다. 원격 게이트웨이는 여전히 키가 필요합니다. HTTPS를 우선하고 HTTP 저장 시 [공유 접근](network.md#model-destinations)을 확인하세요. 서버가 지원하는 API 형식을 고릅니다.
 
 입력 및 대화 기록을 위한 방을 나타낸 산출 예산을 놓으십시오. OpenCode는 이 분야가 공백일 때 산출 예산을 예약합니다; 큰 예비는 작은 컨텍스트 창에서 반복된 조밀함을 일으킬 수 있습니다. 선언 된 컨텍스트 창은 또한 모델 서버의 할당과 일치해야합니다. 혼자서 양식을 변경하지 않습니다 Ollama의 실행 설정.
 
@@ -215,7 +215,7 @@ print((8664 + 18515) == 27179)
 
 ## StepFun 및 지역 선택 {/* #stepfun-regions */}
 
-공급자 카탈로그에서 **StepFun**를 선택하고 **담당자: Mr. Li** 또는 **Global**를 확인하십시오. 그런 다음 모델과 공급 자격 증명을 선택하십시오. v0.32.0은 **Step-5 Preview**을 멀티모드 및 1M-context 카탈로그 메타데이터와 함께 추가합니다. 실제 모델 액세스, 할당량 및 입력 지원은 여전히 공급자 계정과 선택한 에이전트의 호환성에 따라 달라집니다.
+**StepFun** 또는 **Step Plan**에서 지역과 자격 증명을 확인하고 모델 목록을 읽습니다. v1.4.1의 새 선택 기본값은 정식 **Step 5**이며 1M 컨텍스트, 최대 64K 출력, 이미지 입력과 다섯 단계의 추론 강도를 제공합니다. **Step-5 Preview**는 별도 선택지입니다. 실제 이용 범위는 계정·엔드포인트·활성 Agent에 따라 달라집니다.
 
 대화에서 선택하기 전에 연결을 저장하고 확인합니다. 기존의 엔드포인트를 유지합니다. 앱을 업데이트하면 지역 또는 Main 모델을 전환하지 않습니다.
 
@@ -326,3 +326,5 @@ CodeBuddy은 Sign-in 및 model-catalog 상쾌한 동안 각 모델의 지원되�
 | 로컬 프리셋 | 실제 서버 주소, 모델 ID, 서버에서 요구하는 인증 정보. 루프백은 Open-Science 백엔드가 실행되는 컴퓨터를 가리킵니다 |
 
 클라우드 게이트웨이를 거치는 요청은 해당 서비스로 전송됩니다. 로컬 프리셋도 설정된 주소로 요청을 보내므로 다른 컴퓨터의 서버는 기기 내부 실행이 아닙니다. 모델을 사용할 수 없다면 표시된 원인을 해결한 뒤 재시도하세요.
+
+**Magpie**의 컨텍스트 크기, 최대 출력, 추론 강도와 이미지 입력 지원은 모델 카탈로그를 확인하세요. 사전 설정 이름만으로 기능을 추정하지 않습니다. 연결을 저장·테스트하고 실제 선택된 모델을 확인한 뒤 작업을 보냅니다.

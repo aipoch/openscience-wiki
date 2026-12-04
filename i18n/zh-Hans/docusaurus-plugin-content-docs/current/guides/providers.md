@@ -70,7 +70,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 | --- | --- |
 | `Provider type` | 选择提供方类型，并改变后续表单 |
 | `Name`／`Provider name` | 可选显示名，例如 `Lab gateway`，不是模型标识 |
-| `Base URL` | 必填的网关基础地址。远程模型端点必须使用 HTTPS；localhost 和回环地址可以使用 HTTP。填写运营方提供的真实地址，不要使用不可连接的 `https://gateway.example` 占位地址 |
+| `Base URL` | 必填网关根地址。优先使用 HTTPS；通过校验的自定义提供方支持远程 HTTP，但有明文传输提示，保存后会共享 Agent/Notebook 网络许可。填写运营方提供的真实地址 |
 | `API format` | 选择 Chat Completions、Messages 或 Responses，旁边的路由帮助识别协议 |
 | `API key` | 远程网关需要填写；无需认证的本地回环网关可留空。如果本地服务启用了认证，仍需填写真实凭据 |
 | 眼睛／`Show API key` | 切换当前输入的可见性；截图和分享前保持隐藏 |
@@ -93,7 +93,7 @@ API 格式菜单包含：
 <ToolOperationGroup>
 <summary>高级字段与条件显示</summary>
 
-旧的远程 HTTP 配置仍可编辑，但不能发送请求。向服务运营方取得 HTTPS 地址，保存后重新测试。本机回环地址的模型服务可以继续使用 HTTP；局域网中的远程服务器仍需 HTTPS。
+远程 HTTP 自定义网关需要先阅读提示、校验连接并保存提供方。若提示允许列表中缺少目标地址，检查并重新保存后再试。访问范围和撤销方式见[共享模型地址](network.md#model-destinations)。
 
 ### 高级字段与条件显示
 
@@ -161,7 +161,7 @@ OLLAMA_HOST=127.0.0.1:11435 ollama pull qwen3:0.6b
 
 ![本地地址、接口格式与准确模型 ID](/img/open-science/non-workflow-completion/08-local-provider-form.webp)
 
-表单会在网关根地址后补充 `/v1`。Open-Science 允许 `localhost`、`127.0.0.1`、`[::1]` 等回环地址的 API key 留空，旧截图中可能仍显示占位值。远程或局域网网关仍需要 HTTPS 和 API key；API 格式应与本地服务支持的格式一致。
+表单会为网关根地址补上 `/v1`。`localhost`、`127.0.0.1`、`[::1]` 等回环服务若无需认证，可留空 API key；远程网关仍需 API key。优先使用 HTTPS；保存通过校验的远程 HTTP 会[共享网络许可](network.md#model-destinations)。选择服务器实际支持的 API 格式。
 
 输出预算需要为输入和会话历史留下空间。Maximum output tokens 留空时，OpenCode 会自行预留输出预算；对于较小的上下文窗口，过大的预留可能造成反复压缩。表单中的上下文大小也应与模型服务实际分配一致，仅修改表单不会改变 Ollama 的运行配置。
 
@@ -215,7 +215,7 @@ print((8664 + 18515) == 27179)
 
 ## StepFun 与区域选择 {/* #stepfun-regions */}
 
-在提供方目录选择 **StepFun**，先确认 **China** 或 **Global** 区域，再选择模型并填写该区域的凭证。v0.32.0 加入 **Step-5 Preview**，目录标记为支持多模态和 1M 上下文。实际可用模型、额度和输入能力仍以提供方账户及所选 Agent 的兼容性为准。
+在提供方目录选择 **StepFun** 或 **Step Plan**，确认所需区域及凭据，再检查模型目录。v1.4.1 默认提供正式版 **Step 5**，包含 1M 上下文、64K 输出上限、图像输入及五档推理强度；**Step-5 Preview** 保留为独立选项。实际可用性取决于账户、端点和当前 Agent。
 
 保存并检查连接后，才在需要使用它的会话中选择该模型。已有提供方保留原先端点；应用升级不会替你切换区域或主模型。
 
@@ -326,3 +326,5 @@ v1.3.4 的智谱官方目录也加入 **GLM-5.4**。刷新对应提供方目录�
 | 本地预设 | 实际服务地址、可用模型 ID，以及服务要求的凭据；loopback 指向运行 Open-Science 后端的计算机 |
 
 经云端网关路由的模型请求会发送给该服务。本地预设也会向你配置的地址发请求；另一台机器上的服务不属于本机运行。模型不可用时先阅读原因，处理对应条件后再试。
+
+使用 **Magpie** 时，检查模型目录返回的上下文大小、输出上限、推理强度及图像输入能力，不要只凭预设名称推断。保存并测试实际连接，发送工作前确认所选模型。

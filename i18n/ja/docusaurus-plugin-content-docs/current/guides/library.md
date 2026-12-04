@@ -1,7 +1,7 @@
 ---
 title: "文学ライブラリと引用"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -191,7 +191,7 @@ DOI と DOI のリンクは同じ論文を識別するので、ルックアッ�
 ## 研究概要を生成 {/* #study-overview */}
 
 1. 利用可能な設定 **Main model** 。 **Settings → Model** プロバイダーの接続を確認してください。 抄録や読みやすいPDFで参照してください。
-2. 詳細を見る **Study overview** 選択する **Generate overview**。 世代が走る間参照を開いたまま保って下さい。
+2. 詳細を見る **Paper overview** 選択する **Generate overview**。 世代が走る間参照を開いたまま保って下さい。
 3. 結果を使用する前にソースラベルを読みます: **Based on abstract**, **Based on full text** または **Based on selected passages**。 5つのセクション カバー **Research question**, **Study population**, **Research methods**, **Main findings** そして、 **Study limitations**。 ソースからの不在情報はマークされます **Not reported in the available source**.
 4. 原紙に対する重要なクレーム、数値結果、制限をチェックします。 抄録ベースの概観では、フルペーパーが読み込まれているとは限りません。
 5. 文献を開き直すと、保存された概要を表示できます。 **Regenerate** ソースを変更するか、新しい概要が必要な場合。 結果は、現在のインターフェイス言語を使用します。その言語または根本的なソースの変更は、別の世代を必要とすることができます。
@@ -206,6 +206,19 @@ DOI と DOI のリンクは同じ論文を識別するので、ルックアッ�
 
 保存された結果には **Based on abstract** と表示されます。**Study limitations** の **Not reported in the available source** は、提供された要旨に研究の限界が記載されていないことを示します。研究に限界がないという意味ではありません。文献を閉じて開き直すと、再生成せずに保存済みの概要を読めます。
 
+
+## 概観をマインドマップで読む {/* #overview-mind-map */}
+
+1. **Paper overview** の **Based on abstract / Based on full text / Based on selected passages** を確認します。
+2. **Text** から **Mind map** に切り替えます。同じ概観を再利用し追加のモデル要求はありません。分類は **Research question**、**Study population**、**Research methods**、**Main findings**、**Study limitations** です。
+3. 話題または分類を選び、引用と出典を原摘要や該当 PDF ページで確認します。未報告の情報は否定的な結果ではありません。
+4. 拡大縮小し、**Export full overview as SVG** で全体を保存します。SVG の文字と出典を再確認してください。
+
+旧概観には論文固有の話題がない場合があります。**Regenerate** は選択モデルで再生成します。表示切替と保存済み概観のエクスポートは再生成ではありません。
+
+下図は同じ Lang 論文に PDF を添付した概覧で、**Based on selected passages** と表示されています。選択したテーマの出典は要旨です。テーマごとに出典を確認してください。
+
+<Screenshot src="/img/open-science/v141/overview-mind-map.webp" alt="論文概覧のマインドマップと引用・出典" width={1440} height={1000} windowBounds={[340, 80, 760, 840]} href="/docs/img/open-science/v141/overview-mind-map.webp" linkLabel="論文概覧のマインドマップと引用・出典" />
 
 ## 複数の概要をまとめる {/* #batch-overviews */}
 

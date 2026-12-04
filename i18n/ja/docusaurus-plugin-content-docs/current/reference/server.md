@@ -1,7 +1,7 @@
 ---
 title: "ヘッドレスサービスおよびブラウザアクセス"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 # ヘッドレスサービスおよびブラウザアクセス {/* #headless-service-and-browser-access */}
@@ -126,4 +126,19 @@ CLI 更新機能は削除済みです。`open-science update --json` は使わ�
 
 ## パッケージおよび外的な用具の顧客 {/* #local-research-tools */}
 
-認証されたローカル Web セッションは [研究パッケージのアップロードとダウンロード](../guides/research-packages.md#local-package-transfer) を使用できます。 リモート Web セッションは、この転送機能を得ることができません。 外部ツールクライアントを同じマシンに接続するには、[stdio MCPのアダプター](cli.md#external-mcp) を設定します。 v1.3.1 から、選択したプロファイルのサービスを始動または再利用し、クライアントが切断した後に永続的な保持を維持します。 そのプロファイルの許可を使用しています。 リモートMCP URLは作成しません。
+認証済みローカル Web は[研究包の転送](../guides/research-packages.md#local-package-transfer)に対応しますが、遠隔 Web は対象外です。同じコンピューターの [stdio MCP](cli.md#external-mcp) は v1.4.1 で設定の登録のみを行います。**get_service_status** を読み、必要なら **start_service** を明示的に使います。設定の権限を守り、遠隔 MCP URL を作りません。明示的に起動したサービスはクライアント切断後も稼働します。
+
+## CLI の再起動・更新前に確認する {/* #guarded-upgrade */}
+
+まず対象のインストールと設定を確認します。次は読取りのみで更新を実行しません：
+
+```bash
+open-science status --profile /absolute/path/to/profile --json
+open-science tools call check_service_upgrade --profile /absolute/path/to/profile --json
+```
+
+CLI、後端、観測した **core / research / literature** の版を比較します。npm の最新情報が必要なときだけ `status` に **--check-updates** を追加します。
+
+npm 更新前は活動中の作業を完了し、対象を確認・承認してから各設定に **stop --require-idle** を実行します。**ready_for_npm** 後に元と同じ npm 範囲・prefix で更新し、三つの MCP 入口を再読込みします。圧縮版・Homebrew・Linux パッケージは各方式で更新します。
+
+承認した再起動には新 CLI の **restart --no-open --profile …** を使います。記録したポート方針と認証保存方式を保持します。起動情報欠落、活動中・不明の作業があれば停止前に拒否します。理由を調べ、勝手に強制しないでください。**restart_service** には **get_service_status** が返した検証済みインスタンスが必要です。終了後に状態・準備完了・保存データを確認します。本機成功だけでは他機器の接続を保証しません。

@@ -1,7 +1,7 @@
 ---
 title: "Dateien, Artefakte und Versionen"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -12,6 +12,17 @@ import Screenshot from '@site/src/components/Screenshot';
 Halten Sie die Originaldatei, die hochgeladene Kopie und das generierte Artefakt unterschiedlich. Diese Seite behandelt Besitz, das Finden von Dateien und gespeicherte Revisionen. Siehe [Vorschau](previews.md) zum Anzeigen von Steuerelementen und [Sitzungen](sessions.md) zum Exportieren von Bundles.
 
 <PlatformGuide />
+
+## Finden Sie die Artefakte einer Sitzung {/* #session-artifacts */}
+
+1. Wählen Sie in der gewünschten Sitzung **Session actions → View artifacts**. Der Reiter **Artifacts** zeigt die Ergebnisse der erzeugenden Gesprächsschritte.
+2. Verwenden Sie **Search artifacts…**, um nach Dateinamen zu filtern, wechseln Sie zwischen **Grid view** für visuelle Karten und **List view** für Namen und Details.
+3. Eine gespeicherte Datei ist kein Beweis dafür, dass ihr Inhalt korrekt ist; überprüfen Sie ihre Version und Beweise, bevor Sie sie wiederverwenden.
+4. Auf dem Desktop öffnet **Download all** die Exportauswahl. Prüfen Sie diese vor dem Speichern. Im Browser laden Sie Dateien einzeln herunter. Öffnen Sie gespeicherte Kopien außerhalb der App; der Suchfilter allein bestimmt nicht die Desktop-Exportauswahl.
+
+Verwenden Sie die Projekt-**Files**-Ansicht unten für Eingaben und Ergebnisse über Sitzungen hinweg. Löschen einer Suche stellt versteckte Übereinstimmungen wieder her; es werden keine gelöschten Dateien neu erstellt. Wenn die Indexierung einen Fehler meldet, versuchen Sie es erneut, bevor Sie zu dem Schluss kommen, dass die Sitzung keine Artefakte hat.
+
+<Screenshot src="/img/open-science/v141/session-artifacts.webp" alt="Dateiliste der Sitzung mit Suche und einzelnen Downloads" width={1440} height={1000} windowBounds={[72, 50, 1296, 260]} href="/docs/img/open-science/v141/session-artifacts.webp" linkLabel="Dateiliste der Sitzung mit Suche und einzelnen Downloads" />
 
 ## Fügen Sie eine Eingabe an oder verweisen Sie auf einen Ordner {/* #attach-an-input-or-reference-a-folder */}
 

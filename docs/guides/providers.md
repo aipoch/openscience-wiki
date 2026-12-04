@@ -70,7 +70,7 @@ Start by selecting `Custom Gateway`. Changing the provider type can preserve the
 | --- | --- |
 | `Provider type` | Selects the provider family and changes the visible form |
 | `Name` / `Provider name` | Optional display name, such as `Lab gateway`; not a model identifier |
-| `Base URL` | Required gateway base address. Remote model endpoints require HTTPS; HTTP is allowed for localhost and loopback addresses. Use your operator’s actual address, not the nonworking `https://gateway.example` placeholder. |
+| `Base URL` | Required gateway base address. Prefer HTTPS. Remote HTTP is supported for a validated custom provider, with a plaintext warning and shared Agent/Notebook access after saving. Use the service operator’s actual address. |
 | `API format` | Select Chat Completions, Messages, or Responses; the displayed route helps identify the corresponding protocol |
 | `API key` | Required for remote gateways; optional for a local loopback gateway that needs no authentication. Enter a real credential if your local server requires one |
 | Eye / `Show API key` | Toggles visibility of the current key input; keep it hidden before capturing or sharing the screen |
@@ -93,7 +93,7 @@ These are protocol choices, not instructions to append every listed route to the
 <ToolOperationGroup>
 <summary>Advanced fields and conditional controls</summary>
 
-An older remote HTTP configuration remains editable but cannot send requests. Obtain an HTTPS endpoint from the service operator, save it and test again. A local loopback model server can keep its HTTP address; a remote LAN server still needs HTTPS.
+For a remote HTTP custom gateway, review the warning, validate the connection and save the provider. If its destination is missing from the allowlist, review and save it again before retrying. See [shared model destinations](network.md#model-destinations) for access scope and revocation.
 
 ### Advanced fields and conditional controls
 
@@ -161,7 +161,7 @@ Open **Settings → Model → Add provider** and enter:
 
 ![Local model address, API format and exact model ID](/img/open-science/non-workflow-completion/08-local-provider-form.webp)
 
-The form appends `/v1` to the gateway root. Open-Science accepts a blank API key for loopback addresses such as `localhost`, `127.0.0.1` and `[::1]`; the older screenshot may show a placeholder. A remote or LAN gateway still requires HTTPS and an API key. Use the API format your local server supports.
+The form appends `/v1` to the gateway root. A loopback server such as `localhost`, `127.0.0.1` or `[::1]` may leave the API key blank if it needs no authentication. Remote gateways still require an API key. Prefer HTTPS; saving validated remote HTTP has the [shared network effect](network.md#model-destinations). Choose the API format your server supports.
 
 Set an output budget that leaves room for input and conversation history. OpenCode reserves an output budget when this field is blank; a large reserve can cause repeated compaction in a small context window. The declared context window also needs to match the model server’s allocation. Changing the form alone does not change Ollama’s runtime configuration.
 
@@ -215,7 +215,7 @@ Provider edits are tested before they are committed. Select **Save**, wait for t
 
 ## StepFun and region selection {/* #stepfun-regions */}
 
-Choose **StepFun** in the provider catalog, confirm **China** or **Global**, then select a model and supply credentials for that region. v0.32.0 adds **Step-5 Preview**, with multimodal and 1M-context catalog metadata. Actual model access, quota and input support still depend on the provider account and selected Agent's compatibility.
+Choose **StepFun** or **Step Plan**, confirm the required region and credentials, then inspect its model catalog. v1.4.1 defaults new choices to the released **Step 5** model, with 1M context, 64K maximum output, image input and five reasoning efforts. **Step-5 Preview** remains a separate choice. Actual access and usable capabilities depend on the account, endpoint and active Agent.
 
 Save and check the connection before choosing it in a conversation. Existing provider configurations retain their previous endpoint; updating the app does not switch their region or Main model.
 
@@ -326,3 +326,5 @@ The official Zhipu catalog also includes **GLM-5.4** in v1.3.4. Refresh that pro
 | Local presets | Actual server address, available model IDs and any credential required by that server; loopback refers to the machine running the Open-Science backend |
 
 Cloud gateways receive the model requests routed through them. A local preset sends requests to the address you configure; a server on another machine is not an on-device connection. If a model is unavailable, read its stated cause and fix that requirement before retrying.
+
+For **Magpie**, inspect the capabilities returned by its model catalog: context size, maximum output, reasoning effort and image input can differ by model. Do not infer those capabilities from the preset name. Save/test the actual connection and verify the selected model before sending work.

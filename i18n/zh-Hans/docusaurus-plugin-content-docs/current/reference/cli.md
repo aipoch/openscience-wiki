@@ -16,7 +16,7 @@ import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide
 
 ## 从终端完成首次设置 {/* #terminal-setup */}
 
-可安装桌面版命令入口、使用 v1.3.5 独立压缩包，或按 [npm 安装步骤](../guides/installation.md#npm-cli)操作。独立压缩包包含 Node、后端和 Web UI；下面的解压步骤适用于这些压缩包。
+可安装桌面版命令入口、使用 v1.4.1 独立压缩包，或按 [npm 安装步骤](../guides/installation.md#npm-cli)操作。独立压缩包包含 Node、后端和 Web UI；下面的解压步骤适用于这些压缩包。
 
 1. 选择与主机匹配的 macOS／Linux arm64 或 x64 包，或 Windows x64 包。
 2. 完整解压到可写目录，保留启动器、`backend` 与 `node-runtime` 的相对位置；只复制启动器会导致无法启动。
@@ -212,9 +212,9 @@ open-science artifacts download ARTIFACT_ID --output ./result.csv --json
 
 JSONL 可能包含 `run.progress` 和 `stream.resync-required`。重连后无法重放时，重新读取权威 Run 状态，不把事件流当作永久历史。服务命令另有参数限制，见[无界面服务](./server.md)。
 
-[CLI 实现](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/cli.mjs)、[上游命令指南](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md)。
+[CLI 实现](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/cli.mjs)、[上游命令指南](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md)。
 
-技术参考：[CLI 约定](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md).
+技术参考：[CLI 约定](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
 
 ## 无人值守运行 {/* #unattended-runs */}
 
@@ -245,7 +245,7 @@ open-science paths --profile /ABSOLUTE/PATH/TO/PROFILE --json
 
 ## 连接外部 MCP 客户端 {/* #external-mcp */}
 
-从 v1.3.5 起，为同一配置实例设置三个本地 **stdio** 入口：**core** 负责配置与交付，**research** 负责项目、会话、运行和决策，**literature** 负责文献库操作。适配器启动或复用该实例的兼容服务。替换每个入口的程序路径和配置路径：
+为同一配置建立三个本地 **stdio** 入口：**core** 用于设置和交付，**research** 用于项目、会话、运行与决策，**literature** 用于文献操作。v1.4.1 初始化只登记配置，不自动启动后端。将每个入口中的可执行文件与配置路径替换为实际路径：
 
 ```json
 {
@@ -284,6 +284,8 @@ open-science paths --profile /ABSOLUTE/PATH/TO/PROFILE --json
 }
 ```
 
+初始化后先调用 **get_service_status**。目标配置尚未运行服务，且需要启动时，再显式调用 **start_service**。新启动的服务默认由系统分配端口，已有服务保留原端口。后端停止时仍可读取本地 Agent 指南及能力目录。关闭 MCP 客户端不会停止明确启动过的服务；工作完成后再主动停止。
+
 让客户端发现各入口的工具。开始工作流前查看 **list_capabilities**、**describe_capability**，并阅读 **get_agent_guide** 或 `openscience://agent/guide`。使用返回的资源 ID，不要猜测名称。对应的 CLI 发现命令如下：
 
 ```bash
@@ -295,18 +297,16 @@ open-science tools call get_agent_guide --json
 
 `tools list` 和 `tools describe` 查看能力目录；`--check-service` 只探测已有服务，不会启动它。`tools call` 从标准输入接收 JSON 对象；如果所选能力支持写入，它可能执行写操作。提交后先查看原始回执和 Run 状态再重试。客户端请求取消不会取消已经接受的 Run，需要明确调用 **cancel_run**。这些连接是本地 stdio 服务，不是远程 MCP URL。
 
-客户端沿用该配置已有的权限，可以创建持久项目、修改配置，并发起会写文件或产生模型费用的任务。审批仍可能需要你在 Open-Science 中处理。请求超时后，先检查当前状态再重复写操作。关闭客户端或取消请求不会取消已接受的研究任务；需要停止任务时明确调用 **cancel_run**。详见[官方 MCP 工具与权限说明](https://github.com/aipoch/open-science/blob/v1.3.5/packages/open-science/CLI.md#external-agents-through-mcp)。
+客户端沿用该配置已有的权限，可以创建持久项目、修改配置，并发起会写文件或产生模型费用的任务。审批仍可能需要你在 Open-Science 中处理。请求超时后，先检查当前状态再重复写操作。关闭客户端或取消请求不会取消已接受的研究任务；需要停止任务时明确调用 **cancel_run**。详见[官方 MCP 工具与权限说明](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md#external-agents-through-mcp)。
 
 研究包命令见 [CLI 导入与导出](../guides/research-packages.md#local-package-transfer)。
-
-MCP 客户端断开后，服务会保留持续运行状态。工作结束后，使用 `open-science stop --config-root /absolute/path/to/profile --json` 解除该状态；仍有 App 连接时服务可能继续运行。详见[服务归属](server.md#backend-ownership)。
 
 ### CLI 安装恢复 {/* #mcp-installation-recovery */}
 
 如果 MCP 退出并提示 `Cannot find package '@modelcontextprotocol/sdk'`，或 CLI 提示 `Missing @aipoch/open-science-<platform>`，应修复客户端及对应平台运行包。安装匹配的当前版本，并明确包含可选依赖：
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.3.5
+npm install --global --include=optional @aipoch/open-science@1.4.1
 ```
 
 遇到 `startup_unconfirmed`，先检查 `open-science status --config-root /absolute/path/to/profile --json`，再运行 `open-science start --no-open --config-root /absolute/path/to/profile`，读取具体启动错误。若端口已占用，先确认归属哪个配置目录，再决定是否停止该服务。解决实际原因后重试 **list_projects**；能列出工具不等于后端已可用。
@@ -355,3 +355,9 @@ open-science run --project <project-id> --prompt-file ./task.md --otel-traces --
 通过 `--session <session-id>` 继续会话时也可使用 `--otel-traces`。即使项目开关关闭，此参数也会为本次 Run 启用追踪，但不会修改已保存的项目或会话。省略参数则使用派发时的项目设置。
 
 主机需要声明 `run-otel-traces` 能力，使用内置 Agent，并具有有效的导出配置。外部框架或缺少接收端配置会使 Run 准备失败。派发后的上传失败通过诊断记录报告，Run 可以继续；需要分别检查接收端和运行结果。
+
+## 查看扩展的本地操作接口 {/* #local-controls */}
+
+先用 **list_capabilities** 查找能力，再通过 **describe_capability** 读取所装版本的准确参数。v1.4.1 覆盖会话打开与分支历史、项目文件版本及上传、Notebook 运行记录与分页输出、提供方和 SSH 主机管理。切换分支前读取当前分支修订值，后续调用使用实际返回的 ID。
+
+研究包交接按[导入 → 检查 → 授权 Fork](../guides/research-packages.md#cli-package-transfer) 操作；变更安装前先执行[升级检查](server.md#guarded-upgrade)。SSH 密码只在凭据交接提供的本地隐藏输入框中填写，不要放进聊天、命令参数或日志。

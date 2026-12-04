@@ -1,7 +1,7 @@
 ---
 title: "无界面服务与浏览器访问"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 # 无界面服务与浏览器访问
@@ -126,4 +126,21 @@ CLI 应用更新命令仍已移除，不要使用 `open-science update --json`�
 
 ## 研究包与外部工具客户端 {/* #local-research-tools */}
 
-经过身份验证的本地 Web 会话可以[上传和下载研究包](../guides/research-packages.md#local-package-transfer)；远程 Web 会话不因此获得传输能力。同一台机器上的外部工具客户端可配置 [stdio MCP 适配器](cli.md#external-mcp)。从 v1.3.1 起，它会启动或复用所选配置的服务，并在客户端断开后保留持续运行状态。它使用该配置的权限，不会建立远程 MCP 地址。
+已认证的本地网页版可以[上传与下载研究包](../guides/research-packages.md#local-package-transfer)，远程网页版不获得该能力。同一电脑上的外部客户端可以配置 [stdio MCP 适配器](cli.md#external-mcp)。v1.4.1 初始化只登记目标配置：先查 **get_service_status**，需要时显式调用 **start_service**。它遵守该配置的权限，不会建立远程 MCP URL；客户端断开后，明确启动的服务仍保持运行。
+
+## 重启或升级 CLI 服务前先检查 {/* #guarded-upgrade */}
+
+先确认安装来源和配置。以下是只读检查，不会安装更新：
+
+```bash
+open-science status --profile /absolute/path/to/profile --json
+open-science tools call check_service_upgrade --profile /absolute/path/to/profile --json
+```
+
+比较当前 CLI、后端及已观察到的 **core / research / literature** MCP 版本。只有需要查询 npm 更新时才给 `status` 加 **--check-updates**。先处理预检返回的阻塞条件，再变更服务。
+
+通过 npm 升级时，完成活动任务，确认影响范围，再对同一安装下受影响的每个配置使用 **stop --require-idle**。只有预检返回 **ready_for_npm** 后才继续，沿用原来的 npm 安装范围和路径，完成后在宿主客户端重新加载三个 MCP 入口。压缩包、Homebrew 和 Linux 包应使用各自的安装方式更新。
+
+明确授权重启后，可用新安装的 CLI 执行 **restart --no-open --profile …**，保留记录的端口策略与凭据存储模式。启动参数缺失、存在活动任务或工作状态无法确认，都可能在停止服务前拒绝重启。先读原因，不要自动加上强制选项。MCP 的 **restart_service** 需要 **get_service_status** 返回的已核实实例，不应猜测。
+
+完成后重新检查状态与就绪信息，打开正确工作区，核查已保存工作。本机命令完成不证明其他设备可以访问服务。

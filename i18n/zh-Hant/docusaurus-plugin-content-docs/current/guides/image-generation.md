@@ -64,3 +64,5 @@ v1.3.1 的影象服務表單在必填欄位和模型填寫完成後，提供 **T
 百鍊應使用與憑據對應的工作空間 URL 和區域；中國區憑據使用中國區目錄。改變連線或工作空間後，應重新檢查目錄；其他區域能看到某個模型，不代表這裡也有權限。
 
 ![OpenAI image service: supported models and Refresh model list](/img/open-science/v1.3.3/image-catalog.webp)
+
+v1.4.1 區域圖像目錄新增 **MiniMax H3 Image Highspeed**。刷新目錄，確認區域，再選擇實際提供的模型。它仍需要可用的獨立圖像服務 API 憑據；Codex 對話訂閱不提供圖像生成服務權限。

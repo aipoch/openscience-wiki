@@ -10,6 +10,17 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 Öffnen Sie ein gespeichertes Ergebnis, um die ausgewählte Version zu überprüfen. Diese Seite behandelt freigegebene Anzeigesteuerungen und gewöhnliche Dokumentformate. Verwenden Sie [Tabellen](../tools/tables.md) für die Dateninterpretation und [Wissenschaftliche Zuschauer](../tools/viewers.md) für Sequenz- und Struktursteuerungen.
 
+
+## Ausgewählte Textstellen suchen {/* #search-selection */}
+
+In **Original PDF**, dem übersetzten PDF oder der Übersetzungsseitenleiste ein Wort oder eine einzeilige Phrase auswählen. **⌘F** unter macOS beziehungsweise **Ctrl+F** unter Windows/Linux übernimmt die Auswahl. **Enter** springt zum nächsten Treffer; das Suchfeld lässt sich bearbeiten.
+
+Auch Phrasen über Zeilenumbrüche werden gefunden. Ohne Treffer aktive Lesefläche und vorhandene Textebene prüfen. Ein Treffer bestätigt keine wissenschaftliche Aussage.
+
+![Suche mit ausgewähltem PDF-Text](/img/open-science/v1.4.0/pdf-selection-search.webp)
+
+[Lang et al., 2019](https://doi.org/10.1038/s41467-018-08136-3) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
 ## Offen, vergrößern und zurückkehren {/* #open-enlarge-and-return */}
 
 Eine generierte Dateikarte öffnet ihre Vorschau. **Offen ... in geteilter Ansicht neben der Sitzung** hält das Gespräch sichtbar. Wählen Sie eine weitere Registerkarte, um Dateien zu wechseln, **Vollbild-Vorschau von ...**, um eine zu vergrößern, und **Close Preview von ...**, um diese Oberfläche zu schließen. **Collapse preview panel** verbirgt das Panel, ohne seine offenen Dateien zu löschen. Eine Vollbild-Vorschau und eine Vollbild-Dateibibliothek sind unterschiedliche Ansichten.
@@ -168,6 +179,8 @@ Bilder, audio und video, die von einer modellantwort verknüpft sind, warten dar
 
 Meerjungfrau-Diagramme, die Remote-Bilder enthalten, können vor dem Laden blockiert werden; Fordern Sie bei Bedarf ein gewöhnliches Diagramm ohne eingebettete Bilder an. Bei Bildern, die an ein Modell gesendet werden, entfernt Open-Science zusätzliche Metadaten aus der Modelleingangskopie, während die ursprüngliche Datei erhalten bleibt. Dadurch werden keine sensiblen Inhalte entfernt, die sichtbar im Bild vorhanden sind.
 
+Große statische Bilder werden nur in der an das Modell gesendeten Kopie verkleinert. Das Original für Messungen mit voller Auflösung behalten.
+
 ## Überprüfen Sie die heruntergeladene Datei {/* #verify-the-downloaded-file */}
 
 Öffnen Sie die vorgesehene Vorschau, wählen Sie **Download**, bestätigen Sie den Dateinamen und den Speicherort im Systemspeicherdialog und speichern Sie dann. Öffnen Sie die heruntergeladene Kopie und überprüfen Sie deren Inhalt. Download speichert die Originaldatei; Das Umschalten der TIFF-Seite oder des Excel-Blatts beschränkt den Download nicht auf diese Seite oder dieses Blatt.
@@ -292,3 +305,7 @@ OCR hat Seiten- und Zeitlimits. Eine Seite mit erkanntem Text kann immer noch un
 Ohne Vorschau können Sie die Originalseite oder [Figures & Tables](#pdf-extraction) verwenden. Prüfen Sie vor dem Zitieren Teilabbildungsbezeichnungen, Einheiten und Beschriftung.
 
 ![Der Verweis Fig. 2 öffnet die Vorschau von Seite 4 neben dem Originaltext](/img/open-science/v1.3.5/inline-figure-preview.webp)
+
+## PDF-Abbildungen im entfernten Browser extrahieren {/* #remote-pdf-extraction */}
+
+Im [gekoppelten Browser](remote-access.md) **Figures & Tables** öffnen. Extraktion, Abbruch, OCR-Sprache, Modellressourcen und Cache-Löschung stehen bereit. Downloads und Verarbeitung laufen auf dem Host; dieser muss eingeschaltet und verbunden bleiben. Abbruch betrifft die anfragende Sitzung. Quellseite und exportierte Dateien vor Verwendung prüfen.

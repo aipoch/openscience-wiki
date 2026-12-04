@@ -60,6 +60,12 @@ Choisissez **Export translated PDF**, enregistrez une copie séparée, puis rouv
 
 Utilisez [Annotations et notes de document PDF](pdf-notes.md) pour enregistrer les questions de lecture. La traduction et l'annotation sont des outils distincts.
 
+## Réessayer la mise en page sans traduire à nouveau {/* #layout-recovery */}
+
+Si le texte traduit est sauvegardé mais que la mise en page de PDF échoue, utilisez la mise en page proposée et exportez à nouveau avant de démarrer **New translation**. La récupération de la mise en page peut réutiliser les traductions sauvegardées sans autre demande de modèle; créer une nouvelle édition ou traduire du texte manquant peut encore faire des requêtes.
+
+ Comparer l'ordre de lecture, les tables, les légendes et le code avec l'original. Dans v1.4.1, un lien non remplaçable, un signet ou une destination est omis comme cible de clic au lieu de remplacer une page traduite entière par la prose originale. Vérifier à la fois le texte traduit et la navigation résiduelle dans le fichier exporté; un lien manquant ne signifie pas que sa traduction environnante est manquante.
+
 ## Vérifier la présentation scientifique {/* #scientific-layout */}
 
 Avant d'utiliser une traduction exportée, comparez une figure multi-panneau et une table avec l'original. Conservez les légendes avec leurs panneaux, vérifiez les en-têtes groupés et les étiquettes des rangées, et vérifiez les formules, les superscripts, les symboles et les unités. v0.37.1 améliore ces relations de source et accepte les différences valides de noms de glyphes encastrés pendant la régénération, mais l'original reste la preuve d'une citation ou d'une revendication scientifique. Si une ancienne exportation de contenu perdu, mettre à jour l'application et exporter à nouveau à partir de la traduction enregistrée; conserver l'original et comparer le nouveau fichier.

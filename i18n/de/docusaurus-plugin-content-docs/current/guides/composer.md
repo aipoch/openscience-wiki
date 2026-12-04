@@ -1,8 +1,10 @@
 ---
 title: "Unterhaltungen und wartende Anfragen"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Unterhaltungen und wartende Anfragen {/* #conversations-and-queued-requests */}
 
@@ -10,16 +12,17 @@ Der Composer sendet Anweisungen und Eingabereferenzen zur aktuellen Sitzung und 
 
 ## Beginnen Sie mit einer Forschungsidee {/* #research-starters */}
 
-Die leere Gesprächsseite bietet **Analyze data**, **Compare papers**, **Find literature**, **Create charts** und andere Forschungsstarter neben dem Komponisten. Verwenden Sie die Pfeile, um mehr Auswahlmöglichkeiten zu sehen.
+**Find literature**, **Deep paper reading**, **Statistical analysis** und **Scientific plotting** bieten Vorlagen für Forschungsanfragen.
 
-1. Öffnen Sie **New** im beabsichtigten Projekt.
-2. Wählen Sie einen Starter wie **Explain a paper**. Es füllt den Composer mit einer editierbaren Anfrage; Auswählen sendet keine Nachricht.
-3. Fügen Sie das aktuelle Papier oder die Daten an, warten Sie auf den Upload und ersetzen Sie die allgemeine Anfrage durch Ihre Frage und die erwartete Ausgabe.
-4. Überprüfen Sie das Modell, die Anhänge und die Anforderung und senden Sie dann. Öffnen Sie die zurückgegebenen Quellen und Dateien, bevor Sie das Ergebnis akzeptieren.
+1. Öffnen Sie **New** im richtigen Projekt. Sichern Sie einen benötigten Entwurf: Ein Klick auf eine Aufgabe ersetzt den aktuellen Entwurf.
+2. Bewegen Sie den Mauszeiger über eine Aufgabe, um die vollständige Anfrage zu lesen. Beim Verlassen erscheint der Entwurf wieder. Die Vorschau sendet nichts.
+3. Klicken Sie zum Einfügen und füllen Sie die markierten Platzhalter. **Tab / Shift+Tab** wechselt zwischen ihnen; auch der übrige Text lässt sich bearbeiten.
+4. Hängen Sie die tatsächlichen Daten oder Publikationen an und warten Sie auf den Upload. Passen Sie Frage, Methoden und gewünschte Ausgaben an.
+5. Prüfen Sie Modell, Anfrage und Anhänge vor dem Senden. Kontrollieren Sie danach Quellen und Ergebnisdateien.
 
-![Forschungsstarter und das kompakte Forschungspaket importieren Eintrag in ein neues Gespräch](/img/open-science/v0351/new-conversation.webp)
+**Import previous research** ist ein eigener Import für `.science`-Pakete. Vorlagen liefern keine Daten oder Belege.
 
-**Import previous research** ist der separate Eintrag für ein `.science`-Paket. Durch die Auswahl eines Forschungsstarters wird kein Paket importiert oder Beispieldaten bereitgestellt.
+<Screenshot src="/img/open-science/v141/quick-task.webp" alt="Find-literature-Vorlage mit bearbeitbarem Thema und Zeitraum" width={1440} height={1000} windowBounds={[460, 360, 770, 365]} href="/docs/img/open-science/v141/quick-task.webp" linkLabel="Find-literature-Vorlage mit bearbeitbarem Thema und Zeitraum" />
 
 ## Bereiten Sie eine Anfrage mit einem überprüfbaren Ergebnis vor {/* #prepare-a-request-with-a-checkable-outcome */}
 

@@ -1,7 +1,7 @@
 ---
 title: "Literature library and citations"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -191,7 +191,7 @@ A versioned arXiv link resolves current metadata, which may differ from an older
 ## Generate a study overview {/* #study-overview */}
 
 1. Configure an available **Main model** in **Settings → Model** and check the provider connection. Open a reference with an abstract or a readable attached PDF.
-2. In its details, find **Study overview** and select **Generate overview**. Keep the reference open while generation runs.
+2. In its details, find **Paper overview** and select **Generate overview**. Keep the reference open while generation runs.
 3. Read the source label before using the result: **Based on abstract**, **Based on full text** or **Based on selected passages**. The five sections cover **Research question**, **Study population**, **Research methods**, **Main findings** and **Study limitations**. Information absent from the source is marked **Not reported in the available source**.
 4. Check important claims, numerical results and limitations against the original paper. An abstract-based overview does not establish that the full paper was read.
 5. Reopen the reference to return to its saved overview. Use **Regenerate** after changing the source or when a new overview is needed. Results use the current interface language; changing that language or the underlying source can require another generation.
@@ -206,6 +206,19 @@ Add DOI `10.1038/s41467-018-08136-3` with **Add from identifiers or links**. Ope
 
 The saved result is labeled **Based on abstract**. **Study limitations** reads **Not reported in the available source** because the supplied abstract does not state limitations; this does not mean the study has none. Close and reopen the reference to read the saved overview without generating it again.
 
+
+## Explore an overview as a mind map {/* #overview-mind-map */}
+
+1. Open a saved **Paper overview**, or generate one from the reference's abstract or readable full text. Check **Based on abstract**, **Based on full text** or **Based on selected passages** before using it.
+2. Switch from **Text** to **Mind map**. The same overview is reused without another model request. Its five categories are **Research question**, **Study population**, **Research methods**, **Main findings** and **Study limitations**.
+3. Select a category or article-specific topic. Read the supporting quotation and source label, then return to the original abstract or indicated PDF page to verify the claim. Missing information is not a negative scientific finding.
+4. Use the zoom controls to inspect the map. Choose **Export full overview as SVG** to save the complete overview, then reopen the SVG and check its text and sources.
+
+An older saved overview can lack article-specific topic data. Use **Regenerate** when you need a newly generated map; regeneration uses the selected model. Merely switching views or exporting the saved overview does not regenerate it.
+
+The map below uses the same Lang paper with its PDF attached, so its label is **Based on selected passages**. The selected topic cites the abstract; other topics may cite PDF pages. Read each source label individually.
+
+<Screenshot src="/img/open-science/v141/overview-mind-map.webp" alt="Paper overview mind map with a topic, supporting quotation and source" width={1440} height={1000} windowBounds={[340, 80, 760, 840]} href="/docs/img/open-science/v141/overview-mind-map.webp" linkLabel="Paper overview mind map with a topic, supporting quotation and source" />
 
 ## Generate several overviews together {/* #batch-overviews */}
 

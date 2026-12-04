@@ -1,8 +1,10 @@
 ---
 title: "Conversations and queued requests"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Conversations and queued requests
 
@@ -10,16 +12,17 @@ The Composer sends instructions and input references to the current session and 
 
 ## Start from a research idea {/* #research-starters */}
 
-The empty conversation page offers **Analyze data**, **Compare papers**, **Find literature**, **Create charts** and other research starters beside the Composer. Use the arrows to see more choices.
+The empty conversation offers **Find literature**, **Deep paper reading**, **Statistical analysis**, **Scientific plotting** and other quick tasks. Use the arrows or scroll the row to find more.
 
-1. Open **New** in the intended project.
-2. Choose a starter such as **Explain a paper**. It fills the Composer with an editable request; choosing it does not send a message.
-3. Attach the actual paper or data, wait for the upload, and replace the general request with your question and expected output.
-4. Check the model, attachments and request, then send. Open the returned sources and files before accepting the result.
+1. Open **New** in the intended project. Preserve any draft you want to keep: clicking a quick task replaces the current draft, including an earlier template.
+2. Hover over a task to preview its full prompt. Moving away restores the draft; hovering does not submit a request.
+3. Click the task to place its template in the Composer. Fill the highlighted slots, such as the time range and research topic. **Tab / Shift+Tab** moves between slots; you can edit the surrounding wording too.
+4. Attach the actual paper or data and wait for upload. Replace generic method, subject and output choices with your own requirements. A template does not supply evidence or example files.
+5. Check the complete request, attachments and selected model, then send. Open the returned sources and files before accepting the result.
 
-![Research starters and the compact research-package import entry in a new conversation](/img/open-science/v0351/new-conversation.webp)
+**Import previous research** remains a separate entry for a `.science` package.
 
-**Import previous research** is the separate entry for a `.science` package. Choosing a research starter does not import a package or supply example data.
+<Screenshot src="/img/open-science/v141/quick-task.webp" alt="Find literature prompt with editable topic and time-range placeholders" width={1440} height={1000} windowBounds={[460, 360, 770, 365]} href="/docs/img/open-science/v141/quick-task.webp" linkLabel="Find literature prompt with editable topic and time-range placeholders" />
 
 ## Prepare a request with a checkable outcome
 

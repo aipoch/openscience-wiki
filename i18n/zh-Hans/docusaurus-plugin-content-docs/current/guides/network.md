@@ -1,7 +1,7 @@
 ---
 title: "网络、代理与包镜像"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 # 网络、代理与包镜像
@@ -103,7 +103,7 @@ Manual 模式提示 **Enter a proxy server URL** 时，填写可用代理地址�
 
 已配置的 Conda、PyPI 和 CRAN 镜像主机会在本次包管理操作中获得临时访问权限。这不会将其加入永久 Notebook 域名列表，也不会授予普通 Notebook 代码相同权限。跳转到其他主机时，Strict 模式要求实际协议、主机和端口仍符合白名单；临时包安装授权不会绕过 Strict 规则。
 
-填写受支持的 HTTP(S) 镜像地址，不包含内嵌凭据、空白字符、localhost 或纯 IP 地址。镜像设置被接受，不代表服务器可用，也不会修复域名解析到保留地址的问题。安装失败时先查看该操作真正访问的目标和错误，再重试。远程**模型**端点另外遵循[HTTPS 要求](providers.md)。
+填写受支持的 HTTP(S) 镜像地址，不包含内嵌凭据、空白字符、localhost 或纯 IP 地址。镜像设置被接受，不代表服务器可用，也不会修复域名解析到保留地址的问题。安装失败时先查看该操作真正访问的目标和错误，再重试。 自定义模型提供方使用独立的[目标地址规则](#model-destinations)。
 
 ## 保留哪些排查信息
 
@@ -126,3 +126,11 @@ v0.31.1 中，网络保护阻止 R 运行时，Notebook 会显示行内提示。
 **Full access** 可以省去适用的 Agent 手动权限卡，但不会绕过 Strict Notebook 白名单。请求被拒绝时，检查 **Settings → Network → Manage access**。Relaxed 模式下，协议与目标决定是否需要授权或已保存的例外。提供商凭据和服务限制仍然适用。
 
 修改网络规则可能关闭已有受保护连接。按最终生效模式重试，并检查实际响应。会话权限见[审批模式](approval-modes.md)。
+
+## 检查或撤销模型地址的访问权限 {/* #model-destinations */}
+
+从 v1.4.0 开始，保存通过校验的远程 HTTP **Custom Gateway**，会在 **Strict** 和 **Relaxed** 两种模式下，按 **协议、主机和端口** 同时授权 Agent 模型通信与 Notebook 访问。表单会提示 API key 和模型流量未经传输加密，优先使用 HTTPS。
+
+**Test connection** 只为本次探测授权；保存通过校验的提供方才会保留目标地址。已有 HTTP 提供方若提示允许列表中缺少地址，在 **Settings → Model** 检查并重新保存后再试。
+
+删除提供方或更改 URL **不会** 撤销旧地址。打开 **Settings → Network → Manage access → Agent & Notebook network**，核对已保存地址，不再需要时手动移除。一个地址的授权不包含其他端口、协议或重定向目标。此变化针对自定义模型提供方，不会放宽 MCP 或分类服务各自的 URL 要求。

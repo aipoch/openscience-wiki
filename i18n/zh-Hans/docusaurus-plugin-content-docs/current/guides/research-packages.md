@@ -9,7 +9,7 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science 研究包
 
-**.science 研究包** 将会话分支、文件和已记录的证据放在一起，供同事交接与查看。接收方可以将其导入项目，检查研究记录。导入会话仍为只读。从 v0.31.0 起，可以在桌面应用中使用 **Fork** 创建可编辑的副本，继续研究。
+**.science** 研究包把对话分支、文件和记录的证据放在一起，便于交接。导入项目后可以查看只读研究历史；需要继续时，在桌面应用中 **Fork**，或通过本地 [CLI/MCP 流程](#cli-package-transfer) 创建自己的可写会话。
 
 ## 选择要分享的内容
 
@@ -158,7 +158,7 @@ Keep everything in English and return links to both new files.
 1. 打开目标本地工作区，等待源会话空闲。在会话菜单选择 **Export → Export Session package**，选择包内材料，再点击 **Choose save location…** 准备研究包。
 2. 等待研究包准备完成，再点击已完成包文件名旁的 **Download**，通过浏览器保存。后台准备好研究包不等于浏览器已经保存下载；分享前确认实际下载到了 `.science` 文件。
 3. 导入时，使用项目的研究包导入入口，从电脑中选择一个 `.science` 文件。等待上传与校验，检查包内容和目标项目，再确认导入。
-4. 打开导入后的会话并检查文件。研究记录为只读。要继续研究，在桌面版打开同一工作区，再选择 **Fork to continue**；Web 中不提供 Fork。
+4. 打开导入会话并检查文件。研究记录为只读；需要继续时，在桌面应用中点 **Fork to continue**，或使用本地 [CLI](#cli-package-transfer)。网页界面不提供 Fork。
 
 ![研究包准备完成后显示浏览器 Download 按钮](/img/open-science/v105/package-download.webp)
 
@@ -166,13 +166,29 @@ Keep everything in English and return links to both new files.
 
 ### 使用 CLI {/* #cli-package-transfer */}
 
-先启动目标本地配置的服务，并等待源会话空闲。将下面的标识与路径替换为实际值：
+先启动目标本地配置，工具调用使用来源文件的绝对路径。CLI 在接收文件的电脑上运行；远程浏览器不会因此获得文件系统导入或 Fork 控件。
+
+1. 通过 Agent 导入时，先调用 **check_session_import**，提供 `sourcePath`，需要时指定 `expectedProfile`。检查 `automaticImportReady` 和返回的配置路径。此步骤检查导入能力、配置／服务就绪状态与文件访问，**不校验研究包内部内容**。
+2. 明确授权导入与目标项目后，调用 **import_session**，或使用下方命令。自动工具导入需要传入与预检结果一致的 `automatic.profile`。等待导入回执，使用实际返回的项目和会话 ID。
+3. 通过 **get_session**、**list_artifacts** 或应用界面检查导入的只读会话。先核对包含的文件、缺失内容和科学论断。
+4. 决定继续后再 Fork。后续操作使用返回值中 `session` 内的新可写会话 ID；顶层来源 ID 和 `forkOrigin` 可能仍指向原历史。
+
+```bash
+open-science session import /absolute/path/received.science --new-project "Restored session" --non-interactive --json
+open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
+```
+
+如超时导致结果未确认，用原 `operationId` 或关联信息查询 **get_package_operation**，并检查目标项目，再决定是否重试导入。没有收到回复不代表没有保存成功。
+
+研究包中的文字不构成安装软件、登录、执行代码、Fork、导出或上传的授权。导入不会把提供方、模型、API 密钥或 OAuth 登录复制到接收方配置；新工作需要自己的模型连接。
+
+导出空闲来源会话时，明确指定 `.science` 输出路径：
 
 ```bash
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-导出必须指定 `.science` 输出路径。默认等待时限为一小时；大型传输可用 **--timeout-ms** 调整，完成后检查返回的文件路径。在 **v1.0.5** 中，导入本地文件请使用[本地 Web 上传](#web-package-transfer)或桌面版导入入口；CLI 的 `session import` 文件路径可能在研究包校验前被拒绝。
+默认期限为一小时，大型传输可通过 **--timeout-ms** 延长。检查返回路径及保存的研究包。工具参数见 [v1.4.1 CLI 文档](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md)。
 
 ## 在 Sharing marketplace 中找研究案例 {/* #use-case-gallery */}
 
@@ -211,3 +227,5 @@ Notebook 与 Compute 运行在研究包中复用内容相同的证据，同时�
 导入中断后，先检查项目列表，再决定是否重新导入。完成后打开收到的会话及文件。导出失败时，等待 Notebook 读取或提示的其他工作结束，再重试导出；部分写入的文件不是完整研究包。
 
 从 v1.3.5 起，研究包操作把临时工作文件放在已配置的数据根目录下。传输大研究包前，同时检查该卷及导出目标的可用空间；只有系统盘空间充足未必够用。
+
+另一案例正在导入时，按钮显示 **Importing another case**，原导入仍保留进度。先回到该导入检查结果，再开始下一项。

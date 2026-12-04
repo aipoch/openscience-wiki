@@ -1,8 +1,10 @@
 ---
 title: "대화와 대기 중인 요청"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 대화와 대기 중인 요청 {/* #conversations-and-queued-requests */}
 
@@ -10,16 +12,17 @@ Composer는 현재 세션에 대한 지침 및 입력 참조를 보내고 실행
 
 ## 연구 아이디어에서 시작 {/* #research-starters */}
 
-빈 대화 페이지는 Composer 옆에 **Analyze data**, **Compare papers**, **Find literature**, **Create charts** 및 다른 연구 시작자를 제공합니다. 더 많은 선택을 볼 수 화살표를 사용합니다.
+**Find literature**, **Deep paper reading**, **Statistical analysis**, **Scientific plotting** 등에서 요청 템플릿을 선택할 수 있습니다.
 
-1. 예정된 프로젝트에서 **New**을 엽니다.
-2. **Explain a paper**과 같은 시동기를 선택하십시오. 편집 가능한 요청을 가진 Composer를 채웁니다; 메시지를 보낼 수 없습니다.
-3. 실제 용지 또는 데이터를 첨부하고 업로드를 기다리며 일반적인 요청을 질문 및 예상 출력으로 대체하십시오.
-4. 모델, 첨부 파일 및 요청을 확인한 다음 보내주세요. 결과를 받아들일 전에 반환된 소스 및 파일을 엽니다.
+1. 대상 프로젝트에서 **New**를 엽니다. 작업을 클릭하면 현재 초안을 대체하므로 필요한 초안은 먼저 보관합니다.
+2. 마우스를 올리면 전체 요청을 미리 봅니다. 벗어나면 초안으로 돌아가며 아무 요청도 전송하지 않습니다.
+3. 클릭하여 템플릿을 넣고 강조된 항목을 입력합니다. **Tab / Shift+Tab**으로 항목을 이동하고 나머지 문장도 편집합니다.
+4. 실제 논문이나 데이터를 첨부하고 업로드 완료를 기다립니다. 질문, 방법과 출력 요구를 조정합니다.
+5. 모델, 요청과 첨부 파일을 확인한 뒤 전송합니다. 반환된 출처와 파일도 검토합니다.
 
-![연구 시작자와 새로운 대화에서 컴팩트 한 연구 패키지 수입 항목](/img/open-science/v0351/new-conversation.webp)
+**Import previous research**는 `.science`를 가져오는 별도 기능입니다. 템플릿 자체는 데이터나 증거를 제공하지 않습니다.
 
-**Import previous research**은 `.science` 패키지에 별도의 항목입니다. 연구 시작자를 선택하면 패키지 또는 공급 예제 데이터를 가져올 수 없습니다.
+<Screenshot src="/img/open-science/v141/quick-task.webp" alt="Find literature의 편집 가능한 주제와 기간" width={1440} height={1000} windowBounds={[460, 360, 770, 365]} href="/docs/img/open-science/v141/quick-task.webp" linkLabel="Find literature의 편집 가능한 주제와 기간" />
 
 ## checkable outcome와 요청을 준비하십시오. {/* #prepare-a-request-with-a-checkable-outcome */}
 

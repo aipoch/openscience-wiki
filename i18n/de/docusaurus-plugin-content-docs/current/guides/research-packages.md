@@ -9,7 +9,7 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science-Forschungspakete {/* #science-research-packages */}
 
-Ein **.science** Forschungspaket bringt Konversationszweige, Dateien und aufgezeichnete Beweise für eine Übergabe zusammen. Ein Kollege kann es in ein Projekt importieren und die Forschungsaufzeichnung inspizieren. Importierte Sessions sind Read-only. Verwenden Sie von v0.31.0 aus **Fork** in der Desktop-App, um eine beschreibbare Kopie zu erstellen und die Recherche fortzusetzen.
+Ein **.science**-Forschungspaket bringt Konversationszweige, Dateien und aufgezeichnete Beweise für eine Übergabe zusammen. Importieren Sie sie in ein Projekt, um die schreibgeschützte Forschungsgeschichte zu überprüfen. Verwenden Sie **Fork** in der Desktop-App oder dem lokalen [CLI/MCP Workflow](#cli-package-transfer), um Ihre eigene beschreibbare Sitzung zu erstellen.
 
 ## Wählen Sie, was zu teilen {/* #choose-what-to-share */}
 
@@ -158,7 +158,7 @@ Ab v1.0.5, die authentifizierte **local Web** verwendet die Upload- und Download
 1. Öffnen Sie den gewünschten lokalen Arbeitsbereich und warten Sie, bis die Quellsitzung inaktiv ist. Wählen Sie im Sitzungsmenü **Export → Export Session package**, legen Sie den Inhalt fest und wählen Sie **Choose save location…**, um das Paket vorzubereiten.
 2. Warten Sie, bis das Paket die Vorbereitung abgeschlossen hat. Wählen **Download** Neben dem abgeschlossenen Paketdateinamen speichern Sie ihn dann über den Browser. Ein vorbereitetes Backend-Paket ist noch kein gespeicherter Browser-Download; überprüfen Sie das heruntergeladene `.science` Datei vor dem Teilen.
 3. Verwenden Sie zum Importieren die Paketimportsteuerung des Projekts und wählen Sie eine `.science` Datei von Ihrem Computer. Warten Sie auf Upload und Validierung, überprüfen Sie das Paket und das Zielprojekt und bestätigen Sie dann den Import.
-4. Öffnen Sie die importierte Sitzung und prüfen Sie ihre Dateien. Der Forschungsstand ist schreibgeschützt. Öffnen Sie zum Fortsetzen denselben Arbeitsbereich in der Desktop-App und wählen Sie **Fork to continue**. Fork ist in Web nicht verfügbar.
+4. Öffnen Sie die importierte Sitzung und inspizieren Sie deren Dateien. Der Forschungsdatensatz ist schreibgeschützt. Um fortzufahren, wählen Sie **Fork to continue** in der Desktop-App oder verwenden Sie das lokale [CLI](#cli-package-transfer). Die Weboberfläche bietet keine Abzweigung an.
 
 ![Vorbereitetes Forschungspaket mit Download-Schaltfläche](/img/open-science/v105/package-download.webp)
 
@@ -166,13 +166,31 @@ Wenn das Hochladen, Herunterladen oder Importieren fehlschlägt, überprüfen Si
 
 ### Verwenden Sie die CLI {/* #cli-package-transfer */}
 
-Starten Sie zuerst das vorgesehene lokale Profil und warten Sie, bis die Quellsitzung im Leerlauf ist. Ersetzen Sie diese IDs und Pfade durch Ihre eigenen:
+Starten Sie das gewünschte lokale Profil. Werkzeugaufrufe verwenden einen absoluten Dateipfad; der entfernte Browser erhält keinen Dateisystemimport.
+
+1. Rufen Sie **check_session_import** mit `sourcePath` und gegebenenfalls `expectedProfile` auf. Prüfen Sie `automaticImportReady` und das zurückgegebene Profil. Geprüft werden Fähigkeiten, Dienstbereitschaft und Dateizugriff, **nicht der Archivinhalt**.
+2. Nach Zustimmung zu Import und Ziel verwenden Sie **import_session** oder den folgenden Befehl. Automatischer Import benötigt `automatic.profile` aus der Vorprüfung. Bewahren Sie die zurückgegebenen IDs auf.
+3. Prüfen Sie den importierten **schreibgeschützten** Verlauf mit **get_session**, **list_artifacts** oder der App, einschließlich Dateien und Auslassungen.
+4. Erstellen Sie erst nach Zustimmung zur Fortsetzung einen Fork. Verwenden Sie die neuen IDs innerhalb von `session`; Quell-IDs und `forkOrigin` können auf den ursprünglichen Verlauf verweisen.
+
+```bash
+open-science session import /absolute/path/received.science --new-project "Restored session" --non-interactive --json
+open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
+```
+
+Nach einem Timeout fragen Sie **get_package_operation** mit der ursprünglichen `operationId` oder den Korrelationsdaten ab und prüfen das Ziel vor einem weiteren Import. Eine fehlende Antwort beweist keinen fehlgeschlagenen Speichervorgang.
+
+Paketinhalte erlauben keine Installation, Anmeldung, Codeausführung, Forks, Exporte oder Uploads. Anbieter, Modell, API-Schlüssel und OAuth-Anmeldung werden nicht übertragen. Neue Arbeit verwendet Ihre eigene Modellverbindung.
+
+Exportieren Sie eine inaktive Sitzung mit einem ausdrücklichen `.science`-Ziel:
 
 ```bash
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-Der Export erfordert einen ausdrücklichen `.science`-Ausgabepfad. Das Zeitlimit beträgt standardmäßig eine Stunde; passen Sie es für große Übertragungen mit **--timeout-ms** an und prüfen Sie den zurückgegebenen Pfad. Importieren Sie lokale Dateien in **v1.0.5** über den [lokalen Web-Upload](#web-package-transfer) oder die Desktop-App. Der CLI-Pfad für `session import` kann vor der Paketprüfung abgewiesen werden.
+Das Standardzeitlimit beträgt eine Stunde; **--timeout-ms** verlängert es. Prüfen Sie den zurückgegebenen Pfad und die Datei.
+
+Die Werkzeugparameter stehen im [CLI-Vertrag für v1.4.1](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
 
 ## Finden Sie einen Forschungsfall in Sharing Marketplace {/* #use-case-gallery */}
 
@@ -212,3 +230,5 @@ Lesen Sie den spezifischen Fehler, bevor Sie **Use Cases → Import** erneut ver
 Überprüfen Sie nach einem unterbrochenen Import die Projektliste, bevor Sie erneut importieren. Öffnen Sie die empfangene Sitzung und ihre Dateien nach Abschluss. Warten Sie bei einem Exportfehler, bis Notebook-Reads oder andere benannte Arbeiten erledigt sind, und wiederholen Sie dann den Export; Eine Teildatei ist kein abgeschlossenes Forschungspaket.
 
 Ab v1.3.5 liegen temporäre Paketdateien unter dem konfigurierten Datenverzeichnis. Prüfen Sie vor großen Übertragungen den freien Platz auf diesem Datenträger und am Exportziel. Freier Platz nur auf dem Systemlaufwerk reicht möglicherweise nicht.
+
+Während ein anderer Fall importiert wird, liest die Schaltfläche **Importing another case** und der ursprüngliche Import behält seinen Fortschrittsindikator, kehrt zu diesem Import zurück und überprüft sein Ergebnis, bevor er einen anderen startet.

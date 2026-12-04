@@ -9,7 +9,7 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science 연구 패키지 {/* #science-research-packages */}
 
-**.science** 연구 패키지는 대화 지점, 파일 및 기록 된 증거를 복부에 제공합니다. colleague는 프로젝트로 가져올 수 있으며 연구 기록을 검사합니다. 수입된 세션은 읽기 전용입니다. v0.31.0에서 데스크톱 앱에서 **Fork**을 사용하여 writable 복사를 만들고 연구를 계속합니다.
+**.science** 연구 패키지는 대화 분기, 파일과 기록된 근거를 담습니다. 프로젝트에 가져오면 읽기 전용 기록을 검토할 수 있습니다. 계속하려면 데스크톱 앱 또는 로컬 [CLI/MCP 절차](#cli-package-transfer)에서 **Fork**로 자신의 쓰기 가능한 세션을 만드세요.
 
 ## 공유하기 {/* #choose-what-to-share */}
 
@@ -158,7 +158,7 @@ v1.0.5부터 인증된 **local Web**에서 `.science` 패키지를 브라우저�
 1. 대상 로컬 작업 공간을 열고 원본 세션이 유휴 상태가 될 때까지 기다립니다. 메뉴에서 **Export → Export Session package**를 선택하고 포함할 내용을 정한 뒤 **Choose save location…**을 눌러 패키지를 준비합니다.
 2. 준비가 완료되면 파일명 옆 **Download**를 선택하고 브라우저에서 저장합니다. 백엔드 준비 완료만으로 다운로드가 저장되지는 않습니다. 공유 전 실제 `.science` 파일을 확인합니다.
 3. 프로젝트의 가져오기에서 컴퓨터의 `.science` 파일을 선택합니다. 업로드와 검증을 기다리고 내용 및 대상 프로젝트를 확인한 뒤 가져옵니다.
-4. 가져온 세션과 파일을 확인합니다. 연구 기록은 읽기 전용입니다. 작업을 계속하려면 데스크톱 앱에서 같은 작업 공간을 열고 **Fork to continue**를 선택합니다. Web에서는 Fork를 사용할 수 없습니다.
+4. 가져온 읽기 전용 세션의 파일을 확인합니다. 계속하려면 데스크톱의 **Fork to continue** 또는 로컬 [CLI](#cli-package-transfer)를 사용합니다. 웹 인터페이스에는 Fork가 없습니다.
 
 ![준비된 연구 패키지와 브라우저 Download 버튼](/img/open-science/v105/package-download.webp)
 
@@ -166,13 +166,31 @@ v1.0.5부터 인증된 **local Web**에서 `.science` 패키지를 브라우저�
 
 ### CLI 사용 {/* #cli-package-transfer */}
 
-대상 로컬 프로필의 서비스를 시작하고 원본 세션이 유휴 상태가 될 때까지 기다립니다. ID와 경로는 실제 값으로 바꿉니다.
+대상 로컬 프로필을 시작하고 도구 호출에는 파일의 절대 경로를 사용합니다. 원격 브라우저에 파일 시스템 가져오기 권한이 생기는 것은 아닙니다.
+
+1. **check_session_import**에 `sourcePath`와 필요한 경우 `expectedProfile`을 전달합니다. `automaticImportReady`와 반환된 프로필을 확인합니다. 이 검사는 기능, 서비스 준비 상태와 파일 접근을 확인하며, **패키지 내부 내용은 검증하지 않습니다**.
+2. 가져오기와 대상 프로젝트를 승인한 뒤 **import_session** 또는 아래 명령을 실행합니다. 자동 호출에는 사전 검사 결과와 일치하는 `automatic.profile`이 필요합니다. 실제 반환된 프로젝트와 세션 ID를 사용합니다.
+3. **get_session**, **list_artifacts** 또는 앱에서 가져온 읽기 전용 기록의 파일, 누락 사항과 주장을 확인합니다.
+4. 계속 진행하기로 승인한 뒤 Fork를 만듭니다. 새로 쓰기 가능한 세션 ID는 `session` 안에 있습니다. 최상위 원본 ID와 `forkOrigin`은 이전 기록을 가리킬 수 있습니다.
+
+```bash
+open-science session import /absolute/path/received.science --new-project "Restored session" --non-interactive --json
+open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
+```
+
+시간 초과로 결과가 불명확하면 원래 `operationId`나 상관 정보를 사용하여 **get_package_operation**을 조회하고 대상을 확인한 뒤 재시도합니다. 응답을 받지 못했다고 저장되지 않은 것은 아닙니다.
+
+패키지 내용은 설치, 로그인, 코드 실행, Fork, 내보내기 또는 업로드를 승인하지 않습니다. 제공자, 모델, API 키와 OAuth 로그인은 수신 프로필로 복사되지 않습니다. 새 작업에는 자신의 모델 연결을 설정합니다.
+
+유휴 세션을 명시적인 `.science` 경로로 내보냅니다:
 
 ```bash
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-내보내기에는 명시적인 `.science` 출력 경로가 필요합니다. 기본 제한 시간은 1시간입니다. 대용량 전송은 **--timeout-ms**로 조정하고 반환된 파일 경로를 확인합니다. **v1.0.5**에서 로컬 파일을 가져올 때는 [로컬 Web 업로드](#web-package-transfer) 또는 데스크톱 앱을 사용하세요. CLI `session import`의 파일 경로는 패키지 검증 전에 거부될 수 있습니다.
+기본 제한은 한 시간이며 **--timeout-ms**로 늘릴 수 있습니다. 반환 경로와 저장된 파일을 확인하세요.
+
+도구 인수는 [v1.4.1 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md)을 참고하세요.
 
 ## 공유 마켓에서 연구 사례 찾기 {/* #use-case-gallery */}
 
@@ -212,3 +230,5 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 중단된 수입품 후에, 다시 수입하기 전에 프로젝트 명부를 검사하십시오. 수신된 세션과 그 파일을 완료 후 엽니다. 수출 실패를 위해, Notebook를 위해 기다리거나 다른 지명한 일은 결산하기 위하여, 그 후에 수출을 재기합니다; 일부 파일은 완료된 연구 패키지가 아닙니다.
 
 v1.3.5부터 연구 패키지 작업의 임시 파일은 설정된 데이터 루트 아래에 생성됩니다. 대용량 패키지를 전송하기 전에 해당 볼륨과 내보내기 대상의 여유 공간을 모두 확인하세요. 시스템 드라이브 공간만으로는 부족할 수 있습니다.
+
+다른 사례를 가져오는 동안 버튼에 **Importing another case**가 표시되고 먼저 시작한 가져오기의 진행 상태가 유지됩니다. 원래 작업의 결과를 확인한 뒤 다음 가져오기를 시작하세요.

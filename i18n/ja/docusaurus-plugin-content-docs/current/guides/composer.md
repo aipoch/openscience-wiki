@@ -1,8 +1,10 @@
 ---
 title: "会話と送信待ちのリクエスト"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 会話と送信待ちのリクエスト {/* #conversations-and-queued-requests */}
 
@@ -10,16 +12,17 @@ Composer は、指示を送信し、現在のセッションに参照を入力�
 
 ## 研究アイデアから始める {/* #research-starters */}
 
-空の会話ページでは、コンポーザーの横にある**Analyze data**、**Compare papers**、**Find literature**、**Create charts**、その他の研究スターターを提供しています。 矢印を使用して、より多くの選択肢が表示されます。
+**Find literature**、**Deep paper reading**、**Statistical analysis**、**Scientific plotting** などのテンプレートがあります。
 
-1. **New** を意図したプロジェクトで開きます。
-2. **Explain a paper**などのスターターを選択します。 編集可能なリクエストでComposerを埋めます。 選択すると、メッセージは送信されません。
-3. 実際の紙やデータに添付し、アップロードを待ち、一般的なリクエストを質問に置き換え、期待される出力を出力します。
-4. モデル、添付ファイル、および送信を確認してください。 結果を受け入れる前に、返されたソースとファイルを開きます。
+1. 対象プロジェクトで **New** を開きます。選択すると現在の下書きが置換されるため、必要な内容を保存してください。
+2. ホバーで依頼全文を確認します。離れると下書きに戻り、送信はされません。
+3. クリックして挿入し、強調された項目を入力します。**Tab / Shift+Tab** で項目を移動でき、他の文も編集できます。
+4. 実際の論文やデータを添付し、転送完了を待ちます。問い・方法・出力を自分の研究に合わせます。
+5. モデル、依頼、添付を確認して送信し、結果の出典とファイルを点検します。
 
-![リサーチスターターとコンパクトなリサーチパッケージのインポートエントリが新しい会話で登場](/img/open-science/v0351/new-conversation.webp)
+**Import previous research** は `.science` の別の入口です。テンプレートはデータや証拠を提供しません。
 
-**Import previous research**は`.science`パッケージの別のエントリです。 研究スターターを選択すると、パッケージや供給例のデータをインポートしません。
+<Screenshot src="/img/open-science/v141/quick-task.webp" alt="Find literature の編集可能なテーマと期間" width={1440} height={1000} windowBounds={[460, 360, 770, 365]} href="/docs/img/open-science/v141/quick-task.webp" linkLabel="Find literature の編集可能なテーマと期間" />
 
 ## チェック可能な結果のリクエストを準備する {/* #prepare-a-request-with-a-checkable-outcome */}
 

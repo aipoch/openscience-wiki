@@ -1,7 +1,7 @@
 ---
 title: "無介面服務與瀏覽器訪問"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 # 無介面服務與瀏覽器訪問 {/* #无界面服务与浏览器访问 */}
@@ -126,4 +126,21 @@ CLI 應用更新命令仍已移除，不要使用 `open-science update --json`�
 
 ## 研究包與外部工具客戶端 {/* #local-research-tools */}
 
-經過身份驗證的本地 Web 會話可以[上傳和下載研究包](../guides/research-packages.md#local-package-transfer)；遠端 Web 會話不因此獲得傳輸能力。同一臺機器上的外部工具客戶端可配置 [stdio MCP 介面卡](cli.md#external-mcp)。從 v1.3.1 起，它會啟動或複用所選配置的服務，並在客戶端斷開後保留持續執行狀態。它使用該配置的權限，不會建立遠端 MCP 地址。
+已認證的本地網頁版可以[上傳與下載研究包](../guides/research-packages.md#local-package-transfer)，遠程網頁版不獲得該能力。同一電腦上的外部客戶端可以配置 [stdio MCP 適配器](cli.md#external-mcp)。v1.4.1 初始化只登記目標配置：先查 **get_service_status**，需要時顯式調用 **start_service**。它遵守該配置的權限，不會建立遠程 MCP URL；客戶端斷開後，明確啓動的服務仍保持運行。
+
+## 重啓或升級 CLI 服務前先檢查 {/* #guarded-upgrade */}
+
+先確認安裝來源和配置。以下是隻讀檢查，不會安裝更新：
+
+```bash
+open-science status --profile /absolute/path/to/profile --json
+open-science tools call check_service_upgrade --profile /absolute/path/to/profile --json
+```
+
+比較當前 CLI、後端及已觀察到的 **core / research / literature** MCP 版本。只有需要查詢 npm 更新時纔給 `status` 加 **--check-updates**。先處理預檢返回的阻塞條件，再變更服務。
+
+通過 npm 升級時，完成活動任務，確認影響範圍，再對同一安裝下受影響的每個配置使用 **stop --require-idle**。只有預檢返回 **ready_for_npm** 後才繼續，沿用原來的 npm 安裝範圍和路徑，完成後在宿主客戶端重新加載三個 MCP 入口。壓縮包、Homebrew 和 Linux 包應使用各自的安裝方式更新。
+
+明確授權重啓後，可用新安裝的 CLI 執行 **restart --no-open --profile …**，保留記錄的端口策略與憑據存儲模式。啓動參數缺失、存在活動任務或工作狀態無法確認，都可能在停止服務前拒絕重啓。先讀原因，不要自動加上強制選項。MCP 的 **restart_service** 需要 **get_service_status** 返回的已覈實實例，不應猜測。
+
+完成後重新檢查狀態與就緒信息，打開正確工作區，覈查已保存工作。本機命令完成不證明其他設備可以訪問服務。

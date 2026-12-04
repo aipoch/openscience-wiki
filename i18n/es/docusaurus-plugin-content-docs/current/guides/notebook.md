@@ -313,16 +313,22 @@ Para ejecuciones repetidas, utilice [Tareas programadas](scheduled-tasks.md) des
 
 ## Administrar la memoria y los recursos Notebook {/* #memory-resources */}
 
-Antes de la ejecución, Open-Science revisa la memoria del sistema. Los avisos de presión de memoria son descartables y expiran después de seis segundos; su desaparición no retrata o completa una solicitud bloqueada. La decisión de ejecución, en lugar de la notificación por sí sola, determina si una carrera comienza. Los controles de ejecución consideran los umbrales de memoria física Windows, la presión de memoria macOS y los límites de contenedores Linux. Estos cheques están separados de los valores sumarios que aparecen a continuación. Si se detiene una solicitud para la presión de memoria, revise el aviso y termine o libere el trabajo que ya no necesita. La memoria disponible no vuelve automáticamente la solicitud; elegir **Recheck and retry** cuando se ofrece. Para una terminal manual Notebook, vuelva a esa terminal y revise su contenido actual antes de volver a funcionar.
+Un rechazo por falta de memoria queda registrado con la llamada Notebook original. Que desaparezca el aviso no vuelve a ejecutar nada. Libere trabajo innecesario y use **Recheck and retry** cuando se ofrezca.
 
-Abrir **Compute → Notebook resources**, refrescar la lista y localizar la sesión prevista. Elija **Stop and release Notebook** e inspeccione las tareas locales listadas antes de confirmar **Stop and release**. Esto puede detener esas tareas y descartar variables y conexiones en vivo. La historia, las salidas guardadas, los archivos y los entornos instalados permanecen; Los escritos anteriores no son deshechos, y los trabajos independientes de Compute remoto no se detienen.
+1. Abra **Compute → Local computer → Notebook resources**. Use **All projects** o **Current project** para localizar la sesión.
+2. Expanda la sesión para revisar sus núcleos y totales. **Open session** abre la conversación correspondiente.
+3. Seleccione **Stop all** para esa sesión, revise la confirmación y elija **Stop**. Terminan las tareas locales y se pierden las variables en memoria y las conexiones. Se conservan el historial, los resultados, los archivos y los entornos instalados. Las escrituras realizadas no se deshacen; los trabajos Compute remotos independientes continúan.
+4. Espere el resultado. Tras solicitar la liberación y reintentar una respuesta parcial, se intentan cerrar y verificar los árboles de procesos originales restantes. Lea los fallos y use **Retry cleanup** si está disponible.
+5. Si Notebook ofrece reanudar una sesión cerrada, use esa acción y espere a que esté lista. Vuelva a cargar las entradas y ejecute la preparación. Las variables perdidas y el análisis completo no se restauran automáticamente.
 
-Espera a **Recursos de Notebook liberados**. Si la limpieza es incompleta, inspeccione su progreso y utilice **Retry cleanup** cuando esté disponible. La exportación, los cambios ambientales u otras operaciones activas pueden bloquear la liberación; terminarlos y actualizar la lista. Una estimación de memoria no es una promesa de cuánto RAM será liberada.
-
-En v1.3.5, continuar una operación de escritorio bloqueada vuelve a comprobar la memoria disponible. Libere trabajo innecesario y use el control de continuación. Un nuevo rechazo significa que sigue sin haber memoria suficiente. Los historiales largos y las figuras capturadas se cargan bajo demanda; expanda la fila de ejecución para ver la figura y la salida guardada.
+Una exportación activa puede impedir la liberación. Termínela y actualice. Las estimaciones no garantizan una cantidad exacta de RAM. Expanda las ejecuciones para cargar su historial y figuras.
 
 ## Leer el resumen de memoria Compute {/* #memory-summary */}
 
 Abra **Compute** para inspeccionar el resumen del host. En macOS, **Memory usage** excluye la memoria caché y sigue la contabilidad del Monitor de Actividad. En Windows, lee **Memory usage** físico junto con **Committed / limit**. La memoria cometida no es la cantidad de memoria RAM actualmente ocupada; un alto porcentaje en una medida no significa que el otro tenga el mismo valor. Refresque el resumen antes de decidir qué trabajo poner en libertad.
 
 v1.3.4 también reduce repetidas lecturas de largas historias Notebook y lotes elegibles Ejecutar transiciones en puntos de control duraderos. Continuar seleccionando la Ejecución prevista y comprueba su salida registrada o vista previa. La navegación de la historia más rápida no reimprime el código antiguo o verifica un resultado científico.
+
+## Recuperar de una parcela de gran tamaño {/* #plot-size */}
+
+Si una parcela de Notebook se niega con dimensiones de píxeles, memoria estimada y presupuesto, inspeccionar su tamaño de lienzo, DPI y anotaciones fuera de los ejes. Mover anotaciones erróneas dentro de los límites previstos o reducir el tamaño de la salida, luego volver a ejecutar el código de trazado afectado. Una imagen apretada puede convertirse de otra manera enorme. Otras figuras de la misma célula se conservan; inspeccionar cada salida antes de tratar la célula como completa.

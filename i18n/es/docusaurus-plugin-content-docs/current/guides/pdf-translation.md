@@ -60,6 +60,12 @@ Elija **Export translated PDF**, guardar una copia separada, luego volver a abri
 
 Utilice [Anotaciones PDF y notas de documentos](pdf-notes.md) para grabar preguntas de lectura. Traducción y anotación son herramientas separadas.
 
+## Recuperar la maquetación sin volver a traducir {/* #layout-recovery */}
+
+Si el texto traducido se guarda, pero el diseño de PDF falla, use la retry de diseño ofrecido y exporte de nuevo antes de iniciar **New translation**. Larecuperación de diseño puede reutilizar traducciones guardadas sin otra solicitud de modelo; crear una nueva edición o traducir texto perdido puede todavía hacer solicitudes.
+
+Compare el orden de lectura, tablas, capciones de figuras y código con el original. En v1.4.1, un enlace insustituible, marcador o destino se omite como un objetivo de clic en lugar de reemplazar una página traducida entera con la prosa original. Verifique tanto el texto traducido como la navegación sobreviviente en el archivo exportado; un enlace perdido no implica que su traducción circundante está desaparecida.
+
 ## Comprobar el diseño científico {/* #scientific-layout */}
 
 Antes de utilizar una traducción exportada, compare una figura multipanel y una tabla con el original. Mantener leyendas con sus paneles, verificar cabeceras agrupadas y etiquetas de fila, y comprobar fórmulas, superscripts, símbolos y unidades. v0.37.1 mejora estas relaciones de origen y acepta diferencias válidas de nombre de glifo incrustado durante la regeneración, pero el original sigue siendo la evidencia de una cita o reclamación científica. Si una exportación anterior perdió contenido, actualice la aplicación y exporte de nuevo de la traducción guardada; conservar el original y comparar el nuevo archivo.
