@@ -1,7 +1,7 @@
 ---
 title: "Token usage and activity"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-03'
 ---
 
 # Token usage and activity
@@ -54,3 +54,11 @@ Source: [Usage panel and chart controls](https://github.com/aipoch/open-science/
 ## Inspect adjacent days {/* #inspect-daily-usage */}
 
 Move across the **Daily token usage** chart to inspect successive dates and their input, cache and output breakdown. For keyboard access, use **Tab / Shift+Tab** to focus a day, and **Escape** to close the detail. Compare the displayed date and components; this chart still covers the last 30 days and does not reconstruct missing provider telemetry.
+
+## Read Lab points and model costs {/* #lab-points */}
+
+After [connecting a Lab account](providers.md#lab-account), inspect **Models** and **Usage**. The display distinguishes the point scale, organization wallet, member allowance and effective balance. Use the effective balance for the amount currently available to this member; the organization wallet alone is not a personal allowance. Check each model's price multiplier before choosing it.
+
+A model that the current Agent cannot drive remains visible with a reason. Select a compatible model or deliberately change the Agent, then check the connection. Visibility in the catalog does not establish availability for the current session.
+
+Supported Claude routes can cache repeated prompt prefixes. Cache reads and writes can affect reported usage and cost; do not assume every request is cached or has the same discount. Check provider/organization billing for the actual charge.

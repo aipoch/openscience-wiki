@@ -2886,5 +2886,11 @@
   },
   "docs.outline.reference.v140.scope": {
     "message": "首次配置、会话导航、PDF 查找与模型地址共享"
+  },
+  "docs.outline.reference.v141.title": {
+    "message": "v1.4.1"
+  },
+  "docs.outline.reference.v141.scope": {
+    "message": "3D 与浏览器影片、会话产物、概览思维导图和研究交接"
   }
 }

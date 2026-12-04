@@ -1,7 +1,7 @@
 ---
 title: "Biblioteca de literatura y citas"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -191,7 +191,7 @@ Un enlace arXiv versionado resuelve los metadatos actuales, que pueden diferir d
 ## Generar una visión general del estudio {/* #study-overview */}
 
 1. Configurar una disponible **Main model** dentro **Settings → Model** y comprobar la conexión del proveedor. Abrir una referencia con un resumen o un PDF adjunto legible.
-2. En sus detalles, encontrar **Study overview** y seleccionar **Generate overview**. Mantenga la referencia abierta mientras la generación corre.
+2. En sus detalles, encontrar **Paper overview** y seleccionar **Generate overview**. Mantenga la referencia abierta mientras la generación corre.
 3. Lea la etiqueta de origen antes de usar el resultado: **Based on abstract**, **Based on full text** o **Based on selected passages**. Las cinco secciones abarcan **Research question**, **Study population**, **Research methods**, **Main findings** y **Study limitations**. La información ausente de la fuente está marcada **Not reported in the available source**.
 4. Comprobar importantes reclamaciones, resultados numéricos y limitaciones contra el papel original. Un resumen basado en abstractos no establece que el documento completo fue leído.
 5. Abra la referencia para volver a su visión general guardada. Uso **Regenerate** después de cambiar la fuente o cuando se necesita una nueva visión general. Los resultados utilizan el lenguaje de interfaz actual; cambiar ese idioma o la fuente subyacente puede requerir otra generación.
@@ -206,6 +206,19 @@ Añada el DOI `10.1038/s41467-018-08136-3` mediante **Add from DOI or link**. Ab
 
 El resultado guardado lleva la etiqueta **Based on abstract**. **Study limitations** muestra **Not reported in the available source** porque el resumen proporcionado no describe limitaciones; eso no significa que el estudio no las tenga. Cierre y vuelva a abrir la referencia para leer la síntesis guardada sin generarla de nuevo.
 
+
+## Explore una visión general como un mapa mental {/* #overview-mind-map */}
+
+1. Abra **Paper overview** y compruebe **Based on abstract**, **Based on full text** o **Based on selected passages**.
+2. Cambie de **Text** a **Mind map** sin otra solicitud al modelo. Las categorías son **Research question**, **Study population**, **Research methods**, **Main findings** y **Study limitations**.
+3. Seleccione un tema o categoría. Lea la cita y su ubicación y verifíquelas en el resumen o página PDF original. Una información ausente no es un resultado negativo.
+4. Use el zoom y **Export full overview as SVG**. Reabra el SVG completo y revise texto y fuentes.
+
+Un resumen antiguo puede carecer de temas específicos del artículo. **Regenerate** crea uno nuevo con el modelo seleccionado; cambiar de vista o exportar el guardado no lo regenera.
+
+El mapa usa el mismo artículo de Lang con su PDF adjunto: **Based on selected passages**. El tema seleccionado cita el resumen; revise la fuente de cada tema por separado.
+
+<Screenshot src="/img/open-science/v141/overview-mind-map.webp" alt="Mapa del resumen con tema, cita y fuente" width={1440} height={1000} windowBounds={[340, 80, 760, 840]} href="/docs/img/open-science/v141/overview-mind-map.webp" linkLabel="Mapa del resumen con tema, cita y fuente" />
 
 ## Generar varios panoramas juntos {/* #batch-overviews */}
 

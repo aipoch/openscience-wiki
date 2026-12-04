@@ -16,7 +16,7 @@ Utilisez `open-science` pour inspecter l'état de l'application, exécuter les t
 
 ## Mise en place depuis un terminal {/* #terminal-setup */}
 
-Installez le lanceur de bureau, utilisez une archive autonome v1.4.0 ou suivez le [npm étapes d'installation](../guides/installation.md#npm-cli). Les archives autonomes regroupent le nœud, le moteur et l'interface utilisateur Web; les étapes d'extraction ci-dessous s'appliquent à ces archives.
+Installez le lanceur de bureau, utilisez une archive autonome v1.4.1 ou suivez le [npm étapes d'installation](../guides/installation.md#npm-cli). Les archives autonomes regroupent le nœud, le moteur et l'interface utilisateur Web; les étapes d'extraction ci-dessous s'appliquent à ces archives.
 
 1. Choisissez macOS ou Linux arm64/x64, ou Windows x64, correspondant à l'hôte.
 2. Extraire l'archive complète dans un emplacement enregistrable. Conserver le lanceur, `backend` et `node-runtime` ensemble; copier seulement le lanceur va casser le démarrage.
@@ -214,9 +214,9 @@ La réponse ci-après a été reproduite localement :
 
 JSONL peut inclure `run.progress` et `stream.resync-required`. Si le replay n'est pas disponible après la reconnection, relisez l'état d'exécution faisant autorité; ne présumez pas que le flux d'événements est une histoire permanente. Les commandes du cycle de vie ont des restrictions de drapeau distinctes décrites dans [Service sans tête](./server.md).
 
-[Mise en œuvre de CLI](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/cli.mjs), [guide de commande en amont](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
+[Mise en œuvre de CLI](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/cli.mjs), [guide de commande en amont](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
 
-Référence technique: [Contrat CLI](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
+Référence technique: [Contrat CLI](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
 
 ## Courses sans surveillance {/* #unattended-runs */}
 
@@ -247,7 +247,7 @@ Ces commandes fonctionnent sans backend courant. `version` rapporte l'installati
 
 ## Connectez un client externe MCP {/* #external-mcp */}
 
-Depuis v1.3.5, configurez trois entrées locales **stdio** pour le même profil : **core** pour la configuration et la livraison, **research** pour les projets, sessions, exécutions et décisions, **literature** pour la bibliothèque. L’adaptateur démarre ou réutilise le service compatible du profil. Remplacez les chemins de l’exécutable et du profil dans chaque entrée :
+Configurer trois entrées **stdio** locales contre le même profil : **core** pour la configuration et la livraison, **research** pour les projets, les sessions, les runs et les décisions, et **literature** pour les opérations de bibliothèque. Dans v1.4.1, l'initialisation enregistre le profil sans démarrer de backend. Remplacer les chemins exécutables et de profil dans chaque entrée :
 
 ```json
 {
@@ -286,6 +286,8 @@ Depuis v1.3.5, configurez trois entrées locales **stdio** pour le même profil 
 }
 ```
 
+ Après initialisation, appel**get_service_status**. Si le profil prévu n'a pas de service en cours d'exécution et que vous voulez le démarrer, appelez**start_service** explicitement. Un service nouvellement lancé utilise par défaut un port attribué par OS; un service existant conserve son port. Le guide d'agent local et le catalogue des capacités restent disponibles pendant que le moteur est arrêté.MCPclient n'arrête pas un service que vous avez explicitement commencé; arrêtez-le délibérément après la fin du travail.
+
 Laissez le client découvrir les outils. Consultez **list_capabilities**, **describe_capability** et **get_agent_guide** ou `openscience://agent/guide` avant un parcours. Utilisez les ID de ressources retournés plutôt que des noms supposés. Les commandes CLI équivalentes sont :
 
 ```bash
@@ -297,18 +299,16 @@ open-science tools call get_agent_guide --json
 
 `tools list` et `tools describe` consultent le catalogue ; `--check-service` sonde le service existant sans le démarrer. `tools call` accepte un objet JSON sur l’entrée standard et peut effectuer une écriture si la capacité l’autorise. Avant de réessayer, consultez le reçu initial et l’état du Run. Annuler la requête du client n’annule pas un Run accepté : utilisez **cancel_run**. Ces connexions sont des services stdio locaux, pas des URL MCP distantes.
 
-Le client agit en vertu des autorisations existantes du profil. Il peut créer des projets persistants, modifier la configuration et commencer à travailler qui écrit des fichiers ou supporte des coûts de modèle. Les approbations peuvent encore nécessiter une action en Open-Science. Inspectez l'état actuel après un délai avant de répéter une écriture. Fermer le client ou annuler sa demande n'annule pas la recherche acceptée : utilisez **cancel_run** explicitement. Voir le [outil officiel MCP et référence de permission](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md#external-agents-through-mcp).
+Le client agit en vertu des autorisations existantes du profil. Il peut créer des projets persistants, modifier la configuration et commencer à travailler qui écrit des fichiers ou supporte des coûts de modèle. Les approbations peuvent encore nécessiter une action en Open-Science. Inspectez l'état actuel après un délai avant de répéter une écriture. Fermer le client ou annuler sa demande n'annule pas la recherche acceptée : utilisez **cancel_run** explicitement. Voir le [outil officiel MCP et référence de permission](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md#external-agents-through-mcp).
 
 Pour les commandes de paquets, suivez [Importation et exportation de CLI](../guides/research-packages.md#local-package-transfer).
-
-Le service conserve une tenue persistante après la déconnexion du client MCP. Utilisez `open-science stop --config-root /absolute/path/to/profile --json` pour libérer cette cale lorsque le travail est terminé; Les applications connectées peuvent toujours continuer à fonctionner. Voir [propriété des services](server.md#backend-ownership).
 
 ### Récupération du paquet CLI {/* #mcp-installation-recovery */}
 
 Si MCP sort avec `Cannot find package '@modelcontextprotocol/sdk'`, ou si le CLI signale `Missing @aipoch/open-science-<platform>`, réparez le client et son paquet plateforme. Installez la version courante correspondante avec des dépendances optionnelles incluses :
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.4.0
+npm install --global --include=optional @aipoch/open-science@1.4.1
 ```
 
 Pour `startup_unconfirmed`, inspectez `open-science status --config-root /absolute/path/to/profile --json`, puis exécutez `open-science start --no-open --config-root /absolute/path/to/profile` pour lire l'erreur de démarrage réelle. Si le port est déjà occupé, vérifiez quel profil le possède avant d'arrêter quoi que ce soit. Réessayer **list_projects** après avoir résolu la cause signalée. La découverte d'outils à elle seule ne confirme pas un moteur de travail.
@@ -356,3 +356,9 @@ open-science run --project <project-id> --prompt-file ./task.md --otel-traces --
 `--otel-traces` fonctionne aussi avec `--session <session-id>`. Il active le traçage pour ce Run même si le réglage du projet est désactivé, sans modifier les préférences enregistrées du projet ou de la session. Sans ce paramètre, le réglage du projet au moment du lancement s’applique.
 
 L’hôte doit prendre en charge `run-otel-traces`, utiliser l’Agent intégré et disposer d’une configuration d’exportation valide. Un framework externe ou une configuration de réception absente fait échouer la préparation du Run. Après le lancement, un échec d’envoi est signalé dans les diagnostics de transfert, tandis que le Run peut continuer. Vérifiez la réception séparément du résultat du Run.
+
+## Inspecter la surface de contrôle locale élargie {/* #local-controls */}
+
+ Utilisez **list_capabilities**, puis **describe_capability** pour les arguments exacts de votre version installée. v1.4.1 couvre l'historique de l'ouverture et de la branche de session, les fichiers de projet et les téléchargements en version, Notebook exécute et les pages de sortie délimitées, la configuration du fournisseur et la gestion SSH-host.
+
+Pour un handoff `.science`, suivez [importation → inspecter → fourche autorisée](../guides/research-packages.md#cli-package-transfer). Pour un changement d'installation, lancez le [ mise à niveau avant le vol](server.md#guarded-upgrade) avant d'arrêter quoi que ce soit. Les mots de passe SSH appartiennent à l'invite locale cachée offerte par le handoff d'identification, pas dans le chat, les arguments de commande ou les journaux.

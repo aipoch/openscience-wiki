@@ -1952,5 +1952,11 @@
   },
   "docs.outline.reference.v140.scope": {
     "message": "Ersteinrichtung, Sitzungsnavigation, PDF-Suche und gemeinsame Modellziele"
+  },
+  "docs.outline.reference.v141.title": {
+    "message": "v1.4.1"
+  },
+  "docs.outline.reference.v141.scope": {
+    "message": "3D und Browserfilme, Session-Artefakte, Übersicht Mind Maps und Research Handoffs"
   }
 }

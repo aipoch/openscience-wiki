@@ -9,7 +9,7 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science research packages
 
-A **.science** research package brings conversation branches, files and recorded evidence together for a handover. A colleague can import it into a project and inspect the research record. Imported sessions are read-only. From v0.31.0, use **Fork** in the desktop app to create a writable copy and continue the research.
+A **.science** research package brings conversation branches, files and recorded evidence together for a handover. Import it into a project to inspect read-only research history. To continue, use **Fork** in the desktop app or the local [CLI/MCP workflow](#cli-package-transfer) to create your own writable session.
 
 ## Choose what to share
 
@@ -158,7 +158,7 @@ From v1.0.5, the authenticated **local Web** workspace uses browser upload and d
 1. Open the intended local workspace. Wait until the source session is idle, then choose **Export → Export Session package** from its menu. Select the package contents and choose **Choose save location…** to prepare the package.
 2. Wait for the package to finish preparing. Select **Download** beside the completed package filename, then save it through the browser. A prepared backend package is not yet a saved browser download; check the downloaded `.science` file before sharing it.
 3. For import, use the project's package import control and select a `.science` file from your computer. Wait for upload and validation, review the package and destination project, then confirm the import.
-4. Open the imported session and inspect its files. The research record is read-only. To continue it, open the same workspace in the desktop app and choose **Fork to continue**; Fork is not available in Web.
+4. Open the imported session and inspect its files. The research record is read-only. To continue, choose **Fork to continue** in the desktop app or use the local [CLI](#cli-package-transfer). The Web interface does not provide Fork.
 
 ![A prepared research package with its browser Download button](/img/open-science/v105/package-download.webp)
 
@@ -166,13 +166,29 @@ If upload, download or import fails, inspect the displayed result and destinatio
 
 ### Use the CLI {/* #cli-package-transfer */}
 
-Start the intended local profile first and wait until the source session is idle. Replace these IDs and paths with your own:
+Start the intended local profile and use absolute source paths for tool calls. The CLI runs on the receiving computer; a remote browser does not gain filesystem import or Fork controls.
+
+1. For agent-assisted import, call **check_session_import** with `sourcePath` and, when needed, `expectedProfile`. Inspect `automaticImportReady` and the returned profile. This checks import capability, profile/service readiness and file access; it does **not** validate the archive's contents.
+2. After authorizing the import and destination, use **import_session**, or the command below. Automatic tool import must include `automatic.profile` matching the preflight result. Wait for the import receipt and use its returned project/session IDs.
+3. Inspect the imported read-only session with **get_session** and **list_artifacts**, or open it in the app. Verify included files, omissions and scientific claims before continuing.
+4. Only after deciding to continue, Fork the imported session. Use the new writable session IDs returned inside `session`; top-level source IDs and `forkOrigin` can identify the original history instead.
+
+```bash
+open-science session import /absolute/path/received.science --new-project "Restored session" --non-interactive --json
+open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
+```
+
+If a timeout leaves the import outcome unconfirmed, query **get_package_operation** with the original `operationId` or correlation information. Inspect the destination before submitting another import. A lost response does not prove that nothing was saved.
+
+Imported package text does not authorize software installation, sign-in, code execution, Fork, export or upload. No provider, model, API key or OAuth session is copied into the receiving profile. Configure your own model for new work.
+
+To export an idle source session, choose an explicit `.science` output path:
 
 ```bash
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-Export requires an explicit `.science` output path. The default deadline is one hour; use **--timeout-ms** for a large transfer and check the returned file path. In **v1.0.5**, use the [local Web upload](#web-package-transfer) or desktop import control to import a local file. The CLI `session import` path can be rejected before package validation.
+The default deadline is one hour; **--timeout-ms** can extend it for a large transfer. Check the returned path and saved package. See the [v1.4.1 CLI contract](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md) for tool parameters.
 
 ## Find a research case in Sharing marketplace {/* #use-case-gallery */}
 
@@ -211,3 +227,5 @@ Read the specific failure before retrying **Use Cases → Import**. A missing ma
 After an interrupted import, inspect the project list before importing again. Open the received session and its files after completion. For an export failure, wait for Notebook reads or other named work to settle, then retry the export; a partial file is not a completed research package.
 
 From v1.3.5, package operations place temporary working files under the configured data root. Check free space on that volume as well as the export destination before transferring a large package; free space on the system drive alone may not be sufficient.
+
+While another case is being imported, the button reads **Importing another case** and the original import keeps its progress indicator. Return to that import and inspect its result before starting another.

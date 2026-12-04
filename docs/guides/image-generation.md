@@ -62,3 +62,5 @@ The refreshed list matches provider results against the image models supported b
 For Bailian, use the workspace URL and region matching the credential. China-linked credentials use the China catalog. Changing a connection or workspace requires checking its catalog again; a model visible in another region is not proof of access here.
 
 ![OpenAI image service: supported models and Refresh model list](/img/open-science/v1.3.3/image-catalog.webp)
+
+The v1.4.1 regional image catalogs add **MiniMax H3 Image Highspeed**. Refresh the catalog, confirm the correct region and choose the offered model. It still needs its own available image-service API credentials; a Codex conversation subscription does not supply image-generation access.

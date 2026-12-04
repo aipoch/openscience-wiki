@@ -313,16 +313,22 @@ Pour les exécutions répétées, utilisez [tâches prévues](scheduled-tasks.md
 
 ## Gérer la mémoire et les ressources Notebook {/* #memory-resources */}
 
-Avant l'exécution, Open-Science vérifie la mémoire du système. Les avis de pression de mémoire sont rejetés et expirent au bout de six secondes; leur disparition ne réessaye pas ou ne remplit pas une demande bloquée. La décision d'exécution, plutôt que l'avis seul, détermine si une course commence. Les contrôles d'exécution tiennent compte des seuils de mémoire physique Windows, de la pression de mémoire macOS et des limites des conteneurs Linux. Ces vérifications sont séparées des valeurs sommaires ci-dessous. Si une demande est arrêtée pour une pression de mémoire, examinez l'avis et terminez ou relâchez le travail dont vous n'avez plus besoin. La mémoire devenant disponible ne réessaye pas automatiquement la demande; choisissez **Recheck and retry** lorsque vous l'offrez. Pour un terminal manuel Notebook, retournez à ce terminal et revoyez son contenu actuel avant de recommencer.
+Un refus pour manque de mémoire reste enregistré avec l’appel Notebook d’origine. La disparition de l’avis ne relance rien : libérez les travaux inutiles, puis utilisez **Recheck and retry** si proposé.
 
-Ouvrez **Compute → Notebook resources**, rafraîchissez la liste et localisez la session prévue. Choisissez **Stop and release Notebook** et inspectez les tâches locales énumérées avant de confirmer **Stop and release**. Cela peut arrêter ces tâches et éliminer les variables et connexions en direct. L'historique, les sorties sauvegardées, les fichiers et les environnements installés restent; Les écritures de fichiers antérieures ne sont pas annulées, et les travaux indépendants de calcul à distance ne sont pas arrêtés.
+1. Ouvrez **Compute → Local computer → Notebook resources**. Choisissez **All projects** ou **Current project** pour trouver la session voulue.
+2. Développez la session pour consulter ses noyaux et ses totaux. **Open session** ouvre la conversation correspondante.
+3. Choisissez **Stop all** pour cette session, vérifiez la confirmation, puis **Stop**. Les tâches locales, variables en mémoire et connexions s’arrêtent. L’historique, les résultats, les fichiers et les environnements installés restent conservés. Les écritures déjà effectuées ne sont pas annulées et les tâches Compute distantes indépendantes ne s’arrêtent pas.
+4. Attendez le résultat. La libération normale est suivie, si nécessaire, d’une nouvelle tentative puis de l’arrêt forcé des arbres de processus initiaux restants, avec vérification. Lisez les raisons des échecs et utilisez **Retry cleanup** si proposé.
+5. Si Notebook propose de reprendre une session fermée, utilisez cette action et attendez qu’elle soit prête. Rechargez les entrées et réexécutez la préparation : les variables perdues et l’analyse complète ne sont pas restaurées automatiquement.
 
-Attendez **Ressources Notebook libérées**. Si le nettoyage est incomplet, inspecter ses progrès et utiliser **Retry cleanup** lorsque disponible. L'exportation, les changements environnementaux ou d'autres opérations actives peuvent bloquer la libération; Finissez-les et rafraîchissez la liste. Une estimation de mémoire n'est pas une promesse de combien de RAM sera libéré.
-
-Dans v1.3.5, poursuivre une opération de bureau bloquée revérifie la mémoire disponible. Libérez les tâches inutiles, puis utilisez la commande de continuation proposée. Un nouveau refus signifie que la mémoire reste insuffisante. Les longs historiques et les figures capturées se chargent à la demande ; développez la ligne d’exécution pour consulter la figure et la sortie enregistrée.
+Un export actif peut empêcher la libération. Terminez-le et actualisez. Les estimations ne garantissent pas la quantité de RAM récupérée. Développez les exécutions voulues pour charger leur historique et leurs figures.
 
 ## Lire le résumé de la mémoire de calcul {/* #memory-summary */}
 
 Ouvrez **Compute** pour inspecter le résumé de l'hôte. Sur macOS, **Memory usage** exclut la mémoire mise en cache et suit la comptabilité d'Activité Monitor. Sur Windows, lisez **Memory usage** physique avec **Committed / limit**. La mémoire engagée n'est pas la quantité de RAM actuellement occupée; un pourcentage élevé dans une mesure ne signifie pas que l'autre a la même valeur. Rafraîchir le résumé avant de décider du travail à libérer.
 
 v1.3.4 réduit également les lectures répétées des longues histoires de Notebook et lote les transitions éligibles à des points de contrôle durables. Continuez à sélectionner l'exécution prévue et à vérifier sa sortie ou prévisualisation enregistrée. La navigation plus rapide d'historique ne recourt pas à l'ancien code ou ne vérifie pas un résultat scientifique.
+
+## Récupérer à partir d'une parcelle surdimensionnée {/* #plot-size */}
+
+Si un tracé Notebook est refusé avec des dimensions de pixel, une mémoire estimée et un budget, inspectez sa taille de toile, DPI et annotations en dehors des axes. Déplacez les annotations déplacées à l'intérieur des limites prévues ou réduisez la taille de sortie, puis recourez le code de tracé affecté. Une image serrée peut autrement devenir énorme. D'autres chiffres de la même cellule sont conservés; inspectez chaque sortie avant de traiter la cellule comme complète.

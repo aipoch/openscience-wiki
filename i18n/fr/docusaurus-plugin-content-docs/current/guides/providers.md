@@ -215,7 +215,7 @@ Les modifications des fournisseurs sont testées avant qu'ils ne soient engagés
 
 ## Sélection StepFun et région {/* #stepfun-regions */}
 
-Choisissez **StepFun** dans le catalogue des fournisseurs, validez **Chine** ou **Global**, puis sélectionnez un modèle et fournissez des identifiants pour cette région. v0.32.0 ajoute **Step-5 Preview**, avec des métadonnées de catalogue multimodaux et 1M-context. L'accès réel au modèle, le quota et le support d'entrée dépendent toujours du compte du fournisseur et de la compatibilité de l'Agent sélectionné.
+ Choisissez **StepFun** ou **Step Plan**, validez la région et les identifiants requis, puis inspectez son catalogue de modèles. v1.4.1 choisit par défaut de nouveaux choix pour le modèle **Step 5** publié, avec un contexte 1M, une sortie maximale de 64K, une entrée d'image et cinq efforts de raisonnement. **Step-5 Preview** reste un choix distinct. L'accès réel et les capacités utilisables dépendent du compte, du paramètre et du Agent actif.
 
 Enregistrer et vérifier la connexion avant de la choisir dans une conversation. Les configurations de fournisseurs existantes conservent leur paramètre précédent; mettre à jour l'application ne change pas leur région ou modèle Main.
 
@@ -326,3 +326,5 @@ Le catalogue officiel Zhipu inclut également **GLM-5.4** dans v1.3.4. Rafraîch
 | Préréglages locaux | Adresse réelle du serveur, ID des modèles et authentification requise. L’adresse de bouclage désigne l’ordinateur exécutant le backend Open-Science |
 
 Une passerelle cloud reçoit les requêtes qui lui sont adressées. Un préréglage local envoie également les requêtes à l’adresse configurée : un serveur sur une autre machine n’est pas une exécution sur votre appareil. Si un modèle est indisponible, lisez la cause et corrigez-la avant de réessayer.
+
+Pour **Magpie**, inspectez les capacités retournées par son catalogue de modèles : taille du contexte, sortie maximale, effort de raisonnement et entrée d'image peuvent différer par modèle. Ne pas déduire ces capacités du nom prédéfini. Enregistrer / tester la connexion réelle et vérifier le modèle sélectionné avant d'envoyer le travail.

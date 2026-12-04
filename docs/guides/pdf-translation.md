@@ -60,6 +60,12 @@ Choose **Export translated PDF**, save a separate copy, then reopen it in a PDF 
 
 Use [PDF annotations and document notes](pdf-notes.md) to record reading questions. Translation and annotation are separate tools.
 
+## Retry layout without translating again {/* #layout-recovery */}
+
+If translated text is saved but the PDF layout fails, use **Retry PDF layout** when offered and export again before starting **New translation**. Layout recovery can reuse saved translations without another model request; creating a new edition or translating missing text can still make requests.
+
+Compare reading order, tables, figure captions and code with the original. In v1.4.1, an unplaceable link, bookmark or destination is omitted as a click target instead of replacing an entire translated page with the original prose. Verify both the translated text and surviving navigation in the exported file; a missing link does not imply that its surrounding translation is missing.
+
 ## Check scientific layout {/* #scientific-layout */}
 
 Before using an exported translation, compare a multi-panel figure and a table with the original. Keep legends with their panels, verify grouped headers and row labels, and check formulas, superscripts, symbols and units. v0.37.1 improves these source relationships and accepts valid embedded-font glyph-name differences during regeneration, but the original remains the evidence for a quotation or scientific claim. If an older export lost content, update the app and export again from the saved translation; retain the original and compare the new file.

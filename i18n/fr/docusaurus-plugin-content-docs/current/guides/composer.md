@@ -1,8 +1,10 @@
 ---
 title: "Conversations et demandes en attente"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-03'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Conversations et demandes en attente {/* #conversations-and-queued-requests */}
 
@@ -10,16 +12,17 @@ Le Compositeur envoie des instructions et des références d'entrée à la sessi
 
 ## Commencez par une idée de recherche {/* #research-starters */}
 
-La page de conversation vide offre **Analyze data**, **Compare papers**, **Find literature**, **Create charts** et d'autres démarreurs de recherche à côté du Compositeur. Utilisez les flèches pour voir plus de choix.
+Les tâches **Find literature**, **Deep paper reading**, **Statistical analysis** et **Scientific plotting** proposent des modèles de demande.
 
-1. Ouvrez **New** dans le projet prévu.
-2. Choisissez un démarreur tel que **Explain a paper**. Il remplit le Compositeur d'une requête modifiable; le choix ne fait pas d'envoi de message.
-3. Joindre le papier ou les données, attendre le téléchargement, et remplacer la requête générale par votre question et la sortie attendue.
-4. Vérifiez le modèle, les pièces jointes et la requête, puis envoyez. Ouvrez les sources et les fichiers retournés avant d'accepter le résultat.
+1. Ouvrez **New** dans le projet voulu. Conservez votre brouillon avant de choisir une tâche : un clic remplace le brouillon actuel.
+2. Survolez une tâche pour lire sa demande complète. En quittant la tâche, le brouillon réapparaît. Le survol n’envoie rien.
+3. Cliquez pour insérer le modèle, puis remplissez les champs surlignés. **Tab / Shift+Tab** passe d’un champ à l’autre ; le reste du texte est aussi modifiable.
+4. Joignez les vraies données ou publications et attendez la fin du transfert. Adaptez la question, les méthodes et les fichiers attendus.
+5. Vérifiez le modèle, la demande et les pièces jointes avant l’envoi. Contrôlez les sources et résultats reçus.
 
-![Lancement de la recherche et entrée compacte de recherche-emballage dans une nouvelle conversation](/img/open-science/v0351/new-conversation.webp)
+**Import previous research** importe séparément un paquet `.science`. Une tâche rapide ne fournit ni données ni preuves.
 
-**Import previous research** est l'entrée séparée pour un paquet `.science`. Le choix d'un démarreur de recherche n'importe pas un paquet ou fournit des données d'exemple.
+<Screenshot src="/img/open-science/v141/quick-task.webp" alt="Requête Find literature avec sujet et période modifiables" width={1440} height={1000} windowBounds={[460, 360, 770, 365]} href="/docs/img/open-science/v141/quick-task.webp" linkLabel="Requête Find literature avec sujet et période modifiables" />
 
 ## Préparer une demande avec un résultat vérifiable {/* #prepare-a-request-with-a-checkable-outcome */}
 

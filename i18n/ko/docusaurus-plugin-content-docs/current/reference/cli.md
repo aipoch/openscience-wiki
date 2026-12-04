@@ -16,7 +16,7 @@ import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide
 
 ## 터미널에서 설정 {/* #terminal-setup */}
 
-데스크톱 실행기를 설치하고 v1.4.0 독립 아카이브를 사용하거나 [npm 설치 단계](../guides/installation.md#npm-cli)을 따르십시오. 독립 아카이브 번들 노드, 백엔드 및 웹 UI; 아래 추출 단계는 그 아카이브에 적용.
+데스크톱 실행기를 설치하고 v1.4.1 독립 아카이브를 사용하거나 [npm 설치 단계](../guides/installation.md#npm-cli)을 따르십시오. 독립 아카이브 번들 노드, 백엔드 및 웹 UI; 아래 추출 단계는 그 아카이브에 적용.
 
 1. macOS 또는 Linux arm64/x64 또는 Windows x64를 선택하여 호스트와 일치합니다.
 2. 완전한 아카이브를 writable 위치로 추출하십시오. 발사기, `backend` 및 `node-runtime`를 함께 유지하십시오; 시작자만 복사하면 스타트가 시작됩니다.
@@ -214,9 +214,9 @@ open-science artifacts download ARTIFACT_ID --output ./result.csv --json
 
 JSONL은 `run.progress` 및 `stream.resync-required`을 포함 할 수 있습니다. 재전송 후 재전송이 불가능한 경우, 재전송이 실행 상태; 이벤트 스트림은 영구적 인 역사를 가정하지 마십시오. Lifecycle 명령은 [헤드리스 서비스](./server.md)에 설명된 별도의 플래그 제한이 있습니다.
 
-[CLI 구현](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/cli.mjs), [upstream 명령 가이드](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
+[CLI 구현](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/cli.mjs), [upstream 명령 가이드](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
 
-기술적인 참고: [CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md).
+기술적인 참고: [CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
 
 ## 무력한 실행 {/* #unattended-runs */}
 
@@ -247,7 +247,7 @@ open-science paths --profile /ABSOLUTE/PATH/TO/PROFILE --json
 
 ## 외부 MCP 클라이언트 연결 {/* #external-mcp */}
 
-v1.3.5부터 동일한 프로필에 로컬 **stdio** 항목 세 개를 설정합니다. **core**는 설정과 결과 전달, **research**는 프로젝트·세션·실행·결정, **literature**는 문헌 라이브러리 작업을 담당합니다. 어댑터는 호환 서비스를 시작하거나 재사용합니다. 각 항목의 실행 파일 및 프로필 경로를 바꾸세요.
+같은 프로필에 세 개의 로컬 **stdio** 항목을 구성합니다. **core**는 설정과 전달, **research**는 프로젝트·세션·실행·결정, **literature**는 문헌 작업을 담당합니다. v1.4.1 초기화는 프로필만 등록하며 백엔드를 시작하지 않습니다. 실행 파일과 프로필 경로를 실제 경로로 바꾸세요:
 
 ```json
 {
@@ -286,6 +286,8 @@ v1.3.5부터 동일한 프로필에 로컬 **stdio** 항목 세 개를 설정합
 }
 ```
 
+초기화 후 **get_service_status**를 확인합니다. 대상 프로필의 서비스가 꺼져 있고 시작이 필요할 때 **start_service**를 명시적으로 호출합니다. 새 서비스는 기본적으로 운영체제가 포트를 지정하며 기존 서비스는 포트를 유지합니다. 백엔드가 꺼져 있어도 로컬 안내와 기능 목록을 읽을 수 있습니다. MCP 클라이언트를 닫아도 명시적으로 시작한 서비스는 종료되지 않으므로 작업 후 직접 중지합니다.
+
 클라이언트에서 각 항목의 도구를 검색합니다. 작업 전에 **list_capabilities**, **describe_capability**와 **get_agent_guide** 또는 `openscience://agent/guide`를 확인하세요. 추측한 이름이 아닌 반환된 리소스 ID를 사용합니다. 해당 CLI 검색 명령은 다음과 같습니다.
 
 ```bash
@@ -297,18 +299,16 @@ open-science tools call get_agent_guide --json
 
 `tools list`와 `tools describe`는 기능 목록을 확인합니다. `--check-service`는 기존 서비스를 조회하며 시작하지 않습니다. `tools call`은 표준 입력으로 JSON 객체를 받고 선택한 기능에 따라 쓰기를 수행할 수 있습니다. 재시도 전에 원래 접수 기록과 Run 상태를 확인하세요. 클라이언트 요청 취소는 수락된 Run을 취소하지 않습니다. **cancel_run**을 사용해야 합니다. 이 연결은 로컬 stdio이며 원격 MCP URL이 아닙니다.
 
-클라이언트는 프로파일의 기존 허가를 수행한다. 그것은 지속적 프로젝트를 만들 수 있습니다, 구성 변경 및 파일을 작성하는 작업을 시작 또는 incurs 모델 비용. 승인은 여전히 Open-Science에서 동작을 필요로 할 수 있습니다. 쓰기 반복하기 전에 timeout 후에 현재 국가를 검열하십시오. 클라이언트를 닫거나 요청을 취소하지 않는 것은 허용되지 않습니다 연구 : **cancel_run**을 명시적으로 사용합니다. [공식 MCP 도구 및 권한 참조](https://github.com/aipoch/open-science/blob/v1.4.0/packages/open-science/CLI.md#external-agents-through-mcp) 참조.
+클라이언트는 프로파일의 기존 허가를 수행한다. 그것은 지속적 프로젝트를 만들 수 있습니다, 구성 변경 및 파일을 작성하는 작업을 시작 또는 incurs 모델 비용. 승인은 여전히 Open-Science에서 동작을 필요로 할 수 있습니다. 쓰기 반복하기 전에 timeout 후에 현재 국가를 검열하십시오. 클라이언트를 닫거나 요청을 취소하지 않는 것은 허용되지 않습니다 연구 : **cancel_run**을 명시적으로 사용합니다. [공식 MCP 도구 및 권한 참조](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md#external-agents-through-mcp) 참조.
 
 패키지 명령의 경우 [CLI 수입 및 수출](../guides/research-packages.md#local-package-transfer)을 따르십시오.
-
-MCP 클라이언트가 차단한 후 지속적인 보유를 유지한다. `open-science stop --config-root /absolute/path/to/profile --json`을 사용하여 작업이 완료 될 때 보류를 해제하십시오. 연결된 앱은 여전히 실행할 수 있습니다. [회사연혁](server.md#backend-ownership) 참조.
 
 ### CLI 패키지 복구 {/* #mcp-installation-recovery */}
 
 MCP이 `Cannot find package '@modelcontextprotocol/sdk'`로 종료되거나 CLI는 `Missing @aipoch/open-science-<platform>`를 보고하고 클라이언트와 플랫폼 패키지를 수리합니다. 일치하는 현재 방출을 옵션 의존성 포함:
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.4.0
+npm install --global --include=optional @aipoch/open-science@1.4.1
 ```
 
 `startup_unconfirmed`의 경우 `open-science status --config-root /absolute/path/to/profile --json`을 검사하고 `open-science start --no-open --config-root /absolute/path/to/profile`를 실행하여 실제 시작 오류를 읽습니다. 포트가 이미 점유된 경우, 프로파일이 모든 것을 중지하기 전에 그것을 소유 한 체크. 보고된 원인을 해결한 후 재량 **list_projects**. Tool discovery alone는 작업 백엔드를 확인하지 않습니다.
@@ -356,3 +356,9 @@ open-science run --project <project-id> --prompt-file ./task.md --otel-traces --
 `--otel-traces`는 `--session <session-id>`로 대화를 이어갈 때도 사용할 수 있습니다. 프로젝트 스위치가 꺼져 있어도 해당 Run에만 추적을 켭니다. 저장된 프로젝트나 세션 설정은 바꾸지 않습니다. 이 플래그를 생략하면 실행을 전달하는 시점의 프로젝트 설정을 따릅니다.
 
 호스트가 `run-otel-traces` 기능을 지원하고, 내장 Agent와 유효한 내보내기 설정을 사용해야 합니다. 외부 프레임워크를 선택했거나 수신 대상 설정이 없으면 Run 준비가 실패합니다. 실행 시작 후 전송에 실패하면 업로드 진단에 기록되며, Run은 계속될 수 있습니다. 실행 결과와 별도로 수신 대상에서 데이터 도착 여부를 확인하세요.
+
+## 확장된 로컬 기능 확인 {/* #local-controls */}
+
+**list_capabilities** 다음 **describe_capability**로 설치 버전의 정확한 인수를 확인합니다. v1.4.1은 세션 열기와 분기 기록, 프로젝트 파일 버전·업로드, Notebook 실행 기록·출력 페이지, 제공자 설정과 SSH 호스트 관리를 지원합니다. 분기 전환 전 현재 리비전을 읽고 후속 호출에는 반환된 ID를 사용하세요.
+
+`.science` 전달은 [가져오기 → 검토 → 승인된 Fork](../guides/research-packages.md#cli-package-transfer)를 따릅니다. 설치 변경 전에는 서비스를 중지하기 전에 [업그레이드 사전 점검](server.md#guarded-upgrade)을 실행합니다. SSH 비밀번호는 자격 증명 전달 절차의 숨겨진 로컬 입력창에 입력하며 채팅, 명령 인수나 로그에 넣지 않습니다.

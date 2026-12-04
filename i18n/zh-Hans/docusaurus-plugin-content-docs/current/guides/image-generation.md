@@ -64,3 +64,5 @@ v1.3.1 的图像服务表单在必填字段和模型填写完成后，提供 **T
 百炼应使用与凭据对应的工作空间 URL 和区域；中国区凭据使用中国区目录。改变连接或工作空间后，应重新检查目录；其他区域能看到某个模型，不代表这里也有权限。
 
 ![OpenAI image service: supported models and Refresh model list](/img/open-science/v1.3.3/image-catalog.webp)
+
+v1.4.1 区域图像目录新增 **MiniMax H3 Image Highspeed**。刷新目录，确认区域，再选择实际提供的模型。它仍需要可用的独立图像服务 API 凭据；Codex 对话订阅不提供图像生成服务权限。

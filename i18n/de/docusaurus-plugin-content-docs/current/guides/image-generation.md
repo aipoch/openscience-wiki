@@ -62,3 +62,5 @@ Die aktualisierte Liste stimmt mit den Anbieterergebnissen mit den von Open-Scie
 Verwenden Sie für Bailian die Workspace-URL und die Region, die dem Anmelder entsprechen. China-verbundene Anmeldeinformationen verwenden den China-Katalog. Das Ändern einer Verbindung oder eines Arbeitsbereichs erfordert eine erneute Überprüfung des Katalogs; ein in einer anderen Region sichtbares Modell ist hier kein Zugangsnachweis.
 
 ![OpenAI image service: supported models and Refresh model list](/img/open-science/v1.3.3/image-catalog.webp)
+
+Die regionalen v1.4.1-Bildkataloge fügen **MiniMax H3 Image Highspeed** hinzu. Aktualisieren Sie den Katalog, bestätigen Sie die richtige Region und wählen Sie das angebotene Modell. Es benötigt immer noch einen eigenen verfügbaren Bildservice API-Anmeldeinformationen; ein Codex-Konversationsabonnement bietet keinen Zugriff auf die Bilderzeugung.

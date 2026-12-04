@@ -1,7 +1,7 @@
 ---
 title: "Uso y actividad de fichas"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-03'
 ---
 
 # Uso y actividad de fichas {/* #token-usage-and-activity */}
@@ -54,3 +54,11 @@ Fuente: [Controles de panel de uso y gráficos](https://github.com/aipoch/open-s
 ## Inspección de días adyacentes {/* #inspect-daily-usage */}
 
 Muévete a través de la gráfica **Daily token usage** para inspeccionar fechas sucesivas y su desglose de entrada, caché y salida. Para el acceso al teclado, utilice **Tab / Shift+Tab** para enfocar un día, y **Escape** para cerrar el detalle. Compare la fecha y los componentes mostrados; este gráfico todavía cubre los últimos días 30 y no reconstruye la telemetría del proveedor desaparecido.
+
+## Lea los puntos de Lab y los costos del modelo {/* #lab-points */}
+
+Después de [conectar una cuenta de Lab](providers.md#lab-account), inspeccione **Models** y **Usage**. La pantalla distingue la escala de puntos, la cartera de organización, la asignación de miembros y el saldo efectivo. Utilice el saldo efectivo para la cantidad actualmente disponible para este miembro; la cartera de la organización no es un subsidio personal. Compruebe el multiplicador de precio de cada modelo antes de elegirlo.
+
+Un modelo que el actual Agent no puede conducir sigue siendo visible con una razón. Seleccione un modelo compatible o cambie deliberadamente el Agent, a continuación, verifique la conexión. La visibilidad en el catálogo no establece la disponibilidad para la sesión actual.
+
+Las rutas de Claude compatibles pueden almacenar en caché los prefijos repetidos. Las lecturas de caché y los escritos pueden afectar el uso notificado y el costo; no asuma que cada solicitud está en caché o tiene el mismo descuento.

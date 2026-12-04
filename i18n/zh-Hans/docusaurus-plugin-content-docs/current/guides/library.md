@@ -1,7 +1,7 @@
 ---
 title: "文献库与引用"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -191,7 +191,7 @@ DOI 和 DOI 链接指向同一篇论文，因此查找后得到两条文献：BM
 ## 生成论文概览 {/* #study-overview */}
 
 1. 在 **Settings → Model** 配置可用的 **Main model**，并检查提供方连接。打开包含摘要或可读取 PDF 附件的文献。
-2. 在详情中找到 **Study overview**，选择 **Generate overview**，生成期间保持详情打开。
+2. 在详情中找到 **Paper overview**，选择 **Generate overview**，生成期间保持详情打开。
 3. 使用结果前先看来源标签：**Based on abstract**、**Based on full text** 或 **Based on selected passages**。五个部分分别是 **Research question**（研究问题）、**Study population**（研究对象）、**Research methods**（研究方法）、**Main findings**（主要发现）和 **Study limitations**（研究局限）。来源没有提供的信息会标为 **Not reported in the available source**。
 4. 重要论断、数值和局限应回到原文核对。基于摘要的概览不能作为已经阅读全文的证据。
 5. 重新打开文献可查看已保存的概览；来源变化或需要重新生成时，使用 **Regenerate**。结果使用当前界面语言，切换语言或修改来源后可能需要重新生成。
@@ -206,6 +206,19 @@ DOI 和 DOI 链接指向同一篇论文，因此查找后得到两条文献：BM
 
 保存的结果标注为 **Based on abstract**。**Study limitations** 显示 **Not reported in the available source**，表示这份摘要没有说明研究局限，并不代表研究没有局限。关闭并重新打开文献，即可查看已保存的概览，无需再次生成。
 
+
+## 用思维导图阅读论文概览 {/* #overview-mind-map */}
+
+1. 打开已保存的 **Paper overview**，或根据文献的摘要／可读全文生成概览。先确认 **Based on abstract**、**Based on full text** 或 **Based on selected passages** 的来源范围。
+2. 从 **Text** 切换到 **Mind map**，复用同一份概览，不会新增模型请求。五类分别是 **Research question**、**Study population**、**Research methods**、**Main findings** 和 **Study limitations**。
+3. 选择类别或论文主题节点，阅读引用原文及来源标记，再回到原摘要或对应 PDF 页核查。没有报告某项信息，不代表研究得到了否定结果。
+4. 使用缩放控件查看导图；点 **Export full overview as SVG** 保存完整概览，再打开 SVG 检查文字和来源。
+
+较早保存的概览可能没有论文主题节点数据。需要重新生成导图内容时使用 **Regenerate**，这会使用所选模型；仅切换视图或导出已保存概览不会重新生成。
+
+下图为同一篇 Lang 论文附加 PDF 后的概览，来源标签为 **Based on selected passages**。当前节点引用摘要，其他节点可能引用 PDF 页；应逐项查看来源标记。
+
+<Screenshot src="/img/open-science/v141/overview-mind-map.webp" alt="论文概览思维导图、主题引用与来源标记" width={1440} height={1000} windowBounds={[340, 80, 760, 840]} href="/docs/img/open-science/v141/overview-mind-map.webp" linkLabel="论文概览思维导图、主题引用与来源标记" />
 
 ## 批量生成论文概览 {/* #batch-overviews */}
 

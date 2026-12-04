@@ -1,7 +1,7 @@
 ---
 title: "Bibliothèque de littérature et citations"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -191,7 +191,7 @@ Un lien arXiv en version résout les métadonnées actuelles, qui peuvent diffé
 ## Générer un aperçu de l'étude {/* #study-overview */}
 
 1. Configurer une version disponible **Main model** en **Settings → Model** et vérifiez la connexion du fournisseur. Ouvrez une référence avec un résumé ou un PDF lisible.
-2. Dans ses détails, trouver **Study overview** et sélectionner **Generate overview**. Gardez la référence ouverte pendant que la génération tourne.
+2. Dans ses détails, trouver **Paper overview** et sélectionner **Generate overview**. Gardez la référence ouverte pendant que la génération tourne.
 3. Lire l'étiquette source avant d'utiliser le résultat: **Based on abstract**, **Based on full text** ou **Based on selected passages**. Les cinq sections couvrent **Research question**, **Study population**, **Research methods**, **Main findings** et **Study limitations**. Les informations absentes de la source sont marquées **Not reported in the available source**.
 4. Vérifier les revendications importantes, les résultats numériques et les limites par rapport au papier original. Une vue d'ensemble abstraite n'établit pas que le document complet a été lu.
 5. Rouvrir la référence pour revenir à son aperçu sauvegardé. Utilisation **Regenerate** après avoir modifié la source ou lorsqu'un nouveau aperçu est nécessaire. Les résultats utilisent le langage d'interface actuel; changer ce langage ou la source sous-jacente peut nécessiter une autre génération.
@@ -206,6 +206,19 @@ Ajoutez le DOI `10.1038/s41467-018-08136-3` avec **Add from DOI or link**. Ouvre
 
 Le résultat enregistré porte la mention **Based on abstract**. **Study limitations** affiche **Not reported in the available source** : le résumé fourni ne précise pas les limites, ce qui ne signifie pas que l’étude n’en a aucune. Fermez et rouvrez la référence pour consulter l’aperçu enregistré sans le générer à nouveau.
 
+
+## Explorez une vue d'ensemble comme carte mentale {/* #overview-mind-map */}
+
+1. Ouvrez **Paper overview** et vérifiez sa source : **Based on abstract**, **Based on full text** ou **Based on selected passages**.
+2. Passez de **Text** à **Mind map** sans nouvelle requête au modèle. Les catégories sont **Research question**, **Study population**, **Research methods**, **Main findings** et **Study limitations**.
+3. Sélectionnez un sujet ou une catégorie. Lisez la citation et son emplacement, puis vérifiez-les dans le résumé ou la page PDF d’origine. Une information absente n’est pas un résultat négatif.
+4. Zoomez et choisissez **Export full overview as SVG**. Rouvrez le SVG complet et vérifiez son texte et ses sources.
+
+Un ancien aperçu peut ne pas contenir de sujets propres à l’article. **Regenerate** crée un nouvel aperçu avec le modèle sélectionné ; changer de vue ou exporter l’aperçu sauvegardé ne le régénère pas.
+
+La carte ci-dessous utilise le même article de Lang avec son PDF joint : **Based on selected passages**. Le thème sélectionné cite le résumé ; vérifiez séparément la source de chaque thème.
+
+<Screenshot src="/img/open-science/v141/overview-mind-map.webp" alt="Carte de l’aperçu avec thème, citation et source" width={1440} height={1000} windowBounds={[340, 80, 760, 840]} href="/docs/img/open-science/v141/overview-mind-map.webp" linkLabel="Carte de l’aperçu avec thème, citation et source" />
 
 ## Générer plusieurs aperçus ensemble {/* #batch-overviews */}
 

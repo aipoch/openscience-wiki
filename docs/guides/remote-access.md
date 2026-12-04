@@ -81,3 +81,5 @@ For Linux headless deployments without a usable OS keyring, read the [credential
 Pending pairing requests appear before **Trusted browsers**, with remaining time and urgent badges. Match the code shown on the requesting device before granting access; an expired request must be started again. A trusted browser can revoke itself: expect its protected access to end and pair again if access is needed later. **Off**, temporary access and revoking trust remain different actions.
 
 Remote browsers also support [PDF figure/table extraction and model-resource controls](previews.md#remote-pdf-extraction). Processing uses the host computer, which must remain running and connected.
+
+Research-film generation and playback are also available on web surfaces. Keep the host running; paired-browser playback uses an isolated viewer. See [browser film generation and export](research-films.md#web-film) for the first-use rendering download and portable-player handoff.

@@ -1952,5 +1952,11 @@
   },
   "docs.outline.reference.v140.scope": {
     "message": "Первый запуск, навигация, поиск PDF и общие адреса моделей"
+  },
+  "docs.outline.reference.v141.title": {
+    "message": "v1.4.1"
+  },
+  "docs.outline.reference.v141.scope": {
+    "message": "3D-фильмы и браузер, артефакты сеанса, карты обзоров и передача исследований"
   }
 }

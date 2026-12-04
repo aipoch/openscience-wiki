@@ -1,7 +1,7 @@
 ---
 title: "ファイル、アーティファクト、バージョン"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -12,6 +12,17 @@ import Screenshot from '@site/src/components/Screenshot';
 元のファイルを保存し、アップロードされたコピーと生成されたアーティファクトを区別します。 このページでは、所有権、ファイルおよび保存されたリビジョンをカバーしています。 [プレビュー](previews.md) を参照して、エクスポートバンドルのコントロールと [セッション](sessions.md) を表示できます。
 
 <PlatformGuide />
+
+## セッションの成果物を探す {/* #session-artifacts */}
+
+1. 対象セッションで **Session actions → View artifacts** を選び、**Artifacts** タブを開きます。生成した会話ターンに関連する成果物を表示します。
+2. **Search artifacts…** でファイル名を検索し、**Grid view / List view** を切り替えます。
+3. プレビューを開き、生成元のターン、版、証拠と照合します。保存成功だけで内容の正しさは保証されません。
+4. デスクトップの **Download all** では対象を確認して保存します。ブラウザーでは必要なファイルを個別にダウンロードします。アプリ外でコピーを開いて確認してください。検索条件だけで一括エクスポート対象が決まるとは限りません。
+
+複数セッションの入力と結果にはプロジェクトの **Files** を使います。索引エラーは再試行してから空か判断します。検索解除は非表示項目を戻す操作で、削除済みファイルの復元ではありません。
+
+<Screenshot src="/img/open-science/v141/session-artifacts.webp" alt="セッション成果物の一覧・検索・個別ダウンロード" width={1440} height={1000} windowBounds={[72, 50, 1296, 260]} href="/docs/img/open-science/v141/session-artifacts.webp" linkLabel="セッション成果物の一覧・検索・個別ダウンロード" />
 
 ## 入力を添付するか、フォルダを参照する {/* #attach-an-input-or-reference-a-folder */}
 

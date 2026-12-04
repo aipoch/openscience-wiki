@@ -1,7 +1,7 @@
 ---
 title: "문학 도서관 및 인용"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -191,7 +191,7 @@ DOI 및 DOI 링크는 동일한 종이를 식별하므로, 검색은 두 개의 
 ## 연구 개요 생성 {/* #study-overview */}
 
 1. 자주 묻는 질문 **Main model** 내 계정 **Settings → Model** 그리고 공급자 연결을 확인합니다. 추상 또는 읽기 쉬운 첨부 PDF로 참조를 엽니 다.
-2. 상세 정보 **Study overview** 선택하기 **Generate overview**· 생성이 실행되는 동안 참조가 열립니다.
+2. 상세 정보 **Paper overview** 선택하기 **Generate overview**· 생성이 실행되는 동안 참조가 열립니다.
 3. 결과를 사용하기 전에 소스 라벨을 읽으십시오 : **Based on abstract**, **Based on full text** 또는 **Based on selected passages**· 5개의 단면도 덮개 **Research question**, **Study population**, **Research methods**, **Main findings** · **Study limitations**· 소스의 정보 absent 표시 **Not reported in the available source**.
 4. 중요한 주장, 숫자 결과 및 원래 종이에 대한 제한을 확인하십시오. 요약 기반 개요는 전체 종이가 읽은 것을 설정하지 않습니다.
 5. 문헌을 다시 열면 저장된 개요를 확인할 수 있습니다. 다음을 사용하세요:  **Regenerate** 소스를 변경하거나 새로운 개요가 필요할 때. 결과 사용 현재 인터페이스 언어; 그 언어 또는 underlying 소스 다른 세대를 요구할 수 있습니다 변경.
@@ -206,6 +206,19 @@ DOI 및 DOI 링크는 동일한 종이를 식별하므로, 검색은 두 개의 
 
 저장된 결과에는 **Based on abstract**가 표시됩니다. **Study limitations**의 **Not reported in the available source**는 제공된 초록에 연구 한계가 명시되지 않았다는 뜻이며, 연구에 한계가 없다는 뜻은 아닙니다. 문헌을 닫았다가 다시 열면 재생성 없이 저장된 개요를 읽을 수 있습니다.
 
+
+## 논문 개요를 마인드맵으로 읽기 {/* #overview-mind-map */}
+
+1. **Paper overview**의 출처가 **Based on abstract**, **Based on full text**, **Based on selected passages** 중 무엇인지 확인합니다.
+2. **Text**에서 **Mind map**으로 전환합니다. 같은 개요를 재사용하며 추가 모델 요청이 없습니다. 범주는 **Research question**, **Study population**, **Research methods**, **Main findings**, **Study limitations**입니다.
+3. 주제나 범주를 선택하고 인용문과 출처 위치를 원문 초록 또는 PDF 페이지에서 확인합니다. 보고되지 않은 정보가 부정적 연구 결과를 뜻하지는 않습니다.
+4. 확대·축소하고 **Export full overview as SVG**로 전체를 저장합니다. SVG를 다시 열어 텍스트와 출처를 확인합니다.
+
+이전 개요에는 논문별 주제가 없을 수 있습니다. **Regenerate**는 선택한 모델로 새 개요를 만듭니다. 보기 전환과 저장된 개요 내보내기는 다시 생성하지 않습니다.
+
+아래 지도는 같은 Lang 논문에 PDF를 첨부하여 만든 개요로 **Based on selected passages**가 표시됩니다. 선택한 주제는 초록을 인용합니다. 각 주제의 출처를 따로 확인하세요.
+
+<Screenshot src="/img/open-science/v141/overview-mind-map.webp" alt="논문 개요 마인드맵과 주제의 인용문·출처" width={1440} height={1000} windowBounds={[340, 80, 760, 840]} href="/docs/img/open-science/v141/overview-mind-map.webp" linkLabel="논문 개요 마인드맵과 주제의 인용문·출처" />
 
 ## 함께 몇 가지 개요 생성 {/* #batch-overviews */}
 

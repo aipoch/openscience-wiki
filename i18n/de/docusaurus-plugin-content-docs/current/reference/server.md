@@ -1,7 +1,7 @@
 ---
 title: "Headless Service und Browserzugriff"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 # Headless Service und Browserzugriff {/* #headless-service-and-browser-access */}
@@ -126,4 +126,21 @@ Der Standalone Web Workspace zeigt **Compute** wenn sein Backend die erforderlic
 
 ## Pakete und externe Tool-Clients {/* #local-research-tools */}
 
-Authentifizierte lokale Web-Sitzungen können [Hochladen und Herunterladen von Forschungspaketen](../guides/research-packages.md#local-package-transfer); Remote-Web-Sitzungen erhalten diese Übertragungsfähigkeit nicht. Um einen externen Tool-Client an derselben Maschine anzuschließen, konfigurieren Sie den [stdio MCP Adapter](cli.md#external-mcp). Von v1.3.1 aus startet oder verwendet es den Dienst des ausgewählten Profils wieder und behält einen anhaltenden Halt, nachdem der Client die Verbindung getrennt hat. Es verwendet die Berechtigungen dieses Profils; Es wird keine entfernte MCP-URL erstellt.
+Authentifizierte lokale Web-Sitzungen können [Hochladen und Herunterladen von Forschungspaketen](../guides/research-packages.md#local-package-transfer); Remote-Web-Sitzungen erhalten diese Fähigkeit nicht. Für einen externen Client auf demselben Computer konfigurieren Sie den [Stdio MCP Adapter](cli.md#external-mcp). In v1.4.1 registriert die Initialisierung nur das gewählte Profil: Inspizieren Sie **get_service_status** und verwenden Sie **start_service** bei Bedarf explizit. Es folgt den Berechtigungen dieses Profils und erstellt keine entfernte MCP-URL. Ein explizit gestarteter Dienst läuft nach der Trennung des Clients weiter.
+
+## Überprüfen Sie, bevor Sie einen CLI-Dienst neu starten oder aktualisieren {/* #guarded-upgrade */}
+
+Erstmals die Installation und das Profil identifizieren: Diese schreibgeschützten Befehle prüfen die Bereitschaft; sie installieren kein Update:
+
+```bash
+open-science status --profile /absolute/path/to/profile --json
+open-science tools call check_service_upgrade --profile /absolute/path/to/profile --json
+```
+
+Vergleichen Sie die aufgerufenen CLI-, Backend- und beobachteten **core / research / literature**-MCP-Versionen. Fügen Sie **--check-updates** nur dann zu `status` hinzu, wenn Sie einen NPM-Update-Lookup wünschen. Folgen Sie den Blockern des Preflights, bevor Sie einen Dienst ändern.
+
+Beenden Sie für ein npm-Upgrade die aktive Arbeit und stoppen Sie jedes betroffene Profil dieser Installation mit **stop --require-idle**, nachdem Sie die beabsichtigten Ziele bestätigt haben. Fahren Sie nur fort, wenn der Preflight **ready_for_npm** meldet. Verwenden Sie den gleichen npm-Installationsumfang/Präfix wie zuvor und laden Sie dann alle drei MCP-Einträge im Host-Client neu. Verwenden Sie stattdessen für Archive, Homebrew und Linux-Pakete ihre eigene Installationsmethode.
+
+Für einen autorisierten Neustart unterstützt der Ersatz-CLI **restart --no-open --profile …**. Er behält aufgezeichnete Port-Richtlinien und den Berechtigungsspeichermodus bei. Fehlende Startoptionen, aktive Arbeit oder ein unsicherer Arbeitszustand können einen Neustart verweigern, bevor der Dienst gestoppt wird. Überprüfen Sie den Grund, anstatt automatisch eine Force-Option hinzuzufügen. MCP **restart_service** benötigt die verifizierte Instanz, die von **get_service_status** zurückgegeben wird; raten Sie nicht.
+
+Danach überprüfen Sie erneut den Status und die Bereitschaft, öffnen den richtigen Arbeitsbereich und prüfen die gespeicherte Arbeit.

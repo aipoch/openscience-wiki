@@ -1,7 +1,7 @@
 ---
 title: "서비스 및 브라우저 액세스"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 # 서비스 및 브라우저 액세스 {/* #headless-service-and-browser-access */}
@@ -126,4 +126,21 @@ CLI 앱 업데이터는 제거된 상태입니다. `open-science update --json` 
 
 ## 패키지 및 외부 도구 클라이언트 {/* #local-research-tools */}
 
-정통 로컬 웹 세션은 [업로드 및 다운로드 연구 패키지](../guides/research-packages.md#local-package-transfer); 원격 웹 세션은이 전송 기능을 얻을 수 없습니다. 동일한 기계에 외부 공구 클라이언트를 연결하기 위하여는, [stdio MCP 접합기](cli.md#external-mcp)를 구성합니다. v1.3.1에서 선택한 프로필의 서비스를 재사용하고 클라이언트가 차단한 후 지속되는 홀을 유지하십시오. 그것은 프로파일의 권한을 사용합니다; 원격 MCP URL을 만들지 않습니다.
+인증된 로컬 웹 세션은 [연구 패키지 업로드·다운로드](../guides/research-packages.md#local-package-transfer)를 지원하지만 원격 웹 세션은 지원하지 않습니다. 같은 컴퓨터의 외부 클라이언트에는 [stdio MCP 어댑터](cli.md#external-mcp)를 구성합니다. v1.4.1 초기화는 프로필만 등록하고 백엔드를 시작하지 않습니다. **get_service_status**를 확인하고 필요할 때 **start_service**를 명시적으로 호출하세요. 기존 프로필 권한을 따르며 원격 MCP URL을 만들지 않습니다. 명시적으로 시작한 서비스는 클라이언트 연결이 끊어져도 계속 실행됩니다.
+
+## CLI 서비스 재시작·업그레이드 전 확인 {/* #guarded-upgrade */}
+
+먼저 대상 설치와 프로필을 확인합니다. 다음 읽기 전용 명령은 준비 상태를 점검하며 업데이트를 설치하지 않습니다:
+
+```bash
+open-science status --profile /absolute/path/to/profile --json
+open-science tools call check_service_upgrade --profile /absolute/path/to/profile --json
+```
+
+실행한 CLI, 백엔드, 관찰된 **core / research / literature** MCP 버전을 비교합니다. npm 업데이트 조회가 필요할 때만 `status`에 **--check-updates**를 추가합니다. 서비스를 바꾸기 전에 점검 결과의 차단 사유를 해결하세요.
+
+npm으로 업그레이드하려면 작업을 마친 뒤 해당 설치의 대상 프로필을 확인하고 **stop --require-idle**로 중지합니다. **ready_for_npm**이 보고된 경우에만 진행합니다. 기존 npm 설치 범위·접두 경로를 유지하고 호스트 클라이언트의 세 MCP 항목을 모두 다시 로드하세요. 아카이브, Homebrew, Linux 패키지는 각 설치 방식으로 업데이트합니다.
+
+승인된 재시작에는 새 CLI의 **restart --no-open --profile …**를 사용할 수 있습니다. 기록된 포트 정책과 자격 증명 저장 방식을 유지합니다. 시작 옵션 누락, 진행 중이거나 상태가 불확실한 작업은 중지 전에 재시작을 차단할 수 있습니다. 자동으로 강제 옵션을 추가하지 말고 사유를 확인하세요. MCP **restart_service**에는 **get_service_status**가 반환한 실제 인스턴스 정보가 필요합니다.
+
+이후 상태와 준비 여부를 다시 확인하고 올바른 작업 공간의 저장된 자료를 검사합니다. 로컬 명령 성공만으로 다른 장치에서의 접속까지 확인되는 것은 아닙니다.

@@ -4,13 +4,15 @@ last_update:
   date: '2026-12-03'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # Crear y compartir una película de investigación
 
 Convierta una conversación completa en una presentación narrada breve para una reunión de grupo o un pase de proyecto. Open-Science construye la película desde un registro congelado de la sesión y genera narración inglesa localmente. El autor de películas todavía utiliza su modelo configurado. El resultado explica el trabajo existente; no vuelve a ejecutar el análisis ni certifica sus conclusiones.
 
 ## Preparar la sesión y narración {/* #prepare-film */}
 
-1. Usar el **Aplicación de escritorio** y abrir la sesión y rama que desea presentar. Termina la respuesta actual primero. Una sesión en blanco o una que aún espera una respuesta no puede generar una película.
+1. Utilice la aplicación de escritorio o la aplicación web local autenticada y abra la sesión y rama que desea presentar. Terminar la respuesta actual primero. Una sesión en blanco o uno que todavía está esperando una respuesta no puede generar una película.
 2. Compruebe los insumos, resultados y limitaciones registrados. Eliminar material sensible de la fuente que pretende compartir antes de comenzar; revisar la película generada por separado antes de distribuirla.
 3. In **Settings → Model**, confirme un modelo principal compatible y credenciales de trabajo. Una suscripción Codex existente puede permanecer seleccionada con el tiempo de ejecución Codex.
 4. Abierto **Local capabilities → Research narration → Install**. Espera. **Installed**. Estos recursos proporcionan discurso en inglés y se reutilizan para películas posteriores. Alternativamente, el diálogo de película ofrece **Install and generate** cuando falta la narración.
@@ -20,12 +22,12 @@ El motor del habla funciona localmente después de la instalación, pero el auto
 ## Generar y ver {/* #generate-film */}
 
 1. Abre **Session actions → Generate research film**. En la repetición, la misma acción está disponible bajo **Más acciones**.
-2. Elija **Film mode → Research explanation** para explicar la pregunta, métodos y hallazgos, o **Operation replay** para mostrar acciones y resultados de conversación en orden. Lea la explicación de uso modelo, resuelva cualquier modelo perdido, recurso de credenciales o narración, y luego seleccione **Start generation**.
+2. Elija **Film mode → Research explanation** para la pregunta, métodos y hallazgos, **Operation replay** para las acciones de conversación, o **Scene video** para una escena 3D preparada. Lea la explicación de uso del modelo, resuelva los requisitos enumerados, luego seleccione **Start generation**. Prepare la escena primero para [Video de escena](#scene-video).
 3. Siga las etapas de escritura y generación de medios. Puede cerrar el diálogo mientras la generación continúa, luego reabrir **View generation progress**. **Cancel** detiene el trabajo cinematográfico, no la conversación fuente.
 4. Cuando aparezca **Research film ready**, inspeccione el título y la duración, luego elija **Play research film**.
 5. Mira toda la película. Compruebe los números, unidades, explicaciones, imágenes, narración y los límites declarados contra la sesión de origen. Preste especial atención a si los ejemplos hipotéticos o los resultados preliminares todavía se describen como tales.
 
-![Elija la explicación de investigación o la repetición de Operación antes de la generación inicial](/img/open-science/v130/film-mode.webp)
+<Screenshot src="/img/open-science/v141/film-mode.webp" alt="Modos Research explanation, Operation replay y Scene video" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Modos Research explanation, Operation replay y Scene video" />
 
 Cada rama de conversación mantiene su propia salida de película. Abra la rama prevista antes de generar o ver una película; una película en una rama no es automáticamente la película para otra. El autor de la película consume tokens modelo aunque la narración funciona localmente.
 
@@ -51,11 +53,30 @@ En v1.2.1, cambiar a otra sesión no detiene la generación de cine. Mantenga la
 
 ## Exportar una película revisada {/* #export-film */}
 
-Abra el reproductor generado en la vista previa. Seleccione **More actions → Download** para guardar el reproductor HTML portátil y reproducirlo en un navegador. Para crear un archivo de vídeo, seleccione **Export MP4** en la vista previa. Si se solicita, elija **Install and export** y después una ubicación en el diálogo de guardado de la aplicación de escritorio. Los recursos de narración y el componente de exportación MP4 se descargan por separado.
+Abra el reproductor generado en la vista previa. Seleccione **More actions → Download** para guardar el reproductor portátil HTML. Para un archivo de vídeo, seleccione **Export MP4**; si se solicita, seleccione **Install and export**. Guarde mediante del diálogo de escritorio o el flujo de descarga del navegador, a continuación, compruebe el archivo resultante. Los recursos de Narración y el componente de exportación MP4 son descargas separadas.
 
 Espera a que la exportación termine, y luego vuelve a abrir el archivo guardado fuera de Open-Science. Compruebe la reproducción, el sonido, las leyendas y el final. Cancelar un diálogo de ahorro no produce un archivo exportado. Mantener la sesión original o [`.science` paquete de investigación](research-packages.md) cuando los receptores necesitan inspeccionar las pruebas subyacentes; solo un MP4 es una presentación.
 
-![Reproductor de perfiles de investigación y control de exportación MP4](/img/open-science/v120/film-player.webp)
+![Reproductor de películas de investigación y control de exportación MP4](/img/open-science/v120/film-player.webp)
+
+## Preparar una película de escena 3D {/* #scene-video */}
+
+1. En la rama prevista, pida al Agent que utilice **3d-assets** para preparar una escena lista para películas de las salidas de investigación existentes y publicarla como un artefacto. Estado que figura, modelos y explicaciones que debe utilizar. Inspeccione la escena y evidencia fuente antes de continuar.
+2. Termina esa respuesta, y luego abre **Generate research film → Film mode → Scene video**.
+3. Si aparece **This branch needs a film-ready 3D scene.**, vuelva a la misma rama y prepare o corrija la escena. La selección de este modo por sí sola no crea la escena previa.
+4. Generación de inicio cuando se cumplen los requisitos. Revise el reproductor completo, narración y navegación de escena antes de exportar. Una presentación de 3D no añade ninguna nueva evidencia experimental.
+
+El cuadro de diálogo sugiere esta solicitud; adaptarla a sus materiales:
+
+```text
+Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
+```
+
+## Generar y compartir desde un navegador {/* #web-film */}
+
+La aplicación web local autenticada es compatible con la generación de películas y la exportación. En primer lugar, el renderizado necesita un componente del navegador de aproximadamente **100 MB**, descargado y grabado en el ordenador anfitrión. Mantenga el host en línea para esa descarga y funcionamiento durante la generación/exportación.
+
+Un navegador pareado puede generar y reproducir una película sin tomar la vista de la sesión de escritorio. Playback utiliza un documento aislado sin solicitudes de red externas, formularios, pop-ups o control de aplicaciones. Exportar el reproductor portátil HTML cuando los receptores necesitan una copia independiente, y reabrir esa copia antes de compartir. Estos controles de película no permiten funciones únicas de escritorio en el acceso remoto a la web.
 
 ## Regenerar o recuperarse {/* #film-recovery */}
 

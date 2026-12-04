@@ -9,7 +9,7 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # Paquets de recherche .science {/* #science-research-packages */}
 
-Un paquet de recherche **.science** rassemble des branches de conversation, des fichiers et des preuves enregistrées pour un transfert. Un collègue peut l'importer dans un projet et inspecter le dossier de recherche. Les sessions importées sont en lecture seule. À partir de v0.31.0, utilisez **Fork** dans l'application de bureau pour créer une copie en écriture et poursuivre la recherche.
+Un paquet de recherche **.science** rassemble des branches de conversation, des fichiers et des preuves enregistrées pour un transfert. Importez-le dans un projet pour inspecter l'historique de recherche en lecture seule. Pour continuer, utilisez **Fork** dans l'application de bureau ou le [CLI/MCP flux de travail](#cli-package-transfer) local pour créer votre propre session en écriture.
 
 ## Choisissez ce que vous devez partager {/* #choose-what-to-share */}
 
@@ -158,7 +158,7 @@ De v1.0.5, l'authentifié **local Web** utilise les commandes du navigateur pour
 1. Ouvrez l’espace de travail local prévu et attendez que la session source soit inactive. Dans son menu, choisissez **Export → Export Session package**, sélectionnez le contenu, puis **Choose save location…** pour préparer le paquet.
 2. Attendez que le paquet finisse sa préparation. Sélectionner **Download** à côté du nom du paquet rempli, puis enregistrez-le dans le navigateur. Un paquet de backend préparé n'est pas encore un téléchargement de navigateur enregistré; vérifiez le téléchargement `.science` fichier avant de le partager.
 3. Pour importer, utilisez le contrôle d'importation du paquet du projet et sélectionnez un `.science` fichier de votre ordinateur. Attendez le téléchargement et la validation, examinez le paquet et le projet de destination, puis confirmez l'importation.
-4. Ouvrez la session importée et vérifiez ses fichiers. Le dossier de recherche est en lecture seule. Pour le poursuivre, ouvrez le même espace de travail dans l’application de bureau et choisissez **Fork to continue**. Fork n’est pas disponible dans Web.
+4. Inspectez les fichiers de la session importée, qui reste en lecture seule. Continuez avec **Fork to continue** dans l’application de bureau ou le [CLI local](#cli-package-transfer). L’interface Web ne propose pas Fork.
 
 ![Paquet préparé et bouton Download du navigateur](/img/open-science/v105/package-download.webp)
 
@@ -166,13 +166,31 @@ Si le envoi, le téléchargement ou l'importation échoue, inspecter le résulta
 
 ### Utiliser le CLI {/* #cli-package-transfer */}
 
-Commencez d'abord le profil local prévu et attendez que la session source soit inactive. Remplacer ces identifiants et chemins par les vôtres :
+Démarrez le profil local voulu. Les appels d’outils utilisent un chemin source absolu ; le navigateur distant ne reçoit aucun accès d’importation au système de fichiers.
+
+1. Appelez **check_session_import** avec `sourcePath` et, au besoin, `expectedProfile`. Vérifiez `automaticImportReady` et le profil retourné. Ce contrôle vérifie les capacités, le service et l’accès au fichier, **pas le contenu de l’archive**.
+2. Après autorisation de l’importation et de sa destination, utilisez **import_session** ou la commande ci-dessous. L’importation automatique exige `automatic.profile` correspondant au contrôle. Conservez les identifiants retournés.
+3. Inspectez l’historique importé **en lecture seule** avec **get_session**, **list_artifacts** ou l’application. Vérifiez les fichiers et les omissions.
+4. Après accord pour continuer, créez un Fork. Utilisez les nouveaux identifiants dans `session` ; les identifiants source et `forkOrigin` peuvent désigner l’historique initial.
+
+```bash
+open-science session import /absolute/path/received.science --new-project "Restored session" --non-interactive --json
+open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
+```
+
+Après un délai dépassé, consultez **get_package_operation** avec l’`operationId` ou les informations de corrélation d’origine, puis inspectez la destination avant de recommencer. Une réponse perdue n’exclut pas un enregistrement réussi.
+
+Le paquet n’autorise ni installation, connexion, exécution de code, Fork, exportation ni téléversement. Aucun fournisseur, modèle, clé API ou compte OAuth n’est transféré. Configurez votre propre connexion pour continuer.
+
+Pour exporter une session inactive, indiquez un fichier `.science` :
 
 ```bash
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-L’exportation exige un chemin de sortie `.science` explicite. Le délai par défaut est d’une heure ; utilisez **--timeout-ms** pour un transfert volumineux et vérifiez le chemin retourné. Dans **v1.0.5**, importez les fichiers locaux par [l’envoi dans Web local](#web-package-transfer) ou dans l’application de bureau. Le chemin fourni à `session import` dans le CLI peut être refusé avant la validation du paquet.
+Le délai par défaut est d’une heure ; **--timeout-ms** permet de l’allonger. Vérifiez le chemin et le fichier produits.
+
+Consultez le [contrat CLI v1.4.1](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md) pour les paramètres des outils.
 
 ## Trouver un cas de recherche dans Partage du marché {/* #use-case-gallery */}
 
@@ -212,3 +230,5 @@ Lire l'échec spécifique avant de réessayer **Use Cases → Import**. Un manif
 Après une importation interrompue, consultez la liste des projets avant d'importer à nouveau. Ouvrez la session reçue et ses fichiers après l'achèvement. Pour un échec d'exportation, attendez que Notebook lit ou autre travail nommé pour régler, puis réessayer l'exportation; un dossier partiel n'est pas un dossier de recherche complet.
 
 Depuis v1.3.5, les fichiers de travail temporaires des paquets se trouvent sous la racine de données configurée. Vérifiez l’espace libre sur ce volume et sur la destination avant un transfert volumineux ; l’espace du disque système seul peut ne pas suffire.
+
+ Alors qu'un autre cas est importé, le bouton lit **Importing another case** et l'importation originale conserve son indicateur de progression. Retournez à cette importation et inspecter son résultat avant de commencer un autre.

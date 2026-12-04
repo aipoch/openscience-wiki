@@ -215,7 +215,7 @@ Provider edits are tested before they are committed. Select **Save**, wait for t
 
 ## StepFun and region selection {/* #stepfun-regions */}
 
-Choose **StepFun** in the provider catalog, confirm **China** or **Global**, then select a model and supply credentials for that region. v0.32.0 adds **Step-5 Preview**, with multimodal and 1M-context catalog metadata. Actual model access, quota and input support still depend on the provider account and selected Agent's compatibility.
+Choose **StepFun** or **Step Plan**, confirm the required region and credentials, then inspect its model catalog. v1.4.1 defaults new choices to the released **Step 5** model, with 1M context, 64K maximum output, image input and five reasoning efforts. **Step-5 Preview** remains a separate choice. Actual access and usable capabilities depend on the account, endpoint and active Agent.
 
 Save and check the connection before choosing it in a conversation. Existing provider configurations retain their previous endpoint; updating the app does not switch their region or Main model.
 
@@ -326,3 +326,5 @@ The official Zhipu catalog also includes **GLM-5.4** in v1.3.4. Refresh that pro
 | Local presets | Actual server address, available model IDs and any credential required by that server; loopback refers to the machine running the Open-Science backend |
 
 Cloud gateways receive the model requests routed through them. A local preset sends requests to the address you configure; a server on another machine is not an on-device connection. If a model is unavailable, read its stated cause and fix that requirement before retrying.
+
+For **Magpie**, inspect the capabilities returned by its model catalog: context size, maximum output, reasoning effort and image input can differ by model. Do not infer those capabilities from the preset name. Save/test the actual connection and verify the selected model before sending work.

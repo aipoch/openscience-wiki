@@ -1,7 +1,7 @@
 ---
 title: "文件、产物与版本"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -12,6 +12,17 @@ import Screenshot from '@site/src/components/Screenshot';
 区分原始文件、上传副本与生成产物。本页说明归属、查找与保存修订；查看控件见[预览](previews.md)，文件打包导出见[会话](sessions.md)。
 
 <PlatformGuide />
+
+## 查找当前会话的产物 {/* #session-artifacts */}
+
+1. 打开目标会话，选择 **Session actions → View artifacts**，进入该会话的 **Artifacts** 标签页，查看与生成轮次关联的产物。
+2. 在 **Search artifacts…** 中输入文件名片段筛选。**Grid view** 适合看预览卡片，**List view** 适合检查名称和详情。
+3. 打开文件预览，并对照产生它的那轮对话。保存成功不代表内容正确；复用前检查版本与证据。
+4. 桌面端通过 **Download all** 打开导出选择，确认后保存；浏览器中逐个下载需要的文件。保存后在应用外重新打开检查，不要仅凭搜索条件推断桌面批量导出的范围。
+
+需要跨会话查找输入与结果时，使用下方的项目 **Files** 视图。清空搜索会恢复被筛选隐藏的匹配项，不会恢复已删除文件。如索引报错，先重试，不能直接判断会话没有产物。
+
+<Screenshot src="/img/open-science/v141/session-artifacts.webp" alt="会话产物列表、搜索与单文件下载" width={1440} height={1000} windowBounds={[72, 50, 1296, 260]} href="/docs/img/open-science/v141/session-artifacts.webp" linkLabel="会话产物列表、搜索与单文件下载" />
 
 ## 上传输入或引用目录
 

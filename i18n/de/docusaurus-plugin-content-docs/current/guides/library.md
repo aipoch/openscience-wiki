@@ -1,7 +1,7 @@
 ---
 title: "Literaturbibliothek und Zitate"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -191,7 +191,7 @@ Ein versionierter arXiv-Link löst aktuelle Metadaten auf, die von einer ältere
 ## Generieren einer Studienübersicht {/* #study-overview */}
 
 1. Konfigurieren eines verfügbaren **Main model** in **Settings → Model** Überprüfen Sie die Provider-Verbindung. Öffnen Sie eine Referenz mit einem Abstract oder einem lesbaren beigefügten PDF.
-2. In seinen Details, finden **Study overview** und wählen **Generate overview**. Halten Sie die Referenz offen, während die Generation läuft.
+2. In seinen Details, finden **Paper overview** und wählen **Generate overview**. Halten Sie die Referenz offen, während die Generation läuft.
 3. Lesen Sie das Source Label, bevor Sie das Ergebnis verwenden: **Based on abstract**, **Based on full text** oder **Based on selected passages**. Die fünf Abschnitte decken **Research question**, **Study population**, **Research methods**, **Main findings** und **Study limitations**. Informationen, die in der Quelle fehlen, sind markiert **Not reported in the available source**.
 4. Überprüfen Sie wichtige Ansprüche, numerische Ergebnisse und Einschränkungen gegenüber dem Originalpapier. Eine abstrakte Übersicht stellt nicht fest, dass das gesamte Papier gelesen wurde.
 5. Öffnen Sie den Verweis erneut, um zu seiner gespeicherten Übersicht zurückzukehren. Verwendung **Regenerate** nach Änderung der Quelle oder wenn eine neue Übersicht benötigt wird. Die Ergebnisse verwenden die aktuelle Schnittstellensprache; das Ändern dieser Sprache oder der zugrunde liegenden Quelle kann eine andere Generation erfordern.
@@ -206,6 +206,19 @@ Fügen Sie die DOI `10.1038/s41467-018-08136-3` über **Add from DOI or link** h
 
 Das gespeicherte Ergebnis trägt die Kennzeichnung **Based on abstract**. Unter **Study limitations** steht **Not reported in the available source**, weil die bereitgestellte Zusammenfassung keine Einschränkungen nennt. Das bedeutet nicht, dass die Studie keine hat. Schließen und öffnen Sie den Eintrag erneut, um die gespeicherte Übersicht ohne erneute Generierung zu lesen.
 
+
+## Erkunden Sie einen Überblick als Mind Map {/* #overview-mind-map */}
+
+1. Öffnen Sie **Paper overview** und prüfen Sie **Based on abstract**, **Based on full text** oder **Based on selected passages**.
+2. Wechseln Sie von **Text** zu **Mind map**. Das nutzt dieselbe Übersicht ohne weitere Modellanfrage. Kategorien: **Research question**, **Study population**, **Research methods**, **Main findings**, **Study limitations**.
+3. Wählen Sie ein Thema oder eine Kategorie. Prüfen Sie Zitat und Quellenstelle am ursprünglichen Abstract oder der PDF-Seite. Fehlende Angaben sind kein negatives Forschungsergebnis.
+4. Nutzen Sie Zoom und **Export full overview as SVG**. Öffnen Sie das vollständige SVG und kontrollieren Sie Text und Quellen.
+
+Ältere Übersichten können ohne artikelspezifische Themen gespeichert sein. **Regenerate** erzeugt mit dem ausgewählten Modell eine neue Übersicht. Ansichtswechsel und Export regenerieren sie nicht.
+
+Die Karte verwendet denselben Lang-Artikel mit angehängtem PDF: **Based on selected passages**. Das ausgewählte Thema zitiert das Abstract. Prüfen Sie die Quellenangabe jedes Themas einzeln.
+
+<Screenshot src="/img/open-science/v141/overview-mind-map.webp" alt="Mindmap der Übersicht mit Thema, Zitat und Quelle" width={1440} height={1000} windowBounds={[340, 80, 760, 840]} href="/docs/img/open-science/v141/overview-mind-map.webp" linkLabel="Mindmap der Übersicht mit Thema, Zitat und Quelle" />
 
 ## Mehrere Übersichten gemeinsam generieren {/* #batch-overviews */}
 

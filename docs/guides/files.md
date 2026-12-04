@@ -1,7 +1,7 @@
 ---
 title: "Files, artifacts, and versions"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-03'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -12,6 +12,17 @@ import Screenshot from '@site/src/components/Screenshot';
 Keep the original file, uploaded copy and generated artifact distinct. This page covers ownership, finding files and saved revisions. See [Previews](previews.md) for viewing controls and [Sessions](sessions.md) for export bundles.
 
 <PlatformGuide />
+
+## Find one session’s artifacts {/* #session-artifacts */}
+
+1. Open the intended session, then **Session actions → View artifacts**. This opens its **Artifacts** tab, with outputs associated with the conversation turns that produced them.
+2. Use **Search artifacts…** to filter by filename. Switch between **Grid view** for visual cards and **List view** for names and details.
+3. Open a file to preview it, then compare it with the producing turn. A saved file is not proof that its contents are correct; check its version and evidence before reuse.
+4. On desktop, **Download all** opens the export selection; inspect it before saving. In the browser, download the needed files individually. Reopen saved copies outside the app. A search filter alone does not define the desktop export selection.
+
+Use the project **Files** view below for inputs and results across sessions. Clearing a search restores hidden matches; it does not recreate deleted files. If indexing reports a failure, retry it before concluding that the session has no artifacts.
+
+<Screenshot src="/img/open-science/v141/session-artifacts.webp" alt="Session artifacts in list view with search and individual downloads" width={1440} height={1000} windowBounds={[72, 50, 1296, 260]} href="/docs/img/open-science/v141/session-artifacts.webp" linkLabel="Session artifacts in list view with search and individual downloads" />
 
 ## Attach an input or reference a folder
 

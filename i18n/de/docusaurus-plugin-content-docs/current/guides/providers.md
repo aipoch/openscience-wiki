@@ -215,7 +215,7 @@ Anbieter-Edits werden getestet, bevor sie festgelegt werden. Wählen Sie **Save*
 
 ## StepFun und Regionsauswahl {/* #stepfun-regions */}
 
-Wählen Sie **StepFun** im Anbieterkatalog, bestätigen Sie **China** oder **Global**, wählen Sie dann ein Modell aus und geben Sie Anmeldeinformationen für diese Region an. v0.32.0 fügt **Step-5 Preview** hinzu, mit multimodalen und 1M-Kontext-Katalog-Metadaten. Der tatsächliche Modellzugriff, die Kontingent- und Eingabeunterstützung hängen weiterhin vom Anbieterkonto und der Kompatibilität des ausgewählten Agenten ab.
+Wählen Sie **StepFun** oder **Step Plan**, bestätigen Sie die erforderliche Region und Anmeldeinformationen und prüfen Sie dann den Modellkatalog. v1.4.1 bietet standardmäßig neue Optionen für das freigegebene **Step 5**-Modell mit 1M-Kontext, 64K maximaler Ausgabe, Bildeingabe und fünf Überlegungen. **Step-5 Preview** bleibt eine separate Auswahl. Der tatsächliche Zugriff und die nutzbaren Funktionen hängen vom Konto, Endpunkt und aktiven Agent ab.
 
 Speichern und überprüfen sie die verbindung, bevor sie sie in einer konversation auswählen. Bestehende Provider-Konfigurationen behalten ihren vorherigen Endpunkt bei; Die Aktualisierung der App ändert nicht ihre Region oder das Main-Modell.
 
@@ -326,3 +326,5 @@ Der offizielle Zhipu-Katalog enthält auch **GLM-5.4** in v1.3.4. Aktualisieren 
 | Lokale Voreinstellungen | Tatsächliche Serveradresse, verfügbare Modell-IDs und erforderliche Authentifizierung. Loopback bezeichnet den Rechner mit dem Open-Science-Backend |
 
 Cloud-Gateways erhalten die über sie geleiteten Modellanfragen. Auch lokale Voreinstellungen senden an die konfigurierte Adresse; ein Server auf einem anderen Rechner ist keine Ausführung auf Ihrem Gerät. Lesen Sie bei Nichtverfügbarkeit den angegebenen Grund und beheben Sie ihn vor dem nächsten Versuch.
+
+Überprüfen Sie für **Magpie** die von seinem Modellkatalog zurückgegebenen Funktionen: Kontextgröße, maximale Ausgabe, Argumentationsaufwand und Bildeingabe können je nach Modell unterschiedlich sein. Schließen Sie diese Funktionen nicht aus dem voreingestellten Namen ab. Speichern Sie die tatsächliche Verbindung und überprüfen Sie das ausgewählte Modell, bevor Sie Arbeit senden.

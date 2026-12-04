@@ -4,13 +4,15 @@ last_update:
   date: '2026-12-03'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 # 制作与分享研究影片
 
 把已完成的会话变成带旁白的短片，用于组会演示或项目交接。Open-Science 根据会话的冻结记录编排影片，并在本地生成英文旁白；影片编写仍使用你配置的模型。影片解释已有工作，不会重新执行分析，也不代表结论已经得到验证。
 
 ## 准备会话与旁白 {/* #prepare-film */}
 
-1. 使用**桌面应用**，打开准备展示的会话和分支，先等待当前回答结束。空会话或仍在等待回答的会话不能生成影片。
+1. 使用桌面应用或已认证的本地网页版，打开要展示的会话与分支。先等待当前回复完成；空会话或仍在等待回复的会话不能生成影片。
 2. 核对已记录的输入、结果和限制。开始前检查准备分享的来源并处理敏感内容；生成后还要单独检查影片，再决定是否分发。
 3. 在 **Settings → Model** 确认兼容的 Main 模型及有效凭据。现有 Codex 订阅可以继续搭配 Codex 运行时使用。
 4. 打开 **Local capabilities → Research narration → Install**，等待显示 **Installed**。这些资源提供英文语音，后续影片可重复使用。如果尚未安装，影片对话框也会提供 **Install and generate**。
@@ -20,12 +22,12 @@ last_update:
 ## 生成并播放 {/* #generate-film */}
 
 1. 打开 **Session actions → Generate research film**。回放中也可以从 **More actions** 找到该操作。
-2. 在 **Film mode** 中选择 **Research explanation** 讲解问题、方法与发现，或选择 **Operation replay** 按顺序展示会话操作与结果。阅读模型用量说明，补齐需要的模型、凭据或旁白资源后，再选择 **Start generation**。
+2. 在 **Film mode** 中选择 **Research explanation** 讲解问题、方法和发现，选择 **Operation replay** 展示对话操作，或选择 **Scene video** 呈现准备好的 3D 场景。阅读模型用量说明，补齐列出的条件，再点 **Start generation**。使用 [Scene video](#scene-video) 前先准备场景。
 3. 查看编写及媒体生成阶段。可以关闭对话框让任务继续，再通过 **View generation progress** 返回。**Cancel** 停止影片任务，不会停止或删除原会话。
 4. 出现 **Research film ready** 后，检查标题和时长，选择 **Play research film**。
 5. 完整播放一次，对照源会话检查数值、单位、解释、画面、旁白与限制说明，尤其确认假设案例和初步结果仍被准确标明。
 
-![开始生成前选择研究讲解或操作回放](/img/open-science/v130/film-mode.webp)
+<Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation、Operation replay 与 Scene video 三种模式" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation、Operation replay 与 Scene video 三种模式" />
 
 每个会话分支分别保存自己的影片。生成或观看前先打开目标分支，一个分支的影片不会自动代表另一个分支。旁白虽然在本地生成，影片编写仍会消耗模型 Token。
 
@@ -51,11 +53,30 @@ v1.2.1 中，切换到其他会话不会停止影片生成。保持应用运行�
 
 ## 导出检查后的影片 {/* #export-film */}
 
-在预览区打开生成的播放器，通过 **More actions → Download** 保存可在浏览器中播放的便携 HTML 播放器。需要视频文件时，在渲染预览中选择 **Export MP4**；如提示缺少导出组件，选择 **Install and export**，再通过桌面保存对话框选择目的地。旁白资源与 MP4 导出组件是两次独立下载。
+在预览中打开生成的播放器，通过 **More actions → Download** 保存可独立播放的 HTML 文件。需要视频文件时选择 **Export MP4**；如有提示，先点 **Install and export**。通过桌面保存对话框或浏览器下载流程保存，再检查实际文件。旁白资源与 MP4 导出组件是两项独立下载。
 
 等待导出结束，然后在 Open-Science 之外重新打开保存的文件，检查画面、声音、字幕和结尾。取消保存对话框不会产生导出文件。如果接收者需要检查底层证据，保留原会话或 [`.science` 研究包](research-packages.md)；单独的 MP4 用于演示。
 
 ![研究影片播放器与 MP4 导出控件](/img/open-science/v120/film-player.webp)
+
+## 准备 3D 场景影片 {/* #scene-video */}
+
+1. 在目标分支中，请 Agent 使用 **3d-assets**，根据已有研究产物制作可用于影片的场景并发布为产物。说明需要使用的图、模型和解释，先检查场景及其证据。
+2. 等待该轮回复完成，打开 **Generate research film → Film mode → Scene video**。
+3. 如果出现 **This branch needs a film-ready 3D scene.**，返回同一分支准备或修正场景。只选择影片模式不会自动补齐场景。
+4. 条件满足后开始生成，完整检查播放器、旁白与场景导航，再导出。3D 展示不增加新的实验证据。
+
+对话框提供以下请求示例，可按自己的材料调整：
+
+```text
+Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
+```
+
+## 在浏览器中生成与分享 {/* #web-film */}
+
+已认证的本地网页版支持生成和导出研究影片。首次渲染需要下载约 **100 MB** 的浏览器组件，并缓存在宿主电脑。下载时保持联网，生成与导出期间保持宿主电脑运行。组件下载不会上传会话；影片内容编写仍使用配置的模型提供方。
+
+已配对浏览器也可生成和播放影片，不会接管桌面端当前会话视图。播放器使用隔离文档，不允许外部网络请求、表单、弹窗或应用控制。需要独立副本时导出 HTML 播放器，分享前重新打开检查。这些影片功能不会同时开放远程网页中其他仅限桌面的操作。
 
 ## 重新生成或恢复 {/* #film-recovery */}
 

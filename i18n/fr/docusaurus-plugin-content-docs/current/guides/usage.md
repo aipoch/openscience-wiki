@@ -1,7 +1,7 @@
 ---
 title: "Utilisation et activité des jetons"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-03'
 ---
 
 # Utilisation et activité des jetons {/* #token-usage-and-activity */}
@@ -54,3 +54,11 @@ Source: [Contrôles des panneaux d'utilisation et des cartes](https://github.com
 ## Inspecter les jours adjacents {/* #inspect-daily-usage */}
 
 Passez à travers le graphique **Daily token usage** pour inspecter les dates successives et la ventilation de leur entrée, cache et sortie. Pour l'accès au clavier, utilisez **Tab / Maj + Tab** pour vous concentrer une journée, et **Échappement** pour fermer le détail. Comparer la date et les composants affichés; Ce graphique couvre toujours les derniers jours de 30 et ne reconstitue pas la télémétrie manquante du fournisseur.
+
+##  Lire les points et les coûts du modèle Lab {/* #lab-points */}
+
+ Après [ connexion d'un compte Lab](providers.md#lab-account), inspectez **Models** et **Usage**. L'affichage distingue l'échelle des points, le portefeuille de l'organisation, l'allocation de membre et le solde effectif. Utilisez le solde effectif du montant actuellement disponible pour ce membre; le portefeuille de l'organisation à lui seul n'est pas une allocation personnelle.
+
+Un modèle que le Agent actuel ne peut pas conduire reste visible avec une raison. Sélectionnez un modèle compatible ou modifiez délibérément le Agent, puis vérifiez la connexion. La visibilité dans le catalogue n'établit pas la disponibilité pour la session en cours.
+
+ Les routes Claude compatibles mettent en cache les préfixes répétés. Les lectures et écritures du cache peuvent modifier l’utilisation et les coûts; ne supposez pas que chaque demande est mise en cache ou a le même rabais. Vérifiez la facturation fournisseur/organisation pour les frais réels.

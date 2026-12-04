@@ -1,7 +1,7 @@
 ---
 title: "Service sans tête et accès au navigateur"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 # Service sans tête et accès au navigateur {/* #headless-service-and-browser-access */}
@@ -126,4 +126,21 @@ L'espace de travail web autonome expose **Compute** lorsque son moteur fournit l
 
 ## Paquets et clients d'outils externes {/* #local-research-tools */}
 
-Les sessions Web locales authentifiées peuvent [télécharger et télécharger des paquets de recherche](../guides/research-packages.md#local-package-transfer); Les sessions Web à distance n'ont pas cette capacité de transfert. Pour connecter un client d'outil externe sur la même machine, configurez le [adaptateur stdio MCP](cli.md#external-mcp). À partir de v1.3.1, il démarre ou réutilise le service du profilé sélectionné et maintient une rétention persistante après la déconnexion du client. Il utilise les permissions de ce profil; il ne crée pas une URL MCP distante.
+Les sessions Web locales authentifiées peuvent[ importer et exporter des paquets de recherche](../guides/research-packages.md#local-package-transfer); les sessions Web distantes ne gagnent pas cette capacité. Pour un client externe sur le même ordinateur, configurez le[adaptateur MCP stdio](cli.md#external-mcp). Env1.4.1, l'initialisation enregistre uniquement le profil choisi: inspecter**get_service_status**et utiliser explicitement**start_service**Si nécessaire. Il s'ensuit que le profile des permissions et ne crée pas une télécommandeMCPURL. Un service explicitement démarré continue à fonctionner après la déconnexion du client.
+
+##  Vérifiez avant de redémarrer ou de mettre à niveau un service CLI {/* #guarded-upgrade */}
+
+Identifiez d'abord l'installation et le profil. Ces commandes en lecture seule inspectent l'état de préparation; elles n'installent pas de mise à jour:
+
+```bash
+open-science status --profile /absolute/path/to/profile --json
+open-science tools call check_service_upgrade --profile /absolute/path/to/profile --json
+```
+
+ Comparez les versions CLI invoquées, backend et observées **core / research / literature** MCP. Ajoutez **--check-updates** à `status` seulement lorsque vous voulez une mise à jour de npm. Suivez les bloqueurs du prévol avant de changer de service.
+
+Pour une mise à jour de npm, terminer le travail actif et arrêter chaque profil affecté de cette installation avec **stop --require-idle**, après avoir confirmé les cibles prévues. Procéder uniquement lorsque le prévol signale **ready_for_npm**. Utilisez le même champ/préfixe d'installation de npm qu'avant, puis rechargez les trois entrées de MCP dans le client hôte. Pour les archives, Homebrew et Linux paquets, utilisez plutôt leur propre méthode d'installation.
+
+Pour un redémarrage autorisé, le remplacementCLI soutiens**restart --no-open --profile …**. Il préserve la politique de port enregistrée et le mode de stockage des justificatifs. Les options de démarrage manquantes, le travail actif ou un état de travail incertain peuvent refuser un redémarrage avant d'arrêter le service. Inspectez la raison plutôt que d'ajouter une option de force automatiquement.MCP **restart_service** nécessite l'instance vérifiée renvoyée par**get_service_status**; ne le devinez pas.
+
+ Ensuite, vérifiez à nouveau l'état et l'état de préparation, ouvrez le bon espace de travail et inspectez son travail sauvegardé. Une commande locale terminée n'est pas la preuve qu'un autre appareil peut atteindre le service.

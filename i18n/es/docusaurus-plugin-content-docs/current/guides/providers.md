@@ -215,7 +215,7 @@ Las ediciones del proveedor se prueban antes de que se cometan. Seleccione **Sav
 
 ## StepFun y selección de la región {/* #stepfun-regions */}
 
-Elija **StepFun** en el catálogo de proveedores, confirme **China** o **Global**, a continuación, seleccione un modelo y credenciales de suministro para esa región. v0.32.0 añade **Step-5 Preview**, con metadatos de catálogo multimodal y 1M-contexto. El acceso real del modelo, el soporte de cuota y de entrada todavía dependen de la cuenta del proveedor y de la compatibilidad del agente seleccionado.
+Elija **StepFun** o **Step Plan**, confirme la región y las credenciales requeridas, luego inspeccione su catálogo modelo. v1.4.1 predetermina nuevas opciones al modelo **Step 5** lanzado, con contexto 1M, salida máxima de 64K, entrada de imagen y cinco esfuerzos de razonamiento. **Step-5 Preview** sigue siendo una opción independiente. El acceso real y las capacidades utilizables dependen de la cuenta, el punto final y el Agent activo.
 
 Guardar y comprobar la conexión antes de elegirla en una conversación. Las configuraciones existentes de los proveedores conservan su punto final anterior; actualizar la aplicación no cambia su región o modelo Main.
 
@@ -326,3 +326,5 @@ El catálogo oficial Zhipu también incluye **GLM-5.4** en v1.3.4. Refrescar el 
 | Preajustes locales | Dirección real, ID de modelos y autenticación requerida. La dirección de bucle local corresponde al equipo que ejecuta el backend Open-Science |
 
 Las solicitudes dirigidas por una pasarela en la nube se envían a ese servicio. Un preajuste local también usa la dirección configurada; un servidor en otro equipo no se ejecuta en su dispositivo. Si el modelo no está disponible, lea la causa y resuelva el requisito antes de reintentar.
+
+Para **Magpie**, inspeccione las capacidades devueltas por su catálogo modelo: tamaño de contexto, salida máxima, esfuerzo de razonamiento y entrada de imagen puede diferir por modelo. No infiere esas capacidades del nombre preestablecido. Guardar/prueba la conexión real y verificar el modelo seleccionado antes de enviar trabajo.

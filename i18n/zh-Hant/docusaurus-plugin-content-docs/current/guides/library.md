@@ -1,7 +1,7 @@
 ---
 title: "文獻庫與引用"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-03'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -191,7 +191,7 @@ DOI 和 DOI 鏈接指向同一篇論文，因此查找後得到兩條文獻：BM
 ## 生成論文概覽 {/* #study-overview */}
 
 1. 在 **Settings → Model** 配置可用的 **Main model**，並檢查提供方連接。打開包含摘要或可讀取 PDF 附件的文獻。
-2. 在詳情中找到 **Study overview**，選擇 **Generate overview**，生成期間保持詳情打開。
+2. 在詳情中找到 **Paper overview**，選擇 **Generate overview**，生成期間保持詳情打開。
 3. 使用結果前先看來源標籤：**Based on abstract**、**Based on full text** 或 **Based on selected passages**。五個部分分別是 **Research question**（研究問題）、**Study population**（研究對象）、**Research methods**（研究方法）、**Main findings**（主要發現）和 **Study limitations**（研究侷限）。來源沒有提供的信息會標爲 **Not reported in the available source**。
 4. 重要論斷、數值和侷限應回到原文覈對。基於摘要的概覽不能作爲已經閱讀全文的證據。
 5. 重新打開文獻可查看已保存的概覽；來源變化或需要重新生成時，使用 **Regenerate**。結果使用當前界面語言，切換語言或修改來源後可能需要重新生成。
@@ -206,6 +206,19 @@ DOI 和 DOI 鏈接指向同一篇論文，因此查找後得到兩條文獻：BM
 
 儲存的結果標註為 **Based on abstract**。**Study limitations** 顯示 **Not reported in the available source**，表示這份摘要沒有說明研究局限，並不代表研究沒有局限。關閉並重新打開文獻，即可查看已儲存的概覽，無需再次生成。
 
+
+## 用思維導圖閱讀論文概覽 {/* #overview-mind-map */}
+
+1. 打開已保存的 **Paper overview**，或根據文獻的摘要／可讀全文生成概覽。先確認 **Based on abstract**、**Based on full text** 或 **Based on selected passages** 的來源範圍。
+2. 從 **Text** 切換到 **Mind map**，複用同一份概覽，不會新增模型請求。五類分別是 **Research question**、**Study population**、**Research methods**、**Main findings** 和 **Study limitations**。
+3. 選擇類別或論文主題節點，閱讀引用原文及來源標記，再回到原摘要或對應 PDF 頁覈查。沒有報告某項信息，不代表研究得到了否定結果。
+4. 使用縮放控件查看導圖；點 **Export full overview as SVG** 保存完整概覽，再打開 SVG 檢查文字和來源。
+
+較早保存的概覽可能沒有論文主題節點數據。需要重新生成導圖內容時使用 **Regenerate**，這會使用所選模型；僅切換視圖或導出已保存概覽不會重新生成。
+
+下圖為同一篇 Lang 論文附加 PDF 後的概覽，來源標籤為 **Based on selected passages**。目前節點引用摘要，其他節點可能引用 PDF 頁；應逐項查看來源標記。
+
+<Screenshot src="/img/open-science/v141/overview-mind-map.webp" alt="論文概覽心智圖、主題引用與來源標記" width={1440} height={1000} windowBounds={[340, 80, 760, 840]} href="/docs/img/open-science/v141/overview-mind-map.webp" linkLabel="論文概覽心智圖、主題引用與來源標記" />
 
 ## 批量生成論文概覽 {/* #batch-overviews */}
 

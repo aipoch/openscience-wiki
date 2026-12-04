@@ -312,16 +312,22 @@ For repeated executions, use [scheduled tasks](scheduled-tasks.md) after complet
 
 ## Manage Notebook memory and resources {/* #memory-resources */}
 
-Before execution, Open-Science checks system memory. Memory-pressure notices are dismissible and expire after six seconds; their disappearance does not retry or complete a blocked request. The execution decision, rather than the notice alone, determines whether a run starts. Execution checks consider Windows physical-memory thresholds, macOS memory pressure and Linux container limits. These checks are separate from the summary values below. If a request is stopped for memory pressure, review the notice and finish or release work you no longer need. Memory becoming available does not automatically retry the request; choose **Recheck and retry** when offered. For a manual Notebook terminal, return to that terminal and review its current contents before running again.
+Before execution, Open-Science checks available memory. A disappearing notice does not retry a refused request. Release work you no longer need, then choose **Recheck and retry** when offered. A memory refusal is recorded with the original Notebook call so its history retains the execution outcome. For a manual terminal, inspect its current code before running it again.
 
-Open **Compute → Notebook resources**, refresh the list and locate the intended session. Choose **Stop and release Notebook** and inspect the listed local tasks before confirming **Stop and release**. This can stop those tasks and discards live variables and connections. History, saved outputs, files and installed environments remain; earlier file writes are not undone, and independent remote Compute jobs are not stopped.
+1. Open **Compute → Local computer → Notebook resources**. Use **All projects** or **Current project** to find the intended session.
+2. Expand the session to inspect kernel details and totals. **Open session** opens its conversation so you can check whether the work is still needed.
+3. Choose the session’s **Stop all**, inspect the confirmation and choose **Stop**. This ends its local tasks and discards live variables and connections. Saved history, outputs, files and installed environments remain; existing file writes are not undone. Independent remote Compute jobs are not stopped.
+4. Wait for the reported result. Cleanup first requests release, retries a partial result, then attempts to close the remaining original process trees and verifies them. If something remains, read its reason and use **Retry cleanup** when offered. A partial result is not a completed stop.
+5. If a Notebook recovery notice offers to resume a closed session, use that action and wait for readiness. Reload inputs and rerun setup before code that depends on previous variables. Recovery does not restore discarded variables or rerun the complete analysis.
 
-Wait for **Notebook resources released**. If cleanup is incomplete, inspect its progress and use **Retry cleanup** when available. Export, environment changes or other active operations can block release; finish them and refresh the list. A memory estimate is not a promise of how much RAM will be freed.
-
-In v1.3.5, continuing a blocked desktop operation checks available memory again. Release unneeded work, then use the offered continuation control; a fresh refusal means the memory requirement is still unmet. Long histories and captured figures load on demand, so expand the relevant execution row to inspect its figure and saved output.
+Active exports or other operations can block release. Finish them and refresh. Memory estimates are not a promise of exactly how much RAM will be freed. Long histories load on demand; expand the relevant execution to inspect its saved figures and output.
 
 ## Read the Compute memory summary {/* #memory-summary */}
 
 Open **Compute** to inspect the host summary. On macOS, **Memory usage** excludes cached memory and follows Activity Monitor's accounting. On Windows, read physical **Memory usage** together with **Committed / limit**. Committed memory is not the amount of RAM currently occupied; a high percentage in one measure does not mean the other has the same value. Refresh the summary before deciding which work to release.
 
 v1.3.4 also reduces repeated reads of long Notebook histories and batches eligible Run transitions into durable checkpoints. Continue selecting the intended Run and checking its recorded output or preview. Faster history navigation does not rerun old code or verify a scientific result.
+
+## Recover from an oversized plot {/* #plot-size */}
+
+If a Notebook plot is refused with pixel dimensions, estimated memory and a budget, inspect its canvas size, DPI and annotations outside the axes. Move misplaced annotations inside the intended bounds or reduce the output size, then rerun the affected plotting code. A tightly cropped image can otherwise become enormous. Other figures from the same cell are retained; inspect each output before treating the cell as complete.

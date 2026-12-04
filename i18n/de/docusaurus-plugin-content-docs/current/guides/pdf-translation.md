@@ -60,6 +60,12 @@ Wählen Sie **Export translated PDF**, speichern Sie eine separate Kopie und öf
 
 Verwenden Sie [PDF Anmerkungen und Dokumentnotizen](pdf-notes.md), um Lesefragen aufzuzeichnen. Übersetzung und Annotation sind getrennte Werkzeuge.
 
+## Layout wiederholen, ohne erneut zu übersetzen {/* #layout-recovery */}
+
+Wenn übersetzter Text gespeichert wird, das PDF-Layout jedoch fehlschlägt, verwenden Sie vor dem Start von **New translation** die angebotene Layoutwiederholung und exportieren Sie erneut. Die Layoutwiederherstellung kann gespeicherte Übersetzungen ohne eine weitere Modellanforderung wiederverwenden; das Erstellen einer neuen Ausgabe oder das Übersetzen von fehlendem Text können weiterhin Anforderungen stellen.
+
+Vergleichen Sie Lesereihenfolge, Tabellen, Bildunterschriften und Code mit dem Original. In v1.4.1 wird ein nicht platzierbarer Link, Lesezeichen oder Zielort als Klickziel weggelassen, anstatt eine ganze übersetzte Seite durch die Originalprosa zu ersetzen. Überprüfen Sie sowohl den übersetzten Text als auch die Navigation in der exportierten Datei. Ein fehlender Link bedeutet nicht, dass die umgebende Übersetzung fehlt.
+
 ## Überprüfen Sie das wissenschaftliche Layout {/* #scientific-layout */}
 
 Bevor Sie eine exportierte Übersetzung verwenden, vergleichen Sie eine Multi-Panel-Figur und eine Tabelle mit dem Original. Bewahren Sie Legenden mit ihren Panels auf, überprüfen Sie gruppierte Header und Zeilenbeschriftungen und überprüfen Sie Formeln, Superscripts, Symbole und Einheiten. v0.37.1 verbessert diese Quellbeziehungen und akzeptiert gültige eingebettete Glyphennamenunterschiede während der Regeneration, aber das Original bleibt der Beweis für ein Zitat oder eine wissenschaftliche Behauptung. Wenn ein älterer Export Inhalte verloren hat, aktualisieren Sie die App und exportieren Sie erneut aus der gespeicherten Übersetzung. das Original behalten und die neue Datei vergleichen.

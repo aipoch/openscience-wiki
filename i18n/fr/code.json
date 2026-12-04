@@ -1953,5 +1953,11 @@
   },
   "docs.outline.reference.v140.scope": {
     "message": "Configuration initiale, navigation, recherche PDF et destinations des modèles"
+  },
+  "docs.outline.reference.v141.title": {
+    "message": "v1.4.1"
+  },
+  "docs.outline.reference.v141.scope": {
+    "message": "3D et des films de navigateur, des artefacts de session, une vue d'ensemble des cartes mentales et des documents de recherche"
   }
 }
