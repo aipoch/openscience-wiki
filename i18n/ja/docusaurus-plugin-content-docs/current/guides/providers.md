@@ -299,6 +299,8 @@ Open-Science を実行するパソコンでデスクトップ版か[ローカル
 
 Team モデルのリクエストは Team サーバーを経由します。[Team 事例の共有](research-packages.md#organization-cases)も参照してください。
 
+[チームで文献を共有する](library.md#team-literature) · [チームの雑誌データと引用スタイル](journal-datasets.md#team-styles)
+
 ## プロバイダーのモデルをリフレッシュ {/* #refresh-models */}
 
 **Settings → Model**では、公式プロバイダを追加または編集します。 **Supported models** では、**Refresh model list** を 提供した時に選択します。 必要なAPIキー、領域、および任意のカタログパラメータを最初に入力します。 返されたリストをチェックし、意図したプロバイダの構成を保存し、利用可能なMainモデルを選択し、小さなリクエストを送信します。

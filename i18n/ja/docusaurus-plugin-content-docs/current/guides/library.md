@@ -5,6 +5,7 @@ last_update:
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
+import ExampleDownload from '@site/src/components/ExampleDownload';
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
@@ -74,6 +75,17 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 ### ジャーナルデータの表示 {/* #journal-attributes */}
 
 **Library → Journals** は、ジャーナルのデータセットをソースと年でインポートし、参照の詳細と表のマッチング属性を表示します。 [ジャーナルデータセットと参照属性](journal-datasets.md) は、CSV とスクリーンショットをフルステップで確認します。
+
+## チームで文献を共有する {/* #team-literature */}
+
+1. デスクトップ版で[チームにログイン](providers.md#lab-account)します。ライブラリの **Team → All team literature** で文献を作成・編集し、階層化したコレクションに整理します。
+2. 個人の文献を選び **Share to team library** を押します。識別子が一致したら **Fill missing fields** で空欄を補い、別の論文なら **Keep separate** を選びます。**Overwrite with my changes** の前に差分を確認します。
+
+全員がダウンロードできます。書誌情報、処理済みの出典リンク、選択した PDF、補足資料、AI 概要がチームサーバーに送られます。PDF 内の注釈を事前に確認してください。読書状況、評価、個人メモ、Open-Science の注釈はローカルに残ります。
+
+**Save to personal library** で個人用に保存するか **Link to project** でプロジェクトに関連付けます。補った書誌情報は **Sync local bibliographic details** で同期します。**Team trash** から復元できます。完全削除は全員に影響します。
+
+[チームの雑誌データと引用スタイル](journal-datasets.md#team-styles)
 
 ## レコードの追加またはインポート {/* #add-or-import-a-record */}
 
@@ -146,7 +158,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ![PDFのインポートを停止すると、完了した行が保持されます。](/img/open-science/local-todo-batch/09-pdf-import-stopped.webp)
 
-**The reference was kept. Retry to finish adding its PDF.**は、伝記エントリが保存されたことを意味しますが、その添付ファイルは未完成です。 元の PDF が選択された場所にまだ利用でき、通常開くことを確認し、**Retry unfinished** を選択します。 再試行後、目的地のコレクションに戻り、PDFを開き、コンテンツを確認します。 結果が確認できない場合は、別のインポートを開始する前にライブラリを調べてください。
+**The reference was kept. Retry to finish adding its PDF.** と表示されたら、書誌情報は保存済みですが PDF の添付は未完了です。元の場所で PDF を開けることを確認し、**Retry unfinished** を選びます。再試行後は対象のコレクションで PDF を開き、内容を確認します。結果が不明な場合は再度インポートする前にライブラリを確認してください。
 
 
 </ToolOperationGroup>
@@ -166,7 +178,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 | 既存の文献を再利用 | RISは1レコードを再利用し、ゼロ作成、スキップ、または失敗しました。 |
 | 空欄を補完 | ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ザ・ [パブメッドNBIBレコード](https://pubmed.ncbi.nlm.nih.gov/19621072/) 追加 PMID `19621072` PMCID および PMCID `PMC2707599`; 既存のタイトルと5人のクリエイターが残っている |
 
-**Import references** をクリックし、**Import complete** を待ち、作成/再利用/スキャッピング/失敗を調べて、**Done** を選択します。 レコードの再開: インポートのカウントだけは正しいメタデータを確立しません。 空のフィールドを充填すると、全ジャーナルのタイトルを交換することなく、識別子と省略されたジャーナル名を追加できます。
+**Import selected** をクリックし、**Import complete** を待ち、作成/再利用/スキャッピング/失敗を調べて、**Done** を選択します。 レコードの再開: インポートのカウントだけは正しいメタデータを確立しません。 空のフィールドを充填すると、全ジャーナルのタイトルを交換することなく、識別子と省略されたジャーナル名を追加できます。
 
 ![BibTeX は、明示的な重複ポリシーでインポートします](/img/open-science/local-todo-batch/02-bibtex-import.webp)
 
@@ -183,7 +195,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 1. **Library → All references → Add → Add from identifiers or links**
 2. 1行ごとに1つの識別子またはリンクを入力します。 サポートされている入力には、DOI、doi.orgリンク、arXiv ID、または抄録/PDFリンク、PMID、PMCID、公式PubMed/PMCの記事リンクが含まれます。 などの明示的な接頭辞を使用する `PMID: 19621072` パブフィードID 普通の出版社のURLは、このエントリでは受け付けていません。
 3. 選択する **Find references**。 各バッチは最大 **100 non-empty lines**です。行数は重複を除く前に数えます。長いリストは分割してください。検索時に識別子が正規化され、同じ文献を示す入力がまとめられます。
-4. 複数の入力で、結果を点検し、選ぶ **Review references**。 失敗したルックアップを解決したり、それらを残したりする。彼らは保存されていない。 。 **Import references**選択されたレコードを点検し、 **When identifiers match**、それから選ぶ **Import references**.
+4. 複数の入力で、結果を点検し、選ぶ **Review references**。 失敗したルックアップを解決したり、それらを残したりする。彼らは保存されていない。 。 **Import references**選択されたレコードを点検し、 **When identifiers match**、それから選ぶ **Import selected**.
 5. 単一の入力のために、使用して下さい **Review reference details**メタデータのチェックや編集、重複ポリシーを選択し、選択する **Save** 代わりに。
 6. 採用情報 **Import complete** そして、その作成/再利用/スキップ/失敗したカウントは、保存された参照を再開します。 **Reuse existing reference** 既存のメタデータを保持します。 レコードを比較した後にのみ、提供された別のポリシーを使用します。 PDFを別々に取得する **Find full-text PDF** または **ファイルを追加**.
 
@@ -541,6 +553,17 @@ pages, doi, pmid, pmcid, arxiv_id, url, abstract, language
 ライブラリまたは受信トレイで選択したすべてのチェックボックスを使用して、そのビューに既に読み込まれたレコードを選択します。 選択されたカウントと表示された行をチェックして、バッチアクションを選択します。 このチェックボックスを選択すると、読み込まれた行で選択を置き換えます。 選択をクリアする。
 
 追加のマッチングライブラリレコードが存在する場合、別々の**Select all matching references**アクションは、ロードされたページを超えて選択を拡張することができます。 使用する前に、合計およびアクティブなフィルタを調べます。 このページのチェックボックスだけではこれを行うものではありません。 **Clear selection** を使用して、再度起動します。 レコードを選択すると、そのアクションを選択するまで、受信トレイの候補やエクスポートファイルを受け入れません。
+
+<p className="example-label"><strong>実例</strong> PRISMA 3件の確認</p>
+
+1. **All references** の **Add → Import references** から <ExampleDownload path="/examples/prisma/reading.ris">reading.ris</ExampleDownload> を開きます。3件と識別子の一致を確認し、**Import selected** を選びます。登録済みなら省略します。
+2. 先頭を選び、最後の行かチェック欄を Shift クリックします。Ctrl または ⌘ で個別に切り替えます。右クリックして件数を確認し、**Copy** でタイトル、DOI、整形済み文献をコピーするか **Export** を選びます。Esc でメニューを閉じ、再度押すと選択を解除します。
+
+   <Screenshot src="/img/open-science/v145/select.webp" alt="文献3件の右クリックメニュー" width={1440} height={1000} windowBounds={[254, 8, 1172, 581]} href="/docs/img/open-science/v145/select.webp" linkLabel="文献3件の右クリックメニュー" />
+
+3. 3件を右クリックし **Find full-text PDF** を選びます。合計と確認待ち、完了、スキップ、保留、失敗の件数を見ます。図では3件が確認待ちです。一部の出典が使えなくても他を確認できます。追加後に PDF を開きます。**Retry** は対象の失敗分のみ、**Search again** は新規検索です。
+
+   <Screenshot src="/img/open-science/v145/batch.webp" alt="確認待ちの PDF 候補3件" width={1440} height={1000} windowBounds={[303, 168, 834, 664]} href="/docs/img/open-science/v145/batch.webp" linkLabel="確認待ちの PDF 候補3件" />
 
 ## 失敗したスマートコレクションのバッチを再開 {/* #smart-collection-retry */}
 

@@ -8,16 +8,28 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # 연구 필름 만들기
 
-그룹 회의 또는 프로젝트 Handoff에 대한 짧은 월별 발표로 완료 대화를 켭니다. Open-Science는 세션의 언 레코드에서 영화를 구축하고 현지의 영어 narration를 생성합니다. 영화 제작자는 아직도 당신의 형성한 모형을 사용합니다. 결과는 기존 작업을 설명합니다. 분석이 다시 실행되지 않거나 결론을 증명하지 않습니다.
+Open-Science는 완료된 대화의 스냅샷으로 해설 영상을 만듭니다. 모델은 분석을 재실행하거나 결론을 검증하지 않고 대본을 작성합니다. 기본은 로컬 영어 음성이며 외부 음성도 선택할 수 있습니다.
 
 ## 세션과 달 준비 {/* #prepare-film */}
 
 1. 데스크톱 앱 또는 인증된 로컬 웹 앱에서 대상 세션과 분기를 엽니다. 현재 응답이 완료될 때까지 기다리세요. 빈 세션이나 응답 중인 세션에서는 영상을 생성할 수 없습니다.
 2. 기록된 입력, 결과 및 제한을 확인합니다. 시작 전에 공유하려는 소스에서 민감한 자료를 제거하십시오. 배포하기 전에 생성 된 필름을 별도로 검토하십시오.
 3. 내 계정 **Settings → Model**, 호환성 주요 모형 및 작동 credentials를 확인하십시오. Codex 구독은 Codex runtime으로 선택될 수 있습니다.
-4. 기타 **Local capabilities → Research narration → Install**· 오시는 길 **Installed**· 이 자료는 영어 연설을 제공하고 나중에 영화에 재사용됩니다. 대안으로, 영화 대화 상자 제안 **Install and generate** narration가 누락될 때.
+4. **Local Kokoro · English**는 **Local capabilities → Research narration → Install**를 누르고 **Installed**를 기다리거나 영상 창에서 **Install and generate**를 선택합니다.
 
-연설 엔진은 설치 후 로컬로 실행되지만, 모델 기반 영화 제작자는 선택한 공급자를 사용합니다. 컴퓨터 실행 및 생성 된 미디어에 사용할 수있는 충분한 무료 저장을 유지합니다.
+브랜치마다 영상을 저장합니다. 브랜치를 확인하고 생성 중 컴퓨터를 켜 두세요. 대본 작성에 모델 토큰이 사용됩니다.
+
+## 내레이션 언어와 음성 선택 {/* #speech-services */}
+
+1. **Settings → Model → Conversation models**에서 **Scenario models**의 **Text to speech**를 펼칩니다. 로컬 음성을 유지하거나 **Speech services → Add speech service**를 엽니다.
+
+   <Screenshot src="/img/open-science/v145/scenario.webp" alt="시나리오 모델의 음성 선택" width={1440} height={1000} windowBounds={[437, 154, 762, 685]} href="/docs/img/open-science/v145/scenario.webp" linkLabel="시나리오 모델의 음성 선택" />
+
+2. Audio Speech/WAV 서비스 이름을 정합니다. `/audio/speech`, 인증 정보, 쿼리를 제외한 HTTPS 기본 URL을 입력하고 API 키는 별도로 넣습니다. HTTP와 빈 키는 루프백에서만 허용되며 리디렉션은 차단됩니다.
+
+   <Screenshot src="/img/open-science/v145/config.webp" alt="음성 서비스, 모델, 음성 ID와 언어" width={1440} height={1000} windowBounds={[437, 154, 762, 690]} href="/docs/img/open-science/v145/config.webp" linkLabel="음성 서비스, 모델, 음성 ID와 언어" />
+
+3. **Model ID**, **Voice ID**, **Voice language**를 설정합니다. **Test voice**는 예문을 보냅니다. **Save** 후 **Text to speech**에서 음성을 선택합니다. 세 모드 모두 새 영상의 해설을 서비스에 보내며 요금이 발생할 수 있습니다. 기존 음성은 유지됩니다.
 
 ## 생성 및 시계 {/* #generate-film */}
 
@@ -27,11 +39,9 @@ import Screenshot from '@site/src/components/Screenshot';
 4. **Research film ready**가 나타나면 제목과 기간을 검사하고 **Play research film**를 선택하십시오.
 5. 전체 영화보기. 번호, 단위, 설명, 시각, 문헌 및 소스 세션에 대한 명시된 한계를 확인합니다. 갑상선 예제 또는 예비 결과가 여전히 같은 것과 같이 설명되는지 여부에 대한 특정주의를 지불하십시오.
 
-차트의 열, 필터, 행 순서, 값을 원본 표와 대조하세요. 중국어 대화에서는 영어 자막 위에 중국어 자막이 나오며 음성은 영어로만 제공됩니다.
+차트의 열, 필터, 행 순서와 값을 확인하세요. 위에는 대화 언어, 아래에는 해설 언어가 표시됩니다. 언어가 같거나 번역이 불완전하면 해설 자막만 표시됩니다.
 
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation·Operation replay·Scene video 모드" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation·Operation replay·Scene video 모드" />
-
-각 대화 지점은 자체 필름 출력을 유지합니다. 필름을 생성하거나보고하기 전에 의도 된 지점을 엽니 다. 한 분기에 필름은 다른 필름을 자동으로하지 않습니다. narration가 로컬로 실행되는 경우에도 모델 토큰을 소모합니다.
 
 <p className="example-label"><strong>작업 예</strong> 다섯 숫자 가르침 예제 설명</p>
 
@@ -112,4 +122,4 @@ HTML 플레이어는 **--output**에 **./film.html**을 지정하고 **--resolut
 
 ## 통합 호스트를 위한 원격 내레이션 {/* #remote-narration */}
 
-v1.3.5의 [연구 영상 라이브러리](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends)는 선택적 원격 HTTP 음성 백엔드를 추가합니다. 통합 호스트는 요청마다 audio-speech 또는 chat-completions 형식의 음성 설정을 전달할 수 있으며 서비스는 지원되는 WAV 오디오를 반환해야 합니다. 설정을 생략하면 로컬 내레이션을 유지합니다. 라이브러리 기능이며 이미지 서비스 설정이나 새 데스크톱 음성 서비스 선택 화면이 아닙니다. 원격 내레이션은 읽을 텍스트를 지정한 엔드포인트로 전송하며 요금이 발생할 수 있습니다.
+통합용 [연구 영상 라이브러리](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends)에서는 요청별 audio-speech 또는 chat-completions 설정과 WAV 출력이 필요합니다. 생략하면 로컬 음성을 씁니다.

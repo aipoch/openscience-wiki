@@ -2043,5 +2043,11 @@
   },
   "docs.outline.reference.v144.scope": {
     "message": "Workspace tabs, local web dictation and resource folders in research packages"
+  },
+  "docs.outline.reference.v145.title": {
+    "message": "v1.4.5"
+  },
+  "docs.outline.reference.v145.scope": {
+    "message": "Team literature, HTML package introductions and multilingual narration"
   }
 }

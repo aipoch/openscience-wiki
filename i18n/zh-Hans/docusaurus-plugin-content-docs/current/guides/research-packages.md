@@ -76,6 +76,33 @@ Side Chat 对话、私人[阅读书签](bookmarks.md)及备注不会包含在研
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="导入后的附件和 introduction.md 预览" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="导入后的附件和 introduction.md 预览" />
 
+### 添加 HTML 介绍页 {/* #html-introduction */}
+
+HTML 介绍页需要 v1.4.5 或兼容的读取端。也可以直接载入本地 HTML 文件，用 **@** 插入附件链接或图片。
+
+<p className="example-label"><strong>案例演示</strong> 用介绍页引导读者阅读 PRISMA 清单</p>
+
+1. 下载 <ExampleDownload path="/examples/prisma/core-reading-list.md">core-reading-list.md</ExampleDownload>。在已完成的会话中打开研究包导出窗口，选 **Attachments → Files → Upload files** 添加文件。
+2. 在介绍页名称旁选 **html**。粘贴以下代码，另起一行输入 **@**，选择 **core-reading-list.md**。
+
+   ```html
+   <h1>PRISMA handoff</h1>
+   <p>Read the 2020 statement first. Compare its checklist with the 2009 version.</p>
+   ```
+
+   <Screenshot src="/img/open-science/v145/menu.webp" alt="在 HTML 里用 @ 插入附件链接" width={1440} height={1000} windowBounds={[221, 100, 998, 338]} href="/docs/img/open-science/v145/menu.webp" linkLabel="在 HTML 里用 @ 插入附件链接" />
+
+3. 用 **Preview** 检查链接。等文件保存后，点 **Choose save location…**。只会导出选中的介绍格式。HTML 使用 UTF-8，最大 8 MiB，在沙箱中预览。旧版提示不兼容时，请先升级。
+4. 导入后打开会话，点击介绍页里的链接。阅读清单在中间打开，右侧 **Session package guide** 同步高亮。文件若已打开，会切回原窗格。安装资源前先看状态。
+
+   <Screenshot src="/img/open-science/v145/guide.webp" alt="导入后的介绍页与右侧研究包指南" width={1440} height={1000} windowBounds={[245, 8, 1189, 309]} href="/docs/img/open-science/v145/guide.webp" linkLabel="导入后的介绍页与右侧研究包指南" />
+
+   <Screenshot src="/img/open-science/v145/reading.webp" alt="PRISMA 阅读清单在中间窗格打开" width={1440} height={1000} windowBounds={[245, 8, 1189, 458]} href="/docs/img/open-science/v145/reading.webp" linkLabel="PRISMA 阅读清单在中间窗格打开" />
+
+拖动分类可排序或嵌套，最多四层。**Flatten all files** 可取消分层。移动后再检查链接。**?** 里的提示词包含附件路径，发送前先核对。
+
+**Fork** 保留已有的网页检索、来源、摘录和抓取的正文。每轮对话都会向 Agent 提供附件名称。
+
 ### 分享技能、Connector 或专家文件夹 {/* #resource-folders */}
 
 <p className="example-label"><strong>案例演示</strong> 把阅读清单和 Skill 一起交给同事</p>
@@ -90,7 +117,7 @@ Side Chat 对话、私人[阅读书签](bookmarks.md)及备注不会包含在研
 
    <Screenshot src="/img/open-science/v144/attached.webp" alt="选中的 Skill 文件夹已打包为 reading-check.zip" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="选中的 Skill 文件夹已打包为 reading-check.zip" />
 
-3. [导入会话](#import-and-inspect-a-package)后，打开 **Science package attachments → Skills → reading-check**。展开 **templates**，对照 **SKILL.md** 检查清单。打开 ZIP 只会预览内容。
+3. [导入会话](#import-and-inspect-a-package)后，打开 **Session package guide → Skills → reading-check**。展开 **templates**，对照 **SKILL.md** 检查清单。打开 ZIP 只会预览内容。
 
    <Screenshot src="/img/open-science/v144/archive.webp" alt="导入后预览 SKILL.md 和 templates 下的清单" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="导入后预览 SKILL.md 和 templates 下的清单" />
 
@@ -240,7 +267,7 @@ open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-默认期限为一小时，大型传输可通过 **--timeout-ms** 延长。检查返回路径及保存的研究包。工具参数见 [v1.4.4 CLI 文档](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md)。
+默认期限为一小时，大型传输可通过 **--timeout-ms** 延长。检查返回路径及保存的研究包。工具参数见 [v1.4.5 CLI 文档](https://github.com/aipoch/open-science/blob/v1.4.5/packages/open-science/CLI.md)。
 
 ## 在 Sharing marketplace 中找研究案例 {/* #use-case-gallery */}
 

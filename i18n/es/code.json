@@ -1962,5 +1962,11 @@
   },
   "docs.outline.reference.v144.scope": {
     "message": "Pestañas, dictado en la web local y carpetas de recursos en paquetes"
+  },
+  "docs.outline.reference.v145.title": {
+    "message": "v1.4.5"
+  },
+  "docs.outline.reference.v145.scope": {
+    "message": "Biblioteca de equipo, introducciones HTML y narración multilingüe"
   }
 }

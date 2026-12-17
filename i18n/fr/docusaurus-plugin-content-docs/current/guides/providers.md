@@ -299,6 +299,8 @@ Vérifiez le compte, assigné **Modèles** et **Utilisation**. Sélectionnez un 
 
 Les requêtes aux modèles Team passent par votre serveur Team. Consultez le [partage de cas Team](research-packages.md#organization-cases).
 
+[Partager des références avec son équipe](library.md#team-literature) · [Jeux de données de revues et styles de citation de l’équipe](journal-datasets.md#team-styles)
+
 ## Actualiser les modèles d'un fournisseur {/* #refresh-models */}
 
 Dans **Settings → Model**, ajoutez ou modifiez un fournisseur officiel. Sous **Supported models**, choisissez **Refresh model list** lorsque vous l'offrez. Saisissez d'abord la clé API requise, la région et tous les paramètres du catalogue. Vérifiez la liste retournée, enregistrez la configuration du fournisseur prévu, puis sélectionnez un modèle Main disponible et envoyez une petite demande.

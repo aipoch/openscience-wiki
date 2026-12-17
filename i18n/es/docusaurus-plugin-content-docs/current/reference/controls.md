@@ -1,7 +1,7 @@
 ---
 title: "Controles y referencia de teclado"
 last_update:
-  date: '2026-09-24'
+  date: '2026-12-17'
 ---
 
 # Controles y referencia de teclado {/* #controls-and-keyboard-reference */}
@@ -39,7 +39,7 @@ El [índice de control completo](control-index.md) lista controles por página d
 | Anterior/Proyecto inmediato | `↑` / `↓` | `↑` / `↓` | Iniciar la navegación con el cuidado al principio y sin selección; una mención abierta picker tiene precedencia |
 | Undo borrador | `⌘Z` | `Ctrl+Z` | Proyecto de historia del compositor |
 | Proyecto de reforma | `⌘Shift+Z` | `Ctrl+Shift+Z` | Proyecto de historia del compositor |
-| Cerrar la superficie activa | `⌘W` | `Ctrl+W` | Aplicación de escritorio: previsualización transitoria primero cuando sea aplicable, luego pestaña de vista previa/pane, luego ventana; acceso del navegador puede utilizar atajos del navegador |
+| Cerrar la superficie activa | `⌘W` | `Ctrl+W` | En escritorio cierra la pestaña de conversación enfocada. El navegador puede interceptar el atajo. |
 | Retírense. | `Esc` | `Esc` | Donde se apoye; guardar o bloquear la confirmación puede cambiar el comportamiento de despido |
 
 No presione repetidamente el acceso directo esperando que sólo esconda un archivo. Después de que las previsualizaciones hayan cerrado, la siguiente invocación puede cerrar la ventana de aplicación. El cierre de la ventana y el cierre del proceso son comportamientos independientes dependientes de la plataforma.

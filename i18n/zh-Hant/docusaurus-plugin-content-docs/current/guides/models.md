@@ -1,7 +1,7 @@
 ---
 title: "模型與任務策略"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # 模型與任務策略 {/* #模型与任务策略 */}
@@ -138,6 +138,8 @@ PDF 閱讀器提供獨立的 **Translation method** 和 **Model** 控制元件�
 ## 管理本地能力 {/* #local-capabilities */}
 
 打開 **Settings → Model → Local capabilities**。v1.2.0 中，這個標籤頁取代 **Local parsing models**。這裏的資源在主機上運行，不會替換會話主模型。
+
+**Scenario models → Text to speech** · [選擇旁白語言和聲音](research-films.md#speech-services)
 
 | 資源 | 用途 | 使用前 |
 | --- | --- | --- |

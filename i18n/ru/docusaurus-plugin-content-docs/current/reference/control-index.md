@@ -221,7 +221,9 @@ Start/Stop/Refresh, Copy/Open URL и QR; Remote.It setup/retry/disconnect; До�
 | Область | Контроль | Гид |
 | --- | --- | --- |
 | Библиотека | Смарт-коллекция, Сфера охвата, Критерии включения, Критерии исключения, Доступный полный текст, Предварительный просмотр правил Live, Обновление автоматически | [Умные коллекции](../guides/library.md#smart-collections) |
+| Library | Team literature · Share to team library | [Обмен публикациями в команде](../guides/library.md#team-literature) |
 | Умная коллекция | Пробный запуск, мнения о решениях, детали оценки, Включить, Исключить, Использовать модель решения, Экспорт включены ссылки | [Скриншоты и обзорные документы](../workflows/screen-literature.md) |
 | Классификационные модели | Независимые интеллектуальные коллекции и автоматические привязки для выбора возможностей; Проверить модель | [Модельный связывающий](../guides/models.md#smart-collection-model) |
+| Scenario models | Text to speech · Speech services | [Выбор языка и голоса озвучки](../guides/research-films.md#speech-services) |
 | Skills / Коннекторы | Управляйте доступом, агентом Main, ассоциациями Specialist, привязками только для чтения | [Доступ к ресурсам](../guides/connectors.md#resource-access) |
 | Сессия | Экспортная диагностика, выбранные источники, Экспорт, Показать в папке | [Местный диагностический экспорт](../guides/troubleshooting.md#session-diagnostics) |

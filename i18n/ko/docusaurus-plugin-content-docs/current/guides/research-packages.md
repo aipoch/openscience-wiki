@@ -65,7 +65,7 @@ Open-Science v0.31.1의 이 예는 [GSE60450 샘플 QC 테이블](../reference/e
 ### 보충 파일 추가 {/* #package-files */}
 
 1. 내보내기 창에서 **Attachments → Files**를 열고 **Upload files** 또는 업로드 메뉴의 **Upload folder**를 선택하세요. **New category**와 **Move to category**로 입력과 결과를 구분하고 건너뛴 파일을 확인하세요.
-2. **introduction.md**에 Markdown으로 읽을 순서를 적고 **@**로 파일을 연결한 후 **Preview**에서 확인하세요. 첨부 파일이 저장된 후 내보낼 위치를 선택하세요.
+2. **introduction.md**에 Markdown으로 읽을 순서를 적고 **@ 기호**로 파일을 연결한 후 **Preview**에서 확인하세요. 첨부 파일이 저장된 후 내보낼 위치를 선택하세요.
 3. 가져온 후 프로젝트에서 **Science package attachments**로 필터링하세요. 파일을 읽기 전용으로 미리 보거나 대화로 복사할 수 있습니다. 포크하거나 다시 내보내도 파일이 유지됩니다.
 
 <p className="example-label"><strong>실습 예시</strong> PRISMA 읽기 순서 공유</p>
@@ -75,6 +75,33 @@ Open-Science v0.31.1의 이 예는 [GSE60450 샘플 QC 테이블](../reference/e
 <Screenshot src="/img/open-science/v143/package.webp" alt="내보낼 소개문과 Reading notes 파일" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="내보낼 소개문과 Reading notes 파일" />
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="가져온 첨부 파일과 introduction.md 미리보기" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="가져온 첨부 파일과 introduction.md 미리보기" />
+
+### HTML 소개 페이지 추가 {/* #html-introduction */}
+
+HTML은 v1.4.5 또는 호환 버전이 필요합니다. 로컬 HTML을 불러오고 **@ 기호**로 첨부 링크나 이미지를 삽입할 수 있습니다.
+
+<p className="example-label"><strong>실습 예시</strong> PRISMA 읽기 목록 안내하기</p>
+
+1. <ExampleDownload path="/examples/prisma/core-reading-list.md">core-reading-list.md</ExampleDownload> 파일을 다운로드합니다. 완료된 세션의 패키지 내보내기 창에서 **Attachments → Files → Upload files**로 추가합니다.
+2. 소개 이름 옆에서 **html**을 선택합니다. 다음 코드를 붙여 넣고 새 줄에서 **@ 기호**를 입력한 뒤 **core-reading-list.md**를 선택합니다.
+
+   ```html
+   <h1>PRISMA handoff</h1>
+   <p>Read the 2020 statement first. Compare its checklist with the 2009 version.</p>
+   ```
+
+   <Screenshot src="/img/open-science/v145/menu.webp" alt="HTML에서 @로 첨부 링크 삽입" width={1440} height={1000} windowBounds={[221, 100, 998, 338]} href="/docs/img/open-science/v145/menu.webp" linkLabel="HTML에서 @로 첨부 링크 삽입" />
+
+3. **Preview**에서 링크를 확인합니다. 저장 후 **Choose save location…** 를 누릅니다. 선택한 형식만 내보냅니다. HTML은 UTF-8, 최대 8 MiB이며 샌드박스에서 엽니다. 구버전은 업데이트가 필요할 수 있습니다.
+4. 가져온 세션에서 소개 링크를 누르면 중앙에 목록이 열리고 오른쪽 **Session package guide**에 강조됩니다. 열린 파일은 원래 창에서 활성화됩니다. 설치 전에 리소스 상태를 확인하세요.
+
+   <Screenshot src="/img/open-science/v145/guide.webp" alt="가져온 소개와 패키지 안내서" width={1440} height={1000} windowBounds={[245, 8, 1189, 309]} href="/docs/img/open-science/v145/guide.webp" linkLabel="가져온 소개와 패키지 안내서" />
+
+   <Screenshot src="/img/open-science/v145/reading.webp" alt="중앙에 열린 PRISMA 목록" width={1440} height={1000} windowBounds={[245, 8, 1189, 458]} href="/docs/img/open-science/v145/reading.webp" linkLabel="중앙에 열린 PRISMA 목록" />
+
+끌어서 순서를 바꾸거나 4단계까지 분류합니다. **Flatten all files**으로 계층을 없앨 수 있습니다. 이동 후 링크를 확인하세요. **? 도움말**의 프롬프트에는 첨부 경로가 포함되므로 전송 전에 확인하세요.
+
+**Fork**는 웹 검색, 출처, 발췌문과 가져온 본문을 유지합니다. 매 차례 에이전트에 첨부 이름이 전달됩니다.
 
 ### 스킬, 커넥터 또는 전문가 폴더 공유 {/* #resource-folders */}
 
@@ -86,11 +113,11 @@ Open-Science v0.31.1의 이 예는 [GSE60450 샘플 QC 테이블](../reference/e
 
    <Screenshot src="/img/open-science/v144/folder.webp" alt="Skills의 Upload folder 메뉴" width={1440} height={1000} windowBounds={[795, 210, 380, 155]} href="/docs/img/open-science/v144/folder.webp" linkLabel="Skills의 Upload folder 메뉴" />
 
-2. **SKILL.md**와 **templates/checklist.md**가 있는 **reading-check** 폴더 전체를 선택하세요. **Folder packaged as reading-check.zip.**이 보이면 선택한 채 내보내세요.
+2. **SKILL.md**와 **templates/checklist.md**가 있는 **reading-check** 폴더 전체를 선택하세요. **Folder packaged as reading-check.zip.** 이 보이면 선택한 채 내보내세요.
 
    <Screenshot src="/img/open-science/v144/attached.webp" alt="선택한 스킬이 reading-check.zip으로 압축된 상태" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="선택한 스킬이 reading-check.zip으로 압축된 상태" />
 
-3. [대화를 가져온](#import-and-inspect-a-package) 뒤 **Science package attachments → Skills → reading-check**를 여세요. **templates**를 펼쳐 **SKILL.md**와 대조하세요. ZIP을 열면 미리보기만 표시됩니다.
+3. [대화를 가져온](#import-and-inspect-a-package) 뒤 **Session package guide → Skills → reading-check**를 여세요. **templates**를 펼쳐 **SKILL.md**와 대조하세요. ZIP을 열면 미리보기만 표시됩니다.
 
    <Screenshot src="/img/open-science/v144/archive.webp" alt="가져온 SKILL.md와 templates의 체크리스트" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="가져온 SKILL.md와 templates의 체크리스트" />
 
@@ -104,7 +131,7 @@ Open-Science v0.31.1의 이 예는 [GSE60450 샘플 QC 테이블](../reference/e
 
 ![빈 대화 페이지에 이전 연구 가져 오기](/img/open-science/v0341/package-entry.webp)
 
-1. 대상 프로젝트 메뉴를 열고 **Import Session package…**을 선택하거나 그 프로젝트에 하나의 `.science` 파일을 드롭합니다. 관련 파일을 직접 방문하면 대상 프로젝트를 선택할 수 있습니다.
+1. 대상 프로젝트 메뉴를 열고 **Import Session package…** 을 선택하거나 그 프로젝트에 하나의 `.science` 파일을 드롭합니다. 관련 파일을 직접 방문하면 대상 프로젝트를 선택할 수 있습니다.
 2. 패키지 미리보기, 목적지 및 포함 또는 omitted 내용을 검토 한 다음 수입을 확인합니다.
 3. 완료 및 **Open imported Session**을 선택하십시오.
 4. 대화 지점을 검사하고 handover에 필요한 파일을 엽니 다. 다음 작업과 관련된 입력 및 결과를 확인할 수 있습니다.
@@ -199,7 +226,7 @@ v1.0.5부터 인증된 **local Web**에서 `.science` 패키지를 브라우저�
 
 ### 로컬 웹에서 가져오기, 다운로드 및 Fork {/* #web-package-transfer */}
 
-1. 대상 로컬 작업 공간을 열고 원본 세션이 유휴 상태가 될 때까지 기다립니다. 메뉴에서 **Export → Export Session package**를 선택하고 포함할 내용을 정한 뒤 **Choose save location…**을 눌러 패키지를 준비합니다.
+1. 대상 로컬 작업 공간을 열고 원본 세션이 유휴 상태가 될 때까지 기다립니다. 메뉴에서 **Export → Export Session package**를 선택하고 포함할 내용을 정한 뒤 **Choose save location…** 을 눌러 패키지를 준비합니다.
 2. 준비가 완료되면 파일명 옆 **Download**를 선택하고 브라우저에서 저장합니다. 백엔드 준비 완료만으로 다운로드가 저장되지는 않습니다. 공유 전 실제 `.science` 파일을 확인합니다.
 3. 새 대화에서 **Import previous research**로 `.science` 파일을 선택합니다. 대상과 안내를 확인하세요. **Session imported**가 표시되면 프로젝트명을 확인하고 **Open imported Session**을 누르세요.
 4. 로컬 웹에서 기록을 확인하고 **Fork to continue**를 누르세요. **Fork completed** 후 새 세션 번호와 모델을 확인하고 요청을 보내세요. 소유자는 같고 원본은 읽기 전용입니다. 로컬 [CLI](#cli-package-transfer)도 사용할 수 있습니다.
@@ -242,7 +269,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 기본 제한은 한 시간이며 **--timeout-ms**로 늘릴 수 있습니다. 반환 경로와 저장된 파일을 확인하세요.
 
-도구 인수는 [v1.4.4 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md)을 참고하세요.
+도구 인수는 [v1.4.5 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.5/packages/open-science/CLI.md)을 참고하세요.
 
 ## 공유 마켓에서 연구 사례 찾기 {/* #use-case-gallery */}
 

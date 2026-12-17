@@ -299,6 +299,8 @@ Lab 已更名為 **Team**。升級後需要重新填寫伺服器位址並登入�
 
 使用 Team 模型的請求會經過設定的 Team 伺服器。請參閱[分享 Team 案例](research-packages.md#organization-cases)。
 
+[與團隊分享文獻](library.md#team-literature) · [團隊期刊資料集與引文樣式](journal-datasets.md#team-styles)
+
 ## 重新整理提供商模型列表 {/* #refresh-models */}
 
 在 **Settings → Model** 新增或編輯官方提供商。在 **Supported models** 下，使用可用的 **Refresh model list**。先填寫所需 API 金鑰、地區和模型目錄引數，檢查返回列表，儲存目標提供商配置，再選擇可用的 Main 模型併傳送一個小請求。

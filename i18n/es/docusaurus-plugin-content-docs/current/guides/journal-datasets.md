@@ -1,7 +1,7 @@
 ---
 title: "Conjuntos de datos de revistas y atributos de referencia"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -42,6 +42,12 @@ Elige el papel de cada columna primero: un campo de identidad utilizado para com
 **Abbreviation** y **External journal ID** son opciones de identidad adicionales. Un ID externo necesita su espacio de nombres; Los identificadores de diferentes catálogos no son intercambiables. Los tipos de atributos incluyen **Texto**, **Número**, **Single choice** y **Multiple choices**. Número de uso para métricas numéricas, no para ISSNs o cuartiles categóricos.
 
 Las filas pueden ser **Matched**, **New**, **Ambiguous match**, **Invalid** o **Duplicate**. Verificar identificadores conflictivos y repetidas filas antes de importar. Regresar a **Edit mapping** para fijar funciones de columna; problemas de exportación hileras o salta explícitamente filas que necesitan atención cuando se ofrece. Una fila marcada New crea una entrada de diario, no un nuevo papel en su bibliografía.
+
+## Datos de revistas y estilos de cita del equipo {/* #team-styles */}
+
+En **Journals** o **Citation styles** del escritorio, los administradores publican, sustituyen o eliminan conjuntos y estilos CSL para todo el equipo. Los miembros los copian con **Import to local**. Un aviso indica si dependen de otro estilo o falta la sección de citas o bibliografía.
+
+[Compartir referencias con el equipo](library.md#team-literature)
 
 ## Atributos de visualización en una referencia {/* #show-attributes */}
 

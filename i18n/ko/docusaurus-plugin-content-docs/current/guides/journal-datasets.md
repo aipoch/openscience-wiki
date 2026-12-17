@@ -1,7 +1,7 @@
 ---
 title: "Journal datasets 및 참고 속성"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -42,6 +42,12 @@ CSV, TSV, XLSX 및 저널 번들은 **32 메가바이트**까지 지원됩니다
 **Abbreviation** 및 **External journal ID**은 추가 정체성 옵션입니다. 외부 ID는 네임스페이스를 필요로 합니다; 다른 카탈로그에서 식별자는 교환 할 수 없습니다. 속성 유형에는 **텍스트**, **이름 &#42;**, **Single choice** 및 **Multiple choices**가 포함됩니다. ISSNs 또는 categorical quartiles에 대한 수치를 사용할 수 있습니다.
 
 줄은 **Matched**, **New**, **Ambiguous match**, **Invalid** 또는 **Duplicate**일 수 있습니다. 충돌 식별자와 반복된 행을 확인하기 전에 가져 오기. 열 역할을 수정하려면 **Edit mapping**로 돌아가십시오. 수출 문제 행 또는 명시적으로 제공 할 때주의를 기울입니다. 새로운 줄은 저널 항목, 당신의 전기에 새로운 종이를 만듭니다.
+
+## 팀 저널 데이터 세트와 인용 스타일 {/* #team-styles */}
+
+데스크톱 라이브러리의 **Journals** 또는 **Citation styles**에서 관리자는 팀 데이터 세트와 CSL을 게시, 교체, 삭제합니다. 구성원은 **Import to local**로 복사합니다. 상위 스타일 의존성이나 인용 또는 참고문헌 섹션 누락은 안내를 확인하세요.
+
+[팀과 문헌 공유하기](library.md#team-literature)
 
 ## 참고문헌에 표시 속성 {/* #show-attributes */}
 

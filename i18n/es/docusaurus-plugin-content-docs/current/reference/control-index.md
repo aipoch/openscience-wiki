@@ -221,7 +221,9 @@ Proyecto de gestión, restauración, borrador del proyecto; Restore/Delete de se
 | Área | Controles | Guía |
 | --- | --- | --- |
 | Biblioteca | Colección inteligente, Alcance, Criterios de inclusión, Criterios de exclusión, Uso de texto completo disponible, Actualización automática | [Colecciones inteligentes](../guides/library.md#smart-collections) |
+| Library | Team literature · Share to team library | [Compartir referencias con el equipo](../guides/library.md#team-literature) |
 | Colección inteligente | Ejecución de juicios, opiniones de decisión, detalles de evaluación, Incluir, Excluir, Utilizar la decisión modelo, exportación incluye referencias | [Documentos de examen y examen](../workflows/screen-literature.md) |
 | Modelos de clasificación | Colecciones inteligentes independientes y vinculantes de selección de capacidades automáticas; Probar modelo | [Modelo de fijación](../guides/models.md#smart-collection-model) |
+| Scenario models | Text to speech · Speech services | [Elegir el idioma y la voz](../guides/research-films.md#speech-services) |
 | Skills / Connectors | Gestionar el acceso, agente Main, asociaciones Specialist, enlaces de papel sólo lectura | [Acceso a los recursos](../guides/connectors.md#resource-access) |
 | Sesión | Diagnóstico de exportación, fuentes seleccionadas, Exportar, Mostrar en carpeta | [Exportación local de diagnóstico](../guides/troubleshooting.md#session-diagnostics) |

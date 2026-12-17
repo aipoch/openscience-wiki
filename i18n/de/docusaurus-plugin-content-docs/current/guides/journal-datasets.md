@@ -1,7 +1,7 @@
 ---
 title: "Journal-Datensätze und Referenzattribute"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -42,6 +42,12 @@ Wählen Sie zuerst die Rolle jeder Spalte aus: ein Identitätsfeld, das verwende
 **Abbreviation** und **External journal ID** sind zusätzliche Identitätsoptionen. Eine externe ID benötigt ihren Namensraum; Kennungen aus verschiedenen Katalogen sind nicht austauschbar. Zu den Attributtypen gehören **Text**, **Nummer**, **Single choice** und **Multiple choices**. Verwenden Sie die Nummer für numerische Metriken, nicht für ISSNs oder kategorische Quartile.
 
 Zeilen können **Matched**, **New**, **Ambiguous match**, **Invalid** oder **Duplicate** sein. Überprüfen Sie vor dem Import widersprüchliche Identifikatoren und wiederholte Zeilen. Kehren Sie zu **Edit mapping** zurück, um Spaltenrollen zu beheben; Exportieren von Problemzeilen oder explizit Überspringen von Zeilen, die beim Angebot Aufmerksamkeit benötigen. Eine Zeile mit der Markierung Neu erstellt einen Tagebucheintrag, keine neue Arbeit in Ihrer Bibliographie.
+
+## Zeitschriftendaten und Zitierstile im Team {/* #team-styles */}
+
+Unter **Journals** oder **Citation styles** am Desktop können Admins Datensätze und CSL-Stile teamweit veröffentlichen, ersetzen und löschen. Mitglieder kopieren sie mit **Import to local**. Hinweise nennen abhängige Stile oder fehlende Zitat- oder Literaturverzeichnisabschnitte.
+
+[Literatur im Team teilen](library.md#team-literature)
 
 ## Attribute auf einer Referenz anzeigen {/* #show-attributes */}
 

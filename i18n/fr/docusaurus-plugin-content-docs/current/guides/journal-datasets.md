@@ -1,7 +1,7 @@
 ---
 title: "Ensembles de données et attributs de référence"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -42,6 +42,12 @@ Choisissez d'abord le rôle de chaque colonne : un champ d'identité utilisé po
 **Abbreviation** et **External journal ID** sont des options d'identité supplémentaires. Un ID externe a besoin de son espace de noms; les identifiants de différents catalogues ne sont pas interchangeables. Les types d'attributs comprennent **Texte**, **Numéro**, **Single choice** et **Multiple choices**. Utiliser le numéro pour les mesures numériques, non pour les ISSN ou les quartiles catégoriques.
 
 Les lignes peuvent être **Matched**, **New**, **Ambiguous match**, **Invalid** ou **Duplicate**. Vérifier les identifiants contradictoires et les lignes répétées avant l'importation. Retourner à **Edit mapping** pour fixer les rôles des colonnes; Exporter les lignes de problèmes ou sauter explicitement les lignes nécessitant une attention lorsqu'elles sont offertes. Une ligne marquée New crée une entrée de journal, pas un nouveau papier dans votre bibliographie.
+
+## Jeux de données de revues et styles de citation de l’équipe {/* #team-styles */}
+
+Dans **Journals** ou **Citation styles** sur ordinateur, les administrateurs publient, remplacent ou retirent les jeux de données et styles CSL pour toute l’équipe. Les membres les copient via **Import to local**. Un avis signale les styles dépendants ou sans section de citation ou de bibliographie.
+
+[Partager des références avec son équipe](library.md#team-literature)
 
 ## Affiche les attributs sur une référence {/* #show-attributes */}
 

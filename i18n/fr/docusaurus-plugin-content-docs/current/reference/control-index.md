@@ -221,7 +221,9 @@ Gestion du projet, restauration du projet, suppression du projet; Restaurer/Supp
 | Zone | Contrôles | Guider |
 | --- | --- | --- |
 | Bibliothèque | Collection intelligente, Portée, Critères d'inclusion, Critères d'exclusion, Utiliser le texte complet disponible, Aperçu des règles en direct, Mettre à jour automatiquement | [Collections intelligentes](../guides/library.md#smart-collections) |
+| Library | Team literature · Share to team library | [Partager des références avec son équipe](../guides/library.md#team-literature) |
 | Collection intelligente | Essais, opinions sur les décisions, détails de l'évaluation, Inclure, Exclure, Utiliser la décision modèle, exporter des références | [Écran et documents d ' examen](../workflows/screen-literature.md) |
 | Modèles de classement | Collections intelligentes indépendantes et fixations automatiques de sélection des capacités; Tester le modèle | [Modèle contraignant](../guides/models.md#smart-collection-model) |
+| Scenario models | Text to speech · Speech services | [Choisir la langue et la voix de narration](../guides/research-films.md#speech-services) |
 | Skills / Connecteurs | Gérer l'accès, Main Agent, les associations Specialist, les liaisons de rôle en lecture seule | [Accès aux ressources](../guides/connectors.md#resource-access) |
 | Session | Exporter des diagnostics, des sources sélectionnées, Exporter, Afficher dans le dossier | [Exportation de diagnostics locaux](../guides/troubleshooting.md#session-diagnostics) |

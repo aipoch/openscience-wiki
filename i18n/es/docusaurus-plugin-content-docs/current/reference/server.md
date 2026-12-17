@@ -124,6 +124,8 @@ Después de actualizar, confirme la versión y los datos originales, luego inspe
 
 Inicia sesión en la web local desde el equipo que ejecuta el servicio. Las herramientas utilizan sus permisos. Mantén privado el enlace de acceso. Las sesiones remotas no disponen de estos controles.
 
+Core MCP · [Abrir una página en el navegador integrado](cli.md#builtin-browser)
+
 [Dictar en la aplicación web local](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 En **Skills**, examina las carpetas del agente y lee las instrucciones antes de importar. También puedes exportar habilidades. En **Specialists**, crea o duplica un especialista y revisa el paquete antes de exportarlo. Gestiona las fuentes y sigue las descargas en el mercado.

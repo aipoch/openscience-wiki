@@ -59,6 +59,8 @@ last_update:
 
 在 **Model** 中，**Conversation models** 管理提供方和任务模型，**Classification models** 管理可选的能力选择与智能集合，**Local capabilities** 管理 PDF 提取、OCR 和研究旁白。它们都是 Model 内部的标签页，不是额外的设置面板。参阅[本地资源](../guides/models.md#local-capabilities)。
 
+**Conversation models → Scenario models → Text to speech** · [选择旁白语言和声音](../guides/research-films.md#speech-services)
+
 页头搜索使用 **⌘K / Ctrl+K**。当前面板或对话框内有局部搜索框时，使用 **⌘⌥K / Ctrl+Alt+K** 聚焦该框，见[搜索快捷键](../guides/shortcuts.md#local-settings-search)。
 
 ## 从 Settings 打开已安装资源 {/* #resource-shortcuts */}

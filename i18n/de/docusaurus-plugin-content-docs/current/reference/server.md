@@ -124,6 +124,8 @@ Nach dem Upgrade bestätigen Sie die Version und die Originaldaten und überprü
 
 Melden Sie sich auf dem Rechner des Dienstes in der lokalen Web-App an. Die Werkzeuge nutzen dessen Rechte. Geben Sie den Zugangslink nicht weiter. Entfernte Browser erhalten diese Funktionen nicht.
 
+Core MCP · [Eine Seite im integrierten Browser öffnen](cli.md#builtin-browser)
+
 [In der lokalen Web-App diktieren](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 Durchsuchen Sie unter **Skills** die Agent-Verzeichnisse und lesen Sie vor dem Import die Anweisungen. Sie können Skills auch exportieren. Erstellen oder duplizieren Sie unter **Specialists** einen Spezialisten und prüfen Sie die Paketvorschau vor dem Export. Im Marktplatz verwalten Sie Quellen und verfolgen Downloads.

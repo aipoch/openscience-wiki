@@ -1,7 +1,7 @@
 ---
 title: "ジャーナルデータセットと参照属性"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -42,6 +42,12 @@ CSV、TSV、XLSX、ジャーナルバンドルは**32 の MB**まで対応して
 **Abbreviation** と **External journal ID** は、追加のアイデンティティオプションです。 外部 ID は、その名前空間を必要とします。 異なるカタログの識別子は変更できません。 属性型には、 **テキスト**, , **番号 番号**, , **Single choice** そして、 **Multiple choices**. . . . 数値メトリックの数値は、ISSNや分類基準の対象ではありません。
 
 行は **Matched**、**New**、**Ambiguous match**、**Invalid** または **Duplicate** である場合もあります。 インポート前の競合識別子と繰り返し行をチェックします。 カラムのロールを修正するために**Edit mapping**に戻ります。 問題の行をエクスポートするか、明示的に提供されるときに注意が必要な行をスキップします。 新しい列がマークされ、ジャーナルエントリが作成され、あなたの伝記の新しい紙ではありません。
+
+## チームの雑誌データと引用スタイル {/* #team-styles */}
+
+デスクトップの **Journals** または **Citation styles** で管理者はチーム全体のデータセットや CSL を公開・置換・削除できます。メンバーは **Import to local** でコピーします。親への依存や引用・文献一覧の不足は通知を確認してください。
+
+[チームで文献を共有する](library.md#team-literature)
 
 ## 参照に属性を表示 {/* #show-attributes */}
 

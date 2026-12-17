@@ -8,16 +8,28 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # Créer et partager un film de recherche
 
-Transformez une conversation terminée en brève présentation pour une réunion de groupe ou une remise de projet. Open-Science construit le film à partir d'un disque gelé de la session et génère la narration en anglais localement. La création de films utilise toujours votre modèle configuré. Le résultat explique les travaux existants; il ne réexamine pas l'analyse et ne certifie pas ses conclusions.
+Open-Science crée un film commenté à partir d’un instantané de la conversation terminée. Le modèle écrit le scénario sans relancer l’analyse ni valider les conclusions. La voix anglaise locale est proposée par défaut. Une voix externe est possible.
 
 ## Préparer la session et la narration {/* #prepare-film */}
 
 1. Utilisez l'application de bureau ou l'application web locale authentifiée et ouvrez la session et la branche que vous souhaitez présenter. Finissez d'abord la réponse actuelle. Une session vide ou une session en attente de réponse ne peut pas générer un film.
 2. Vérifiez les entrées enregistrées, les résultats et les limitations. Retirer le matériel sensible de la source que vous avez l'intention de partager avant de commencer; examiner le film généré séparément avant de le distribuer.
 3. Dans **Settings → Model**, confirmer un modèle principal compatible et des références de travail. Un abonnement Codex existant peut rester sélectionné avec l'exécution Codex.
-4. Ouvrir **Local capabilities → Research narration → Install**. Attendez **Installed**. Ces ressources fournissent un langage anglais et sont réutilisées pour des films ultérieurs. Alternativement, la boîte de dialogue film offre **Install and generate** quand la narration est manquante.
+4. Pour **Local Kokoro · English**, choisissez **Local capabilities → Research narration → Install** et attendez **Installed**, ou utilisez **Install and generate** dans la fenêtre du film.
 
-Le moteur de parole fonctionne localement après l'installation, mais l'auteur de film basé sur le modèle utilise le fournisseur sélectionné. Gardez l'ordinateur en marche et suffisamment de stockage libre disponible pour les médias générés.
+Chaque branche garde son film. Vérifiez la branche et laissez l’ordinateur allumé. Le scénario consomme des jetons du modèle.
+
+## Choisir la langue et la voix de narration {/* #speech-services */}
+
+1. Ouvrez **Settings → Model → Conversation models**. Dans **Scenario models**, développez **Text to speech**. Gardez la voix locale ou ouvrez **Speech services → Add speech service**.
+
+   <Screenshot src="/img/open-science/v145/scenario.webp" alt="Choix de la voix dans Scenario models" width={1440} height={1000} windowBounds={[437, 154, 762, 685]} href="/docs/img/open-science/v145/scenario.webp" linkLabel="Choix de la voix dans Scenario models" />
+
+2. Nommez le service Audio Speech/WAV. Saisissez l’URL de base HTTPS sans `/audio/speech`, identifiants ni paramètres, puis la clé API séparément. Seule la boucle locale accepte HTTP et une clé vide. Les redirections sont refusées.
+
+   <Screenshot src="/img/open-science/v145/config.webp" alt="Service vocal, modèle, voix et langue" width={1440} height={1000} windowBounds={[437, 154, 762, 690]} href="/docs/img/open-science/v145/config.webp" linkLabel="Service vocal, modèle, voix et langue" />
+
+3. Renseignez **Model ID**, **Voice ID** et **Voice language**. **Test voice** envoie un extrait. Après **Save**, sélectionnez la voix dans **Text to speech**. Dans les trois modes, les nouveaux films envoient la narration au service, qui peut la facturer. Les anciens films gardent leur audio.
 
 ## Générer et regarder {/* #generate-film */}
 
@@ -27,11 +39,9 @@ Le moteur de parole fonctionne localement après l'installation, mais l'auteur d
 4. Lorsque **Research film ready** apparaît, vérifiez le titre et la durée, puis choisissez **Play research film**.
 5. Regardez tout le film. Vérifiez les numéros, les unités, les explications, les visuels, la narration et les limites indiquées par rapport à la session source. Porter une attention particulière à la question de savoir si des exemples hypothétiques ou des résultats préliminaires sont encore décrits comme tels.
 
-Comparez colonnes, filtres, ordre des lignes et valeurs tracées au tableau source. Pour une conversation chinoise, les sous-titres chinois apparaissent au-dessus de l’anglais. La voix lit uniquement l’anglais.
+Vérifiez colonnes, filtres, ordre et valeurs. La langue de la conversation figure au-dessus de celle de la narration. Si elles coïncident ou si la traduction reste incomplète, seuls les sous-titres de la narration restent.
 
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Modes Research explanation, Operation replay et Scene video" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Modes Research explanation, Operation replay et Scene video" />
-
-Chaque branche de conversation conserve sa propre sortie de film. Ouvrez la branche prévue avant de générer ou de visionner un film; un film sur une branche n'est pas automatiquement le film pour une autre. L'auteur du film consomme des jetons de modèle même si la narration fonctionne localement.
 
 <p className="example-label"><strong>Exemple travaillé</strong> Expliquez un exemple d'enseignement à cinq chiffres</p>
 
@@ -112,4 +122,4 @@ Voir [rejouer la session](session-replay.md) pour inspecter les étapes retenues
 
 ## Narration distante pour les intégrations {/* #remote-narration */}
 
-v1.3.5 ajoute un backend vocal HTTP distant facultatif à la [bibliothèque de films de recherche](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends). L’hôte peut transmettre des paramètres par requête au format audio-speech ou chat-completions ; le service doit renvoyer un audio WAV compatible. Omettre ces paramètres conserve la narration locale. Il s’agit d’une fonction de bibliothèque, pas d’un réglage d’images ni d’un nouveau sélecteur vocal de bureau. Le texte à lire est envoyé à l’adresse configurée et peut entraîner des frais.
+En intégration, la [bibliothèque de films de recherche](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends) accepte par requête les paramètres audio-speech ou chat-completions et exige du WAV. Par défaut elle utilise la voix locale.

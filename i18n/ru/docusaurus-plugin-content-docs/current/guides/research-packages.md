@@ -76,6 +76,33 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="Импортированные вложения и просмотр introduction.md" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="Импортированные вложения и просмотр introduction.md" />
 
+### Добавление HTML-введения {/* #html-introduction */}
+
+Для HTML нужна v1.4.5 или совместимая версия. Можно загрузить локальный HTML и вставить ссылки или изображения из вложений через **@**.
+
+<p className="example-label"><strong>Практический пример</strong> Путеводитель по списку PRISMA</p>
+
+1. Скачайте <ExampleDownload path="/examples/prisma/core-reading-list.md">core-reading-list.md</ExampleDownload>. В завершённом сеансе откройте экспорт пакета и добавьте файл через **Attachments → Files → Upload files**.
+2. Рядом с именем введения выберите **html**. Вставьте код, с новой строки введите **@** и выберите **core-reading-list.md**.
+
+   ```html
+   <h1>PRISMA handoff</h1>
+   <p>Read the 2020 statement first. Compare its checklist with the 2009 version.</p>
+   ```
+
+   <Screenshot src="/img/open-science/v145/menu.webp" alt="Вставка ссылки через @ в HTML" width={1440} height={1000} windowBounds={[221, 100, 998, 338]} href="/docs/img/open-science/v145/menu.webp" linkLabel="Вставка ссылки через @ в HTML" />
+
+3. Проверьте ссылку в **Preview**. После сохранения нажмите **Choose save location…**. Экспортируется только выбранный формат. HTML (UTF-8, до 8 МиБ) открывается в песочнице. Старые версии могут потребовать обновления.
+4. В импортированном сеансе нажмите ссылку во введении. Список откроется в центре, а **Session package guide** выделит его справа. Уже открытый файл активируется в своей панели. Перед установкой проверьте состояние ресурсов.
+
+   <Screenshot src="/img/open-science/v145/guide.webp" alt="Введение рядом с путеводителем" width={1440} height={1000} windowBounds={[245, 8, 1189, 309]} href="/docs/img/open-science/v145/guide.webp" linkLabel="Введение рядом с путеводителем" />
+
+   <Screenshot src="/img/open-science/v145/reading.webp" alt="Список PRISMA в центре" width={1440} height={1000} windowBounds={[245, 8, 1189, 458]} href="/docs/img/open-science/v145/reading.webp" linkLabel="Список PRISMA в центре" />
+
+Перетаскивайте категории для сортировки и вложения до четырёх уровней. **Flatten all files** убирает иерархию. Проверьте ссылки после переноса. Подсказка **?** содержит пути вложений, проверьте их перед отправкой.
+
+**Fork** сохраняет веб-поиск, источники, отрывки и загруженный текст. На каждом шаге агент получает имена вложений.
+
 ### Передача папки навыка, коннектора или специалиста {/* #resource-folders */}
 
 <p className="example-label"><strong>Практический пример</strong> Передача навыка вместе с памяткой для чтения</p>
@@ -90,7 +117,7 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
    <Screenshot src="/img/open-science/v144/attached.webp" alt="Папка навыка упакована в reading-check.zip" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="Папка навыка упакована в reading-check.zip" />
 
-3. После [импорта беседы](#import-and-inspect-a-package) откройте **Science package attachments → Skills → reading-check**. Разверните **templates** и сверьте список с **SKILL.md**. Открытие ZIP даёт только предпросмотр.
+3. После [импорта беседы](#import-and-inspect-a-package) откройте **Session package guide → Skills → reading-check**. Разверните **templates** и сверьте список с **SKILL.md**. Открытие ZIP даёт только предпросмотр.
 
    <Screenshot src="/img/open-science/v144/archive.webp" alt="SKILL.md и памятка в templates после импорта" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="SKILL.md и памятка в templates после импорта" />
 
@@ -242,7 +269,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 Стандартный срок — один час; **--timeout-ms** увеличивает его. Проверьте возвращённый путь и файл.
 
-Параметры инструментов описаны в [контракте CLI v1.4.4](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md).
+Параметры инструментов описаны в [контракте CLI v1.4.5](https://github.com/aipoch/open-science/blob/v1.4.5/packages/open-science/CLI.md).
 
 ## Найдите исследовательский случай на рынке совместного использования {/* #use-case-gallery */}
 

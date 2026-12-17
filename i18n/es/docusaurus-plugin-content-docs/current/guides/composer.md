@@ -144,6 +144,8 @@ Si el guardado tarda, el mensaje queda pendiente. Espera la confirmación para e
 
 Si falla el último turno, corrige la causa y comprueba los archivos y las acciones ya realizados. **Retry** retoma el mismo mensaje y turno y conserva los resultados, los detalles del error y el borrador con adjuntos. Para cambiar la petición, [edita el mensaje](sessions.md).
 
+La vista previa, **Retry** y el reenvío tras editar conservan la versión original. Adjunta la nueva versión en otro mensaje.
+
 ### Editar y reordenar las medidas de seguimiento mientras se está redactando un informe {/* #edit-and-reorder-follow-ups-while-a-report-is-being-written */}
 
 Para revisar varios mensajes solicitados, editar la solicitud prevista, ajustar su orden, luego eliminar cualquier solicitud que ya no necesite:

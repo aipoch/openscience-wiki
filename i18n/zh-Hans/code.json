@@ -2910,5 +2910,11 @@
   },
   "docs.outline.reference.v144.scope": {
     "message": "工作区标签页、本地网页听写与研究包资源文件夹"
+  },
+  "docs.outline.reference.v145.title": {
+    "message": "v1.4.5"
+  },
+  "docs.outline.reference.v145.scope": {
+    "message": "团队文献库、研究包 HTML 介绍与多语言旁白"
   }
 }

@@ -1,7 +1,7 @@
 ---
 title: "Modelos y políticas de tareas"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Modelos y políticas de tareas {/* #models-and-task-policies */}
@@ -137,6 +137,8 @@ El catálogo Antrópico oficial incluye **Claude Haiku 5.5**. La visibilidad del
 ## Gestión de las capacidades locales {/* #local-capabilities */}
 
 Abierto **Settings → Model → Local capabilities**. En v1.2.0 esto reemplaza al **Local parsing models** tab. Estos recursos funcionan en el ordenador anfitrión y no reemplazan el modelo de conversación principal.
+
+**Scenario models → Text to speech** · [Elegir el idioma y la voz](research-films.md#speech-services)
 
 | Recursos | Propósito | Antes de usarlo |
 | --- | --- | --- |

@@ -1976,5 +1976,11 @@
   },
   "docs.outline.reference.v144.scope": {
     "message": "Arbeitsbereich-Tabs, lokales Web-Diktat und Ressourcenordner in Paketen"
+  },
+  "docs.outline.reference.v145.title": {
+    "message": "v1.4.5"
+  },
+  "docs.outline.reference.v145.scope": {
+    "message": "Teambibliothek, HTML-Einführungen und mehrsprachige Vertonung"
   }
 }

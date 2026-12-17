@@ -57,6 +57,8 @@ Cette recherche couvre les paramètres représentatifs de chaque panel, pas de c
 
 Dans **Model**, utilisation **Conversation models** pour les fournisseurs et les modèles de tâches, **Classification models** pour la sélection des capacités optionnelles et les collections intelligentes, **Local capabilities** pour l'extraction de PDF, le ROC et la narration de recherche. Ce sont des onglets dans Model, pas des panneaux de paramètres supplémentaires. Voir [ressources locales](../guides/models.md#local-capabilities).
 
+**Conversation models → Scenario models → Text to speech** · [Choisir la langue et la voix de narration](../guides/research-films.md#speech-services)
+
 La recherche d'en-tête utilise **Ctrl+K**. Pour focaliser la recherche du panneau ou de la boîte de dialogue, utilisez **Ctrl+Alt+K** lorsque ce champ est disponible. Voir [raccourcis de recherche](../guides/shortcuts.md#local-settings-search).
 
 ## Ouvrir les ressources installées depuis les paramètres {/* #resource-shortcuts */}

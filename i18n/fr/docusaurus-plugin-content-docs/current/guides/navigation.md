@@ -49,6 +49,8 @@ Faites glisser le diviseur **Resize left panel** ou **Resize right panel** pour 
 
 La disposition est mémorisée par projet. Gardez un volet ouvert. Sur un onglet, utilisez **← / →** pour naviguer, **Home / End** pour les extrémités et **Delete** pour le fermer.
 
+Rouvrir le projet restaure les onglets d’aperçu enregistrés. **⌘W / Ctrl+W** — Sur ordinateur, ferme l’onglet de conversation actif. Le navigateur peut intercepter ce raccourci.
+
 ## Choisissez la bonne portée de recherche {/* #choose-the-right-search-scope */}
 
 | Surface de recherche | Recherches | Exemple utile |

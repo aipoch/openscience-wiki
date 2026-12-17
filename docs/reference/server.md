@@ -124,6 +124,8 @@ After upgrading, confirm the version and original data, then inspect `status --j
 
 Sign in to the local web workspace on the computer running the service. These tools use that computer’s permissions. Keep the local access link private. Remote browser sessions do not gain these controls.
 
+Core MCP · [Open a page in the host’s built-in browser](cli.md#builtin-browser)
+
 [Dictate in the local web app](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 In **Skills**, scan Agent directories and read instructions before importing a package. Export the Skills you want to keep. In **Specialists**, create or duplicate a Specialist and preview its package before export. Check marketplace sources and download progress there.

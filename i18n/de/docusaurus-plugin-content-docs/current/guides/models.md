@@ -1,7 +1,7 @@
 ---
 title: "Modelle und Aufgabenrichtlinien"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Modelle und Aufgabenrichtlinien {/* #models-and-task-policies */}
@@ -137,6 +137,8 @@ Der offizielle Anthropic-Katalog enthält **Haiku 5.5**. Die Modellsichtbarkeit 
 ## Verwaltung lokaler Fähigkeiten {/* #local-capabilities */}
 
 Offen **Settings → Model → Local capabilities**. In v1.2.0 ersetzt dies die **Local parsing models** Tab. Diese Ressourcen laufen auf dem Host-Computer und ersetzen nicht das Hauptgesprächsmodell.
+
+**Scenario models → Text to speech** · [Sprache und Stimme auswählen](research-films.md#speech-services)
 
 | Ressourcen | Zweck | Bevor Sie es verwenden |
 | --- | --- | --- |

@@ -76,6 +76,33 @@ Pour les [deux articles PubMed](library.md#pubmed-search), placez **reading-orde
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="Pièces jointes importées et aperçu de introduction.md" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="Pièces jointes importées et aperçu de introduction.md" />
 
+### Ajouter une introduction HTML {/* #html-introduction */}
+
+Pour le HTML, utilisez v1.4.5 ou une version compatible. Vous pouvez charger un fichier HTML local et insérer des liens ou images des pièces jointes avec **@**.
+
+<p className="example-label"><strong>Exemple pratique</strong> Guider la lecture de la liste PRISMA</p>
+
+1. Téléchargez <ExampleDownload path="/examples/prisma/core-reading-list.md">core-reading-list.md</ExampleDownload>. Lancez l’export du paquet d’une session terminée et ajoutez le fichier via **Attachments → Files → Upload files**.
+2. Choisissez **html** à côté du nom de la présentation. Collez ce code, tapez **@** sur une nouvelle ligne et sélectionnez **core-reading-list.md**.
+
+   ```html
+   <h1>PRISMA handoff</h1>
+   <p>Read the 2020 statement first. Compare its checklist with the 2009 version.</p>
+   ```
+
+   <Screenshot src="/img/open-science/v145/menu.webp" alt="Insérer un lien avec @ en HTML" width={1440} height={1000} windowBounds={[221, 100, 998, 338]} href="/docs/img/open-science/v145/menu.webp" linkLabel="Insérer un lien avec @ en HTML" />
+
+3. Vérifiez le lien dans **Preview**. Après l’enregistrement, cliquez sur **Choose save location…**. Seul le format choisi est exporté. Le HTML (UTF-8, 8 Mio maximum) s’ouvre dans un bac à sable. Mettez à jour les versions incompatibles.
+4. Dans la session importée, suivez le lien de la présentation. La liste s’ouvre au centre et **Session package guide** la surligne à droite. Un fichier déjà ouvert est activé sur place. Vérifiez l’état des ressources avant installation.
+
+   <Screenshot src="/img/open-science/v145/guide.webp" alt="Présentation importée et guide du paquet" width={1440} height={1000} windowBounds={[245, 8, 1189, 309]} href="/docs/img/open-science/v145/guide.webp" linkLabel="Présentation importée et guide du paquet" />
+
+   <Screenshot src="/img/open-science/v145/reading.webp" alt="Liste PRISMA ouverte au centre" width={1440} height={1000} windowBounds={[245, 8, 1189, 458]} href="/docs/img/open-science/v145/reading.webp" linkLabel="Liste PRISMA ouverte au centre" />
+
+Glissez les catégories pour les réordonner ou créer jusqu’à quatre niveaux. **Flatten all files** aplatit la liste. Revérifiez les liens après déplacement. Le texte dans **?** contient les chemins des pièces jointes. Relisez-le avant envoi.
+
+**Fork** conserve les recherches web, sources, extraits et textes récupérés. L’agent reçoit les noms des pièces jointes à chaque tour.
+
 ### Partager un dossier de compétence, de connecteur ou de spécialiste {/* #resource-folders */}
 
 <p className="example-label"><strong>Exemple pratique</strong> Partager une grille de lecture avec sa compétence</p>
@@ -90,7 +117,7 @@ Décompressez <ExampleDownload path="/examples/research-workflows/reading-check.
 
    <Screenshot src="/img/open-science/v144/attached.webp" alt="Dossier sélectionné enregistré sous reading-check.zip" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="Dossier sélectionné enregistré sous reading-check.zip" />
 
-3. Après [l’import de la conversation](#import-and-inspect-a-package), ouvrez **Science package attachments → Skills → reading-check**. Dépliez **templates** et comparez la grille à **SKILL.md**. Ouvrir le ZIP affiche seulement son contenu.
+3. Après [l’import de la conversation](#import-and-inspect-a-package), ouvrez **Session package guide → Skills → reading-check**. Dépliez **templates** et comparez la grille à **SKILL.md**. Ouvrir le ZIP affiche seulement son contenu.
 
    <Screenshot src="/img/open-science/v144/archive.webp" alt="SKILL.md et grille dans templates après import" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="SKILL.md et grille dans templates après import" />
 
@@ -242,7 +269,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 Le délai par défaut est d’une heure ; **--timeout-ms** permet de l’allonger. Vérifiez le chemin et le fichier produits.
 
-Consultez le [contrat CLI v1.4.4](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md) pour les paramètres des outils.
+Consultez le [contrat CLI v1.4.5](https://github.com/aipoch/open-science/blob/v1.4.5/packages/open-science/CLI.md) pour les paramètres des outils.
 
 ## Trouver un cas de recherche dans Partage du marché {/* #use-case-gallery */}
 

@@ -298,6 +298,8 @@ Lab 已更名为 **Team**。升级后需要重新填写服务器地址并登录�
 
 使用 Team 模型的请求会经过配置的 Team 服务器。参见[分享 Team 案例](research-packages.md#organization-cases)。
 
+[与团队共享文献](library.md#team-literature) · [团队期刊数据集与引文样式](journal-datasets.md#team-styles)
+
 ## 刷新提供商模型列表 {/* #refresh-models */}
 
 在 **Settings → Model** 添加或编辑官方提供商。在 **Supported models** 下，使用可用的 **Refresh model list**。先填写所需 API 密钥、地区和模型目录参数，检查返回列表，保存目标提供商配置，再选择可用的 Main 模型并发送一个小请求。

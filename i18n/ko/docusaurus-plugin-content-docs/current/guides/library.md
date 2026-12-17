@@ -5,6 +5,7 @@ last_update:
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
+import ExampleDownload from '@site/src/components/ExampleDownload';
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
@@ -74,6 +75,17 @@ Inbox는 **Inbox is clear**을 보여줍니다. **현재 프로젝트**로 전�
 ### 표시 학술 자료 {/* #journal-attributes */}
 
 **Library → Journals**는 원본과 년을 가진 저널 datasets를 수입하고 참조 세부 사항 및 테이블에 일치하는 속성을 표시합니다. 완전한 단계, 샘플 CSV 및 스크린 샷을위한 [Journal datasets 및 참고 속성](journal-datasets.md)을 따르십시오.
+
+## 팀과 문헌 공유하기 {/* #team-literature */}
+
+1. 데스크톱에서 [팀에 로그인](providers.md#lab-account)하고 라이브러리의 **Team → All team literature**에서 문헌을 만들거나 편집해 하위 컬렉션에 정리합니다.
+2. 개인 문헌을 선택하고 **Share to team library**를 누릅니다. 식별자가 일치하면 **Fill missing fields**로 빈칸을 채우거나 다른 논문이면 **Keep separate**을 선택합니다. **Overwrite with my changes** 전에 충돌을 확인하세요.
+
+팀원 모두가 공유 자료를 다운로드할 수 있습니다. 서지 정보, 정리한 출처 링크와 선택한 PDF, 보충 자료, AI 개요가 팀 서버로 전송됩니다. 원본 PDF의 주석을 먼저 확인하세요. 읽기 상태, 평점, 개인 메모와 Open-Science 주석은 로컬에 남습니다.
+
+**Save to personal library**로 저장하거나 **Link to project**로 프로젝트에 연결합니다. 보완한 서지는 **Sync local bibliographic details**로 동기화합니다. **Team trash**에서 복구할 수 있습니다. 영구 삭제는 팀 전체에 적용됩니다.
+
+[팀 저널 데이터 세트와 인용 스타일](journal-datasets.md#team-styles)
 
 ## 기록 추가 또는 가져 오기 {/* #add-or-import-a-record */}
 
@@ -146,7 +158,7 @@ Inbox는 **Inbox is clear**을 보여줍니다. **현재 프로젝트**로 전�
 
 ![Stopped PDF 가져오기 완료된 줄을 유지](/img/open-science/local-todo-batch/09-pdf-import-stopped.webp)
 
-**The reference was kept. Retry to finish adding its PDF.**은 전기를 저장했지만 첨부 파일이 완성되지 않았습니다. 원래 PDF이 선택한 위치에 여전히 사용할 수 있으며 일반적으로 열리면 **Retry unfinished**을 선택하십시오. retrying 후, 목적지 수집에 반환하고 내용을 확인하기 위해 PDF을 엽니 다. 결과가 확인되지 않을 경우, 다른 수입을 시작하기 전에 라이브러리를 검사합니다.
+**The reference was kept. Retry to finish adding its PDF.** 메시지는 서지 정보는 저장됐지만 PDF 첨부가 완료되지 않았다는 뜻입니다. 원래 위치에서 PDF가 열리는지 확인하고 **Retry unfinished**를 누릅니다. 재시도 후 대상 컬렉션에서 PDF를 열어 내용을 확인합니다. 결과가 불분명하면 다시 가져오기 전에 라이브러리를 확인하세요.
 
 
 </ToolOperationGroup>
@@ -166,7 +178,7 @@ Inbox는 **Inbox is clear**을 보여줍니다. **현재 프로젝트**로 전�
 | 기존 문헌 재사용 | RIS는 0개의 레코드를 재사용하고, 생성하고, 건너뛰거나 실패했습니다 |
 | 빈 필드 채우기 | 더 많은 정보 [PubMed NBIB 기록](https://pubmed.ncbi.nlm.nih.gov/19621072/) 추가 PMID `19621072` 그리고 PMCID `PMC2707599`; 기존 타이틀과 5개의 제작자가 남아있었습니다. |
 
-**Import references**을 클릭하고, **Import complete**을 기다리고, Created/Reused/Skipped/Failed를 검사하고, **Done**를 선택하십시오. 레코드를 엽니다: 혼자 가져 오기 카운트는 올바른 metadata를 설정하지 않습니다. 채우기 빈 필드는 식별자 및 전체 저널 제목을 대체하지 않고 약어 저널 이름을 추가 할 수 있습니다.
+**Import selected**을 클릭하고, **Import complete**을 기다리고, Created/Reused/Skipped/Failed를 검사하고, **Done**를 선택하십시오. 레코드를 엽니다: 혼자 가져 오기 카운트는 올바른 metadata를 설정하지 않습니다. 채우기 빈 필드는 식별자 및 전체 저널 제목을 대체하지 않고 약어 저널 이름을 추가 할 수 있습니다.
 
 ![BibTeX는 명시된 중복 정책을 가져 오기](/img/open-science/local-todo-batch/02-bibtex-import.webp)
 
@@ -183,7 +195,7 @@ Inbox는 **Inbox is clear**을 보여줍니다. **현재 프로젝트**로 전�
 1. **Library → All references → Add → Add from identifiers or links**
 2. 행당 하나의 식별자 또는 링크 입력. 지원된 입력에는 DOI, doi.org 링크, arXiv ID 또는 요약/PDF 링크, PMID, PMCID 및 공식 PubMed/PMC 기사 링크가 포함되어 있습니다. 같은 명시된 접두사 사용 `PMID: 19621072` PubMed ID를 위해. 정규 출판사 URL은 이 항목에 의해 허용되지 않습니다.
 3. 제품정보 **Find references**· 각 배치는 까지 허용합니다 **100 non-empty lines**입니다. 중복을 제거하기 전의 줄 수를 기준으로 합니다. 긴 목록은 여러 번에 나누어 가져오세요. 검색 시 식별자를 정규화하고 동일 문헌을 가리키는 입력을 합칩니다.
-4. 몇몇 입력으로, 결과를 검열하고 선정하십시오 **Review references**· 해결 실패한 조회 또는 떠나; 그들은 저장되지 않았습니다. 내 계정 **Import references**, 선택된 기록 및 검사 **When identifiers match**, 다음 선택 **Import references**.
+4. 몇몇 입력으로, 결과를 검열하고 선정하십시오 **Review references**· 해결 실패한 조회 또는 떠나; 그들은 저장되지 않았습니다. 내 계정 **Import references**, 선택된 기록 및 검사 **When identifiers match**, 다음 선택 **Import selected**.
 5. 단일 입력을 위해, 사용 **Review reference details**, 체크 또는 메타 데이터를 편집, 중복 정책을 선택하고 선택 **Save** 대신.
 6. ...에서 **Import complete** 그리고 그것의 창조한/Reused/Skipped/Failed 조사는, 그 후에 저장된 참고를 다시 엽니다. **Reuse existing reference** 기존 메타데이터를 유지; 레코드를 비교한 후 다른 제안 된 정책을 사용하십시오. PDF를 별도로 검색 **Find full-text PDF** 또는 **파일 추가**.
 
@@ -541,6 +553,17 @@ A PDF는 제목의 장소에 추출 된 파일 이름을 중복 그룹에 입력
 Library 또는 Inbox의 선택 모든 체크 박스를 사용하여 이미 그보기에로드 된 레코드를 선택하십시오. 일괄 작업을 선택하기 전에 선택한 카운트 및 눈에 보이는 행을 확인합니다. 이 체크박스 선택은 로드된 행으로 선택을 대체합니다. 선택을 취소합니다.
 
 별도의 매칭 라이브러리 레코드가 존재할 때 별도의 **Select all matching references** 동작은 로드된 페이지를 넘어 선택을 확장할 수 있습니다. 그것을 사용하기 전에 총 활성 필터를 검사합니다. 페이지 체크 박스는 혼자하지 않습니다. **Clear selection**을 사용하여 다시 시작하십시오. 레코드를 선택하면 Inbox 후보자 또는 수출 파일을 사용할 수 없습니다.
+
+<p className="example-label"><strong>실습 예시</strong> PRISMA 문헌 세 건 검토</p>
+
+1. **All references**에서 **Add → Import references**로 <ExampleDownload path="/examples/prisma/reading.ris">reading.ris</ExampleDownload> 파일을 엽니다. 세 건과 식별자 일치 여부를 확인한 뒤 **Import selected**를 누릅니다. 이미 있으면 건너뜁니다.
+2. 첫 행을 고르고 Shift를 누른 채 마지막 행이나 체크박스를 클릭합니다. Ctrl 또는 ⌘로 개별 전환합니다. 우클릭해 개수를 확인하고 **Copy**로 제목, DOI, 서식을 갖춘 인용을 복사하거나 **Export**를 선택합니다. Esc로 메뉴를 닫고 다시 눌러 선택을 해제합니다.
+
+   <Screenshot src="/img/open-science/v145/select.webp" alt="문헌 세 건의 우클릭 메뉴" width={1440} height={1000} windowBounds={[254, 8, 1172, 581]} href="/docs/img/open-science/v145/select.webp" linkLabel="문헌 세 건의 우클릭 메뉴" />
+
+3. 세 건을 우클릭하고 **Find full-text PDF**를 선택합니다. 총계와 검토 대기, 완료, 건너뜀, 대기, 실패 건수를 비교합니다. 그림에서는 세 건이 검토 대기 중입니다. 한 출처가 실패해도 다른 후보를 확인하고 추가 후 PDF를 여세요. **Retry**는 가능한 실패 건만, **Search again**는 새로 검색합니다.
+
+   <Screenshot src="/img/open-science/v145/batch.webp" alt="검토 대기 중인 PDF 후보 세 건" width={1440} height={1000} windowBounds={[303, 168, 834, 664]} href="/docs/img/open-science/v145/batch.webp" linkLabel="검토 대기 중인 PDF 후보 세 건" />
 
 ## 실패한 똑똑한 수집 배치를 재량하십시오 {/* #smart-collection-retry */}
 

@@ -8,16 +8,28 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # Crear y compartir una película de investigación
 
-Convierta una conversación completa en una presentación narrada breve para una reunión de grupo o un pase de proyecto. Open-Science construye la película desde un registro congelado de la sesión y genera narración inglesa localmente. El autor de películas todavía utiliza su modelo configurado. El resultado explica el trabajo existente; no vuelve a ejecutar el análisis ni certifica sus conclusiones.
+Open-Science crea un vídeo narrado a partir de una copia de la conversación terminada. El modelo escribe el guion sin repetir el análisis ni validar conclusiones. Por defecto usa una voz inglesa local. Puedes elegir una voz externa.
 
 ## Preparar la sesión y narración {/* #prepare-film */}
 
 1. Utilice la aplicación de escritorio o la aplicación web local autenticada y abra la sesión y rama que desea presentar. Terminar la respuesta actual primero. Una sesión en blanco o uno que todavía está esperando una respuesta no puede generar una película.
 2. Compruebe los insumos, resultados y limitaciones registrados. Eliminar material sensible de la fuente que pretende compartir antes de comenzar; revisar la película generada por separado antes de distribuirla.
 3. In **Settings → Model**, confirme un modelo principal compatible y credenciales de trabajo. Una suscripción Codex existente puede permanecer seleccionada con el tiempo de ejecución Codex.
-4. Abierto **Local capabilities → Research narration → Install**. Espera. **Installed**. Estos recursos proporcionan discurso en inglés y se reutilizan para películas posteriores. Alternativamente, el diálogo de película ofrece **Install and generate** cuando falta la narración.
+4. Para **Local Kokoro · English**, elige **Local capabilities → Research narration → Install** y espera a **Installed**, o usa **Install and generate** en el diálogo del vídeo.
 
-El motor del habla funciona localmente después de la instalación, pero el autor de la película basado en modelos utiliza el proveedor seleccionado. Mantenga el ordenador funcionando y suficiente almacenamiento gratuito disponible para los medios generados.
+Cada rama guarda su vídeo. Comprueba la rama y mantén el equipo encendido. El guion consume tokens del modelo.
+
+## Elegir el idioma y la voz {/* #speech-services */}
+
+1. Abre **Settings → Model → Conversation models**. En **Scenario models**, despliega **Text to speech**. Conserva la voz local o abre **Speech services → Add speech service**.
+
+   <Screenshot src="/img/open-science/v145/scenario.webp" alt="Selección de voz en Scenario models" width={1440} height={1000} windowBounds={[437, 154, 762, 685]} href="/docs/img/open-science/v145/scenario.webp" linkLabel="Selección de voz en Scenario models" />
+
+2. Nombra el servicio Audio Speech/WAV. Usa la URL base HTTPS sin `/audio/speech`, credenciales ni parámetros. Introduce la clave API aparte. Solo la interfaz de bucle local admite HTTP y clave vacía. Se rechazan las redirecciones.
+
+   <Screenshot src="/img/open-science/v145/config.webp" alt="Servicio, modelo, voz e idioma" width={1440} height={1000} windowBounds={[437, 154, 762, 690]} href="/docs/img/open-science/v145/config.webp" linkLabel="Servicio, modelo, voz e idioma" />
+
+3. Indica **Model ID**, **Voice ID** y **Voice language**. **Test voice** envía una muestra. Tras **Save**, elige la voz en **Text to speech**. Los tres modos envían al servicio el texto de nuevas narraciones y pueden generar cargos. Los vídeos existentes conservan su audio.
 
 ## Generar y ver {/* #generate-film */}
 
@@ -27,11 +39,9 @@ El motor del habla funciona localmente después de la instalación, pero el auto
 4. Cuando aparezca **Research film ready**, inspeccione el título y la duración, luego elija **Play research film**.
 5. Mira toda la película. Compruebe los números, unidades, explicaciones, imágenes, narración y los límites declarados contra la sesión de origen. Preste especial atención a si los ejemplos hipotéticos o los resultados preliminares todavía se describen como tales.
 
-Contrasta columnas, filtros, orden de filas y valores con la tabla original. En conversaciones en chino, los subtítulos chinos aparecen encima de los ingleses. Solo se narra en inglés.
+Revisa columnas, filtros, orden y valores. Arriba aparece el idioma de la conversación y abajo el de la narración. Si coinciden o la traducción queda incompleta, solo verás subtítulos de la narración.
 
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Modos Research explanation, Operation replay y Scene video" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Modos Research explanation, Operation replay y Scene video" />
-
-Cada rama de conversación mantiene su propia salida de película. Abra la rama prevista antes de generar o ver una película; una película en una rama no es automáticamente la película para otra. El autor de la película consume tokens modelo aunque la narración funciona localmente.
 
 <p className="example-label"><strong>Ejemplo trabajado</strong> Explicar un ejemplo de enseñanza de cinco números</p>
 
@@ -112,4 +122,4 @@ Véase [sesión de reproducción](session-replay.md) para inspeccionar los pasos
 
 ## Narración remota para integraciones {/* #remote-narration */}
 
-v1.3.5 añade un backend de voz HTTP remoto opcional a la [biblioteca de películas de investigación](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends). El host puede pasar ajustes por solicitud en formato audio-speech o chat-completions; el servicio debe devolver audio WAV compatible. Omitir los ajustes conserva la narración local. Es una función de biblioteca, no una opción de imágenes ni un nuevo selector de voz de escritorio. El texto de la narración se envía al destino configurado y puede generar cargos.
+En integraciones, la [biblioteca de películas de investigación](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends) admite ajustes audio-speech o chat-completions por solicitud y requiere WAV. Sin ellos usa la voz local.

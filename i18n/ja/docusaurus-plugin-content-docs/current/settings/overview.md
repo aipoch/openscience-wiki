@@ -57,6 +57,8 @@ last_update:
 
 内径 **Model**, 使用 **Conversation models** 提供者およびタスク モデルのため、 **Classification models** 任意機能選択およびスマートなコレクションのために、および **Local capabilities** PDF抽出、OCRおよび研究のナレーションのため。 これらは、追加の設定パネルではなく、モデル内のタブです。 お問い合わせ [ローカルリソース](../guides/models.md#local-capabilities).
 
+**Conversation models → Scenario models → Text to speech** · [ナレーションの言語と声を選ぶ](../guides/research-films.md#speech-services)
+
 ヘッダ検索では、**⌘K / Ctrl+K** を使用します。 現在のパネルやダイアログの検索を集中するには、そのフィールドが利用可能になったときに **&lt;unk>K / Ctrl+Alt+K** を使用します。 [検索ショートカット](../guides/shortcuts.md#local-settings-search) を参照してください。
 
 ## 設定からインストールされたリソースを開く {/* #resource-shortcuts */}

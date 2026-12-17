@@ -5,6 +5,7 @@ last_update:
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
+import ExampleDownload from '@site/src/components/ExampleDownload';
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
@@ -74,6 +75,17 @@ Inbox then shows **Inbox is clear**. Switch to **Current project** to see **2 re
 ### Display journal data {/* #journal-attributes */}
 
 **Library → Journals** imports journal datasets with a source and year and displays matching attributes in reference details and tables. Follow [Journal datasets and reference attributes](journal-datasets.md) for the complete steps, sample CSV and screenshots.
+
+## Share references with your team {/* #team-literature */}
+
+1. On desktop, [sign in to Team](providers.md#lab-account). In Library, open **Team → All team literature** to create or edit references and organize them in nested collections.
+2. Select personal records and choose **Share to team library**. If identifiers match, use **Fill missing fields** for gaps or **Keep separate** for distinct papers. Review conflicts before **Overwrite with my changes**.
+
+Everyone on the team can download shared material. The team server receives metadata, sanitized source links and any selected PDFs, supplements and AI overview. Inspect originals for embedded notes. Reading status, ratings, private notes and Open-Science annotations stay local.
+
+Use **Save to personal library** or **Link to project**. To send completed fields back to a matching record, choose **Sync local bibliographic details**. Restore mistakes from **Team trash**. Permanent deletion affects everyone.
+
+[Team journal datasets and citation styles](journal-datasets.md#team-styles)
 
 ## Add or import a record
 
@@ -166,7 +178,7 @@ Open the destination collection first, then choose **Import references** and a `
 | Reuse existing reference | RIS reused one record, with zero created, skipped or failed |
 | Fill empty fields | The [PubMed NBIB record](https://pubmed.ncbi.nlm.nih.gov/19621072/) added PMID `19621072` and PMCID `PMC2707599`; existing title and five creators remained |
 
-Click **Import references**, wait for **Import complete**, inspect Created/Reused/Skipped/Failed, then select **Done**. Reopen the record: an import count alone does not establish correct metadata. Filling empty fields can add identifiers and an abbreviated journal name without replacing the full journal title.
+Click **Import selected**, wait for **Import complete**, inspect Created/Reused/Skipped/Failed, then select **Done**. Reopen the record: an import count alone does not establish correct metadata. Filling empty fields can add identifiers and an abbreviated journal name without replacing the full journal title.
 
 ![BibTeX import with an explicit duplicate policy](/img/open-science/local-todo-batch/02-bibtex-import.webp)
 
@@ -183,7 +195,7 @@ Use **View examples** to check the format of a DOI link, DOI, arXiv ID, PMID or 
 1. **Library → All references → Add → Add from identifiers or links**
 2. Enter one identifier or link per line. Supported inputs include DOI, doi.org links, arXiv IDs or abstract/PDF links, PMID, PMCID and official PubMed/PMC article links. Use explicit prefixes such as `PMID: 19621072` for a PubMed ID. Ordinary publisher URLs are not accepted by this entry.
 3. Select **Find references**. Each batch allows up to **100 non-empty lines**, counted before deduplication. Split a longer list into smaller batches. The lookup normalizes identifiers and combines equivalent entries.
-4. With several inputs, inspect the results and select **Review references**. Resolve failed lookups or leave them out; they have not been saved. In **Import references**, inspect selected records and **When identifiers match**, then select **Import references**.
+4. With several inputs, inspect the results and select **Review references**. Resolve failed lookups or leave them out; they have not been saved. In **Import references**, inspect selected records and **When identifiers match**, then select **Import selected**.
 5. For a single input, use **Review reference details**, check or edit the metadata, choose the duplicate policy and select **Save** instead.
 6. Read **Import complete** and its Created/Reused/Skipped/Failed counts, then reopen the saved references. **Reuse existing reference** keeps existing metadata; use another offered policy only after comparing records. Retrieve PDFs separately with **Find full-text PDF** or **Add files**.
 
@@ -541,6 +553,17 @@ Open a reference's PDF attachment and use **Notes & Annotations** for annotation
 Use the select-all checkbox in Library or Inbox to select the records already loaded in that view. Check the selected count and visible rows before choosing a batch action. Selecting this checkbox replaces the selection with the loaded rows; clearing it clears the selection.
 
 When additional matching Library records exist, a separate **Select all matching references** action can extend the selection beyond the loaded page. Inspect its total and active filters before using it. The page checkbox alone does not do this. Use **Clear selection** to start again. Selecting records does not accept Inbox candidates or export files until you choose that action.
+
+<p className="example-label"><strong>Worked example</strong> Review three PRISMA records</p>
+
+1. In **All references**, use **Add → Import references** to open <ExampleDownload path="/examples/prisma/reading.ris">reading.ris</ExampleDownload>. Check the three records and identifier matches, then choose **Import selected**. Skip the import if you already have these papers.
+2. Click the first row and Shift-click the last row or checkbox. Ctrl-click or ⌘-click toggles a row. Right-click inside the selection, check the count, then use **Copy** for titles, DOIs or formatted references, or choose **Export**. Press Esc to close the menu and again to clear the selection.
+
+   <Screenshot src="/img/open-science/v145/select.webp" alt="Context menu with three references selected" width={1440} height={1000} windowBounds={[254, 8, 1172, 581]} href="/docs/img/open-science/v145/select.webp" linkLabel="Context menu with three references selected" />
+
+3. Right-click the three selected papers and choose **Find full-text PDF**. Compare the total with the counts for review, completion, skipped, pending and failed items. Here all three papers have candidates awaiting review. An unavailable source does not rule out the others. Check the PDFs after adding them. **Retry** repeats only eligible failures. Use **Search again** for a new search.
+
+   <Screenshot src="/img/open-science/v145/batch.webp" alt="Three PDF candidates awaiting review" width={1440} height={1000} windowBounds={[303, 168, 834, 664]} href="/docs/img/open-science/v145/batch.webp" linkLabel="Three PDF candidates awaiting review" />
 
 ## Resume a failed smart-collection batch {/* #smart-collection-retry */}
 

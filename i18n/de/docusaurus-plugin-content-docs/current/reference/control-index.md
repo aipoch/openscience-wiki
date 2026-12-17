@@ -221,7 +221,9 @@ Projekt verwalten, Projekt wiederherstellen, Projekt löschen; Session Restore/D
 | Bereich | Kontrollen | Begleiter |
 | --- | --- | --- |
 | Bibliothek | Smart Collection, Scope, Inclusion criteria, Exclusion criteria, Use available full text, Live rule preview, Automatische Aktualisierung | [Intelligente Sammlungen](../guides/library.md#smart-collections) |
+| Library | Team literature · Share to team library | [Literatur im Team teilen](../guides/library.md#team-literature) |
 | Intelligente Sammlung | Testlauf, Entscheidungsansichten, Evaluationsdetails, Include, Excluse, Use model decision, Export included references | [Screen und Review Papers](../workflows/screen-literature.md) |
 | Klassifikationsmodelle | Unabhängige intelligente Sammlungen und automatische Bindungen zur Auswahl der Fähigkeiten; Modell testen | [Modellbindung](../guides/models.md#smart-collection-model) |
+| Scenario models | Text to speech · Speech services | [Sprache und Stimme auswählen](../guides/research-films.md#speech-services) |
 | Skills / Steckverbinder | Zugriff verwalten, Main Agent, Specialist Assoziationen, schreibgeschützte Rollenbindungen | [Zugang zu Ressourcen](../guides/connectors.md#resource-access) |
 | Sitzung | Exportdiagnose, ausgewählte Quellen, Export, Im Ordner anzeigen | [Lokale Diagnoseausfuhren](../guides/troubleshooting.md#session-diagnostics) |

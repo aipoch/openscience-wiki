@@ -1,7 +1,7 @@
 ---
 title: "期刊資料集與文獻屬性"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -42,6 +42,12 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 **Abbreviation** 和 **External journal ID** 作為標識。外部 ID 需要填寫所屬名稱空間，不同目錄的 ID 不能混用。屬性型別包括 **Text**、**Number**、**Single choice** 和 **Multiple choices**。數值指標可選 Number，ISSN 和分割槽類別不應作為數值處理。
 
 行狀態可能為 **Matched**、**New**、**Ambiguous match**、**Invalid** 或 **Duplicate**。匯入前檢查衝突標識和重複行。可返回 **Edit mapping** 修改列角色；提供相應入口時，匯出問題行或明確跳過需要處理的行。New 建立的是期刊條目，不是在文獻庫中新增論文。
+
+## 團隊期刊資料集與引文樣式 {/* #team-styles */}
+
+在桌面版文獻庫開啟 **Journals** 或 **Citation styles**。管理員可為整個團隊發佈、替換或刪除期刊資料集和 CSL 樣式。成員可按 **Import to local** 複製到本機。查看提示，確認樣式是否依賴父樣式或缺少引文、參考文獻區段。
+
+[與團隊分享文獻](library.md#team-literature)
 
 ## 在文獻中顯示屬性 {/* #show-attributes */}
 

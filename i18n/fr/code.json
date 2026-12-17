@@ -1977,5 +1977,11 @@
   },
   "docs.outline.reference.v144.scope": {
     "message": "Onglets, dictée web locale et dossiers de ressources des paquets"
+  },
+  "docs.outline.reference.v145.title": {
+    "message": "v1.4.5"
+  },
+  "docs.outline.reference.v145.scope": {
+    "message": "Bibliothèque d’équipe, présentations HTML et narration multilingue"
   }
 }

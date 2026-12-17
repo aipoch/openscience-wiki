@@ -2833,5 +2833,11 @@
   },
   "docs.outline.reference.v144.scope": {
     "message": "工作區分頁、本機網頁聽寫與研究包資源資料夾"
+  },
+  "docs.outline.reference.v145.title": {
+    "message": "v1.4.5"
+  },
+  "docs.outline.reference.v145.scope": {
+    "message": "團隊文獻庫、研究包 HTML 介紹與多語旁白"
   }
 }

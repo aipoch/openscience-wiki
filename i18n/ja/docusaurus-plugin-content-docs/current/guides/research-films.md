@@ -8,16 +8,28 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # 研究フィルムの作成と共有
 
-グループミーティングやプロジェクトハンドオフのための短いナレーションプレゼンテーションに完全な会話を回します。 Open-Scienceは、セッションの凍結記録からフィルムをビルドし、ローカルで英語のナレーションを生成します。 フィルムの作者はまだあなたの構成されたモデルを使用します。 結果は、既存の作業を説明します。分析を再び実行するか、結論を認証しません。
+Open-Science は完了した会話のスナップショットから解説動画を作ります。モデルは分析の再実行や結論の検証をせずに台本を書きます。既定はローカルの英語音声で、外部音声も選べます。
 
 ## セッションとナレーションの準備 {/* #prepare-film */}
 
 1. デスクトップまたは認証済みローカル Web で、対象セッションと分岐を開きます。現在の応答を完了させてください。空のセッションや応答待ちのセッションでは生成できません。
 2. 記録された入力、結果、制限を確認してください。 開始する前に共有するソースから敏感な材料を削除します。 それを分配する前に、生成されたフィルムを別々に見直します。
 3. お問い合わせ **Settings → Model**、多用性がある主要なモデルおよび働く資格情報を確認して下さい。 既存のCodexサブスクリプションは、Codexランタイムで選択できます。
-4. オープン **Local capabilities → Research narration → Install**お問い合わせ 待ち合わせ **Installed**お問い合わせ これらのリソースは英語のスピーチを提供し、後で映画のために再利用されます。 あるいは、映画のダイアログは、 **Install and generate** ナレーションが見つからない場合。
+4. **Local Kokoro · English** では **Local capabilities → Research narration → Install** から **Installed** を待つか、動画画面で **Install and generate** を選びます。
 
-インストール後、音声エンジンはローカルで実行されますが、モデルベースのフィルムオーサリングは、選択したプロバイダを使用します。 コンピュータの実行と生成されたメディアで利用可能な十分な空きストレージを保持します。
+動画はブランチ別に保存します。ブランチを確認し、生成中は端末を起動しておきます。台本作成にはトークンを使います。
+
+## ナレーションの言語と声を選ぶ {/* #speech-services */}
+
+1. **Settings → Model → Conversation models** を開き、**Scenario models** の **Text to speech** を展開します。ローカル音声を使うか **Speech services → Add speech service** を開きます。
+
+   <Screenshot src="/img/open-science/v145/scenario.webp" alt="シナリオモデルの音声選択" width={1440} height={1000} windowBounds={[437, 154, 762, 685]} href="/docs/img/open-science/v145/scenario.webp" linkLabel="シナリオモデルの音声選択" />
+
+2. Audio Speech/WAV サービスに名前を付けます。`/audio/speech`、認証情報、クエリを除いた HTTPS ベース URL を入力し、API キーは別欄に入れます。HTTP とキー省略はループバックのみです。リダイレクトは拒否されます。
+
+   <Screenshot src="/img/open-science/v145/config.webp" alt="音声サービス、モデル、音声 ID、言語" width={1440} height={1000} windowBounds={[437, 154, 762, 690]} href="/docs/img/open-science/v145/config.webp" linkLabel="音声サービス、モデル、音声 ID、言語" />
+
+3. **Model ID** と **Voice ID** を入力し **Voice language** を指定します。**Test voice** で例文を送信します。**Save** 後に **Text to speech** で音声を選びます。全3モードで新しい動画の台本がサービスに送られ、料金が発生する場合があります。既存の音声は変わりません。
 
 ## 遺伝子と時計 {/* #generate-film */}
 
@@ -27,11 +39,9 @@ import Screenshot from '@site/src/components/Screenshot';
 4. **Research film ready**が表示された場合、タイトルと期間を調べ、**Play research film**を選択します。
 5. 映画全体を見る ソースセッションに対する数字、単位、説明、ビジュアル、ナレーション、および記載された制限をチェックします。 仮説的な例や予備的な結果が記述されているかどうかに特に注意を払ってください。
 
-グラフは列、フィルター、行順、値を元の表と照合します。中国語の会話では英語字幕の上に中国語字幕が付き、音声は英語のみです。
+グラフの列、フィルター、行順、数値を確認します。上段は会話の言語、下段は音声の言語です。同じ言語か翻訳が不完全な場合、音声の字幕のみ表示します。
 
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation・Operation replay・Scene video の選択" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation・Operation replay・Scene video の選択" />
-
-各会話ブランチは、独自のフィルム出力を維持します。 フィルムを生成または視聴する前に、意図したブランチを開きます。 1つのブランチの映画は、自動的に別のフィルムではありません。 映画の作者は、ナレーションがローカルで実行してもモデルトークンを消費します。
 
 <p className="example-label"><strong>作業例</strong> 5つの番号の教え例を記述する</p>
 
@@ -112,4 +122,4 @@ HTML プレーヤーは **--output** に **./film.html** を指定し **--resolu
 
 ## 組み込み先で使うリモートナレーション {/* #remote-narration */}
 
-v1.3.5 の[研究動画ライブラリ](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends)には、任意のリモート HTTP 音声バックエンドが追加されました。組み込み先は要求ごとに audio-speech または chat-completions 形式の設定を渡せます。サービスは対応する WAV 音声を返す必要があります。設定を省略するとローカルナレーションが使われます。これはライブラリの機能であり、画像サービス設定や新しいデスクトップ音声選択画面ではありません。リモート利用では読み上げる文章が設定した接続先に送信され、料金が発生する場合があります。
+組み込み用の [研究動画ライブラリ](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends) はリクエストごとに audio-speech または chat-completions の設定と WAV 出力を使えます。省略時はローカル音声です。

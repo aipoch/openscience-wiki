@@ -5,6 +5,7 @@ last_update:
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
+import ExampleDownload from '@site/src/components/ExampleDownload';
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
@@ -74,6 +75,17 @@ Inbox 隨後顯示 **Inbox is clear**；切換到 **Current project** 可見 **2
 ### 顯示期刊資料 {/* #journal-attributes */}
 
 **Library → Journals** 可匯入帶來源及年份的期刊資料集，並在文獻詳情和列表中顯示匹配屬性。完整操作、示例 CSV 和截圖見[期刊資料集與文獻屬性](journal-datasets.md)。
+
+## 與團隊分享文獻 {/* #team-literature */}
+
+1. 在桌面版[登入團隊帳號](providers.md#lab-account)。在文獻庫開啟 **Team → All team literature**，可新增或編輯文獻，用多層集合整理條目。
+2. 選取個人文獻，按 **Share to team library**。識別碼相符時，選 **Fill missing fields** 補齊空欄位。若是不同文獻，選 **Keep separate**。逐項核對衝突後再考慮 **Overwrite with my changes**。
+
+團隊成員都能下載共享資料。中繼資料、清理過的來源連結和勾選的 PDF、補充資料、AI 概覽會上傳至團隊伺服器。PDF 原樣上傳，先檢查內嵌註記。閱讀狀態、評分、私人筆記和 Open-Science 註記保留在本機。
+
+用 **Save to personal library** 儲存個人副本，或用 **Link to project** 連結本機專案。補齊書目後，用 **Sync local bibliographic details** 回傳至相符條目。誤刪可到 **Team trash** 還原，永久刪除會影響所有成員。
+
+[團隊期刊資料集與引文樣式](journal-datasets.md#team-styles)
 
 ## 新增或匯入條目 {/* #添加或导入条目 */}
 
@@ -166,7 +178,7 @@ Inbox 隨後顯示 **Inbox is clear**；切換到 **Current project** 可見 **2
 | Reuse existing reference | RIS 複用一條記錄，新增、跳過、失敗均為零 |
 | Fill empty fields | [PubMed NBIB 記錄](https://pubmed.ncbi.nlm.nih.gov/19621072/)補入 PMID `19621072` 和 PMCID `PMC2707599`，原題名與五個作者條目保留 |
 
-點選 **Import references**，等待 **Import complete**，核對 Created／Reused／Skipped／Failed 後選擇 **Done**。重新開啟條目檢查欄位，匯入數量不能證明後設資料準確。補空欄位可以增加識別符號和期刊縮寫，同時保留完整期刊名。
+點選 **Import selected**，等待 **Import complete**，核對 Created／Reused／Skipped／Failed 後選擇 **Done**。重新開啟條目檢查欄位，匯入數量不能證明後設資料準確。補空欄位可以增加識別符號和期刊縮寫，同時保留完整期刊名。
 
 ![明確選擇重複策略的 BibTeX 匯入](/img/open-science/local-todo-batch/02-bibtex-import.webp)
 
@@ -183,7 +195,7 @@ Inbox 隨後顯示 **Inbox is clear**；切換到 **Current project** 可見 **2
 1. **Library → All references → Add → Add from identifiers or links**
 2. 每行填寫一個編號或鏈接，支持 DOI、doi.org 鏈接、arXiv ID 或摘要/PDF 鏈接、PMID、PMCID，以及官方 PubMed/PMC 論文鏈接。PubMed 編號建議明確寫成 `PMID: 19621072`。此入口不接受普通出版商頁面 URL。
 3. 選擇 **Find references**。每批最多 **100 個非空行**，按去重前的輸入行數計算；更長的清單應分批處理。查找時會規範化編號，併合並指向同一文獻的等價輸入。
-4. 多條輸入時，檢查查找結果，選擇 **Review references**。修正失敗條目或將其排除，失敗的查找尚未保存。在 **Import references** 中核對所選文獻和 **When identifiers match**，再點擊 **Import references**。
+4. 多條輸入時，檢查查找結果，選擇 **Review references**。修正失敗條目或將其排除，失敗的查找尚未保存。在 **Import references** 中核對所選文獻和 **When identifiers match**，再點擊 **Import selected**。
 5. 只有一條輸入時，進入 **Review reference details**，檢查或編輯元數據，選擇重複記錄處理方式，最後點擊 **Save**。
 6. 查看 **Import complete** 的 Created/Reused/Skipped/Failed 數量，再重新打開文獻覈對。**Reuse existing reference** 保留已有元數據；選擇其他策略前應先比較記錄。全文需另用 **Find full-text PDF** 或 **Add files** 獲取。
 
@@ -541,6 +553,17 @@ pages, doi, pmid, pmcid, arxiv_id, url, abstract, language
 使用 Library 或 Inbox 的全選核取方塊，選中該檢視已載入的記錄。選擇批次操作前，核對已選數量與可見記錄。勾選此框會用已載入行替換選擇範圍，取消勾選會清除選擇。
 
 Library 中還有更多匹配記錄時，獨立的 **Select all matching references** 操作可以把範圍擴充套件到已載入頁面之外。使用前先核對總數與當前篩選條件；僅勾選頁面核取方塊不會執行這一擴充套件。需要重新選擇時，使用 **Clear selection**。選中記錄不會直接接受 Inbox 候選或匯出檔案，還需要選擇對應操作。
+
+<p className="example-label"><strong>案例示範</strong> 核對三篇 PRISMA 文獻的候選來源</p>
+
+1. 在 **All references** 點 **Add → Import references**，開啟 <ExampleDownload path="/examples/prisma/reading.ris">reading.ris</ExampleDownload>。核對三筆紀錄及識別碼比對結果，按 **Import selected**。已有這三篇可略過匯入。
+2. 點第一列，按住 Shift 點末列或核取方塊。按住 Ctrl 或 ⌘ 點選可切換單列。在選取範圍按右鍵，確認數量後用 **Copy** 複製標題、DOI 或格式化引文，或用 **Export** 匯出。按 Esc 關閉選單，再按一次取消選取。
+
+   <Screenshot src="/img/open-science/v145/select.webp" alt="選取三篇文獻的右鍵選單" width={1440} height={1000} windowBounds={[254, 8, 1172, 581]} href="/docs/img/open-science/v145/select.webp" linkLabel="選取三篇文獻的右鍵選單" />
+
+3. 選取這三篇，按右鍵選擇 **Find full-text PDF**。對照總數查看待審核、完成、略過、待處理和失敗的數量。圖中三篇都有待審核的候選來源。某個來源無法使用，仍可檢查其他來源。新增後請開啟 PDF 核對。**Retry** 只重試符合條件的失敗項，重新搜尋用 **Search again**。
+
+   <Screenshot src="/img/open-science/v145/batch.webp" alt="三個待審核的 PDF 候選來源" width={1440} height={1000} windowBounds={[303, 168, 834, 664]} href="/docs/img/open-science/v145/batch.webp" linkLabel="三個待審核的 PDF 候選來源" />
 
 ## 繼續失敗的智慧集合批次 {/* #smart-collection-retry */}
 

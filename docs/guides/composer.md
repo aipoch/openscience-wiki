@@ -144,6 +144,8 @@ If saving takes longer, the message stays pending. Wait for confirmation before 
 
 If the latest turn failed after submission, fix the cause and check any files or actions already completed. Choose **Retry** on that turn. It reuses the same message and turn, keeping previous output, error details and any unsent draft with attachments. To change the original request, [edit it as a revision](sessions.md).
 
+Previews, **Retry** and edited resends keep the version attached to the original request. To use a newer upload, attach it explicitly to a new message.
+
 ### Edit and reorder follow-ups while a report is being written
 
 To revise several queued messages, edit the intended request, adjust its order, then remove any request you no longer need:

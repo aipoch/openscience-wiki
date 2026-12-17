@@ -1,7 +1,7 @@
 ---
 title: "모델 및 작업 정책"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # 모델 및 작업 정책 {/* #models-and-task-policies */}
@@ -137,6 +137,8 @@ PDF 번역은 독자에서 자체 **Translation method** 및 **Model** 제어를
 ## 현지 기능 관리 {/* #local-capabilities */}
 
 기타 **Settings → Model → Local capabilities**· v1.2.0에서이 교체 **Local parsing models** 탭. 이 리소스는 호스트 컴퓨터에서 실행하고 주요 대화 모델을 대체하지 않습니다.
+
+**Scenario models → Text to speech** · [내레이션 언어와 음성 선택](research-films.md#speech-services)
 
 | 회사연혁 | 제품정보 | 사용하기 전에 |
 | --- | --- | --- |

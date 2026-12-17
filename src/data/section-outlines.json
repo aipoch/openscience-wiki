@@ -1441,6 +1441,17 @@
         "title": "Changelog",
         "chapters": [
           {
+            "id": "v145",
+            "title": "v1.4.5",
+            "scope": "Team literature, HTML package introductions and multilingual narration",
+            "currentDoc": "changelog/v1-4-5",
+            "proposedUrl": "/docs/changelog/v1-4-5/",
+            "kind": "existing",
+            "relatedDocs": [
+              "changelog/v1-4-4"
+            ]
+          },
+          {
             "id": "v144",
             "title": "v1.4.4",
             "scope": "Workspace tabs, local web dictation and resource folders in research packages",

@@ -49,6 +49,8 @@ import Screenshot from '@site/src/components/Screenshot';
 
 레이아웃은 프로젝트별로 저장됩니다. 한 패널은 열어 두세요. 탭에 포커스를 두고 **← / →**로 이동하고 **Home / End**로 처음과 끝을 선택하며 **Delete**로 닫습니다.
 
+프로젝트를 다시 열면 저장한 미리보기 탭이 복원됩니다. **⌘W / Ctrl+W** — 데스크톱에서는 포커스된 대화 탭을 닫습니다. 웹에서는 브라우저가 처리할 수 있습니다.
+
 ## 올바른 검색 범위 선택 {/* #choose-the-right-search-scope */}
 
 | 검색 표면 | 이름 &#42; | 유용한 예 |

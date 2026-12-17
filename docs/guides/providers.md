@@ -298,6 +298,8 @@ Check the account, assigned **Models** and **Usage**. Select an available Team m
 
 Team model requests go through your Team server. See [sharing Team cases](research-packages.md#organization-cases).
 
+[Share references with your team](library.md#team-literature) · [Team journal datasets and citation styles](journal-datasets.md#team-styles)
+
 ## Refresh a provider's models {/* #refresh-models */}
 
 In **Settings → Model**, add or edit an official provider. Under **Supported models**, choose **Refresh model list** when offered. Enter the required API key, region and any catalog parameters first. Check the returned list, save the intended provider configuration, then select an available Main model and send a small request.

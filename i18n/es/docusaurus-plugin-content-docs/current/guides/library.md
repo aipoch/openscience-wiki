@@ -5,6 +5,7 @@ last_update:
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
+import ExampleDownload from '@site/src/components/ExampleDownload';
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
@@ -74,6 +75,17 @@ La caja muestra **Inbox is clear**. Cambia a **Proyecto actual** para ver **Refe
 ### Ver datos de revistas {/* #journal-attributes */}
 
 **Library → Journals** importa conjuntos de datos de revistas con una fuente y año y muestra atributos coincidentes en detalles de referencia y tablas. Siga [Conjuntos de datos de revistas y atributos de referencia](journal-datasets.md) para los pasos completos, muestre CSV y capturas de pantalla.
+
+## Compartir referencias con el equipo {/* #team-literature */}
+
+1. En la aplicación de escritorio, [inicia sesión en Team](providers.md#lab-account). Abre **Team → All team literature** en la biblioteca para crear o editar referencias y organizarlas en colecciones anidadas.
+2. Selecciona referencias personales y pulsa **Share to team library**. Si coinciden los identificadores, usa **Fill missing fields** para rellenar huecos o **Keep separate** para artículos distintos. Revisa los conflictos antes de **Overwrite with my changes**.
+
+Todo el equipo puede descargar el material. El servidor recibe los metadatos, enlaces depurados y los PDF, anexos y resúmenes de IA seleccionados. Comprueba las notas incrustadas en los originales. El estado de lectura, las valoraciones, las notas privadas y las anotaciones de Open-Science quedan en local.
+
+Elige **Save to personal library** o **Link to project**. Envía los campos completados al registro correspondiente con **Sync local bibliographic details**. Recupera elementos desde **Team trash**. El borrado definitivo afecta a todo el equipo.
+
+[Datos de revistas y estilos de cita del equipo](journal-datasets.md#team-styles)
 
 ## Agregar o importar un registro {/* #add-or-import-a-record */}
 
@@ -166,7 +178,7 @@ Abra la colección de destinos primero, luego elija **Import references** y un a
 | Reutilizar la referencia existente | RIS reutiliza un registro, con cero creado, saltado o fallado |
 | Completar los campos vacíos | El [PubMed NBIB record](https://pubmed.ncbi.nlm.nih.gov/19621072/) añadido PMID `19621072` and PMCID `PMC2707599`; el título existente y cinco creadores seguían siendo |
 
-Haga clic en **Import references**, espere a **Import complete**, inspeccionar Creado/Reutilizado/Skipped/Failed, luego seleccione **Done**. Reabrir el registro: un recuento de importación por sí solo no establece metadatos correctos. Filling campos vacíos puede añadir identificadores y un nombre de revista abreviado sin reemplazar el título completo de la revista.
+Haga clic en **Import selected**, espere a **Import complete**, inspeccionar Creado/Reutilizado/Skipped/Failed, luego seleccione **Done**. Reabrir el registro: un recuento de importación por sí solo no establece metadatos correctos. Filling campos vacíos puede añadir identificadores y un nombre de revista abreviado sin reemplazar el título completo de la revista.
 
 ![Importación BibTeX con una política explícita duplicada](/img/open-science/local-todo-batch/02-bibtex-import.webp)
 
@@ -183,7 +195,7 @@ Haga clic en **Import references**, espere a **Import complete**, inspeccionar C
 1. **Library → All references → Add → Add from identifiers or links**
 2. Introduzca un identificador o enlace por línea. Las entradas soportadas incluyen enlaces DOI, doi.org, IDs arXiv o enlaces abstractos/PDF, PMID, PMCID y enlaces oficiales de artículo PubMed/PMC. Use prefijos explícitos como `PMID: 19621072` para una identificación PubMed. Las URLs comunes de editor no son aceptadas por esta entrada.
 3. Seleccione **Find references**. Cada lote permite hasta **100 non-empty lines**, contado antes de la deduplicación. Dividir una lista más larga en lotes más pequeños. La búsqueda normaliza los identificadores y combina entradas equivalentes.
-4. Con varias entradas, inspeccionar los resultados y seleccionar **Review references**. Resolver las búsquedas fallidas o dejarlos fuera; no han sido salvados. In **Import references**, inspeccionar registros seleccionados y **When identifiers match**, entonces seleccione **Import references**.
+4. Con varias entradas, inspeccionar los resultados y seleccionar **Review references**. Resolver las búsquedas fallidas o dejarlos fuera; no han sido salvados. In **Import references**, inspeccionar registros seleccionados y **When identifiers match**, entonces seleccione **Import selected**.
 5. Para una sola entrada, use **Review reference details**, comprobar o editar los metadatos, elegir la política duplicada y seleccionar **Save** en lugar de eso.
 6. Leer **Import complete** y su cuenta Creado/Reutilizado/Skipped/Failed, luego reabrir las referencias guardadas. **Reuse existing reference** mantiene los metadatos existentes; utilizar otra política ofrecida sólo después de comparar los registros. Recuperar PDFs por separado con **Find full-text PDF** o **Agregar archivos**.
 
@@ -541,6 +553,17 @@ Abra el accesorio PDF de referencia y utilice **Notes & Annotations** para anota
 Utilice la casilla de verificación selecta en la biblioteca o la bandeja de entrada para seleccionar los registros ya cargados en esa vista. Compruebe el recuento seleccionado y las filas visibles antes de elegir una acción de lote. Seleccionar esta casilla reemplaza la selección con las filas cargadas; despejar la selección.
 
 Cuando existen registros adicionales de la Biblioteca, una acción **Select all matching references** separada puede extender la selección más allá de la página cargada. Inspeccione sus filtros totales y activos antes de utilizarlo. La casilla de verificación de página por sí sola no hace esto. Utilice **Clear selection** para empezar de nuevo. La selección de registros no acepta candidatos de Inbox o archivos de exportación hasta que elija esa acción.
+
+<p className="example-label"><strong>Ejemplo práctico</strong> Revisar tres referencias PRISMA</p>
+
+1. En **All references**, abre <ExampleDownload path="/examples/prisma/reading.ris">reading.ris</ExampleDownload> con **Add → Import references**. Revisa los tres registros y sus identificadores antes de pulsar **Import selected**. Omite la importación si ya los tienes.
+2. Pulsa la primera fila y con Mayús la última fila o casilla. Ctrl o ⌘ alterna una fila. Haz clic derecho, revisa el total y usa **Copy** para títulos, DOI o referencias formateadas, o **Export**. Esc cierra el menú y al pulsarlo de nuevo borra la selección.
+
+   <Screenshot src="/img/open-science/v145/select.webp" alt="Menú contextual de tres referencias" width={1440} height={1000} windowBounds={[254, 8, 1172, 581]} href="/docs/img/open-science/v145/select.webp" linkLabel="Menú contextual de tres referencias" />
+
+3. Haz clic derecho sobre los tres artículos seleccionados y elige **Find full-text PDF**. Compara el total con los registros por revisar, completados, omitidos, pendientes y fallidos. Aquí hay tres candidatos pendientes de revisión. Si una fuente falla, comprueba las demás. Abre cada PDF tras añadirlo. **Retry** solo repite los fallos admisibles y **Search again** inicia otra búsqueda.
+
+   <Screenshot src="/img/open-science/v145/batch.webp" alt="Tres posibles PDF por revisar" width={1440} height={1000} windowBounds={[303, 168, 834, 664]} href="/docs/img/open-science/v145/batch.webp" linkLabel="Tres posibles PDF por revisar" />
 
 ## Recuperar un lote de cuello inteligente fallido {/* #smart-collection-retry */}
 

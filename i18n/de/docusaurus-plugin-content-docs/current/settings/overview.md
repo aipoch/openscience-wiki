@@ -57,6 +57,8 @@ Diese Suche umfasst repräsentative Einstellungen in jedem Panel, nicht in jedem
 
 innerhalb **Model**, Verwendung **Conversation models** für Anbieter und Aufgabenmodelle, **Classification models** für optionale Fähigkeitsauswahl und intelligente Sammlungen und **Local capabilities** für PDF-Extraktion, OCR und Research Narration. Dies sind Registerkarten in Modell, nicht zusätzliche Einstellungen Panels. Siehe [Lokale Ressourcen](../guides/models.md#local-capabilities).
 
+**Conversation models → Scenario models → Text to speech** · [Sprache und Stimme auswählen](../guides/research-films.md#speech-services)
+
 Die Header-Suche verwendet **&lt;0xE2>&lt;0x8C>&lt;0x98>K / Strg + K**. Um die Suche des aktuellen Panels oder Dialogs zu fokussieren, verwenden Sie **&lt;0xE2>&lt;0x8C>&lt;0x98>&lt;0xE2>&lt;0x8C>&lt;0xA5>K / Strg + Alt + K**, wenn dieses Feld verfügbar ist. Siehe [Suchabkürzungen](../guides/shortcuts.md#local-settings-search).
 
 ## Installierte Ressourcen aus Einstellungen öffnen {/* #resource-shortcuts */}

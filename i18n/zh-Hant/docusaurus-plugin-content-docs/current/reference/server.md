@@ -124,6 +124,8 @@ CLI 應用更新命令仍已移除，不要使用 `open-science update --json`�
 
 在執行服務的電腦上登入本機網頁版。以下功能使用這部電腦的權限，請勿分享本機存取連結。遠端瀏覽器工作階段不具備這些權限。
 
+Core MCP · [在主控應用程式的內建瀏覽器開啟頁面](cli.md#builtin-browser)
+
 [在本機網頁版聽寫](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 在 **Skills** 中掃描 Agent 目錄，先閱讀技能說明再匯入，也可以匯出選取的技能。在 **Specialists** 中建立或複製專家，匯出前預覽內容。可在市集中管理來源、查看下載進度。
