@@ -1,7 +1,7 @@
 ---
 title: "Proyectos y carpetas fuente"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Proyectos y carpetas fuente {/* #projects-and-source-folders */}
@@ -46,6 +46,10 @@ Write outputs in English.
 Crear un proyecto no expone automáticamente las carpetas de su computadora. Abrir **Files** y elegir la entrada de la plataforma local cuando desea trabajar con un directorio existente. El buscador de carpetas selecciona una ubicación; el siguiente aviso de permiso determina el acceso permitido. Lea el camino seleccionado y el modo de acceso antes de confirmar.
 
 Utilice el acceso sólo lectura al revisar el material fuente. Guarde una copia de proyecto gestionada si necesita la fuente retenida con el proyecto. Una vista previa del archivo local y una carga gestionada tienen diferentes ciclos de vida: mover un archivo externo puede romper la ruta original, mientras que una copia gestionada permanece en el almacenamiento de la aplicación.
+
+### Rutas que recibe el modelo {/* #folder-context */}
+
+Las carpetas autorizadas se ven en otros proyectos. El proveedor recibe las rutas y el directorio de trabajo una vez por sesión y cuando cambian. Revisa los nombres antes de dar acceso.
 
 Un cambio de acceso puede provocar una confirmación Notebook porque los núcleos activos pueden retener el acceso desde su configuración anterior. Terminar o detener el trabajo relevante antes de aceptar un reinicio del núcleo. Seleccionar una carpeta no es evidencia de que cada archivo en ella ha sido leído por el modelo.
 

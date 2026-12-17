@@ -1,7 +1,7 @@
 ---
 title: "ヘッドレスサービスおよびブラウザアクセス"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # ヘッドレスサービスおよびブラウザアクセス {/* #headless-service-and-browser-access */}
@@ -102,7 +102,7 @@ open-science start --credential-store=file --no-open
 
 デスクトップ終了後もブラウザーや自動処理を続ける場合は、同じプロファイルを明示的に起動します。トレイへ閉じる操作は終了ではありません。全体停止前に作業を終え、その後 `status --json` で確認します。
 
-切断したデスクトップには **Reconnect** と **Quit app** があります。再接続は作業を再送信しません。[接続復旧](../guides/troubleshooting.md#connection-recovery)に従い、応答を失った操作は再試行前に結果を確認します。
+ローカルサービスの復旧を待ちます。**Retry** は稼働中のサービスを先に確認します。Windows で復旧できず **Quit and reopen** が出たら、下書きを保存してから選びます。 再接続後は再送前に元のタスクを確認します。 [デスクトップ接続の復旧](../guides/troubleshooting.md#connection-recovery)。
 
 ### デスクトップ終了中断後の再接続 {/* #desktop-service-recovery */}
 
@@ -119,6 +119,16 @@ CLI 更新機能は削除済みです。`open-science update --json` は使わ�
 デスクトップ更新で CLI サービスを止めて管理を切り替える確認が出る場合は、対象とタスクを確認します。キャンセルすれば元のサービスは継続します。この操作は独立 CLI のプログラムファイルを更新しません。占有・復旧の案内に従い、ロックや設定を削除しないでください。
 
 更新後、版と元のデータ、`status --json`、`doctor --json` を確認します。認証情報の保存モードは維持します。[1.x 互換性](../guides/installation.md#version-compatibility)は異なるデスクトップ／バックエンド版の混在を保証しません。[公式ランタイムガイド](https://github.com/aipoch/open-science/blob/v1.0.5/docs/standalone-runtime.md)、[CLI](cli.md)、[Task SDK](api.md)も参照してください。
+
+## 同じパソコンのブラウザーで作業する {/* #local-web-tools */}
+
+サービスを実行するパソコンでローカル Web 版にログインします。その端末の権限を使うためアクセスリンクを共有しないでください。リモート接続では以下の操作は使えません。
+
+[ローカル Web 版で音声入力する](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
+
+**Skills** で Agent のディレクトリをスキャンし、説明を読んでから取り込みます。スキルの出力もできます。**Specialists** では専門家を作成または複製し、出力前にプレビューします。マーケットで提供元とダウンロード状況を確認できます。
+
+Connector の認証情報の入力や [Team へのログイン](../guides/providers.md#lab-account)ができます。引き継ぎを再試行または中止する前に履歴を確認します。会話、Notebook、[成果物](../guides/files.md#session-artifacts)、再現性情報の出力後はブラウザーの保存先を確認します。
 
 ## Web ワークスペースの Compute {/* #web-compute */}
 

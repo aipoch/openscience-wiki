@@ -1964,5 +1964,17 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "Laufende Aufträge korrigieren, erneut versuchen, Team-Skills teilen und Berechtigungen für Zeitpläne prüfen"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "PubMed-Suche, Offline-Diktat, lokale Webfunktionen und Paketanhänge"
+  },
+  "docs.outline.reference.v144.title": {
+    "message": "v1.4.4"
+  },
+  "docs.outline.reference.v144.scope": {
+    "message": "Arbeitsbereich-Tabs, lokales Web-Diktat und Ressourcenordner in Paketen"
   }
 }

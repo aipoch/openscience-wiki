@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # 提供商与本地模型配置
@@ -227,6 +229,8 @@ v0.33.0 目录加入 **Xiaomi MiMo v2.6**、**xAI Grok 4.7**，并更新 **OpenC
 
 ## 新增模型目录选项 {/* #catalog-models */}
 
+使用 OpenAI API 密钥或任一种 Codex 订阅登录方式时，可选择 **GPT-6.3 Astra**。上下文为 1,050,000 个 token，单次输出上限为 128,000 个 token。推理强度可选 **low / medium / high / xhigh / max**。OpenAI 的默认模型不变。
+
 v0.33.1 的提供商目录新增 **GPT-6** 和 **Claude Opus 5.5**。打开对应提供商的模型列表，选择当前框架与账户支持的条目。出现在目录中不代表账户已获得权限，也不会自动切换已保存的 Main 模型。更换后先验证连接并发送一个小请求，再用于研究。
 
 **MiniMax M3.1 Flash** 已为正式多模态模型，支持 1M-token 上下文，并在两个 MiniMax 区域提供。选择签发密钥的区域、模型并测试保存的配置；v1.0.2 修复了它通过 Codex 使用内置连接时的问题。模型目录中仍保留 **Claude Sonnet 5.5**。选择目录条目不会自动替换已保存的主模型。
@@ -278,15 +282,21 @@ Anthropic 模型目录还新增了支持 1M 上下文的 **Claude Fable 5.2**。
 
 等待连接验证和账户可用模型列表，再选择可用模型发送一个简短请求。如果站点或登录不匹配，修正该账户连接并刷新；提供商条目保存成功不代表模型一定可以调用。
 
+### 在首次设置时连接 CodeBuddy {/* #codebuddy-welcome */}
+
+在 **CodeBuddy** 卡片上选账户所属站点（**CodeBuddy (China)** / **CodeBuddy (International)**）。Open-Science 会复用已安装的 CLI，缺少时从配置的 npm 源安装托管运行时。按 CodeBuddy CLI 提示登录，完成后会一起设置 Agent、站点订阅和默认模型。该订阅仅限 CodeBuddy 使用。
+
 ## 连接 Team 账户 {/* #lab-account */}
 
 Lab 已更名为 **Team**。升级后需要重新填写服务器地址并登录一次，原有案例和技能仍保存在原服务器上。
 
-在桌面版打开 **Settings → Team → Connection**，在 **Server address** 填入团队提供的服务器地址。点击 **Test connection**，连接成功后点 **Save**。选择 **Sign in with browser**，在浏览器完成登录后回到 Open-Science。
+在运行 Open-Science 的电脑上，打开桌面应用或[本地网页版](../reference/server.md#local-web-tools)。进入 **Settings → Team → Connection**，在 **Server address** 填写组织提供的地址，依次点击 **Test connection** 和 **Save**。选择 **Sign in with browser**，保留发起登录的页面，授权后返回该页。远程网页会话无法发起此登录。
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="本地网页版的 Team 服务器地址与连接测试" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="本地网页版的 Team 服务器地址与连接测试" />
 
 确认登录账户，在 **Models** 查看分配给你的模型，在 **Usage** 查看用量。选一个可用的 Team 模型，发送一个简短问题。点击 **Refresh models** 可以刷新列表。如果列表为空，先确认团队是否已为该账户分配模型。
 
-使用 Team 模型的请求会经过配置的 Team 服务器。浏览器版不提供 Team 登录。组织案例分享见[研究包教程](research-packages.md#organization-cases)。
+使用 Team 模型的请求会经过配置的 Team 服务器。参见[分享 Team 案例](research-packages.md#organization-cases)。
 
 ## 刷新提供商模型列表 {/* #refresh-models */}
 

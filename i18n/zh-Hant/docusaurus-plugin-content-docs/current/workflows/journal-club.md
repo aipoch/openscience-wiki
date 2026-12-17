@@ -1,7 +1,7 @@
 ---
 title: "準備專題組會資料包"
 last_update:
-  date: '2026-09-16'
+  date: '2026-12-17'
 ---
 
 # 準備專題組會資料包 {/* #准备专题组会资料包 */}
@@ -42,7 +42,7 @@ them automatically. Stop before downloading PDFs. Keep everything in English.
 
 ## 稽核並儲存候選文獻 {/* #审核并保存候选文献 */}
 
-開啟 **Library → Inbox**，點選標題，核對 DOI、作者、年份和出版方頁面。相關文獻選擇 **Accept**，未決定的保留待審，不相關的選擇 **Dismiss**。**Search references** 只篩選已儲存的文獻庫；線上找文獻從會話發起。
+在 **Library → Inbox** 開啟候選文獻，核對 DOI、作者、年份和出版方頁面。相關的選 **Accept**，不相關的選 **Dismiss**，尚未決定的保留待審。**Search references** 只篩選現有紀錄。要自己輸入檢索式，也可以[直接在文獻庫搜尋 PubMed](../guides/library.md#pubmed-search)。
 
 初選中有幾篇未能新增全文。為讓整場組會都有可讀原文，本例保留 Lang，並在同一方向內補找四篇：
 

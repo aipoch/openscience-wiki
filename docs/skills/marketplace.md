@@ -56,7 +56,7 @@ If installation completes but a task cannot run, inspect the missing dependency 
 
 ## Install and share Team skills {/* #team-skills */}
 
-1. On desktop, [sign in to Team](../guides/providers.md#lab-account), then open **Resource center → Skills → Marketplace → Team**. If you only see the official catalog, check your Team connection. Filter by **Category**, open a Skill and review its version, instructions and files. **Install** downloads the package from your team. Open-Science checks its digest against the publisher’s before installing. Review local changes before **Update** replaces files.
+1. [Sign in to Team](../guides/providers.md#lab-account), then open **Resource center → Skills → Marketplace → Team**. If you only see the official catalog, check your Team connection. Filter by **Category**, open a Skill and review its version, instructions and files. **Install** downloads the package from your team. Open-Science checks its digest against the publisher’s before installing. Review local changes before **Update** replaces files.
 2. In **Installed**, open the actions menu of a personal Skill you can distribute and choose **Share with team**. Remove private files and credentials first. Check **Display name**, **Description**, **Category** and a three-part **Version** such as 1.0.0. Confirm **Share with team** to upload the package to the Team server. Check the published version in **Team**. To publish a change, use **Update for team** with a higher version.
 
 ## Submit a Skill to the public marketplace {/* #submit-a-skill */}

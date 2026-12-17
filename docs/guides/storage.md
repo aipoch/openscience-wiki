@@ -1,8 +1,10 @@
 ---
 title: "Storage and archived work"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Storage and archived work
 
@@ -26,6 +28,12 @@ Read **Data location** before backing up or diagnosing a missing file. This is t
 | Total / Available space | Current managed total and device free space | Measurements, not installation requirements |
 
 Disk usage changes with your files and runtimes. Inspect each category before using its management controls; a usage category does not imply that its contents can be safely deleted in one action.
+
+### Clear Notebook caches {/* #notebook-cache */}
+
+In **Settings → Storage**, choose **Clear Notebook caches**. This removes cached package, model and dataset downloads. Environments, files and results stay in place. If you need to work offline, wait until you can download them again. Confirm with **Clear** and check the space freed. Files in use may be kept.
+
+<Screenshot src="/img/open-science/v143/caches.webp" alt="Confirmation before removing cached downloads" width={1440} height={1000} windowBounds={[464, 393, 512, 214]} href="/docs/img/open-science/v143/caches.webp" linkLabel="Confirmation before removing cached downloads" />
 
 <span id="review-relocation-before-submitting" />
 

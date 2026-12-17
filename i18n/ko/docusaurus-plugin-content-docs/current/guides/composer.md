@@ -56,6 +56,24 @@ Composer는 현재 세션에 대한 지침 및 입력 참조를 보내고 실행
 | 대기열에 메시지 추가 | 실행 중에 후속을 준비하십시오. | 대출 요청은 배달 될 때까지 저장되지 않습니다 |
 | 실행 취소 | 현재 실행 중지 | 취소에 대 한 대기; 이미 저장된 결과는 자동으로 undone이 아닙니다. |
 
+## 오프라인으로 초안 받아쓰기 {/* #dictation */}
+
+1. macOS 또는 Windows x64에서 초안이나 템플릿 필드에 커서를 놓고 **Send** 옆의 **Voice input**을 선택하세요. 처음에는 음성 엔진과 표준 중국어, 영어, 광둥어, 일본어, 한국어용 기본 모델을 다운로드합니다. 프랑스어와 스페인어 공용 모델은 **Settings → Model → Local capabilities**에서 설치하세요.
+2. 마이크를 허용하고 안내가 나오면 **Start dictation**을 누르세요. **Recording…**이 표시되면 말하세요. 음성은 이 컴퓨터에서 텍스트로 변환됩니다. 미리보기를 확인하고 **Stop dictation**으로 보관하거나 **Esc**로 버리세요. 어느 쪽도 메시지를 전송하지 않습니다.
+3. 대화를 바꿨다면 원래 초안이나 필드로 돌아가세요. 수정하지 않았다면 원래 커서 위치에 들어갑니다. 초안을 수정했다면 내용을 확인하고 **Insert dictation**을 선택하세요. 전송 전에 이름과 숫자를 확인하세요.
+
+### 로컬 웹 앱에서 받아쓰기 {/* #web-dictation */}
+
+1. Open-Science를 실행하는 컴퓨터에서 로컬 웹 앱에 로그인하고 **Send** 옆의 **Voice input**을 누르세요. **Enable offline dictation** 또는 **Update available**이 표시되면 **Open Settings**로 **Model → Local capabilities**를 확인하세요. 웹 마이크에서는 모델 다운로드를 시작할 수 없습니다.
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="음성 모델을 설치하기 전 표시되는 Open Settings" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="음성 모델을 설치하기 전 표시되는 Open Settings" />
+
+2. 지원되는 Mac 또는 Windows PC에서 **Offline voice input → Install**을 찾으세요. 다른 기기에서는 이 음성 엔진을 쓸 수 없습니다. Linux 데스크톱에는 마이크 버튼이 없습니다.
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Local capabilities의 오프라인 음성 입력" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Local capabilities의 오프라인 음성 입력" />
+
+3. 모델이 준비되면 **Voice input**을 다시 누르고 사이트 설정에서 마이크를 허용하세요. 음성은 이 컴퓨터에서 처리합니다. **Stop dictation**을 누르거나 대화를 전환하면 녹음이 끝나고 원래 초안에 텍스트가 들어갑니다. **Cancel** 또는 **Esc**로 녹음을 버리세요. 확인 후 **Send**를 누르세요.
+
 ## 질문의 정의 {/* #optimize-question */}
 
 프로젝트에서 초안을 작성 **Ask anything**, 다음 선택 **Optimize question** 에이전트 제어 옆에. 구성 가능한 모델이 필요합니다. 작업은 아래의 작업 모델을 사용합니다. **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** 현재 위치
@@ -122,7 +140,7 @@ original column-name mapping in the CSV/report.
 
 ### 초안 복구 또는 턴 재시도 {/* #retry-turn */}
 
-준비 중인 후속 메시지는 **Stop**으로 취소할 수 있습니다. **Message not sent**라면 복원된 내용과 첨부를 확인한 뒤 다시 보내세요. **Message delivery unconfirmed**라면 먼저 대화를 확인해 중복을 피하세요.
+저장이 느리면 메시지는 대기 상태로 남습니다. 중복 전송을 피하려면 저장 확인을 기다리세요. 준비 중인 후속 메시지는 **Stop**으로 취소할 수 있습니다. **Message not sent**라면 복원된 내용과 첨부를 확인한 뒤 다시 보내세요. **Message delivery unconfirmed**라면 먼저 대화를 확인해 중복을 피하세요.
 
 마지막 턴이 실패했다면 원인을 해결하고 이미 수행된 작업과 파일을 확인하세요. **Retry**는 같은 메시지와 턴을 사용하며 기존 출력, 오류 정보, 미전송 초안과 첨부를 유지합니다. 요청을 바꾸려면 [원래 메시지를 수정](sessions.md)하세요.
 
@@ -178,7 +196,9 @@ Hover 또는 **복사 테이블** (Markdown, CSV 또는 TSV), **다운로드 테
 
 ## 드롭 파일로 대화 {/* #conversation-drop */}
 
-대화 영역에서 로컬 파일을 드래그 할 수 있습니다. Composer는 없습니다. 첨부 파일 칩 및 마무리에 업로드를 기다리면 파일 이름을 검사하고 요청을 보내주십시오. 삭제 파일은 메시지를 보낼 수 없습니다. `.science` 연구 패키지를 가져 오기 위해 빈 대화 페이지에 **Import previous research**을 사용하십시오. [연구 패키지](research-packages.md) 참조.
+일반 파일을 대화에 끌어 놓으면 전송 없이 첨부됩니다. [패키지를 가져오려면](research-packages.md#import-and-inspect-a-package) 다른 파일을 섞지 말고 `.science` 파일 하나만 끌어 놓거나 붙여넣으세요.
+
+업로드 후 파일명을 순서대로 확인하세요. 모델은 첨부 당시 버전을 가리키는 참조를 순서대로 받습니다. 원본을 수정했다면 새 버전을 첨부하고 사용할 버전을 명시하세요. 지원되는 이미지는 시각 모델로 직접 전달됩니다. 읽을 수 없는 이미지가 표시되어도 다른 첨부 파일은 사용할 수 있습니다. 해당 이미지를 분석하려면 먼저 교체하세요.
 
 ## 파일 삭제 {/* #drag-file-mention */}
 

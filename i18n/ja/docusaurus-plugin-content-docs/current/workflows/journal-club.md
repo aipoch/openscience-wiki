@@ -1,7 +1,7 @@
 ---
 title: "テーマを絞った読書会の資料を準備する"
 last_update:
-  date: '2026-09-16'
+  date: '2026-12-17'
 ---
 
 # テーマを絞った読書会の資料を準備する {/* #prepare-a-focused-journal-club-reading-pack */}
@@ -38,7 +38,7 @@ them automatically. Stop before downloading PDFs. Keep everything in English.
 
 ## 候補を確認して保存する {/* #review-and-save-the-candidates */}
 
-**Library → Inbox** を開きます。 DOI、作者、年、出版社のページを比較するタイトルを選択します。 関連するレコードを受け入れ、未定のものの保留を保ち、無関係なものを却下します。 **Search references**は保存されたライブラリをフィルタリングします。 会話でオンライン発見を始める。
+**Library → Inbox** で候補を開き、DOI、著者、年、出版社のページを確認します。採用は **Accept**、対象外は **Dismiss**、迷う場合は保留にします。**Search references** は保存済み文献の絞り込みです。自分で検索するには[文献ライブラリの PubMed](../guides/library.md#pubmed-search)を使います。
 
 完全なテキストが追加できない最初の選択はペーパーを含んでいました。 この会議は、読みやすいソースを全体に使用するために、例はLangを保持し、同じトピック内の4つの置換を検索しました。
 

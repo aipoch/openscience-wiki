@@ -3,7 +3,7 @@ sidebar_position: 1
 title: "Index de la page et du contrôle"
 description: "Trouvez chaque bouton Open-Science documenté, entrée, commutateur et résultat par page."
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Index de la page et du contrôle {/* #page-and-control-index */}
@@ -57,6 +57,7 @@ Voir [Configuration pour la première fois](../guides/onboarding.md) et [Configu
 | Sessions | Pin/Unpin, Éditer..., Télécharger tous les artefacts, Afficher le carnet, Exporter la conversation..., Archive, Supprimer |
 | Messages, paramètres, GitHub | Ouvrez les notifications, les paramètres ou le dépôt officiel |
 | Redimensionner gauche/droite, Aperçu d'effondrement | Redimensionner un panneau ou effondrement Aperçu |
+| Sessions / Open previews | [Organiser conversations et aperçus par onglet](../guides/navigation.md#workspace-tabs) |
 
 ## Conversation et compositeur {/* #conversation-and-composer */}
 
@@ -72,6 +73,8 @@ Voir [Configuration pour la première fois](../guides/onboarding.md) et [Configu
 | Contrôles des agents | Specialist, Délégation, Auto-révision, Mode permission | Modifier la politique pour les demandes ultérieures |
 | Modèle | Modèle actif, effort de raisonnement | Modifier le modèle ou l'effort pour les demandes ultérieures |
 | Queue/Envoyer | Queue edit/delete/reorder, Envoyer, Envoyer, Planifier d'abord, Clavardage latéral, Branche, Arrêt | Étape ou soumettre des suivis, choisir un mode, ou arrêter l'exécution en cours |
+| macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Dicter un brouillon hors ligne](../guides/composer.md#dictation) |
+| Application web locale | Voice input, Open Settings | [Dicter dans l’application web locale](../guides/composer.md#web-dictation) |
 | Faire défiler pour terminer | Aller au dernier message |
 
 ## Édition d'images et de présentations {/* #creation-editors */}
@@ -114,6 +117,7 @@ Utilisez [Services d'images](../guides/image-generation.md#configure) pour l'API
 | --- | --- | --- |
 | Barre latérale | Boîte de réception, Toutes les références, Duplicata, Corbeille, Projets, Collections, Paramètres de citation | Choisissez la portée du catalogue ou le gestionnaire de style citation |
 | Ajouter | Ajouter une référence, Importer PDF, Importer des références | Créer des métadonnées ou prévisualiser l'importation de PDF/BibTeX/RIS/NBIB |
+| Add | Search databases and import | [Rechercher dans PubMed et importer des références](../guides/library.md#pubmed-search) |
 | Catalogue | Rechercher, Trier, Filtres, Personnaliser les colonnes, taille de page | Affiner et organiser les références |
 | Barres de sélection | Collecte/projet destination, recherche en texte intégral, déménagement à la corbeille, exportation | Appliquer une action en vrac limitée à des références sélectionnées |
 | Détail de référence | Édition/achèvement des métadonnées, identifiants, collections, projets, pièces jointes, citation, texte intégral | Vérifier ou mettre à jour une référence |
@@ -121,7 +125,7 @@ Utilisez [Services d'images](../guides/image-generation.md#configure) pour l'API
 | Doublons | Sélection de groupes, Comparer, choix de champs, Fusionner | Examiner et fusionner les dossiers tout en préservant les associations |
 | Tâches en arrière-plan | Pause, Résumé, Avis, Annuler | Contrôler les métadonnées en vrac/opérations en texte intégral |
 
-Utilisation **Add from DOI or link** pour un lot examiné d'identificateurs, et **Study overview → Generate overview / Regenerate** à l'intérieur d'une référence pour résumer sa source disponible. Voir [instructions de bibliothèque](../guides/library.md#doi-link-import).
+Utilisation **Add from identifiers or links** pour un lot examiné d'identificateurs, et **Study overview → Generate overview / Regenerate** à l'intérieur d'une référence pour résumer sa source disponible. Voir [instructions de bibliothèque](../guides/library.md#doi-link-import).
 
 ## Notebook et Provenance {/* #notebook-and-provenance */}
 
@@ -188,6 +192,8 @@ Python/R; environnement Activer, Ajouter un interprète, Télécharger/setup, R�
 ### Stockage {/* #storage */}
 
 Stockage de l'application Reveal/Repair; Emplacement des données Changement, Chemin, Parcourir, Vérifications, Migrer/Adopter/Annuler; progrès de la migration Annuler/Reessayer/Redémarrer/Discard; les catégories d'utilisation du disque extensible.
+
+[Vider les caches de Notebook](../guides/storage.md#notebook-cache)
 
 ### General {/* #general */}
 

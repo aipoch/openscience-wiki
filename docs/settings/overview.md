@@ -39,7 +39,7 @@ This search covers representative settings across every panel, not every field o
 |  | [Memory](../guides/memory.md) | Opt-in global and project notes |
 | Connections | [Network](../guides/network.md) | Proxy, package mirrors and Notebook Relaxed/Strict access rules |
 |  | [Remote](../guides/remote-access.md) | Browser access, pairing and trusted devices |
-|  | [Team](../guides/providers.md#lab-account) | Desktop organization sign-in, assigned models and usage |
+|  | [Team](../guides/providers.md#lab-account) | Sign-in on desktop or local web, assigned models and usage |
 |  | [Credentials](../tools/credentials.md) | Keys, tokens, OAuth and credential recovery |
 |  | [Compute](../guides/remote-compute.md) | SSH · Slurm · Kubernetes · Hugging Face Jobs · Modal · Ray |
 | Workspace | [Tags](../guides/tags.md) | Tags and Favorites ordering |

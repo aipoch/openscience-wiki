@@ -10,7 +10,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # 文学ライブラリと引用 {/* #literature-library-and-citations */}
 
-オンラインで新しい論文を探すには、会話でテーマ、対象年、選定条件を伝え、**Library → Inbox** で候補を確認します。[ジャーナルクラブのテーマ検索ワークフロー](../workflows/journal-club.md)を参照してください。**Search references** は Library 内の既存の文献を絞り込む機能で、オンラインの文献検索は行いません。
+自分で探すには文献ライブラリの **Add → Search databases and import** を開き、[PubMed の例](#pubmed-search)に沿って選択します。Agent に候補を依頼するには、[抄読会の手順](../workflows/journal-club.md)のように会話でテーマや条件を伝え、**Library → Inbox** で確認します。**Search references** は登録済み文献の絞り込みです。
 
 図書館は、地元の書誌です。 プロジェクトとコレクションは、そのレコードにリンクします。 別のコレクションに同じ用紙を追加しても別のコピーを必要としません。 [コア読み取りワークフロー](../workflows/core-reading-list.md)の3つの本物PRISMA紙を使用しています。 そのワークフローは、研究目標と受諾チェックリストを所有しています。 このページでは、図書館の制御と記録のライフサイクルについて説明します。
 
@@ -85,6 +85,27 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 | PDF を読み込む | ローカル PDF を 1 つまたは複数のローカル PDF | 各紙に対してメタデータを抽出する。 複数ファイル選択では、以下のバッチフローを使用します。 |
 | 参考文献を読み込む | BibTeX、RISまたはNBIB | 有効な/無効なエントリ、宛先、識別子のマッチ |
 | Import from Zotero | ローカルの Zotero 10 以降のライブラリーまたはコレクション | 一致する文献、対象コレクション、ローカル PDF を確認。[Zotero からのインポート](#zotero-import) |
+| Search databases and import | キーワードまたは PubMed 検索式 | [PubMed 検索](#pubmed-search) |
+
+### PubMed で文献を検索して取り込む {/* #pubmed-search */}
+
+<p className="example-label"><strong>実例</strong> PRISMA の読書リストを作る</p>
+
+1. **Library** で **Collections** 横の **New collection** から **PRISMA reading list** を作成します。**All references → Add → Search databases and import** を開きます。論文ファイルがなくてもキーワードから始められます。
+
+   <Screenshot src="/img/open-science/v143/menu.webp" alt="Add メニューのデータベース検索" width={1440} height={1000} windowBounds={[787, 46, 312, 360]} href="/docs/img/open-science/v143/menu.webp" linkLabel="Add メニューのデータベース検索" />
+
+2. **PubMed** を選び、次の検索式を入力して **Search** を押します。**Abstract** を開き、[Page ら（2021）](https://pubmed.ncbi.nlm.nih.gov/33782057/)の声明と [Akl ら（2024）](https://pubmed.ncbi.nlm.nih.gov/39562017/)の継続更新型レビュー向け拡張を比較します。結果は変化するので誌名と年を確認します。
+
+   `PRISMA 2020 statement[Title] AND BMJ[Journal]`
+
+3. 2 件を選択します。ページを移動しても選択は残ります。**Import to** で **PRISMA reading list** を選び、**Import 2 references** を押します。両方に **Already in this collection** が出たら画面を閉じてコレクションを開きます。
+
+<Screenshot src="/img/open-science/v143/abstract.webp" alt="BMJ の 2 件と取り込み先の PRISMA コレクション" width={1440} height={1000} windowBounds={[350, 50, 740, 900]} href="/docs/img/open-science/v143/abstract.webp" linkLabel="BMJ の 2 件と取り込み先の PRISMA コレクション" />
+
+この例では両方の **Attachment** が空です。全文は別途 **Find full-text PDF** で探します。登録済みなら **Add to this collection**、**In Trash** なら先に復元します。識別子の競合は取り込み前に確認します。
+
+<Screenshot src="/img/open-science/v143/collection.webp" alt="保存した文献 2 件と空の Attachment 列" width={1440} height={1000} windowBounds={[248, 18, 1183, 342]} href="/docs/img/open-science/v143/collection.webp" linkLabel="保存した文献 2 件と空の Attachment 列" />
 
 <ToolOperationGroup>
 <summary>フォルダの選択したPDFをインポートする</summary>
@@ -156,12 +177,12 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## 識別子またはリンクから参照を追加する {/* #doi-link-import */}
 
-IDr-import エントリの名前 **識別子またはリンクから追加** v1.1.0以降では、古いスクリーンショットが表示される場合があります。 **DOIまたはリンクから追加**お問い合わせ サポートされている識別子と下のレビュー手順はまだ適用されます。
+**View examples** で DOI リンク、DOI、arXiv ID、PMID、PMCID の形式を確認します。各行の状態を見て、**Retry** でその行だけ再検索します。取り込み前に競合や無効な項目を絞り込みます。 失敗した情報源を確認します。Crossref に一致がなければ DOI を確認し、タイムアウトや利用制限なら時間を置いてその行だけ再試行します。
 
 
-1. オープン **Library → All references → Add → Add from DOI or link**.
+1. **Library → All references → Add → Add from identifiers or links**
 2. 1行ごとに1つの識別子またはリンクを入力します。 サポートされている入力には、DOI、doi.orgリンク、arXiv ID、または抄録/PDFリンク、PMID、PMCID、公式PubMed/PMCの記事リンクが含まれます。 などの明示的な接頭辞を使用する `PMID: 19621072` パブフィードID 普通の出版社のURLは、このエントリでは受け付けていません。
-3. 選択する **Find reference**。 各バッチは最大 **100 non-empty lines**です。行数は重複を除く前に数えます。長いリストは分割してください。検索時に識別子が正規化され、同じ文献を示す入力がまとめられます。
+3. 選択する **Find references**。 各バッチは最大 **100 non-empty lines**です。行数は重複を除く前に数えます。長いリストは分割してください。検索時に識別子が正規化され、同じ文献を示す入力がまとめられます。
 4. 複数の入力で、結果を点検し、選ぶ **Review references**。 失敗したルックアップを解決したり、それらを残したりする。彼らは保存されていない。 。 **Import references**選択されたレコードを点検し、 **When identifiers match**、それから選ぶ **Import references**.
 5. 単一の入力のために、使用して下さい **Review reference details**メタデータのチェックや編集、重複ポリシーを選択し、選択する **Save** 代わりに。
 6. 採用情報 **Import complete** そして、その作成/再利用/スキップ/失敗したカウントは、保存された参照を再開します。 **Reuse existing reference** 既存のメタデータを保持します。 レコードを比較した後にのみ、提供された別のポリシーを使用します。 PDFを別々に取得する **Find full-text PDF** または **ファイルを追加**.
@@ -200,7 +221,7 @@ DOI と DOI のリンクは同じ論文を識別するので、ルックアッ�
 
 <p className="example-label"><strong>実例</strong> 単原子触媒の論文を要旨から読む</p>
 
-**Add from DOI or link** で DOI `10.1038/s41467-018-08136-3` を追加します。**Non defect-stabilized thermally stable single-atom catalyst** を開いて **Abstract** を確認し、**Generate overview** を選びます。この例では Codex の `gpt-6-astra` を使用し、PDF は添付していません。
+**Add from identifiers or links** で DOI `10.1038/s41467-018-08136-3` を追加します。**Non defect-stabilized thermally stable single-atom catalyst** を開いて **Abstract** を確認し、**Generate overview** を選びます。この例では Codex の `gpt-6-astra` を使用し、PDF は添付していません。
 
 <Screenshot src="/img/open-science/v108/study-overview.webp" alt="5項目、要旨に基づくソース表示、Codex モデルを含む保存済みの英語概要" width={2082} height={1239} windowBounds={[661, 200, 760, 664]} href="/docs/img/open-science/v108/study-overview.webp" linkLabel="5項目、要旨に基づくソース表示、Codex モデルを含む保存済みの英語概要" />
 
@@ -344,7 +365,7 @@ v0.30.2 は、PubMed の作者の名前の解析を修正しました。例え�
 
 ## 完全なテキストの追加と読み込み {/* #add-and-read-full-text */}
 
-**Find full-text PDF**は、該当する公共プロバイダをチェックします:欧州PMC / PMC、OpenAlex、UnpaywallおよびarXiv。 利用可能な識別子と構成された連絡先/認証は、アプリケーパビリティを決定します。 ソース、バージョンラベル、URL を **Add attachment** の前にチェックします。
+**Find full-text PDF**は、該当する公共プロバイダをチェックします:欧州PMC / PMC、OpenAlex、UnpaywallおよびarXiv。 利用可能な識別子と構成された連絡先/認証は、アプリケーパビリティを決定します。 ソース、バージョンラベル、URL を **Add attachment** の前にチェックします。 出版社から取得できない場合、Open-Science は同じ論文を公式のオープンアクセスミラーで探せます。PDF の版を確認してください。
 
 <p className="example-label"><strong>実践例</strong> 出版社PDFをPRISMA 2020レコードに添付</p>
 

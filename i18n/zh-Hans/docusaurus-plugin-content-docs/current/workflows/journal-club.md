@@ -1,7 +1,7 @@
 ---
 title: 准备专题组会资料包
 last_update:
-  date: '2026-09-16'
+  date: '2026-12-17'
 ---
 
 # 准备专题组会资料包
@@ -42,7 +42,7 @@ them automatically. Stop before downloading PDFs. Keep everything in English.
 
 ## 审核并保存候选文献
 
-打开 **Library → Inbox**，点击标题，核对 DOI、作者、年份和出版方页面。相关文献选择 **Accept**，未决定的保留待审，不相关的选择 **Dismiss**。**Search references** 只筛选已保存的文献库；在线找文献从会话发起。
+在 **Library → Inbox** 打开候选文献，核对 DOI、作者、年份和出版方页面。相关的选 **Accept**，不相关的选 **Dismiss**，拿不准的保留待审。**Search references** 只筛选已有记录。要自己输入检索式，也可以[直接在文献库搜索 PubMed](../guides/library.md#pubmed-search)。
 
 初选中有几篇未能添加全文。为让整场组会都有可读原文，本例保留 Lang，并在同一方向内补找四篇：
 

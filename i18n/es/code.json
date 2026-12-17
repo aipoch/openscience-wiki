@@ -1950,5 +1950,17 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "Correcciones en curso, reintentos, Skills de Team y permisos de tareas programadas"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "Búsqueda en PubMed, dictado sin conexión, herramientas web locales y adjuntos"
+  },
+  "docs.outline.reference.v144.title": {
+    "message": "v1.4.4"
+  },
+  "docs.outline.reference.v144.scope": {
+    "message": "Pestañas, dictado en la web local y carpetas de recursos en paquetes"
   }
 }

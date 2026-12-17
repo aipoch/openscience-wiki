@@ -1,7 +1,7 @@
 ---
 title: "Dateien, Artefakte und Versionen"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -18,7 +18,7 @@ Halten Sie die Originaldatei, die hochgeladene Kopie und das generierte Artefakt
 1. Wählen Sie in der gewünschten Sitzung **Session actions → View artifacts**. Der Reiter **Artifacts** zeigt die Ergebnisse der erzeugenden Gesprächsschritte.
 2. Verwenden Sie **Search artifacts…**, um nach Dateinamen zu filtern, wechseln Sie zwischen **Grid view** für visuelle Karten und **List view** für Namen und Details.
 3. Eine gespeicherte Datei ist kein Beweis dafür, dass ihr Inhalt korrekt ist; überprüfen Sie ihre Version und Beweise, bevor Sie sie wiederverwenden.
-4. Auf dem Desktop öffnet **Download all** die Exportauswahl. Prüfen Sie diese vor dem Speichern. Im Browser laden Sie Dateien einzeln herunter. Öffnen Sie gespeicherte Kopien außerhalb der App; der Suchfilter allein bestimmt nicht die Desktop-Exportauswahl.
+4. Öffnen Sie in der Desktop- oder lokalen Web-App **Download all**. Prüfen Sie die Auswahl unabhängig vom Suchfilter, wählen Sie ein Ziel und vergleichen Sie die gespeicherten Dateien mit der Auswahl. Achten Sie im Browser auf unvollständige Downloads.
 
 Verwenden Sie die Projekt-**Files**-Ansicht unten für Eingaben und Ergebnisse über Sitzungen hinweg. Löschen einer Suche stellt versteckte Übereinstimmungen wieder her; es werden keine gelöschten Dateien neu erstellt. Wenn die Indexierung einen Fehler meldet, versuchen Sie es erneut, bevor Sie zu dem Schluss kommen, dass die Sitzung keine Artefakte hat.
 

@@ -1,7 +1,7 @@
 ---
 title: "Dépannage et questions communes"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Dépannage et questions communes {/* #troubleshooting-and-common-questions */}
@@ -42,7 +42,7 @@ Lorsque **Desktop connection lost** apparaît, attendez le rétablissement de l�
 
 1. Sélectionnez **Reconnect**. **Restoring desktop connection…** indique que l’application actualise l’état du backend d’origine. Attendez que les commandes redeviennent disponibles.
 2. Rouvrez la conversation, l’exécution Notebook ou le fichier d’origine. Une opération envoyée avant l’interruption peut être terminée même si sa réponse n’a pas été affichée. Vérifiez son état avant de la soumettre à nouveau ; la reconnexion ne répète pas automatiquement les opérations déjà envoyées.
-3. Si le backend d’origine n’est plus disponible, sélectionnez **Quit app**, puis rouvrez l’application. Reconnect ne redémarre pas un backend arrêté et ne bascule pas vers une autre instance.
+3. Attendez le service local. **Retry** cherche d’abord un service actif. Si Windows propose **Quit and reopen** après un échec, enregistrez les brouillons accessibles avant de le choisir.
 4. Avant de quitter, conservez les éléments non enregistrés encore accessibles et lisez la confirmation. Quitter pendant une déconnexion ne confirme pas l’arrêt du backend. Pour une instance lancée par la CLI, vérifiez le même profil avec `open-science status --json` ; consultez [la gestion et l’arrêt du backend](../reference/server.md#backend-ownership).
 
 L’interface du navigateur suspend les commandes pendant la récupération des mises à jour manquées. Si **Reload required** apparaît, copiez les brouillons non envoyés avant de sélectionner **Reload**. Si leur stockage a échoué, confirmez d’abord que vous avez enregistré une copie. Les mentions sont restaurées sous forme de texte ; vérifiez aussi les pièces jointes avant l’envoi. **Pairing required** signifie que l’autorisation d’accès a expiré : rouvrez le lien Web de l’hôte ou suivez [la procédure d’association à distance](remote-access.md), au lieu de soumettre la tâche plusieurs fois.
@@ -267,6 +267,8 @@ Cela n'accorde pas l'accès à un papier payant ou ne fournit pas d'authentifica
 Lorsque l'espace de travail affiche la récupération du service local, attendez que la connexion revienne avant de répéter une action. Le brouillon Compositeur est conservé, tandis que les actions non disponibles restent bloquées. Après la reconnexion, inspectez la conversation ou lancez un enregistrement pour voir si la demande précédente a été acceptée. Reprendre de l'état réel plutôt que d'envoyer la même tâche deux fois.
 
 ## Répondre à une erreur de fournisseur de modèle {/* #provider-errors */}
+
+Si **Authentication required** apparaît, reconnectez le compte ou vérifiez la clé. La réponse partielle visible disparaît à la reprise.
 
 Lisez la cause indiquée avec la réponse ratée. Pour les erreurs d'authentification ou d'autorisation de compte, vérifiez la connexion du fournisseur; pour les quotas épuisés, inspecter l'utilisation de ce compte; pour les limites de tarifs, attendez avant de réessayer. Pour un modèle non disponible, rafraîchir la liste prise en charge et choisir un modèle accessible. Une connexion perdue ou une réponse interrompue nécessite une vérification de la session en cours et un travail d'outil terminé avant de soumettre à nouveau. Pour une limite de contexte, réduisez le matériel fourni ou commencez une continuation bien ciblée. Changer de fournisseur n'est pas nécessaire pour chaque erreur.
 

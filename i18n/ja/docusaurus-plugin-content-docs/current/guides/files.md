@@ -1,7 +1,7 @@
 ---
 title: "ファイル、アーティファクト、バージョン"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -18,7 +18,7 @@ import Screenshot from '@site/src/components/Screenshot';
 1. 対象セッションで **Session actions → View artifacts** を選び、**Artifacts** タブを開きます。生成した会話ターンに関連する成果物を表示します。
 2. **Search artifacts…** でファイル名を検索し、**Grid view / List view** を切り替えます。
 3. プレビューを開き、生成元のターン、版、証拠と照合します。保存成功だけで内容の正しさは保証されません。
-4. デスクトップの **Download all** では対象を確認して保存します。ブラウザーでは必要なファイルを個別にダウンロードします。アプリ外でコピーを開いて確認してください。検索条件だけで一括エクスポート対象が決まるとは限りません。
+4. デスクトップ版またはローカル Web 版で **Download all** を開きます。検索条件とは別に選択内容を確認し、保存先を選んでファイルを照合します。ブラウザーでは一部だけのダウンロードに注意してください。
 
 複数セッションの入力と結果にはプロジェクトの **Files** を使います。索引エラーは再試行してから空か判断します。検索解除は非表示項目を戻す操作で、削除済みファイルの復元ではありません。
 

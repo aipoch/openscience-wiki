@@ -1,7 +1,7 @@
 ---
 title: "서비스 및 브라우저 액세스"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # 서비스 및 브라우저 액세스 {/* #headless-service-and-browser-access */}
@@ -102,7 +102,7 @@ open-science start --credential-store=file --no-open
 
 데스크톱 종료 후에도 브라우저 또는 자동화 작업을 계속하려면 같은 프로필을 명시적으로 시작합니다. 창을 트레이로 닫는 것은 앱 종료가 아닙니다. 전체 중지 전 작업을 마치고 `status --json`으로 확인합니다.
 
-연결이 끊긴 데스크톱에는 **Reconnect**와 **Quit app**이 있습니다. 재연결은 작업을 다시 제출하지 않습니다. [연결 복구](../guides/troubleshooting.md#connection-recovery)에 따라 처리하고 응답을 잃은 작업은 재시도 전에 결과를 확인합니다.
+로컬 서비스 복구를 기다리세요. **Retry**는 실행 중인 서비스를 먼저 확인합니다. Windows에서 복구 실패 후 **Quit and reopen**이 나타나면 접근 가능한 초안을 먼저 저장하세요. 다시 연결한 뒤 재제출 전에 기존 작업을 확인하세요. [데스크톱 연결 복구](../guides/troubleshooting.md#connection-recovery).
 
 ### 데스크톱 종료가 중단된 후 재연결 {/* #desktop-service-recovery */}
 
@@ -119,6 +119,16 @@ CLI 앱 업데이터는 제거된 상태입니다. `open-science update --json` 
 데스크톱 업데이트에서 CLI 서비스 중지 및 관리 방식 변경을 요청하면 대상과 작업을 확인합니다. 취소하면 원래 서비스가 계속 실행됩니다. 이 작업은 독립 CLI 프로그램 파일을 갱신하지 않습니다. 점유 및 복구 안내를 따르고 잠금 파일이나 설정을 삭제하지 마세요.
 
 업그레이드 후 버전과 원래 데이터, `status --json`, `doctor --json`을 확인합니다. 인증 정보 저장 모드를 유지합니다. [1.x 호환성](../guides/installation.md#version-compatibility)은 서로 다른 데스크톱/백엔드 버전 혼용을 보장하지 않습니다. [공식 런타임 안내](https://github.com/aipoch/open-science/blob/v1.0.5/docs/standalone-runtime.md), [CLI](cli.md), [Task SDK](api.md)를 참고하세요.
+
+## 같은 컴퓨터에서 브라우저로 작업하기 {/* #local-web-tools */}
+
+서비스가 실행되는 컴퓨터에서 로컬 웹 앱에 로그인하세요. 이 컴퓨터의 권한을 사용하므로 로컬 접속 링크를 공유하지 마세요. 원격 브라우저에서는 다음 기능을 사용할 수 없습니다.
+
+[로컬 웹 앱에서 받아쓰기](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
+
+**Skills**에서 Agent 디렉터리를 검색하고 설명을 읽은 후 가져오세요. 스킬을 내보낼 수도 있습니다. **Specialists**에서 전문가를 만들거나 복제하고 내보내기 전에 미리 보세요. 마켓에서 출처와 다운로드 진행 상황을 확인하세요.
+
+Connector 인증 요청을 처리하거나 [Team에 로그인](../guides/providers.md#lab-account)하세요. 인계를 재시도하거나 취소하기 전에 기록을 확인하세요. 대화, Notebook, [결과물](../guides/files.md#session-artifacts), 재현성 자료를 내보낸 후 브라우저 다운로드 위치에서 확인하세요.
 
 ## 웹 작업공간의 Compute {/* #web-compute */}
 

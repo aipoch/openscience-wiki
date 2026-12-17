@@ -1,8 +1,10 @@
 ---
 title: "存储与归档内容"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 存储与归档内容
 
@@ -26,6 +28,12 @@ last_update:
 | Total / Available space | 托管总量与设备剩余空间 | 是测量值，不是最低安装要求 |
 
 磁盘占用随文件与运行环境变化。读取各类别的实际占用，再使用对应管理入口；统计类别不意味着该类内容可以安全地一键清理。
+
+### 清理 Notebook 缓存 {/* #notebook-cache */}
+
+在 **Settings → Storage** 点击 **Clear Notebook caches**。此操作清理已缓存的软件包、模型和数据集下载，保留环境、文件和结果。如果近期要离线工作，建议等能重新下载时再清理。点击 **Clear** 确认并查看释放的空间。正在使用的文件可能会保留。
+
+<Screenshot src="/img/open-science/v143/caches.webp" alt="清理 Notebook 下载缓存前的确认窗口" width={1440} height={1000} windowBounds={[464, 393, 512, 214]} href="/docs/img/open-science/v143/caches.webp" linkLabel="清理 Notebook 下载缓存前的确认窗口" />
 
 <span id="提交迁移前检查" />
 

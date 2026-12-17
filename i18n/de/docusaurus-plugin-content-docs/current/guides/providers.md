@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # Anbieter und lokales Modell-Setup {/* #provider-and-local-model-setup */}
@@ -227,6 +229,8 @@ Wählen Sie das genaue Modell aus, das für Ihren aktiven Agenten angeboten wird
 
 ## Neue Katalogauswahl {/* #catalog-models */}
 
+Mit OpenAI-API-Schlüssel oder beiden Codex-Abo-Anmeldungen ist **GPT-6.3 Astra** verfügbar. Das Kontextfenster umfasst 1.050.000 Token, die Ausgabe maximal 128.000. Wählen Sie den Denkaufwand aus **low / medium / high / xhigh / max**. Das OpenAI-Standardmodell bleibt gleich.
+
 Die v0.33.1-Anbieterkataloge fügen **GPT-6** und **Claude Opus 5.5** hinzu. Öffnen Sie die Modellliste des Anbieters und wählen Sie einen Eintrag aus, der vom aktiven Framework und Ihrem Konto unterstützt wird. Die Katalogpräsenz gewährt keinen Zugriff auf das gespeicherte Main-Modell oder wechselt es. Validieren Sie den Anbieter und senden Sie eine kleine Anfrage, bevor Sie ein geändertes Modell für die Forschung verwenden.
 
 **MiniMax M3.1 Flash** ist das veröffentlichte multimodale Modell mit einem 1M-Token-Kontext, das in beiden MiniMax-Regionen verfügbar ist. Wählen Sie die Region aus, die Ihren Schlüssel ausgegeben hat, wählen Sie das Modell aus und testen Sie die gespeicherte Konfiguration. v1.0.2 behebt die eingebaute Verbindung über den Codex. **Claude Sonnet 5.5** bleibt im Anbieterkatalog. Die Auswahl eines Katalogeintrags ersetzt nicht automatisch das gespeicherte Hauptmodell.
@@ -279,15 +283,21 @@ Wählen Sie den unterstützten vorhandenen Login-Verbindung oder Browser-Anmelde
 
 Warten Sie auf die Verbindungsüberprüfung und die entdeckten Modelle des Kontos. Wählen Sie ein verfügbares Modell aus und senden Sie eine kurze Anfrage vor einer längeren Aufgabe. Wenn die Website oder die Anmeldung falsch ist, korrigieren Sie diese Kontoverbindung und aktualisieren Sie sie; eine gespeicherte Anbieterzeile beweist nicht, dass ein Modell zugänglich ist.
 
+### CodeBuddy bei der Einrichtung verbinden {/* #codebuddy-welcome */}
+
+Wählen Sie auf der Karte **CodeBuddy** die Website Ihres Kontos (**CodeBuddy (China)** / **CodeBuddy (International)**). Fehlt die CLI, installiert Open-Science die verwaltete Laufzeit aus der konfigurierten npm-Registry. Melden Sie sich über die CodeBuddy-CLI an. Agent, Abo und Standardmodell werden zusammen eingerichtet. Das Abo gilt nur für CodeBuddy.
+
 ## Team-Konto verbinden {/* #lab-account */}
 
 Lab heißt jetzt **Team**. Geben Sie nach dem Update einmal die Serveradresse erneut ein und melden Sie sich an. Fälle und Skills bleiben auf dem bisherigen Server.
 
-Verwenden Sie die Desktop-App und die Team-Server-Adresse, die von Ihrer Organisation bereitgestellt wird. Geben Sie in **Settings → Team → Connection** **Server address** ein, verwenden Sie **Test connection**, dann **Save**. Wählen Sie **Sign in with browser**, schließen Sie die Anmeldung Ihrer Organisation ab und kehren Sie zu Open-Science zurück. Der Autorisierungs-Tab wird geschlossen, wenn die Anmeldung abgeschlossen ist.
+Öffnen Sie auf dem Rechner mit Open-Science die Desktop-App oder die [lokale Web-App](../reference/server.md#local-web-tools). Geben Sie unter **Settings → Team → Connection** die **Server address** Ihrer Organisation ein. Wählen Sie **Test connection**, **Save** und **Sign in with browser**. Lassen Sie die Ausgangsseite offen und kehren Sie nach der Autorisierung dorthin zurück. Über eine entfernte Websitzung ist diese Anmeldung nicht möglich.
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="Team-Serveradresse und Verbindungstest in der lokalen Web-App" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="Team-Serveradresse und Verbindungstest in der lokalen Web-App" />
 
 Überprüfen Sie das Konto, **Modelle** und **Verwendung** zugewiesen. Wählen Sie in den Modellsteuerelementen ein verfügbares Team-Modell aus und senden Sie eine kleine Anfrage. **Refresh models** aktualisiert die zugewiesene Liste; eine leere Liste bedeutet, dass dieses Konto keine zugewiesenen Team-Modelle hat, nicht dass Ihre anderen Anbieter verschwunden sind.
 
-Anfragen mit einem Team-Modell gehen über den konfigurierten Team-Server. Die Browserversion bietet keine Team-Anmeldung. Die Organisations-Case-Sharing wird in [Forschungspakete](research-packages.md#organization-cases) beschrieben.
+Anfragen an Team-Modelle laufen über Ihren Team-Server. Siehe [Team-Beispiele teilen](research-packages.md#organization-cases).
 
 ## Erfrischen Sie die Modelle eines Anbieters {/* #refresh-models */}
 

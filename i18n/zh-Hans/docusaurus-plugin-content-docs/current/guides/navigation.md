@@ -1,8 +1,10 @@
 ---
 title: "导航与搜索"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 导航与搜索
 
@@ -32,6 +34,20 @@ last_update:
 工作区包含会话侧栏、对话区和可选预览区。**Files** 打开文件库，**Library** 打开文献，**Open notebook** 打开执行记录。点击预览标签切换文件；打开另一份结果可以增加标签，原有标签仍保留。
 
 拖动 **Resize left panel / Resize right panel** 调整宽度。阅读宽表时可收起侧栏或预览面板，再用边缘控件展开。这些布局操作不会取消任务、删除文件或清除版本。文件库全屏与单文件全屏是不同控件，关闭相应视图才能回到原布局。
+
+### 用标签页整理会话和预览 {/* #workspace-tabs */}
+
+<p className="example-label"><strong>案例演示</strong> 并排看组会的两个讨论问题</p>
+
+1. 在同一项目里，先开一个会话讨论研究设计。点 **New**，在第二个会话里讨论结果，写下追问，先不发送。如果只有一栏，点 **Files** 打开右栏。
+
+   <Screenshot src="/img/open-science/v144/opened.webp" alt="左侧两个会话标签页，右侧已打开 Files" width={1440} height={1000} windowBounds={[12, 8, 1416, 346]} href="/docs/img/open-science/v144/opened.webp" linkLabel="左侧两个会话标签页，右侧已打开 Files" />
+
+2. 把第二个会话标签拖到右栏顶部的 **Files** 旁边。对照两边的回答，确认草稿在右侧再发送。预览标签也能跨栏拖动，遇到提示先保存修改。预览里的操作仍归原会话。
+
+   <Screenshot src="/img/open-science/v144/compare.webp" alt="左侧讨论研究设计，右侧讨论结果并保留了未发送的草稿" width={1440} height={1000} windowBounds={[249, 8, 1182, 981]} href="/docs/img/open-science/v144/compare.webp" linkLabel="左侧讨论研究设计，右侧讨论结果并保留了未发送的草稿" />
+
+布局按项目保存，至少保留一栏。焦点在标签上时，按 **← / →** 切换，**Home / End** 跳到首尾，**Delete** 关闭标签页。
 
 ## 选择正确的搜索范围
 

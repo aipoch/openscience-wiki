@@ -1,7 +1,7 @@
 ---
 title: "レビュアーとオートレビュー"
 last_update:
-  date: '2026-09-17'
+  date: '2026-12-17'
 ---
 
 # レビュアーとオートレビュー {/* #reviewer-and-auto-review */}
@@ -32,6 +32,8 @@ last_update:
 4. **Go to transcript** を選択して **Session Reviewer** を開きます。 モデル、タイムスタンプ、PASS/FAIL ステートメント、証拠の参照、**Reviewer log** を確認してください。
 5. 修正が必要な場合は、Main Agent のフォローアップとお子様の許可リクエストを検査してください。 レビューは、これらの操作を自動的に付与しません。
 6. 識別された問題に対処した後、**Re-run review**を使用してください。 必要な入力や操作がまだ利用できなくなった場合は、未解決の検索を保存します。
+
+**Review incomplete** なら会話で **Re-run review** を選びます。OpenCode でのレビューはターンの閲覧、実行ログの照会、成果物の閲覧、指摘の提出に限られます。修正は作業中の会話で行います。
 
 <p className="example-label"><strong>実践例</strong> 未解決の発見でレビューを読む</p>
 

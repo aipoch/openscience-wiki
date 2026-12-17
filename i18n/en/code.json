@@ -2031,5 +2031,17 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "Correct a running task, retry a turn, share Team skills and review scheduled permissions"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "PubMed search, offline dictation, local web tools and package attachments"
+  },
+  "docs.outline.reference.v144.title": {
+    "message": "v1.4.4"
+  },
+  "docs.outline.reference.v144.scope": {
+    "message": "Workspace tabs, local web dictation and resource folders in research packages"
   }
 }

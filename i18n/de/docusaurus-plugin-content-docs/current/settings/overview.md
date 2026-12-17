@@ -39,7 +39,7 @@ Diese Suche umfasst repräsentative Einstellungen in jedem Panel, nicht in jedem
 |  | [Erinnerungen](../guides/memory.md) | Opt-in Global- und Projektnotizen |
 | Verbindungen | [Netzwerk](../guides/network.md) | Proxy, Paketspiegel und Notebook Entspannte / strenge Zugangsregeln |
 |  | [Remote](../guides/remote-access.md) | Browserzugriff, Kopplung und vertrauenswürdige Geräte |
-|  | [Team](../guides/providers.md#lab-account) | Desktop-Organisationsanmeldung, zugewiesene Modelle und Nutzung |
+|  | [Team](../guides/providers.md#lab-account) | Desktop- oder lokale Web-Anmeldung, zugewiesene Modelle und Nutzung |
 |  | [Anmeldeinformationen](../tools/credentials.md) | Schlüssel, Token, OAuth und Credential Recovery |
 |  | [Rechenressourcen](../guides/remote-compute.md) | SSH · Slurm · Kubernetes · Hugging Face Jobs · Modal · Ray |
 | Arbeitsbereich | [Tags](../guides/tags.md) | Tags und Favoriten bestellen |

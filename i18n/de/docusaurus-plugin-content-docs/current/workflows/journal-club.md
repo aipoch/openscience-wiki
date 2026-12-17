@@ -1,7 +1,7 @@
 ---
 title: "Bereiten Sie ein fokussiertes Journal-Club-Lesepaket vor"
 last_update:
-  date: '2026-09-16'
+  date: '2026-12-17'
 ---
 
 # Bereiten Sie ein fokussiertes Journal-Club-Lesepaket vor {/* #prepare-a-focused-journal-club-reading-pack */}
@@ -38,7 +38,7 @@ Der <a href="/docs/examples/research-workflows/single-atom-search-log.md" downlo
 
 ## Überprüfen und speichern Sie die Kandidaten {/* #review-and-save-the-candidates */}
 
-Öffnen Sie **Library → Inbox**. Wählen Sie einen Titel aus, um seine DOI, Autoren, Jahr und Herausgeberseite zu vergleichen. Akzeptieren Sie relevante Aufzeichnungen, lassen Sie unentschlossene anhängig und entlassen Sie irrelevante. **Search references** filtert die gespeicherte Bibliothek; Starten Sie die Online-Entdeckung im Gespräch.
+Prüfen Sie unter **Library → Inbox** DOI, Autoren, Jahr und Verlagsseite. Wählen Sie **Accept** für passende und **Dismiss** für unpassende Artikel. Lassen Sie Zweifelsfälle offen. **Search references** filtert gespeicherte Einträge. Für eigene Suchanfragen nutzen Sie [PubMed in der Bibliothek](../guides/library.md#pubmed-search).
 
 Die erste Auswahl umfasste Papiere, deren Volltexte nicht hinzugefügt werden konnten. Um dieses Treffen durchweg lesbare Quellen verwenden zu lassen, behielt das Beispiel Lang bei und suchte nach vier Ersetzungen innerhalb desselben Themas:
 

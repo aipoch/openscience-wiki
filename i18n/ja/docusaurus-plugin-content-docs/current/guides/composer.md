@@ -56,6 +56,24 @@ Composer は、指示を送信し、現在のセッションに参照を入力�
 | メッセージをキューに追加 | 実行中にフォローアップの準備 | 保留中のリクエスト 納品まで保存不可 |
 | 実行をキャンセル | 現在の実行を停止する | キャンセル待ち 既に保存された結果は自動的に元に戻りません |
 
+## オフラインで下書きを音声入力する {/* #dictation */}
+
+1. macOS または Windows x64 で下書きかテンプレートの欄にカーソルを置き、**Send** の横の **Voice input** を選びます。初回は音声エンジンと標準中国語、英語、広東語、日本語、韓国語用の基本モデルをダウンロードします。フランス語とスペイン語の共通モデルは **Settings → Model → Local capabilities** で追加します。
+2. マイクを許可し、必要に応じて **Start dictation** を押します。**Recording…** が表示されたら話します。音声は端末上で文字に変換されます。プレビューを確認し、**Stop dictation** で残すか **Esc** で破棄します。どちらも送信はしません。
+3. 会話を切り替えた場合は元の下書きや欄に戻ります。変更がなければ元のカーソル位置に入ります。編集済みなら内容を確認して **Insert dictation** を選びます。送信前に固有名詞と数字を確認します。
+
+### ローカル Web 版で音声入力する {/* #web-dictation */}
+
+1. Open-Science を実行中の端末でローカル Web 版にログインし、**Send** 横の **Voice input** を選びます。**Enable offline dictation** または **Update available** が出たら **Open Settings** で **Model → Local capabilities** を確認します。マイクからモデルのダウンロードは開始できません。
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="音声モデルの導入前に表示される Open Settings" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="音声モデルの導入前に表示される Open Settings" />
+
+2. 対応する Mac または Windows PC で **Offline voice input → Install** を探します。別端末から音声エンジンは利用できません。Linux デスクトップ版にマイクはありません。
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Local capabilities のオフライン音声入力" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Local capabilities のオフライン音声入力" />
+
+3. 準備後、**Voice input** を再度選び、サイト設定でマイクを許可します。音声は端末内で処理されます。**Stop dictation** または会話の切り替えで録音が止まり、元の下書きに挿入されます。**Cancel** か **Esc** で録音を破棄できます。確認して **Send** を押します。
+
 ## ドラフト質問の削除 {/* #optimize-question */}
 
 プロジェクトでは、ドラフトを書く **Ask anything**、それから選ぶ **Optimize question** エージェントコントロールの横にある。 設定されたモデルが必要です。 アクションはタスクモデルを下で使用する **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** メインページ
@@ -122,7 +140,7 @@ original column-name mapping in the CSV/report.
 
 ### 下書きの復元と再試行 {/* #retry-turn */}
 
-準備中の追記は **Stop** で取り消せます。**Message not sent** なら復元された本文と添付を確認して再送します。**Message delivery unconfirmed** なら重複を防ぐため先に会話を確認します。
+保存に時間がかかると送信は保留になります。重複を避けるため確認を待ってください。準備中の追記は **Stop** で取り消せます。**Message not sent** なら復元された本文と添付を確認して再送します。**Message delivery unconfirmed** なら重複を防ぐため先に会話を確認します。
 
 直近のターンが失敗したら原因を解消し、実行済みの処理やファイルを確認します。**Retry** は同じメッセージとターンを使い、既存の出力、エラーの詳細、未送信の下書きと添付を残します。元の依頼を変える場合は[編集して改訂版を作成](sessions.md)します。
 
@@ -178,7 +196,9 @@ original column-name mapping in the CSV/report.
 
 ## ファイルを会話にドロップする {/* #conversation-drop */}
 
-コンポーザーだけでなく、ローカルファイルを会話エリアにドラッグすることができます。 添付ファイルチップとアップロードが完了するまで待ってから、ファイル名を調べて、リクエストを送信します。 ファイルをドロップすると、メッセージが送信されません。 `.science` リサーチパッケージをインポートするには、空の会話ページで **Import previous research** を使用します。 [研究パッケージ](research-packages.md) を参照してください。
+通常のファイルは会話にドロップすると送信せずに添付されます。[パッケージを取り込む](research-packages.md#import-and-inspect-a-package)には、他のファイルと混ぜずに `.science` ファイルを 1 つドロップするか貼り付けます。
+
+アップロード後、ファイル名を順に確認します。モデルは添付時の版を指す参照を順番に受け取ります。元のファイルを編集した場合は新版を添付し直し、使う版を指定します。対応画像は視覚モデルに直接渡ります。読めない画像の名前が表示されても他の添付は使えます。その画像を分析する前に差し替えてください。
 
 ## ドラッグしてファイルをメンションする {/* #drag-file-mention */}
 

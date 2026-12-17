@@ -27,6 +27,8 @@ import Screenshot from '@site/src/components/Screenshot';
 4. 出現 **Research film ready** 後，檢查標題和時長，選擇 **Play research film**。
 5. 完整播放一次，對照源會話檢查數值、單位、解釋、畫面、旁白與限制說明，尤其確認假設案例和初步結果仍被準確標明。
 
+若有圖表，請回到原表核對欄位、篩選條件、列順序與繪圖數值。中文對話產生的影片將中文字幕放在英文字幕上方，旁白只讀英文。
+
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation、Operation replay 與 Scene video 三種模式" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation、Operation replay 與 Scene video 三種模式" />
 
 每個會話分支分別保存自己的影片。生成或觀看前先打開目標分支，一個分支的影片不會自動代表另一個分支。旁白雖然在本地生成，影片編寫仍會消耗模型 Token。
@@ -55,28 +57,45 @@ v1.2.1 中，切換到其他會話不會停止影片生成。保持應用運行�
 
 在預覽中打開生成的播放器，通過 **More actions → Download** 保存可獨立播放的 HTML 文件。需要視頻文件時選擇 **Export MP4**；如有提示，先點 **Install and export**。通過桌面保存對話框或瀏覽器下載流程保存，再檢查實際文件。旁白資源與 MP4 導出組件是兩項獨立下載。
 
+從預覽選單或分頁選單儲存同一部研究影片，都會保留相同的無損旁白。
+
 等待導出結束，然後在 Open-Science 之外重新打開保存的文件，檢查畫面、聲音、字幕和結尾。取消保存對話框不會產生導出文件。如果接收者需要檢查底層證據，保留原會話或 [`.science` 研究包](research-packages.md)；單獨的 MP4 用於演示。
 
 ![研究影片播放器與 MP4 導出控件](/img/open-science/v120/film-player.webp)
 
 ## 準備 3D 場景影片 {/* #scene-video */}
 
-1. 在目標分支中，請 Agent 使用 **3d-assets**，根據已有研究產物製作可用於影片的場景併發布爲產物。說明需要使用的圖、模型和解釋，先檢查場景及其證據。
+1. 在目標分支中，請 Agent 使用 **3D Assets**，根據已有研究產物製作可用於影片的場景併發布爲產物。說明需要使用的圖、模型和解釋，先檢查場景及其證據。
 2. 等待該輪迴復完成，打開 **Generate research film → Film mode → Scene video**。
 3. 如果出現 **This branch needs a film-ready 3D scene.**，返回同一分支準備或修正場景。只選擇影片模式不會自動補齊場景。
 4. 條件滿足後開始生成，完整檢查播放器、旁白與場景導航，再導出。3D 展示不增加新的實驗證據。 在播放器中核對所選場景的名稱、展示項目和互動控制項。如果場景支援將平面圖投影到三維檢視，分享前試一下這個操作。
 
-對話框提供以下請求示例，可按自己的材料調整：
+缺少場景時，在可編輯的分支依序按 **Copy prompt → Go to conversation**。貼上後確認 **/3D Assets** 顯示為 Skill 引用再送出。影片從目前可見對話的第一則訊息開始播放，產生時會自動採用後來修改過的場景。
 
-```text
-Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
-```
+<Screenshot src="/img/open-science/v144/scene-original.webp" alt="Scene video 提供 Copy prompt 和 Go to conversation" width={1440} height={1000} windowBounds={[360, 140, 720, 551]} href="/docs/img/open-science/v144/scene-original.webp" linkLabel="Scene video 提供 Copy prompt 和 Go to conversation" />
 
 ## 在瀏覽器中生成與分享 {/* #web-film */}
 
 已認證的本地網頁版支持生成和導出研究影片。首次渲染需要下載約 **100 MB** 的瀏覽器組件，並緩存在宿主電腦。下載時保持聯網，生成與導出期間保持宿主電腦運行。組件下載不會上傳會話；影片內容編寫仍使用配置的模型提供方。
 
 已配對瀏覽器也可生成和播放影片，不會接管桌面端當前會話視圖。播放器使用隔離文檔，不允許外部網絡請求、表單、彈窗或應用控制。需要獨立副本時導出 HTML 播放器，分享前重新打開檢查。這些影片功能不會同時開放遠程網頁中其他僅限桌面的操作。
+
+## 在終端機管理研究影片 {/* #film-cli */}
+
+先[準備工作階段與旁白](#prepare-film)，把指令裡的專案、工作階段和分支 ID 換成實際值。每次操作都使用相同分支和模式。可選模式有 **research-explanation**、**operation-replay** 和 **scene-video**。
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+重複執行 **status** 查看本次任務是否完成。重新產生期間可能仍能看到舊影片。需要中止時，把 **status** 換成 **cancel**。匯出前確認要保留的版本，用其 **result.filmId** 取代 **FILM_ID**。
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+需要 HTML 播放器時，將 **--output** 改為 **./film.html** 並移除 **--resolution** 及其值。核對回執中的 **bytes** 和 **sha256**，再開啟檔案檢查播放效果。 [SDK / MCP](../reference/api.md#film-api)
 
 ## 重新生成或恢復 {/* #film-recovery */}
 

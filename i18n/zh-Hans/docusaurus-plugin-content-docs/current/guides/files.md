@@ -1,7 +1,7 @@
 ---
 title: "文件、产物与版本"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -18,7 +18,7 @@ import Screenshot from '@site/src/components/Screenshot';
 1. 打开目标会话，选择 **Session actions → View artifacts**，进入该会话的 **Artifacts** 标签页，查看与生成轮次关联的产物。
 2. 在 **Search artifacts…** 中输入文件名片段筛选。**Grid view** 适合看预览卡片，**List view** 适合检查名称和详情。
 3. 打开文件预览，并对照产生它的那轮对话。保存成功不代表内容正确；复用前检查版本与证据。
-4. 桌面端通过 **Download all** 打开导出选择，确认后保存；浏览器中逐个下载需要的文件。保存后在应用外重新打开检查，不要仅凭搜索条件推断桌面批量导出的范围。
+4. 在桌面端或本地网页版打开 **Download all**。即使搜索过，也要核对导出列表中实际勾选的文件。选择保存位置后逐项核对，尤其要留意浏览器是否只下载了部分文件。
 
 需要跨会话查找输入与结果时，使用下方的项目 **Files** 视图。清空搜索会恢复被筛选隐藏的匹配项，不会恢复已删除文件。如索引报错，先重试，不能直接判断会话没有产物。
 

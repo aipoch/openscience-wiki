@@ -39,7 +39,7 @@ last_update:
 |  | [メモリ](../guides/memory.md) | オプトイン・グローバルとプロジェクトノート |
 | 接続 | [ネットワーク](../guides/network.md) | プロキシ、パッケージミラー、Notebookリラックス/厳格なアクセスルール |
 |  | [リモート](../guides/remote-access.md) | ブラウザアクセス、ペアリング、信頼できるデバイス |
-|  | [Team](../guides/providers.md#lab-account) | デスクトップの組織のサインイン、割り当てられたモデルおよび使用法 |
+|  | [Team](../guides/providers.md#lab-account) | デスクトップ版とローカル Web 版でのログイン、割り当てモデルと使用量 |
 |  | [資格情報](../tools/credentials.md) | キー、トークン、OAuth、クレデンシャルリカバリ |
 |  | [コンピュート](../guides/remote-compute.md) | SSH・Slurm・Kubernetes・ハッギングフェイスジョブ・モーダル・レイ |
 | ワークスペース | [タグ](../guides/tags.md) | タグとお気に入り 注文 |

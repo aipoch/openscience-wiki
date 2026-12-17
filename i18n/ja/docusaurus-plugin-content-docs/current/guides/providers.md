@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # プロバイダーとローカルモデルのセットアップ {/* #provider-and-local-model-setup */}
@@ -227,6 +229,8 @@ v0.33.0カタログは**小米科技 MiMo v2.6**モデルと**XAIの溝4.7**を�
 
 ## 新しいカタログの選択肢 {/* #catalog-models */}
 
+OpenAI API キーと両方の Codex 契約ログイン方式で **GPT-6.3 Astra** を選べます。コンテキストは 1,050,000 トークン、出力上限は 128,000 です。推論強度は **low / medium / high / xhigh / max** で、OpenAI の既定モデルは変わりません。
+
 v0.33.1 プロバイダーのカタログは **GPT-6の特長** と **クロードオパス 5.5** を追加します。 プロバイダーのモデルリストを開き、アクティブなフレームワークとアカウントでサポートされているエントリを選択します。 保存したMainモデルを、カタログのプレゼンスがアクセスを許可したり、切り替えたりしません。 プロバイダーを検証し、変更されたモデルを使用して、小規模なリクエストを事前に送信します。
 
 **MiniMax M3.1 Flash** は、100 万トークンのコンテキストを持つ正式公開済みのマルチモーダルモデルで、両方の MiniMax リージョンにあります。キーの発行リージョンを選び、モデルを指定して保存済み設定をテストしてください。v1.0.2 は Codex 経由の組み込み接続を修正しています。 **Claude Sonnet 5.5** もカタログに残ります。カタログ上の選択だけでは保存済みの Main モデルは切り替わりません。
@@ -279,15 +283,21 @@ CodeBuddy サブスクリプションを選択する際に、CodeBuddy ランタ
 
 接続検証とアカウントの発見されたモデルを待ちます。 利用可能なモデルを選択し、長いタスクの前にリクエストを送信します。 サイトまたはサインインが間違っている場合は、アカウントの接続とリフレッシュを修正します。保存されたプロバイダの行は、モデルがアクセス可能であることを証明しません。
 
+### 初期設定で CodeBuddy を接続する {/* #codebuddy-welcome */}
+
+**CodeBuddy** カードでアカウントのサイト（**CodeBuddy (China)** / **CodeBuddy (International)**）を選びます。既存の CLI を再利用し、なければ設定済みの npm レジストリから導入します。CodeBuddy CLI でログインすると、エージェント、契約、既定モデルがまとめて設定されます。契約は CodeBuddy 専用です。
+
 ## Team アカウントを接続する {/* #lab-account */}
 
 Lab は **Team** に変わりました。更新後に一度だけサーバーアドレスを再入力しログインします。既存の事例とスキルは同じサーバーに残ります。
 
-デスクトップアプリとTeamサーバーアドレスを組織が供給しています。 **Settings → Team → Connection** では、**Server address** を、**Test connection** を使用して、**Save** を書き入れて下さい。 **Sign in with browser**を選択し、組織のサインインを完了し、Open-Scienceに戻ります。 認証タブは、署名完了時に閉じます。
+Open-Science を実行するパソコンでデスクトップ版か[ローカル Web 版](../reference/server.md#local-web-tools)を開きます。**Settings → Team → Connection** の **Server address** に組織のアドレスを入力し、**Test connection**、**Save** の順に選びます。**Sign in with browser** を選び、元のページを開いたまま認証後に戻ります。リモート Web 版からは開始できません。
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="ローカル Web 版の Team サーバー設定と接続テスト" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="ローカル Web 版の Team サーバー設定と接続テスト" />
 
 口座、割り当てられた**モデル**と**使用量**を確認してください。 モデル制御で利用可能なTeamモデルを選択し、小さなリクエストを送信します。 **Refresh models** は、割り当てられたリストを更新します。 空のリストは、このアカウントがTeamモデルを割り当てていないことを意味します。他のプロバイダが消えたわけではありません。
 
-Teamモデルを使用したリクエストは、設定されたTeamサーバから行ってください。 ブラウザバージョンでは、Team のサインインを提供していません。 [研究パッケージ](research-packages.md#organization-cases)では組織ケースの共有が記述されています。
+Team モデルのリクエストは Team サーバーを経由します。[Team 事例の共有](research-packages.md#organization-cases)も参照してください。
 
 ## プロバイダーのモデルをリフレッシュ {/* #refresh-models */}
 

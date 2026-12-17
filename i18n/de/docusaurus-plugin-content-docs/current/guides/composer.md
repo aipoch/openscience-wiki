@@ -56,6 +56,24 @@ Der Modellwähler wählt zwischen konfigurierten Modellen. Seine Argumentationsm
 | Nachricht zur Warteschlange hinzufügen | Bereiten Sie ein Follow-up während des Laufens vor | Ausstehender Antrag bleibt Nicht gespeichert, bis geliefert |
 | Ausführung abbrechen | Stop Current Execution | Warten auf Stornierung; bereits gespeicherte Ergebnisse werden nicht automatisch rückgängig gemacht |
 
+## Entwurf offline diktieren {/* #dictation */}
+
+1. Unter macOS oder Windows x64 setzen Sie den Cursor in den Entwurf oder das Vorlagenfeld und wählen **Voice input** neben **Send**. Laden Sie einmalig die Spracherkennung und das Basismodell für Mandarin, Englisch, Kantonesisch, Japanisch und Koreanisch herunter. Das gemeinsame Modell für Französisch und Spanisch finden Sie unter **Settings → Model → Local capabilities**.
+2. Erlauben Sie den Mikrofonzugriff und wählen Sie bei Bedarf **Start dictation**. Sprechen Sie, sobald **Recording…** erscheint. Die Erkennung erfolgt lokal. Prüfen Sie die Vorschau und wählen Sie **Stop dictation** zum Übernehmen oder **Esc** zum Verwerfen. Beides lässt die Nachricht ungesendet.
+3. Kehren Sie nach einem Gesprächswechsel zum ursprünglichen Feld zurück. Der Text erscheint an der bisherigen Cursorposition. Falls Sie den Entwurf geändert haben, prüfen Sie ihn vor **Insert dictation**. Kontrollieren Sie vor dem Senden Namen und Zahlen.
+
+### In der lokalen Web-App diktieren {/* #web-dictation */}
+
+1. Melden Sie sich auf dem Rechner mit Open-Science in der lokalen Web-App an. Wählen Sie **Voice input** neben **Send**. Bei **Enable offline dictation** oder **Update available** prüfen Sie über **Open Settings** den Bereich **Model → Local capabilities**. Die Mikrofontaste startet keinen Modelldownload.
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="Open Settings vor der Installation des Sprachmodells" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="Open Settings vor der Installation des Sprachmodells" />
+
+2. Suchen Sie auf einem unterstützten Mac oder Windows-PC **Offline voice input → Install**. Andere Geräte können die Spracherkennung nicht nutzen. Unter Linux fehlt die Mikrofontaste.
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Offline-Spracheingabe unter Local capabilities" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Offline-Spracheingabe unter Local capabilities" />
+
+3. Wählen Sie bei bereitem Modell erneut **Voice input** und erlauben Sie das Mikrofon in den Website-Einstellungen. Der Ton bleibt lokal. **Stop dictation** oder ein Gesprächswechsel beendet die Aufnahme und fügt Text in den ursprünglichen Entwurf ein. **Cancel** oder **Esc** verwirft die Aufnahme. Prüfen Sie den Text vor **Send**.
+
 ## Verfeinern eines Frageentwurfs {/* #optimize-question */}
 
 In einem Projekt schreiben Sie einen Entwurf in **Ask anything**, dann auswählen **Optimize question** Neben den Agentenkontrollen. Ein konfiguriertes, verfügbares Modell ist erforderlich. Die Aktion verwendet das Aufgabenmodell unter **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** folgt Main.
@@ -122,7 +140,7 @@ Fragen Sie nach Mittelwert und Median von 2, 4, 6, 8, 12. Stellen Sie während d
 
 ### Entwurf wiederherstellen oder erneut versuchen {/* #retry-turn */}
 
-Mit **Stop** können Sie eine noch in Vorbereitung befindliche Nachricht zurückholen. Prüfen Sie bei **Message not sent** Text und Anhänge. Sehen Sie bei **Message delivery unconfirmed** zuerst im Verlauf nach, um Doppelungen zu vermeiden.
+Bei langsamem Speichern bleibt die Nachricht ausstehend. Warten Sie auf die Bestätigung, um doppelte Nachrichten zu vermeiden. Mit **Stop** können Sie eine noch in Vorbereitung befindliche Nachricht zurückholen. Prüfen Sie bei **Message not sent** Text und Anhänge. Sehen Sie bei **Message delivery unconfirmed** zuerst im Verlauf nach, um Doppelungen zu vermeiden.
 
 Beheben Sie beim letzten fehlgeschlagenen Schritt die Ursache und prüfen Sie bereits erstellte Dateien und Aktionen. **Retry** verwendet dieselbe Nachricht in derselben Runde und erhält Ausgaben, Fehlerdetails, Entwurf und Anhänge. Für einen geänderten Auftrag [bearbeiten Sie die Nachricht](sessions.md).
 
@@ -178,7 +196,9 @@ Quellen: [Warteschlangenkontrollen](https://github.com/aipoch/open-science/blob/
 
 ## Dateien in ein Gespräch ablegen {/* #conversation-drop */}
 
-Sie können lokale Dateien in den Konversationsbereich ziehen, nicht nur den Composer. Warten Sie, bis die Anhängechips und der Upload abgeschlossen sind, prüfen Sie die Dateinamen und senden Sie dann die Anfrage. Dropping-Dateien senden die Nachricht nicht. Um ein `.science`-Forschungspaket zu importieren, verwenden Sie **Import previous research** auf der leeren Gesprächsseite; siehe [Forschungspakete](research-packages.md).
+Ziehen Sie normale Dateien zum Anhängen in die Unterhaltung. Die Nachricht wird dabei nicht gesendet. Zum [Paketimport](research-packages.md#import-and-inspect-a-package) ziehen oder kopieren Sie eine einzelne `.science`-Datei ohne weitere Anhänge hinein.
+
+Prüfen Sie nach dem Hochladen die Reihenfolge der Dateien. Das Modell erhält geordnete Verweise auf die angehängten Versionen. Hängen Sie nach Änderungen die neue Version an und geben Sie an, welche gelten soll. Unterstützte Bilder gehen direkt an das Bildmodell. Bei einem Hinweis auf ein unlesbares Bild bleiben die übrigen Dateien nutzbar. Ersetzen Sie das Bild vor der Analyse.
 
 ## Erwähnen Sie eine Datei, indem Sie sie ziehen {/* #drag-file-mention */}
 

@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # Configuration du fournisseur et du modèle local {/* #provider-and-local-model-setup */}
@@ -227,6 +229,8 @@ Sélectionnez le modèle exact proposé pour votre Agent actif, vérifiez ses op
 
 ## Nouveaux choix de catalogue {/* #catalog-models */}
 
+Avec une clé API OpenAI ou les deux modes de connexion à l’abonnement Codex, choisissez **GPT-6.3 Astra**. Le contexte est de 1 050 000 jetons et la sortie de 128 000 au maximum. Niveaux de raisonnement disponibles — **low / medium / high / xhigh / max**. Le modèle par défaut reste inchangé.
+
 Les catalogues des fournisseurs v0.33.1 ajoutent **GPT-6** et **Claude Opus 5.5**. Ouvrez la liste de modèles du fournisseur et choisissez une entrée prise en charge par le cadre actif et votre compte. La présence du catalogue ne permet pas d'accéder au modèle Main enregistré ou de le changer. Valider le fournisseur et envoyer une petite demande avant d'utiliser un modèle modifié pour la recherche.
 
 **MiniMax M3.1 Flash** est le modèle multimodal libéré avec un contexte de jeton 1M, disponible dans les deux régions MiniMax. Choisissez la région qui a émis votre clé, sélectionnez le modèle et testez la configuration enregistrée. v1.0.2 corrige sa connexion intégrée via Codex. **Claude Sonnet 5.5** reste dans le catalogue des fournisseurs. Sélectionner une entrée de catalogue ne remplace pas automatiquement le modèle principal enregistré.
@@ -279,15 +283,21 @@ Choisissez la connexion de connexion existante ou le flux de connexion du naviga
 
 Attendez la vérification de la connexion et les modèles découverts du compte. Sélectionnez un modèle disponible et envoyez une courte demande avant une tâche plus longue. Si le site ou la connexion est incorrecte, corrigez cette connexion de compte et rafraîchissez-la; une ligne de fournisseur enregistrée ne prouve pas qu'un modèle est accessible.
 
+### Connecter CodeBuddy à la première ouverture {/* #codebuddy-welcome */}
+
+Sur la carte **CodeBuddy**, choisissez le site du compte (**CodeBuddy (China)** / **CodeBuddy (International)**). Open-Science réutilise la CLI ou installe le moteur géré depuis le registre npm configuré. Connectez-vous via la CLI CodeBuddy. L’agent, l’abonnement et le modèle par défaut sont configurés ensemble. Cet abonnement est réservé à CodeBuddy.
+
 ## Connecter un compte Team {/* #lab-account */}
 
 Lab devient **Team**. Après la mise à jour, saisissez à nouveau l’adresse du serveur et reconnectez-vous une fois. Les cas et les Skills restent sur le même serveur.
 
-Utilisez l'application de bureau et l'adresse du serveur Team fournie par votre organisation. Dans **Settings → Team → Connection**, saisissez **Server address**, utilisez **Test connection**, puis **Save**. Choisissez **Sign in with browser**, remplissez l'ouverture de session de votre organisation et retournez à Open-Science. L'onglet d'autorisation se ferme à la fin de l'inscription.
+Sur l’ordinateur où fonctionne Open-Science, ouvrez l’application de bureau ou l’[application web locale](../reference/server.md#local-web-tools). Dans **Settings → Team → Connection**, saisissez l’adresse de votre organisation dans **Server address**, cliquez sur **Test connection**, puis **Save**. Choisissez **Sign in with browser**. Gardez la page d’origine ouverte et revenez-y après autorisation. Cette connexion est indisponible à distance.
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="Adresse du serveur Team et test de connexion sur le web local" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="Adresse du serveur Team et test de connexion sur le web local" />
 
 Vérifiez le compte, assigné **Modèles** et **Utilisation**. Sélectionnez un modèle Team disponible dans les commandes du modèle et envoyez une petite demande. **Refresh models** met à jour la liste attribuée; une liste vide signifie que ce compte n'a pas de modèles Team assignés, et non que vos autres fournisseurs ont disparu.
 
-Les demandes utilisant un modèle Team passent par le serveur Team configuré. La version du navigateur ne fournit pas de connexion au Team. Le partage des cas d'organisation est décrit dans [les paquets de recherche](research-packages.md#organization-cases).
+Les requêtes aux modèles Team passent par votre serveur Team. Consultez le [partage de cas Team](research-packages.md#organization-cases).
 
 ## Actualiser les modèles d'un fournisseur {/* #refresh-models */}
 

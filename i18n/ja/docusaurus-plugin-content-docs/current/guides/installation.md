@@ -12,7 +12,7 @@ import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide
 
 <PlatformGuide />
 
-**現在のパッケージ:** [v1.4.2 アセット](https://github.com/aipoch/open-science/releases/tag/v1.4.2)には、デスクトップインストーラ、スタンドアローンCLIアーカイブ、Linux CLI `.deb`/`.rpm`パッケージが含まれます。 意図したインストールタイプとアーキテクチャを選択し、同じリリースからチェックサムを確認します。 **Settings → General → Command line tool → Install command**でデスクトップランチャーが残っています。
+**現在のパッケージ:** [v1.4.4 アセット](https://github.com/aipoch/open-science/releases/tag/v1.4.4)には、デスクトップインストーラ、スタンドアローンCLIアーカイブ、Linux CLI `.deb`/`.rpm`パッケージが含まれます。 意図したインストールタイプとアーキテクチャを選択し、同じリリースからチェックサムを確認します。 **Settings → General → Command line tool → Install command**でデスクトップランチャーが残っています。
 
 ## インストール方法の選択 {/* #choose-an-installation-method */}
 
@@ -67,7 +67,7 @@ Homebrew は Apple のシリコンか Intel を自動的に選ぶ。 インス�
 | Ubuntu / デビアン | `uname -m`: `x86_64` x64 を意味します。 `aarch64` ARM64の意味 | マッチングを選ぶ `.deb`、システム パッケージのインストーラーでそれを開けて下さい、それからアプリケーション メニューから進水して下さい |
 | その他のサポート Linux 配布 | チェックイン `uname -m` | マッチングを選ぶ `.AppImage`, ファイルの権限で実行を許可します。, その後、それを開きます。; 配布によって報告された依存エラーを解決する |
 
-v1.4.2はLinux **x64およびARM64の**パッケージを提供します。 ARM64 の場合、`aipoch-open-science-1.4.2-linux-arm64.AppImage` または `aipoch-open-science_1.4.2_arm64.deb` を選択します。 x64 は `aipoch-open-science-1.4.2-linux-x86_64.AppImage` と `aipoch-open-science_1.4.2_amd64.deb` です。 選択したリリースの公式アセットからダウンロードし、`uname -m`の結果と一致します。
+v1.4.4はLinux **x64およびARM64の**パッケージを提供します。 ARM64 の場合、`aipoch-open-science-1.4.4-linux-arm64.AppImage` または `aipoch-open-science_1.4.4_arm64.deb` を選択します。 x64 は `aipoch-open-science-1.4.4-linux-x86_64.AppImage` と `aipoch-open-science_1.4.4_amd64.deb` です。 選択したリリースの公式アセットからダウンロードし、`uname -m`の結果と一致します。
 
 </PlatformContent>
 
@@ -75,7 +75,7 @@ v1.4.2はLinux **x64およびARM64の**パッケージを提供します。 ARM6
 
 ### スタンドアローンCLIを使う {/* #standalone-cli */}
 
-ターミナル/ブラウザのインストールでは、[v1.4.2](https://github.com/aipoch/open-science/releases/tag/v1.4.2)からマッチングスタンドアローンCLIアーカイブをダウンロードしてください。 ノード、バックエンド、Web UI をバンドルします。 完全なディレクトリを抽出し、その後、[CLI セットアップ](../reference/cli.md#terminal-setup)に従ってください。 CLIを保ち、同じインストールからバックエンドを一緒に保持します。
+ターミナル/ブラウザのインストールでは、[v1.4.4](https://github.com/aipoch/open-science/releases/tag/v1.4.4)からマッチングスタンドアローンCLIアーカイブをダウンロードしてください。 ノード、バックエンド、Web UI をバンドルします。 完全なディレクトリを抽出し、その後、[CLI セットアップ](../reference/cli.md#terminal-setup)に従ってください。 CLIを保ち、同じインストールからバックエンドを一緒に保持します。
 
 #### ホーム醸造 CLI {/* #homebrew-cli */}
 
@@ -83,35 +83,35 @@ Homebrew CLIを`brew install aipoch/tap/open-science`でインストールまた
 
 #### Linux CLIパッケージ {/* #linux-cli-packages */}
 
-Linuxターミナル/ブラザーの使用のために、**オープン・サイエンス・クライエント**を、**エイポックオープンサイエンス**デスクトップのパッケージから別に選びます。 [v1.4.2 アセット](https://github.com/aipoch/open-science/releases/tag/v1.4.2)からマッチングパッケージと`CLI-PACKAGE-SHA256SUMS.txt`をダウンロードし、インストール前に確認します。
+Linuxターミナル/ブラザーの使用のために、**オープン・サイエンス・クライエント**を、**エイポックオープンサイエンス**デスクトップのパッケージから別に選びます。 [v1.4.4 アセット](https://github.com/aipoch/open-science/releases/tag/v1.4.4)からマッチングパッケージと`CLI-PACKAGE-SHA256SUMS.txt`をダウンロードし、インストール前に確認します。
 
-| 流通・建築 | v1.4.2 CLIアセット |
+| 流通・建築 | v1.4.4 CLIアセット |
 | --- | --- |
-| Debian / Ubuntu, x64 | `open-science-cli_1.4.2_amd64.deb` |
-| Debian/Ubuntu, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64 | `open-science-cli_1.4.2_arm64.deb` |
-| フェドラ、x64 | `open-science-cli-1.4.2-1.x86_64.rpm` |
-| フェドラ、ARM64 | `open-science-cli-1.4.2-1.aarch64.rpm` |
+| Debian / Ubuntu, x64 | `open-science-cli_1.4.4_amd64.deb` |
+| Debian/Ubuntu, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64, ARM64 | `open-science-cli_1.4.4_arm64.deb` |
+| フェドラ、x64 | `open-science-cli-1.4.4-1.x86_64.rpm` |
+| フェドラ、ARM64 | `open-science-cli-1.4.4-1.aarch64.rpm` |
 
 適切なパッケージマネージャでダウンロードしたファイルをインストールします。 これらの例は x64 を使用します。 ARM64 ファイル名を適切に使用してください。
 
 ```bash
 # Debian / Ubuntu
-sudo apt install ./open-science-cli_1.4.2_amd64.deb
+sudo apt install ./open-science-cli_1.4.4_amd64.deb
 # Fedora: use this instead of the apt command
-sudo dnf install ./open-science-cli-1.4.2-1.x86_64.rpm
+sudo dnf install ./open-science-cli-1.4.4-1.x86_64.rpm
 ```
 
 `open-science-cli start --no-open` を実行し、`open-science-cli status --json` を実行します。 実行したら、認証されたローカルWebインターフェイスを開くには、`open-science-cli url`を使用します。 URL をプライベートに保ちます。 [CLI セットアップ](../reference/cli.md#terminal-setup) では、モデル構成と `doctor` チェックを続けて、`open-science` を `open-science-cli` に置き換えます。
 
 パッケージは、Node、バックエンド、Web UI をバンドルします。 Python/Rをインストールしたり、自動起動したシステムサービスを作成したりしません。 OSのクレデンシャルストアとサンドボックスの前提条件はまだ適用されます。 [ヘッドレス Linux 資格情報](../reference/server.md) を参照してください。 デスクトップランチャーがインストールされている場合は、`open-science-cli` を明示的に使用してください。
 
-パッケージをアップグレードまたは削除する前に、作業を終了し、**パッケージから始まるすべてのプロファイル**を停止します。 apt/dnf でダウンロードしたパッケージをインストールします。 このインストールで設定されているAIPOCH apt/dnfリポジトリはありません。 パッケージ除去は、研究データと資格情報を保存します。 [公式パッケージガイド](https://github.com/aipoch/open-science/blob/v1.4.2/docs/standalone-runtime.md#linux-cli-distribution-packages) は、コマンドの競合とプラットフォームの要件について説明します。
+パッケージをアップグレードまたは削除する前に、作業を終了し、**パッケージから始まるすべてのプロファイル**を停止します。 apt/dnf でダウンロードしたパッケージをインストールします。 このインストールで設定されているAIPOCH apt/dnfリポジトリはありません。 パッケージ除去は、研究データと資格情報を保存します。 [公式パッケージガイド](https://github.com/aipoch/open-science/blob/v1.4.4/docs/standalone-runtime.md#linux-cli-distribution-packages) は、コマンドの競合とプラットフォームの要件について説明します。
 
 ### ソースから実行 {/* #run-from-source */}
 
 Git、Node.js 24、npm、およびElectron用のプラットフォームビルド前提条件が必要です。 アプリケーションにエージェントフレームワークをインストールまたは選択します。 インストール中に、リポジトリはPrisma Clientを生成し、アプリパッチを適用し、電子ネイティブ依存関係を準備します。
 
-再現可能なソースのインストールには、依存関係をインストールする前に、[変更履歴](../changelog/v1.4.2.md)から意図したリリースタグを選択します。 デフォルトのクローンは、固定リリースではなくブランチを追従します。 選択したタグ、ソースコミット、ランタイムのバージョンを録音して、別の人が環境を再現できるようにします。
+再現可能なソースのインストールには、依存関係をインストールする前に、[変更履歴](../changelog/v1.4.4.md)から意図したリリースタグを選択します。 デフォルトのクローンは、固定リリースではなくブランチを追従します。 選択したタグ、ソースコミット、ランタイムのバージョンを録音して、別の人が環境を再現できるようにします。
 
 交換する `RELEASE_TAG` 選択したリリースに示す正確なタグ(そのリードを含む) `v`)... `--branch RELEASE_TAG --depth 1`を省略する代わりに、継続的な開発に従うため。 そのチェックアウトは、デフォルトのブランチに従います。
 
@@ -128,7 +128,7 @@ npm run dev
 npm run build
 ```
 
-選択したタグのパッケージ.json と [スタンドアローンランタイムガイド](https://github.com/aipoch/open-science/blob/v1.4.2/docs/standalone-runtime.md) を使用して、ビルド対象と依存関係を処理します。 `npm run dev:web` は Node/Web エントリーポイントを開発しています。 `npm run dev`はデスクトップクライアントも用意しています。 独立した構成ディレクトリを使用して、テストデータを分離します。
+選択したタグのパッケージ.json と [スタンドアローンランタイムガイド](https://github.com/aipoch/open-science/blob/v1.4.4/docs/standalone-runtime.md) を使用して、ビルド対象と依存関係を処理します。 `npm run dev:web` は Node/Web エントリーポイントを開発しています。 `npm run dev`はデスクトップクライアントも用意しています。 独立した構成ディレクトリを使用して、テストデータを分離します。
 
 ## 初回設定完了 {/* #complete-first-time-setup */}
 
@@ -196,7 +196,7 @@ npm run build
 Node.js **22.13以降** は、公開された CLI/backend パッケージで使用できます。 ターミナルで、呼び出されたバージョンをインストールし、検査します。
 
 ```bash
-npm install --global --include=optional @aipoch/open-science@1.4.2
+npm install --global --include=optional @aipoch/open-science@1.4.4
 open-science version --json
 open-science help
 ```
@@ -205,7 +205,7 @@ open-science help
 
 ## インストールを通して更新に従ってください {/* #update-progress */}
 
-**Settings → General**では、インストールされたバージョンを読み込み、**Check now**を選択します。 提供したリリースとアップデートダイアログのダウンロードと準備状態を確認します。 ダウンロード完了はインストール完了ではありません。 再起動後にインストールされたバージョンを確認します。
+**Settings → General**では、インストールされたバージョンを読み込み、**Check now**を選択します。 提供したリリースとアップデートダイアログのダウンロードと準備状態を確認します。 ダウンロード完了はインストール完了ではありません。 再起動後にインストールされたバージョンを確認します。 Windows の自動更新ではインストーラーと進捗が表示されます。完了後にアプリを開きます。
 
 対応する安定版パッケージでは、**Automatically download updates** がバックグラウンド準備を制御し、初期状態では有効です。無効にして手動の確認・ダウンロードを続けることもできます。自動ダウンロードには、通信量による課金や制限のない接続であることの確認と、十分な空き容量が必要です。ネットワークの状態を確認できない場合、空き容量が足りない場合、または保存先に書き込めない場合は、手動で更新します。
 

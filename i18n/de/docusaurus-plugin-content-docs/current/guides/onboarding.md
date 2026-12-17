@@ -1,7 +1,7 @@
 ---
 title: "Ersteinrichtung"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 
@@ -15,6 +15,8 @@ Ab v1.4.0 gilt: **Begrüßung → Anbieter verbinden → Bestätigung**. Datenor
 2. Wählen Sie unter **Bring the AI you already use.** einen Anbieter. Für Codex: **Import existing Codex sign-in** oder **Sign in with Open-Science**. Zeigen Sie auf die Karte oder fokussieren Sie sie, um die Aktionen einzublenden. Warten Sie auf die Laufzeitvorbereitung.
 3. Für eine API wählen Sie **Have an API key?** und tragen den Schlüssel im vorgesehenen Feld ein. Weitere Anbieter finden Sie unter **Advanced mode**. Keine Zugangsdaten in Screenshots aufnehmen.
 4. Prüfen Sie nach erfolgreicher Verbindung den Anbieter auf **You’re ready to explore.**, dann **Start exploring**. Prüfen Sie das Hauptmodell vor der [ersten Anfrage](first-project.md).
+
+Für ein regionales Abo wählen Sie die Karte **CodeBuddy** und folgen der Anleitung [CodeBuddy bei der Einrichtung verbinden](providers.md#codebuddy-welcome).
 
 ![Anbieter bei der Ersteinrichtung verbinden](/img/open-science/v1.4.0/onboarding-connect.webp)
 

@@ -309,6 +309,8 @@ Abra la vista Compute del proyecto e inspeccione el monitor de proceso local. Co
 
 Utilice **Process tree** para obtener detalles y **Terminate** sólo para una tarea de propiedad que se pretende detener. Esto puede interrumpir la ejecución y descartar las variables del kernel en vivo. Un registro de Notebook guardado no es borrado por detener un proceso, pero la salida sin terminar no es un resultado completado. Si la limpieza reporta un problema y ofrece **Retry cleanup**, inspeccione el estado antes de reintentar. Reload the required inputs before rerunning code in a fresh kernel.
 
+Si al detener la celda queda pendiente cerrar el proceso o la red o borrar archivos temporales, comprueba la etapa indicada y pulsa **Retry stop** antes de volver a ejecutar.
+
 Para ejecuciones repetidas, utilice [Tareas programadas](scheduled-tasks.md) después de completar una ejecución manual.
 
 ## Administrar la memoria y los recursos Notebook {/* #memory-resources */}

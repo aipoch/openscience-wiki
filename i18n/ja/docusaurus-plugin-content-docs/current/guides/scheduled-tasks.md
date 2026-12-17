@@ -20,7 +20,7 @@ import Screenshot from '@site/src/components/Screenshot';
 2. 認識可能な**Name**を入力してください。 **Action → Send a message**または**Run a script**を選択します。
 3. **Instructions**でタスクを書いてください。 **How to run**では、**Continue an existing conversation**または**New conversation for each run**を選択します。 続行時に**Target conversation**を選択します。
 4. スクリプトでは、既存の会話と**Language**: Python、R、Shellを選択します。 完全な**Script**を入力してください。 以前のカーネルから一時的な変数に依存しない。 必須入力を明示的にロードします。
-5. **Repeat**を**Once**、**Fixed interval**、**Daily**または**Weekly**に設定します。 開始時間、間隔または平日を必要に応じて確認し、**Time zone**と**Next run**を確認します。
+5. **Repeat**を**Once**、**Fixed interval**、**Daily**または**Weekly**に設定します。 開始時間、間隔または平日を必要に応じて確認し、**Time zone**と**Next run**を確認します。 **Today** はタスクのタイムゾーン基準です。保存前に日付を確認します。
 6. **Execution permissions** を確認します。新規タスクの **New conversation for each run** は既定で **Full access** となり、コマンド、ファイル編集、Notebook 実行、通信に確認が入りません。文章の要約には **Existing permissions only** を選びます。**Auto** は対象操作を自動許可します。どちらも承認が必要な操作は拒否します。既存の設定は保持され、**Follow conversation permissions** は対象の会話の権限を継承します。保存後に権限、認証情報、通信規則を確認します。
 7. **Advanced**では、オプションでエンドタイムまたは最大実行回数を設定します。 スクリプトの場合、実行タイムアウトを確認します。 **Create**を選択し、保存されたタスクと次の実行を確認します。
 

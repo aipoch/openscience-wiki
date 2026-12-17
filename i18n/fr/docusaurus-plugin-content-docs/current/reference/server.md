@@ -1,7 +1,7 @@
 ---
 title: "Service sans tête et accès au navigateur"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # Service sans tête et accès au navigateur {/* #headless-service-and-browser-access */}
@@ -102,7 +102,7 @@ Utiliser un stockage persistant lorsque la configuration doit survivre au rempla
 
 Si le navigateur ou le travail automatisé doit continuer après avoir quitté le bureau, démarrez explicitement le même profil d'abord. Fermer une fenêtre sur le plateau n'est pas quitter. Terminer la recherche active avant un arrêt complet, puis vérifier `status --json`.
 
-Un bureau déconnecté offre **Reconnect** et **Quit app**. Reconnect ne soumet pas de nouveau le travail. Suivre [récupération de connexion](../guides/troubleshooting.md#connection-recovery), et d'inspecter les opérations dont les réponses ont été perdues avant de réessayer.
+Attendez le service local. **Retry** cherche d’abord un service actif. Si Windows propose **Quit and reopen** après un échec, enregistrez les brouillons accessibles avant de le choisir. Après reconnexion, vérifiez la tâche avant de la soumettre de nouveau. [Rétablir la connexion du bureau](../guides/troubleshooting.md#connection-recovery).
 
 ### Reconnecter après un arrêt de bureau interrompu {/* #desktop-service-recovery */}
 
@@ -119,6 +119,16 @@ Avant de remplacer les fichiers CLI, terminez le travail de tous les profils con
 Une mise à jour de bureau peut demander d'arrêter un service CLI attaché et de passer à la gestion de bureau. Vérifiez le profil et les tâches affectées avant de consentir; l'annulation laisse tourner. Ceci ne met pas à jour les fichiers du programme CLI autonome d'origine. Suivez les avis d'occupation et de récupération sans supprimer les verrous ou la configuration.
 
 Après mise à jour, confirmer la version et les données originales, puis inspecter `status --json` et `doctor --json`. Préservez le mode de magasin des titres. [1.x compatibilité](../guides/installation.md#version-compatibility) ne promet pas des versions mixtes bureau / backend. Voir [guide officiel d'exécution](https://github.com/aipoch/open-science/blob/v1.0.5/docs/standalone-runtime.md), [CLI](cli.md) et [Tâche SDK](api.md).
+
+## Travailler dans le navigateur du même ordinateur {/* #local-web-tools */}
+
+Connectez-vous à l’application web locale sur l’ordinateur du service. Les outils utilisent ses autorisations. Gardez le lien d’accès privé. Les sessions distantes ne disposent pas de ces commandes.
+
+[Dicter dans l’application web locale](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
+
+Dans **Skills**, analysez les dossiers de l’Agent et lisez les instructions avant l’import. Vous pouvez aussi exporter les compétences. Dans **Specialists**, créez ou dupliquez un spécialiste et prévisualisez le paquet avant l’export. Gérez les sources et suivez les téléchargements dans le catalogue.
+
+Répondez aux demandes d’identifiants des connecteurs ou [connectez-vous à Team](../guides/providers.md#lab-account). Consultez l’historique des transferts avant de réessayer ou d’annuler. Vérifiez les exports des conversations, Notebooks, [fichiers produits](../guides/files.md#session-artifacts) et données de reproductibilité dans le dossier de téléchargement.
 
 ## Calculer dans l'espace de travail web {/* #web-compute */}
 

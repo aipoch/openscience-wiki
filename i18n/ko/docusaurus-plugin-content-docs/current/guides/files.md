@@ -1,7 +1,7 @@
 ---
 title: "파일, artifacts 및 버전"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -18,7 +18,7 @@ import Screenshot from '@site/src/components/Screenshot';
 1. 대상 세션에서 **Session actions → View artifacts**를 선택하여 **Artifacts** 탭을 엽니다. 파일을 생성한 대화 턴과 연결된 결과물을 표시합니다.
 2. **Search artifacts…**로 파일명을 검색합니다. **Grid view**는 카드, **List view**는 이름과 세부 정보를 보여 줍니다.
 3. 파일을 미리 보고 생성한 대화 내용과 비교합니다. 파일이 저장되었다고 내용까지 정확한 것은 아니므로 버전과 근거를 확인하세요.
-4. 데스크톱에서는 **Download all**로 내보낼 파일을 확인하고 저장합니다. 브라우저에서는 개별 다운로드합니다. 앱 밖에서 다시 열어 확인하세요. 검색 필터만으로 일괄 내보내기 범위가 정해지는 것은 아닙니다.
+4. 데스크톱이나 로컬 웹 앱에서 **Download all**을 여세요. 검색 필터와 별도로 선택 항목을 확인하고 저장 위치를 정한 뒤 파일을 대조하세요. 브라우저에서 일부만 다운로드되었는지 확인하세요.
 
 여러 세션의 입력과 결과는 아래의 프로젝트 **Files**에서 확인합니다. 검색어를 지우면 필터로 숨겨진 결과가 다시 보이지만 삭제된 파일이 복원되지는 않습니다. 색인 오류가 있으면 다시 시도한 뒤 산출물 유무를 판단하세요.
 

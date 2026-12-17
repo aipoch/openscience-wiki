@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # 提供商與本地模型配置 {/* #提供商与本地模型配置 */}
@@ -227,6 +229,8 @@ v0.33.0 目錄加入 **Xiaomi MiMo v2.6**、**xAI Grok 4.7**，並更新 **OpenC
 
 ## 新增模型目錄選項 {/* #catalog-models */}
 
+使用 OpenAI API 金鑰或任一種 Codex 訂閱登入方式時，可選 **GPT-6.3 Astra**。上下文為 1,050,000 個 token，單次輸出上限為 128,000 個 token。推理強度可選 **low / medium / high / xhigh / max**。OpenAI 預設模型不變。
+
 v0.33.1 的提供商目錄新增 **GPT-6** 和 **Claude Opus 5.5**。開啟對應提供商的模型列表，選擇當前框架與賬戶支援的條目。出現在目錄中不代表賬戶已獲得權限，也不會自動切換已儲存的 Main 模型。更換後先驗證連線併傳送一個小請求，再用於研究。
 
 **MiniMax M3.1 Flash** 已爲正式多模態模型，支持 1M-token 上下文，並在兩個 MiniMax 區域提供。選擇簽發密鑰的區域、模型並測試保存的配置；v1.0.2 修復了它通過 Codex 使用內置連接時的問題。模型目錄中仍保留 **Claude Sonnet 5.5**。選擇目錄條目不會自動替換已保存的主模型。
@@ -279,15 +283,21 @@ Anthropic 模型目錄還新增了支持 1M 上下文的 **Claude Fable 5.2**。
 
 等待連接驗證和賬戶可用模型列表，再選擇可用模型發送一個簡短請求。如果站點或登錄不匹配，修正該賬戶連接並刷新；提供商條目保存成功不代表模型一定可以調用。
 
+### 在首次設定時連接 CodeBuddy {/* #codebuddy-welcome */}
+
+在 **CodeBuddy** 卡片選取帳戶所屬站點（**CodeBuddy (China)** / **CodeBuddy (International)**）。Open-Science 會沿用已安裝的 CLI，若缺少則從設定的 npm 來源安裝受管執行環境。依 CodeBuddy CLI 提示登入，系統會一併設定 Agent、站點訂閱及預設模型。只有 CodeBuddy 能使用此訂閱。
+
 ## 連接 Team 帳戶 {/* #lab-account */}
 
 Lab 已更名為 **Team**。升級後需要重新填寫伺服器位址並登入一次，原有案例和技能仍保留在原伺服器上。
 
-在桌面版開啟 **Settings → Team → Connection**，在 **Server address** 填入團隊提供的伺服器位址。按 **Test connection**，連線成功後按 **Save**。選擇 **Sign in with browser**，在瀏覽器完成登入後回到 Open-Science。
+在執行 Open-Science 的電腦上，開啟桌面應用程式或[本機網頁版](../reference/server.md#local-web-tools)。進入 **Settings → Team → Connection**，在 **Server address** 填入組織提供的位址，依序按 **Test connection** 和 **Save**。選取 **Sign in with browser**，保留發起登入的頁面，授權後回到該頁。遠端網頁工作階段無法發起此登入。
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="本機網頁版的 Team 伺服器位址與連線測試" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="本機網頁版的 Team 伺服器位址與連線測試" />
 
 確認登入帳戶，在 **Models** 查看獲分配的模型，在 **Usage** 查看用量。選取可用的 Team 模型並傳送一個簡短問題。按 **Refresh models** 可以重新整理清單。若清單為空，請確認團隊是否已為此帳戶分配模型。
 
-使用 Team 模型的請求會經過配置的 Team 伺服器。瀏覽器版不提供 Team 登入。組織案例分享見[研究包教程](research-packages.md#organization-cases)。
+使用 Team 模型的請求會經過設定的 Team 伺服器。請參閱[分享 Team 案例](research-packages.md#organization-cases)。
 
 ## 重新整理提供商模型列表 {/* #refresh-models */}
 

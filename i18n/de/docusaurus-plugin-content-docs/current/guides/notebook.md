@@ -309,6 +309,8 @@ Wenn eine lokale Eingabe nicht gelesen werden kann, überprüfen Sie [Berechtigu
 
 Verwenden Sie **Process tree** für Details und **Terminate** nur für eine eigene Aufgabe, die Sie beenden möchten. Dies kann die Ausführung unterbrechen und die Variablen des Live-Kernels verwerfen. Ein gespeicherter Notebook-Eintrag wird nicht durch das Stoppen eines Prozesses gelöscht, aber eine unfertige Ausgabe ist kein abgeschlossenes Ergebnis. Wenn die Bereinigung ein Problem meldet und **Retry cleanup** anbietet, inspizieren Sie den Zustand, bevor Sie erneut versuchen. Laden Sie die erforderlichen Eingaben neu, bevor Sie den Code in einem neuen Kernel erneut ausführen.
 
+Falls Prozessende, Netzwerktrennung oder Löschen temporärer Dateien beim Zellstopp unbestätigt bleiben, prüfen Sie die genannte Phase und wählen vor dem nächsten Lauf **Retry stop**.
+
 Verwenden Sie für wiederholte Ausführung [geplante Aufgaben](scheduled-tasks.md) nach Abschluss eines manuellen Durchlaufs.
 
 ## Verwalten von Notebook Speicher und Ressourcen {/* #memory-resources */}

@@ -10,7 +10,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # 문학 도서관 및 인용 {/* #literature-library-and-citations */}
 
-온라인에서 새 논문을 찾으려면 대화에 주제, 연도 범위, 선정 기준을 입력한 다음 **Library → Inbox** 에서 후보 기록을 검토하세요. [저널 클럽 주제 검색 워크플로](../workflows/journal-club.md)를 참고하세요. **Search references** 는 Library 에 이미 있는 기록을 필터링하며 온라인 문헌 검색을 실행하지 않습니다.
+직접 찾으려면 전체 라이브러리에서 **Add → Search databases and import**를 열고 [PubMed 예시](#pubmed-search)를 따라 저장하세요. Agent에게 추천을 받으려면 [저널 클럽 워크플로](../workflows/journal-club.md)처럼 대화에 주제와 조건을 적고 **Library → Inbox**에서 검토하세요. **Search references**는 기존 문헌만 필터링합니다.
 
 이 도서관은 공동 지역 전기입니다. 프로젝트 및 컬렉션은 기록에 대한 링크; 다른 컬렉션에 동일한 종이를 추가하면 다른 복사본이 필요하지 않습니다. 이 가이드는 [Core-reading 워크플로우](../workflows/core-reading-list.md)에서 3개의 진짜 PRISMA 종이를 사용합니다. 그 워크플로는 연구 목표와 합격 체크리스트를 소유합니다. 이 페이지는 도서관의 통제와 기록 수명주기를 설명합니다.
 
@@ -85,6 +85,27 @@ Inbox는 **Inbox is clear**을 보여줍니다. **현재 프로젝트**로 전�
 | PDF 가져오기 | 1개 또는 몇몇 지역 PDF | 각 종이에 대한 추출 된 메타 데이터; Multi-file 선택은 아래에 배치 교류를 이용합니다 |
 | 문헌 가져오기 | BibTeX, RIS 또는 NBIB | 유효/무효한 항목, 목적지 및 식별자 일치 |
 | Import from Zotero | 로컬 Zotero 10 이상 라이브러리 또는 컬렉션 | 일치 항목, 컬렉션 범위와 로컬 PDF 확인. [Zotero 가져오기](#zotero-import) |
+| Search databases and import | 키워드 또는 PubMed 검색식 | [PubMed 검색](#pubmed-search) |
+
+### PubMed에서 문헌 검색 및 가져오기 {/* #pubmed-search */}
+
+<p className="example-label"><strong>실습 예시</strong> PRISMA 읽기 목록 만들기</p>
+
+1. **Library**에서 **Collections** 옆의 **New collection**으로 **PRISMA reading list**를 만드세요. **All references → Add → Search databases and import**를 여세요. 논문 파일 없이 키워드로 시작할 수 있습니다.
+
+   <Screenshot src="/img/open-science/v143/menu.webp" alt="Add 메뉴의 데이터베이스 검색" width={1440} height={1000} windowBounds={[787, 46, 312, 360]} href="/docs/img/open-science/v143/menu.webp" linkLabel="Add 메뉴의 데이터베이스 검색" />
+
+2. **PubMed**를 선택하고 아래 검색식을 입력한 뒤 **Search**를 누르세요. **Abstract**를 펼쳐 [Page 등(2021)](https://pubmed.ncbi.nlm.nih.gov/33782057/)의 성명과 [Akl 등(2024)](https://pubmed.ncbi.nlm.nih.gov/39562017/)의 지속 갱신형 문헌고찰용 확장을 구분하세요. 결과가 바뀔 수 있으므로 저널과 연도를 확인하세요.
+
+   `PRISMA 2020 statement[Title] AND BMJ[Journal]`
+
+3. 두 건을 선택하세요. 페이지를 이동해도 선택은 유지됩니다. **Import to**에서 **PRISMA reading list**를 선택하고 **Import 2 references**를 누르세요. 둘 다 **Already in this collection**으로 표시되면 창을 닫고 컬렉션을 여세요.
+
+<Screenshot src="/img/open-science/v143/abstract.webp" alt="선택한 BMJ 논문 두 편과 PRISMA 컬렉션" width={1440} height={1000} windowBounds={[350, 50, 740, 900]} href="/docs/img/open-science/v143/abstract.webp" linkLabel="선택한 BMJ 논문 두 편과 PRISMA 컬렉션" />
+
+두 항목 모두 **Attachment**가 비어 있습니다. 전문은 **Find full-text PDF**로 따로 찾으세요. 이미 등록된 논문은 **Add to this collection**으로 추가하고 **In Trash**이면 먼저 복원하세요. 식별자 충돌은 가져오기 전에 확인하세요.
+
+<Screenshot src="/img/open-science/v143/collection.webp" alt="저장된 문헌 두 건과 비어 있는 Attachment 열" width={1440} height={1000} windowBounds={[248, 18, 1183, 342]} href="/docs/img/open-science/v143/collection.webp" linkLabel="저장된 문헌 두 건과 비어 있는 Attachment 열" />
 
 <ToolOperationGroup>
 <summary>폴더의 선택된 PDF 가져 오기</summary>
@@ -156,12 +177,12 @@ Inbox는 **Inbox is clear**을 보여줍니다. **현재 프로젝트**로 전�
 
 ## 식별자 또는 링크에서 참조 추가 {/* #doi-link-import */}
 
-식별자-import 항목은 이름입니다. **식별자 또는 링크에서 추가** v1.1.0 이상; 이전 스크린 샷을 표시 할 수 있습니다 **DOI 또는 링크에서 추가**· 지원되는 식별자 및 검토 단계는 여전히 적용됩니다.
+**View examples**에서 DOI 링크, DOI, arXiv ID, PMID, PMCID 형식을 확인하세요. 행별 상태를 확인하고 **Retry**로 해당 행만 다시 조회하세요. 가져오기 전에 충돌하거나 유효하지 않은 항목을 필터링하세요. 문제가 생긴 출처를 확인하세요. Crossref에서 찾지 못하면 DOI를 확인하고 시간 초과나 요청 제한이면 잠시 뒤 해당 행만 재시도하세요.
 
 
-1. 기타 **Library → All references → Add → Add from DOI or link**.
+1. **Library → All references → Add → Add from identifiers or links**
 2. 행당 하나의 식별자 또는 링크 입력. 지원된 입력에는 DOI, doi.org 링크, arXiv ID 또는 요약/PDF 링크, PMID, PMCID 및 공식 PubMed/PMC 기사 링크가 포함되어 있습니다. 같은 명시된 접두사 사용 `PMID: 19621072` PubMed ID를 위해. 정규 출판사 URL은 이 항목에 의해 허용되지 않습니다.
-3. 제품정보 **Find reference**· 각 배치는 까지 허용합니다 **100 non-empty lines**입니다. 중복을 제거하기 전의 줄 수를 기준으로 합니다. 긴 목록은 여러 번에 나누어 가져오세요. 검색 시 식별자를 정규화하고 동일 문헌을 가리키는 입력을 합칩니다.
+3. 제품정보 **Find references**· 각 배치는 까지 허용합니다 **100 non-empty lines**입니다. 중복을 제거하기 전의 줄 수를 기준으로 합니다. 긴 목록은 여러 번에 나누어 가져오세요. 검색 시 식별자를 정규화하고 동일 문헌을 가리키는 입력을 합칩니다.
 4. 몇몇 입력으로, 결과를 검열하고 선정하십시오 **Review references**· 해결 실패한 조회 또는 떠나; 그들은 저장되지 않았습니다. 내 계정 **Import references**, 선택된 기록 및 검사 **When identifiers match**, 다음 선택 **Import references**.
 5. 단일 입력을 위해, 사용 **Review reference details**, 체크 또는 메타 데이터를 편집, 중복 정책을 선택하고 선택 **Save** 대신.
 6. ...에서 **Import complete** 그리고 그것의 창조한/Reused/Skipped/Failed 조사는, 그 후에 저장된 참고를 다시 엽니다. **Reuse existing reference** 기존 메타데이터를 유지; 레코드를 비교한 후 다른 제안 된 정책을 사용하십시오. PDF를 별도로 검색 **Find full-text PDF** 또는 **파일 추가**.
@@ -200,7 +221,7 @@ DOI 및 DOI 링크는 동일한 종이를 식별하므로, 검색은 두 개의 
 
 <p className="example-label"><strong>실습 예제</strong> 단일 원자 촉매 논문의 초록 읽기</p>
 
-**Add from DOI or link**에서 DOI `10.1038/s41467-018-08136-3`을 추가하세요. **Non defect-stabilized thermally stable single-atom catalyst**를 열어 **Abstract**를 확인한 다음 **Generate overview**를 선택하세요. 이 예제는 Codex의 `gpt-6-astra`를 사용하며 PDF는 첨부하지 않았습니다.
+**Add from identifiers or links**에서 DOI `10.1038/s41467-018-08136-3`을 추가하세요. **Non defect-stabilized thermally stable single-atom catalyst**를 열어 **Abstract**를 확인한 다음 **Generate overview**를 선택하세요. 이 예제는 Codex의 `gpt-6-astra`를 사용하며 PDF는 첨부하지 않았습니다.
 
 <Screenshot src="/img/open-science/v108/study-overview.webp" alt="다섯 항목, 초록 기반 출처 표시, Codex 모델이 포함된 저장된 영어 개요" width={2082} height={1239} windowBounds={[661, 200, 760, 664]} href="/docs/img/open-science/v108/study-overview.webp" linkLabel="다섯 항목, 초록 기반 출처 표시, Codex 모델이 포함된 저장된 영어 개요" />
 
@@ -344,7 +365,7 @@ v0.30.2는 PubMed 저자 이름 파싱을 수정하여 성, 초기 및 suffixes�
 
 ## 전체 텍스트를 읽고 읽기 {/* #add-and-read-full-text */}
 
-**Find full-text PDF**는 적용 가능한 공공 공급자를 검사합니다: 유럽 PMC/PMC, OpenAlex, Unpaywall 및 arXiv. 유효한 식별자 및 형성된 접촉/credentials는 applicability를 결정합니다. **Add attachment**의 앞에 소스, 버전 상표 및 URL을 검사하십시오.
+**Find full-text PDF**는 적용 가능한 공공 공급자를 검사합니다: 유럽 PMC/PMC, OpenAlex, Unpaywall 및 arXiv. 유효한 식별자 및 형성된 접촉/credentials는 applicability를 결정합니다. **Add attachment**의 앞에 소스, 버전 상표 및 URL을 검사하십시오. 출판사가 다운로드를 거부하면 Open-Science가 공식 공개 접근 미러에서 같은 논문을 찾을 수 있습니다. 받은 PDF 버전을 확인하세요.
 
 <p className="example-label"><strong>실습 예제</strong> 게시자 PDF를 PRISMA 2020 레코드에 첨부</p>
 

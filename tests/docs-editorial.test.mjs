@@ -54,11 +54,11 @@ for (const prefix of locales.map((locale) => locale === 'en' ? '' : `${locale}/`
 const currentRegistry = JSON.parse(readFileSync('static/examples/capabilities/connector-catalog-v1.0.8.json', 'utf8'));
 for (const prefix of ['', 'zh-Hans/']) {
   test(`${prefix || 'en/'} latest release belongs to the documentation sidebar`, () => {
-    const html = readFileSync(`${buildDir}/${prefix}changelog/v1-4-2/index.html`, 'utf8');
+    const html = readFileSync(`${buildDir}/${prefix}changelog/v1-4-4/index.html`, 'utf8');
     const aside = html.match(/<aside\b[\s\S]*?<\/aside>/)?.[0];
     assert.ok(aside, 'the new release must not become a standalone page without chapter navigation');
-    const latest = `/docs/${prefix}changelog/v1-4-2/`;
-    const previous = `/docs/${prefix}changelog/v1-4-1/`;
+    const latest = `/docs/${prefix}changelog/v1-4-4/`;
+    const previous = `/docs/${prefix}changelog/v1-4-3/`;
     assert.ok(aside.includes(latest));
     assert.ok(aside.indexOf(previous) > aside.indexOf(latest), 'keep the previous release after the latest one');
   });

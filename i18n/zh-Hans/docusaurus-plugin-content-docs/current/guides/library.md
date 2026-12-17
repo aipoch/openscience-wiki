@@ -10,7 +10,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # 文献库与引用
 
-在线找文献时，在会话中说明主题、年份范围和筛选条件，再到 **Library → Inbox** 审阅候选记录。实操见[组会主题检索工作流](../workflows/journal-club.md)。**Search references** 用于筛选 Library 中已有的记录，不会执行在线文献检索。
+想自己找论文？打开完整文献库，选择 **Add → Search databases and import**，按 [PubMed 检索示例](#pubmed-search)选文入库。想让 Agent 推荐候选文献，可以像[组会工作流](../workflows/journal-club.md)那样，在会话中说明主题、年份和筛选条件，再到 **Library → Inbox** 审阅。**Search references** 只筛选库内已有记录。
 
 文献库是共享的本地书目。项目和集合引用其中的条目，把同一论文加入另一个集合无需复制。本章使用[核心阅读清单](../workflows/core-reading-list.md)中的三篇真实 PRISMA 论文；工作流负责研究目标和验收，本页说明页面控件及条目生命周期。
 
@@ -82,9 +82,30 @@ Inbox 随后显示 **Inbox is clear**；切换到 **Current project** 可见 **2
 | 入口 | 输入 | 保存前检查 |
 | --- | --- | --- |
 | Add reference | 书目字段或 DOI、PMID 等标识符 | v1.2.0 允许提供标识符时不填标题；引用前检查生成的标题并补全元数据 |
-| Import PDF | 一份或多份本地 PDF | 对照每篇论文检查提取的元数据；多文件走下面的批量流程 |
+| Import PDFs | 一份或多份本地 PDF | 对照每篇论文检查提取的元数据；多文件走下面的批量流程 |
 | Import references | BibTeX、RIS、NBIB | 有效/无效记录、目标和标识符匹配 |
 | Import from Zotero | 本机 Zotero 10+ 文献库或集合 | 核对匹配、集合范围与本地 PDF，见 [Zotero 导入](#zotero-import) |
+| Search databases and import | 关键词或 PubMed 检索式 | [PubMed 检索](#pubmed-search) |
+
+### 检索 PubMed 并导入文献 {/* #pubmed-search */}
+
+<p className="example-label"><strong>案例演示</strong> 创建 PRISMA 阅读清单</p>
+
+1. 打开 **Library**，用 **Collections** 旁的 **New collection** 新建 **PRISMA reading list**。进入 **All references → Add → Search databases and import**。手头没有论文文件时，直接用关键词就能开始。
+
+   <Screenshot src="/img/open-science/v143/menu.webp" alt="Add 菜单中的数据库检索入口" width={1440} height={1000} windowBounds={[787, 46, 312, 360]} href="/docs/img/open-science/v143/menu.webp" linkLabel="Add 菜单中的数据库检索入口" />
+
+2. 选择 **PubMed**，输入下方检索式并点击 **Search**。展开 **Abstract**，区分 [Page 等（2021）](https://pubmed.ncbi.nlm.nih.gov/33782057/)的主声明和 [Akl 等（2024）](https://pubmed.ncbi.nlm.nih.gov/39562017/)针对持续更新型系统综述的扩展。结果会随时间变化，请核对期刊和年份。
+
+   `PRISMA 2020 statement[Title] AND BMJ[Journal]`
+
+3. 勾选这两篇，翻页时选择会保留。在 **Import to** 选择 **PRISMA reading list**，点击 **Import 2 references**。看到两条记录都显示 **Already in this collection** 后，关闭窗口并打开集合。
+
+<Screenshot src="/img/open-science/v143/abstract.webp" alt="选中两条 BMJ 记录并指定 PRISMA 集合" width={1440} height={1000} windowBounds={[350, 50, 740, 900]} href="/docs/img/open-science/v143/abstract.webp" linkLabel="选中两条 BMJ 记录并指定 PRISMA 集合" />
+
+本例中两条记录的 **Attachment** 都为空。如需全文，另用 **Find full-text PDF**。已入库的文献可直接点 **Add to this collection** 加入集合。标有 **In Trash** 的文献需先恢复。若标识符冲突，先核对原文。
+
+<Screenshot src="/img/open-science/v143/collection.webp" alt="集合中的两条文献记录，Attachment 列均为空" width={1440} height={1000} windowBounds={[248, 18, 1183, 342]} href="/docs/img/open-science/v143/collection.webp" linkLabel="集合中的两条文献记录，Attachment 列均为空" />
 
 <ToolOperationGroup>
 <summary>导入一批选定的 PDF</summary>
@@ -156,12 +177,12 @@ Inbox 随后显示 **Inbox is clear**；切换到 **Current project** 可见 **2
 
 ## 从编号或链接添加文献 {/* #doi-link-import */}
 
-v1.1.0 及之后，标识符导入入口名为 **Add from identifiers or links**，旧截图中可能显示 **Add from DOI or link**。下方支持的标识符和检查步骤仍然适用。
+用 **View examples** 查看 DOI 链接、DOI、arXiv ID、PMID 和 PMCID 的格式。查询时逐行查看状态，点 **Retry** 只重试该行。导入前在审核页筛查冲突和无效记录。 先看是哪家来源返回提示。Crossref 无匹配记录时检查 DOI。遇到超时或限流，稍后只重试这一行。
 
 
-1. 打开 **Library → All references → Add → Add from DOI or link**。
+1. **Library → All references → Add → Add from identifiers or links**
 2. 每行填写一个编号或链接，支持 DOI、doi.org 链接、arXiv ID 或摘要/PDF 链接、PMID、PMCID，以及官方 PubMed/PMC 论文链接。PubMed 编号建议明确写成 `PMID: 19621072`。此入口不接受普通出版商页面 URL。
-3. 选择 **Find reference**。每批最多 **100 个非空行**，按去重前的输入行数计算；更长的清单应分批处理。查找时会规范化编号，并合并指向同一文献的等价输入。
+3. 选择 **Find references**。每批最多 **100 个非空行**，按去重前的输入行数计算；更长的清单应分批处理。查找时会规范化编号，并合并指向同一文献的等价输入。
 4. 多条输入时，检查查找结果，选择 **Review references**。修正失败条目或将其排除，失败的查找尚未保存。在 **Import references** 中核对所选文献和 **When identifiers match**，再点击 **Import references**。
 5. 只有一条输入时，进入 **Review reference details**，检查或编辑元数据，选择重复记录处理方式，最后点击 **Save**。
 6. 查看 **Import complete** 的 Created/Reused/Skipped/Failed 数量，再重新打开文献核对。**Reuse existing reference** 保留已有元数据；选择其他策略前应先比较记录。全文需另用 **Find full-text PDF** 或 **Add files** 获取。
@@ -200,7 +221,7 @@ DOI 和 DOI 链接指向同一篇论文，因此查找后得到两条文献：BM
 
 <p className="example-label"><strong>案例演示</strong> 从摘要了解一篇单原子催化论文</p>
 
-通过 **Add from DOI or link** 添加 DOI `10.1038/s41467-018-08136-3`。打开 **Non defect-stabilized thermally stable single-atom catalyst**，核对 **Abstract**，再选择 **Generate overview**。本例使用 Codex 的 `gpt-6-astra`，没有附加 PDF。
+通过 **Add from identifiers or links** 添加 DOI `10.1038/s41467-018-08136-3`。打开 **Non defect-stabilized thermally stable single-atom catalyst**，核对 **Abstract**，再选择 **Generate overview**。本例使用 Codex 的 `gpt-6-astra`，没有附加 PDF。
 
 <Screenshot src="/img/open-science/v108/study-overview.webp" alt="已保存的英文论文概览：五项内容、基于摘要的来源标签和 Codex 模型" width={2082} height={1239} windowBounds={[661, 200, 760, 664]} href="/docs/img/open-science/v108/study-overview.webp" linkLabel="已保存的英文论文概览：五项内容、基于摘要的来源标签和 Codex 模型" />
 
@@ -344,7 +365,7 @@ v0.30.2 更正了 PubMed 作者姓名的解析，包括姓氏、名字缩写和�
 
 ## 添加并阅读全文
 
-**Find full-text PDF** 检查适用的 Europe PMC/PMC、OpenAlex、Unpaywall、arXiv；标识符和联系方式/凭据决定适用来源。点击 **Add attachment** 前核对来源、版本标记和 URL。
+**Find full-text PDF** 检查适用的 Europe PMC/PMC、OpenAlex、Unpaywall、arXiv；标识符和联系方式/凭据决定适用来源。点击 **Add attachment** 前核对来源、版本标记和 URL。 若出版方拒绝下载，Open-Science 可尝试从官方开放获取镜像查找同一篇论文。拿到 PDF 后仍需核对版本。
 
 <p className="example-label"><strong>案例演示</strong> 为 PRISMA 2020 条目补充出版社 PDF</p>
 

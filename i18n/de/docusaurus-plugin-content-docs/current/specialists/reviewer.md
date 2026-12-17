@@ -1,7 +1,7 @@
 ---
 title: "Reviewer und Auto-Review"
 last_update:
-  date: '2026-09-17'
+  date: '2026-12-17'
 ---
 
 # Reviewer und Auto-Review {/* #reviewer-and-auto-review */}
@@ -32,6 +32,8 @@ Für eine erste Überprüfung füllen Sie den [Inline-Tabellenprüfung](delegate
 4. Wählen Sie **Go to transcript**, um **Session Reviewer** zu öffnen. Überprüfen Sie das Modell, den Zeitstempel, die PASS/FAIL-Anweisungen, die Beweisreferenzen und **Reviewer log**.
 5. Wenn Korrekturen angefordert werden, überprüfen Sie die Nachverfolgung des Main-Agenten und alle Anfragen zur Kindererlaubnis. Review gewährt diese Operationen nicht automatisch.
 6. Verwenden Sie **Re-run review**, nachdem Sie das identifizierte Problem behoben haben. Bewahren Sie ungelöste Ergebnisse auf, wenn eine erforderliche Eingabe oder Operation noch nicht verfügbar ist.
+
+Bei **Review incomplete** wählen Sie im Gespräch **Re-run review**. Die OpenCode-Prüfung darf nur den Gesprächsschritt lesen, Protokolle abfragen, Artefakte lesen und Befunde melden. Korrigieren Sie im Arbeitsgespräch.
 
 <p className="example-label"><strong>Praxisbeispiel</strong> Lesen Sie eine Rezension mit ungelösten Ergebnissen</p>
 

@@ -309,6 +309,8 @@ Ouvrez la vue de calcul du projet et inspectez le moniteur de processus local. F
 
 Utilisez **Process tree** pour les détails et **Terminate** seulement pour une tâche que vous avez l'intention d'arrêter. Cela peut interrompre l'exécution et jeter les variables du noyau en direct. Un enregistrement enregistré de carnet de notes n'est pas effacé en arrêtant un processus, mais la sortie inachevée n'est pas un résultat terminé. Si le nettoyage signale un problème et offre **Retry cleanup**, inspecter l'état avant de réessayer. Rechargez les entrées nécessaires avant de réutiliser le code dans un nouveau noyau.
 
+Si l’arrêt d’une cellule ne confirme pas la fin du processus, la fermeture du réseau ou la suppression des fichiers temporaires, vérifiez l’étape indiquée et choisissez **Retry stop** avant de relancer.
+
 Pour les exécutions répétées, utilisez [tâches prévues](scheduled-tasks.md) après avoir terminé un essai manuel.
 
 ## Gérer la mémoire et les ressources Notebook {/* #memory-resources */}

@@ -27,6 +27,8 @@ The speech engine runs locally after installation, but model-based film authorin
 4. When **Research film ready** appears, inspect the title and duration, then choose **Play research film**.
 5. Watch the entire film. Check numbers, units, explanations, visuals, narration and the stated limits against the source session. Pay particular attention to whether hypothetical examples or preliminary results are still described as such.
 
+For charts, check columns, filters, row order and plotted values against the source table. Films from Chinese conversations show Chinese subtitles above English captions. Only English is spoken.
+
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation, Operation replay and Scene video modes" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation, Operation replay and Scene video modes" />
 
 Each conversation branch keeps its own film output. Open the intended branch before generating or viewing a film; a film on one branch is not automatically the film for another. Film authoring consumes model tokens even though narration runs locally.
@@ -55,28 +57,45 @@ In v1.2.1, switching to another session does not stop film generation. Keep the 
 
 Open the generated player in the preview. Select **More actions → Download** to save the portable HTML player. For a video file, select **Export MP4**; if prompted, choose **Install and export**. Save through the desktop dialog or browser download flow, then check the resulting file. Narration resources and the MP4 export component are separate downloads.
 
+For the same research film, saving from the preview menu or tab menu preserves the same lossless narration.
+
 Wait for export to finish, then reopen the saved file outside Open-Science. Check playback, sound, captions and the ending. Cancelling a save dialog does not produce an exported file. Keep the original session or [`.science` research package](research-packages.md) when recipients need to inspect the underlying evidence; an MP4 alone is a presentation.
 
 ![Research-film player and MP4 export control](/img/open-science/v120/film-player.webp)
 
 ## Prepare a 3D scene film {/* #scene-video */}
 
-1. In the intended branch, ask the Agent to use **3d-assets** to prepare a film-ready scene from the existing research outputs and publish it as an artifact. State which figures, models and explanations it should use. Inspect the scene and source evidence before continuing.
+1. In the intended branch, ask the Agent to use **3D Assets** to prepare a film-ready scene from the existing research outputs and publish it as an artifact. State which figures, models and explanations it should use. Inspect the scene and source evidence before continuing.
 2. Finish that response, then open **Generate research film → Film mode → Scene video**.
 3. If **This branch needs a film-ready 3D scene.** appears, return to the same branch and prepare or correct the scene. Selecting this mode alone does not create the prerequisite scene.
 4. Start generation when the requirements are met. Review the complete player, narration and scene navigation before exporting. A 3D presentation adds no new experimental evidence. Check the selected scene’s name, exhibits and controls in the player. If the scene lets you project a figure into the 3D view, try that control before sharing.
 
-The dialog suggests this request; adapt it to your materials:
+When the scene is missing, choose **Copy prompt → Go to conversation** in a writable branch. Paste the prompt and check for the **/3D Assets** Skill mention before sending. The film follows the visible conversation from the first message and picks up later scene edits automatically.
 
-```text
-Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
-```
+<Screenshot src="/img/open-science/v144/scene-original.webp" alt="Scene video offers Copy prompt and Go to conversation" width={1440} height={1000} windowBounds={[360, 140, 720, 551]} href="/docs/img/open-science/v144/scene-original.webp" linkLabel="Scene video offers Copy prompt and Go to conversation" />
 
 ## Generate and share from a browser {/* #web-film */}
 
 The authenticated local web app supports film generation and export. On first use, rendering needs a browser component of roughly **100 MB**, downloaded and cached on the host computer. Keep the host online for that download and running during generation/export. Fetching this component does not upload the session; film authoring still uses the configured model provider.
 
 A paired browser can generate and play a film without taking over the desktop's session view. Playback uses an isolated document without external network requests, forms, pop-ups or app control. Export the portable HTML player when recipients need a standalone copy, and reopen that copy before sharing. These film controls do not enable unrelated desktop-only functions in remote web access.
+
+## Manage a research film from the terminal {/* #film-cli */}
+
+[Prepare the session and narration](#prepare-film) first. Replace the three IDs with the actual project, session and branch IDs. Keep the same branch and mode for each command. Choose **research-explanation**, **operation-replay** or **scene-video**.
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+Repeat **status** until the current job finishes. An earlier film can remain available while a replacement is being generated. To stop an active job, replace **status** with **cancel**. For export, use the chosen **result.filmId** as **FILM_ID**.
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+For an HTML player, set **--output** to **./film.html** and omit **--resolution**. Check **bytes** and **sha256** in the receipt, then play the saved file. [SDK / MCP](../reference/api.md#film-api)
 
 ## Regenerate or recover {/* #film-recovery */}
 

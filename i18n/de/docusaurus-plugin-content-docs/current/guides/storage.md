@@ -1,8 +1,10 @@
 ---
 title: "Lagerung und archivierte Arbeiten"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Lagerung und archivierte Arbeiten {/* #storage-and-archived-work */}
 
@@ -26,6 +28,12 @@ Lesen Sie **Data location**, bevor Sie eine fehlende Datei sichern oder diagnost
 | Gesamt-/Verfügbare Fläche | Aktuell verwalteter Gesamt- und Gerätefreiraum | Messungen, nicht Einbauvorschriften |
 
 Die Festplattennutzung ändert sich mit Ihren Dateien und Laufzeiten. jede Kategorie zu prüfen, bevor sie ihre Managementkontrollen durchführt; Eine Nutzungskategorie bedeutet nicht, dass ihr Inhalt in einer Aktion sicher gelöscht werden kann.
+
+### Notebook-Caches leeren {/* #notebook-cache */}
+
+Unter **Settings → Storage** entfernt **Clear Notebook caches** zwischengespeicherte Downloads von Paketen, Modellen und Datensätzen. Umgebungen, Dateien und Ergebnisse bleiben erhalten. Warten Sie bei Offline-Arbeit, bis ein erneuter Download möglich ist. Bestätigen Sie mit **Clear** und prüfen Sie den freien Speicher. Dateien in Gebrauch können erhalten bleiben.
+
+<Screenshot src="/img/open-science/v143/caches.webp" alt="Bestätigung vor dem Löschen des Download-Caches" width={1440} height={1000} windowBounds={[464, 393, 512, 214]} href="/docs/img/open-science/v143/caches.webp" linkLabel="Bestätigung vor dem Löschen des Download-Caches" />
 
 <span id="review-relocation-before-submitting" />
 

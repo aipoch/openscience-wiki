@@ -1,7 +1,7 @@
 ---
 title: "First-time setup"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 
@@ -15,6 +15,8 @@ From v1.4.0, a new installation follows **Welcome → connect a provider → rea
 2. On **Bring the AI you already use.**, choose your provider and its available authentication method. For Codex, use **Import existing Codex sign-in** if this computer is already signed in, or **Sign in with Open-Science** to authenticate. Hover over or focus a provider card to reveal its actions. Wait if runtime preparation is shown.
 3. For API access, choose **Have an API key?**, enter the key in its dedicated field and continue. Use **Advanced mode** for other services or custom gateways. Keep credentials out of screenshots and conversations.
 4. After the connection succeeds, check the provider shown on **You’re ready to explore.**, then choose **Start exploring**. Open your [first project](first-project.md) and confirm the selected main model before sending a request.
+
+For a regional subscription, choose the **CodeBuddy** card and follow [Connect CodeBuddy during setup](providers.md#codebuddy-welcome).
 
 ![Provider connection choices during first-time setup](/img/open-science/v1.4.0/onboarding-connect.webp)
 

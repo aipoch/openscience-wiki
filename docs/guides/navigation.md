@@ -1,8 +1,10 @@
 ---
 title: "Navigation and search"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Navigation and search
 
@@ -32,6 +34,20 @@ In a workspace, **All projects** returns to Home. The project-name menu contains
 The workspace has a session sidebar, a conversation and an optional preview area. **Files** opens the file library; **Library** opens references; **Open notebook** opens recorded execution. Select a preview tab to change the visible file. Opening another result can add a tab while previously opened tabs remain available.
 
 Drag the **Resize left panel** or **Resize right panel** divider to allocate space. Collapse the sidebar or preview panel when reading wide content; reopen it using the corresponding edge control. These are layout changes. They do not cancel a running task, delete a file or remove its version history. Full-screen file browsing and full-screen previews are separate controls; close the correct surface to return to the prior layout.
+
+### Arrange conversations and previews in tabs {/* #workspace-tabs */}
+
+<p className="example-label"><strong>Worked example</strong> Compare two questions for a group meeting</p>
+
+1. In one project, ask about study design. Choose **New** and ask how to interpret a result. Leave a follow-up question in the second draft. If only one pane is visible, click **Files** to open the right pane.
+
+   <Screenshot src="/img/open-science/v144/opened.webp" alt="Two conversation tabs on the left and Files on the right" width={1440} height={1000} windowBounds={[12, 8, 1416, 346]} href="/docs/img/open-science/v144/opened.webp" linkLabel="Two conversation tabs on the left and Files on the right" />
+
+2. Drag the second tab onto the tab strip beside **Files**. Check that the draft is on the right before sending. You can also move a preview. Save any edits when prompted. Preview actions still belong to the original conversation.
+
+   <Screenshot src="/img/open-science/v144/compare.webp" alt="Study design on the left, results and an unsent draft on the right" width={1440} height={1000} windowBounds={[249, 8, 1182, 981]} href="/docs/img/open-science/v144/compare.webp" linkLabel="Study design on the left, results and an unsent draft on the right" />
+
+The layout is saved per project. Keep one pane open. With focus on a tab, use **← / →** to switch, **Home / End** to jump to either end and **Delete** to close the tab.
 
 ## Choose the right search scope
 

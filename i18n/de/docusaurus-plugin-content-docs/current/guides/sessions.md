@@ -152,11 +152,15 @@ Quellen: [Session Editor](https://github.com/aipoch/open-science/blob/v0.26.0/sr
 
 Verwenden Sie **Fork**, wenn Sie eine unabhängige Arbeitskopie einer lokalen oder importierten Sitzung benötigen. **Branch in new session** startet von einer ausgewählten Nachricht; Fork kopiert die vollständige gespeicherte Forschungshistorie der Sitzung, einschließlich ihrer Zweige, Notebook-Datensätze, Dateiversionen, Literatur, Anmerkungen und privaten Lesezeichen. Die Quellsitzung bleibt unverändert. Das Kopieren eines Datensatzes führt ihn nicht erneut aus oder stellt fest, dass seine Umgebung auf diesem Computer bereit ist.
 
+Passende Gespräche eines Projekts können einen OpenCode-Prozess teilen. Berechtigungen gelten pro Sitzung und Zugangsdaten werden pro Schritt ausgewählt.
+
 1. Beenden oder stoppen Sie in der Desktop-App die aktuelle Aufgabe. Warten Sie, bis der Pakettransfer abgeschlossen ist.
 2. Öffnen Sie die Aktionen der Sitzungszeile und wählen Sie **Fork**. Die App zeigt den Transferfortschritt; **Run in background** verbirgt dieses Fenster, ohne es zu annullieren.
 3. Warten Sie auf **Fork completed** und öffnen Sie die neue Sitzung. Öffnen Sie den Titel, um **Source session** und die neue Sitzungsnummer zu inspizieren.
 4. Öffnen Sie eine geerbte Datei und überprüfen Sie deren Inhalt. Überprüfen Sie das ausgewählte Modell und die Laufzeit, bevor Sie fortfahren; Alte Maschinenpfade oder Berechtigungen benötigen möglicherweise Aufmerksamkeit.
 5. Senden Sie die nächste Aufgabe in der Kopie und überprüfen Sie ihre neue Ausgabe. Bewahren Sie das Original als Referenzdatensatz auf.
+
+Die erste Rückfrage startet eine neue Agentensitzung mit dem kopierten Verlauf. Zum Vergleich der Antworten siehe [Gespräche und Vorschauen in Tabs anordnen](navigation.md#workspace-tabs).
 
 ![Fork im Session-Aktionsmenü](/img/open-science/v0311/fork-menu.webp)
 

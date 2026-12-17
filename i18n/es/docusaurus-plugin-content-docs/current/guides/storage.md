@@ -1,8 +1,10 @@
 ---
 title: "Almacenamiento y trabajos archivados"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Almacenamiento y trabajos archivados {/* #storage-and-archived-work */}
 
@@ -26,6 +28,12 @@ Lea **Data location** antes de respaldar o diagnosticar un archivo perdido. Esta
 | Espacio total / disponible | Espacio total gestionado actual y libre de dispositivos | Medidas, no requisitos de instalación |
 
 El uso de disco cambia con sus archivos y tiempos de ejecución. Inspeccione cada categoría antes de utilizar sus controles de gestión; una categoría de uso no implica que su contenido pueda ser eliminado de forma segura en una acción.
+
+### Vaciar la caché de Notebook {/* #notebook-cache */}
+
+En **Settings → Storage**, **Clear Notebook caches** elimina descargas en caché de paquetes, modelos y conjuntos de datos. Conserva entornos, archivos y resultados. Si vas a trabajar sin conexión, espera a poder descargar de nuevo los datos. Confirma con **Clear** y comprueba el espacio liberado. Pueden quedar archivos en uso.
+
+<Screenshot src="/img/open-science/v143/caches.webp" alt="Confirmación para borrar las descargas en caché" width={1440} height={1000} windowBounds={[464, 393, 512, 214]} href="/docs/img/open-science/v143/caches.webp" linkLabel="Confirmación para borrar las descargas en caché" />
 
 <span id="review-relocation-before-submitting" />
 

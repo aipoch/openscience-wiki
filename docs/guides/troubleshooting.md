@@ -1,7 +1,7 @@
 ---
 title: "Troubleshooting and common questions"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Troubleshooting and common questions
@@ -42,7 +42,7 @@ When **Desktop connection lost** appears, stop submitting work until the current
 
 1. Select **Reconnect**. **Restoring desktop connection…** means the app is refreshing the original backend's state; wait for normal controls to return.
 2. Reopen the original conversation, Notebook run or file. A request sent before the interruption may already have completed, even if no response appeared. Inspect its state before submitting it again; reconnect does not automatically retry submitted operations.
-3. If the notice says the original backend is no longer available, use **Quit app** and reopen the app. Reconnect cannot restart a dead backend or switch to a replacement instance.
+3. Wait for the local service. **Retry** looks for a running service first. If Windows offers **Quit and reopen** after recovery fails, save accessible drafts before choosing it.
 4. Before quitting, preserve any unsaved work you can access and read the confirmation. Quitting while disconnected does not confirm that the backend stopped. For a CLI-backed instance, check the same profile with `open-science status --json`; see [backend ownership](../reference/server.md#backend-ownership).
 
 The browser interface restores missed updates while controls are paused. If **Reload required** appears, save a copy of unsent drafts before selecting **Reload**; if draft storage failed, confirm the copy first. Mentions return as text, and attachments need checking before sending. **Pairing required** instead means access authorization expired: reopen the host's Web link or follow [remote pairing](remote-access.md), rather than repeatedly submitting the task.
@@ -266,6 +266,8 @@ This does not grant access to a paywalled paper or supply institutional authenti
 When the workspace shows local-service recovery, wait for the connection to return before repeating an action. The Composer draft is retained, while unavailable actions remain blocked. After reconnection, inspect the conversation or run record to see whether the previous request was accepted. Resume from the actual state rather than sending the same task twice.
 
 ## Respond to a model-provider error {/* #provider-errors */}
+
+For **Authentication required**, reconnect the account or check its key. A partial reply may still be visible but will be missing when you resume the conversation.
 
 Read the cause shown with the failed response. For authentication or account permission errors, check the provider connection; for exhausted quota, inspect that account's usage; for rate limits, wait before retrying. For an unavailable model, refresh the supported list and choose an accessible model. A lost connection or interrupted response requires checking the current session and completed tool work before resubmitting. For a context limit, reduce the supplied material or start an appropriately scoped continuation. Changing providers is not necessary for every error.
 

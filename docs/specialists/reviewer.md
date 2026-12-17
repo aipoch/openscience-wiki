@@ -1,7 +1,7 @@
 ---
 title: "Reviewer and Auto-review"
 last_update:
-  date: '2026-09-17'
+  date: '2026-12-17'
 ---
 
 # Reviewer and Auto-review
@@ -32,6 +32,8 @@ Before review, open the child result and its Notebook output yourself. Then requ
 4. Select **Go to transcript** to open **Session Reviewer**. Check the model, timestamp, PASS/FAIL statements, evidence references and **Reviewer log**.
 5. If corrections are requested, inspect Main Agent's follow-up and any child permission requests. Review does not grant those operations automatically.
 6. Use **Re-run review** after addressing the identified issue. Preserve unresolved findings if a required input or operation is still unavailable.
+
+If the card says **Review incomplete**, choose **Re-run review** in the conversation. An OpenCode reviewer can only read the turn, query execution logs, read artifacts and submit findings. Make corrections in the working conversation.
 
 <p className="example-label"><strong>Worked example</strong> Read a review with unresolved findings</p>
 

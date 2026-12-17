@@ -1,7 +1,7 @@
 ---
 title: "初回設定"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 
@@ -15,6 +15,8 @@ v1.4.0 以降は **歓迎画面 → プロバイダー接続 → 完了確認** 
 2. **Bring the AI you already use.** でプロバイダーを選びます。Codex は **Import existing Codex sign-in** または **Sign in with Open-Science** を選びます。カードにポインターを重ねるかフォーカスすると操作が表示されます。ランタイム準備が表示されたら完了を待ちます。
 3. API は **Have an API key?** から専用欄にキーを入力します。その他のプロバイダーは **Advanced mode** を開きます。資格情報を画面撮影や会話に含めないでください。
 4. 接続成功後、**You’re ready to explore.** のプロバイダーを確認し、**Start exploring** を選びます。[最初の依頼](first-project.md)を送る前に主モデルを確認します。
+
+地域別の契約では **CodeBuddy** カードを選びます。手順は[初期設定で CodeBuddy を接続する](providers.md#codebuddy-welcome)。
 
 ![初回設定のプロバイダー接続](/img/open-science/v1.4.0/onboarding-connect.webp)
 

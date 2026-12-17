@@ -1,7 +1,7 @@
 ---
 title: "examinateur et auto-examen"
 last_update:
-  date: '2026-09-17'
+  date: '2026-12-17'
 ---
 
 # examinateur et auto-examen {/* #reviewer-and-auto-review */}
@@ -32,6 +32,8 @@ Avant d'examiner, ouvrez le résultat de l'enfant et sa sortie Notebook vous-mê
 4. Sélectionnez **Go to transcript** pour ouvrir **Session Reviewer**. Vérifiez le modèle, l'horodatage, les énoncés PASS/FAIL, les références de preuves et **Reviewer log**.
 5. Si des corrections sont demandées, inspectez le suivi de Main Agent et toute demande de permission pour enfant. L'examen n'accorde pas automatiquement ces opérations.
 6. Utilisez **Re-run review** après avoir abordé le problème identifié. Préserver les constatations non résolues si une entrée ou une opération requise n'est toujours pas disponible.
+
+Si la carte indique **Review incomplete**, choisissez **Re-run review** dans la conversation. Le réviseur OpenCode peut uniquement lire le tour, consulter les journaux, lire les artefacts et transmettre ses remarques. Corrigez dans la conversation de travail.
 
 <p className="example-label"><strong>Exemple pratique</strong> Lire un examen avec des conclusions non résolues</p>
 

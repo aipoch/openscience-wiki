@@ -56,7 +56,7 @@ Si l'installation se termine mais qu'une tâche ne peut pas être exécutée, in
 
 ## Installer et partager des Skills d’équipe {/* #team-skills */}
 
-1. Sur ordinateur, [connectez-vous à Team](../guides/providers.md#lab-account) et ouvrez **Resource center → Skills → Marketplace → Team**. Si seul le catalogue officiel apparaît, vérifiez la connexion. Filtrez par **Category** et examinez version, consignes et fichiers. **Install** récupère le paquet de l’équipe et vérifie son empreinte avant installation. Vérifiez les modifications locales avant de les écraser avec **Update**.
+1. [Connectez-vous à Team](../guides/providers.md#lab-account) et ouvrez **Resource center → Skills → Marketplace → Team**. Si seul le catalogue officiel apparaît, vérifiez la connexion. Filtrez par **Category** et examinez version, consignes et fichiers. **Install** récupère le paquet de l’équipe et vérifie son empreinte avant installation. Vérifiez les modifications locales avant de les écraser avec **Update**.
 2. Retirez fichiers privés et identifiants d’un Skill personnel que vous pouvez distribuer. Dans **Installed**, ouvrez son menu puis **Share with team**. Vérifiez **Display name**, **Description**, **Category** et **Version** en trois parties (1.0.0). Confirmez **Share with team** pour envoyer le paquet au serveur. Vérifiez la version dans **Team**. Utilisez **Update for team** avec une version supérieure pour les modifications.
 
 ## Proposer un Skill au catalogue public {/* #submit-a-skill */}

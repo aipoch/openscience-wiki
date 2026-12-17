@@ -1,7 +1,7 @@
 ---
 title: "작업 SDK 및 로컬 API"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # 작업 SDK 및 로컬 API {/* #task-sdk-and-local-api */}
@@ -189,6 +189,17 @@ retry-safe 프로젝트 생성 및 입학을 위해, 최종 옵션 인수에서 
 [SDK 소스](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/index.mjs), [SDK 계약 노트](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/README.md). 쉘 자동화 및 [Headless 서비스](./server.md)에 대한 [CLI](./cli.md)을 참조하십시오.
 
 출처: [계정 관리](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.d.ts), [오시는 길](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.mjs). 구성 및 진단 경계를 위한 [CLI 관리 분야](cli.md#manage-connectors-and-credentials)를 보십시오.
+
+## 연구 영상 {/* #film-api */}
+
+[연구 영상](../guides/research-films.md#film-cli)에는 반환된 **projectId**, **sessionId**, **branchId**, **mode**를 사용하세요. SDK 또는 MCP로 취소할 때 **progress.startedAt**을 **expectedStartedAt**으로 전달하세요. 내보낼 **filmId**와 **format** 값 **html** 또는 **mp4**를 지정하세요.
+
+| CLI | SDK | MCP | HTTP |
+| --- | --- | --- | --- |
+| `generate` | `generateSessionFilm` | `generate_session_film` | `POST /api/v1/sessions/:id/film/generate` |
+| `status` | `getSessionFilm` | `get_session_film` | `POST /api/v1/sessions/:id/film/status` |
+| `cancel` | `cancelSessionFilm` | `cancel_session_film` | `POST /api/v1/sessions/:id/film/cancel` |
+| `export` | `exportSessionFilm` | `export_session_film` | `POST /api/v1/sessions/:id/film/export` |
 
 ## 실패한 작업 {/* #unattended-runs */}
 

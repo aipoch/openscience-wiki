@@ -10,7 +10,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # Bibliothèque de littérature et citations {/* #literature-library-and-citations */}
 
-Pour trouver de nouveaux articles en ligne, indiquez dans une conversation le sujet, la période et les critères de sélection, puis examinez les propositions dans **Library → Inbox**. Consultez le [parcours de recherche thématique du club de lecture](../workflows/journal-club.md). **Search references** filtre les références déjà présentes dans Library ; cette commande ne lance pas de recherche bibliographique en ligne.
+Pour chercher vous-même, ouvrez **Add → Search databases and import** dans la bibliothèque complète et suivez l’[exemple PubMed](#pubmed-search). Pour demander une sélection à l’Agent, décrivez le sujet et les critères dans une conversation et consultez **Library → Inbox**, comme dans l’[atelier de lecture](../workflows/journal-club.md). **Search references** filtre les notices existantes.
 
 La Bibliothèque est une bibliographie locale commune. Les projets et les collections sont reliés à ses documents; l'ajout du même papier à une autre collection ne nécessite pas d'autre copie. Ce guide utilise les trois vrais papiers PRISMA du [flux de travail de lecture de base](../workflows/core-reading-list.md). Ce flux de travail possède l'objectif de recherche et la liste de contrôle d'acceptation; cette page explique les contrôles et le cycle de vie des archives de la Bibliothèque.
 
@@ -85,6 +85,27 @@ Ajouter des champs bibliographiques ou un identificateur tel que DOI ou PMID.
 | Importer un PDF | Un ou plusieurs PDF locaux | les métadonnées extraites sur chaque papier; sélection multi-fichier utilise le flux de lot ci-dessous |
 | Importer les références | BibTeX, RIS ou NBIB | Entrées valides/invalides, correspondances de destination et d'identificateur |
 | Import from Zotero | Bibliothèque ou collection Zotero 10+ locale | Vérifier les correspondances, les collections et les PDF locaux ; voir [Import Zotero](#zotero-import) |
+| Search databases and import | Mots-clés ou requête PubMed | [Recherche PubMed](#pubmed-search) |
+
+### Rechercher dans PubMed et importer des références {/* #pubmed-search */}
+
+<p className="example-label"><strong>Exemple pratique</strong> Créer une liste de lecture PRISMA</p>
+
+1. Dans **Library**, utilisez **New collection** à côté de **Collections** pour créer **PRISMA reading list**. Ouvrez **All references → Add → Search databases and import**. Quelques mots-clés suffisent, même sans fichier.
+
+   <Screenshot src="/img/open-science/v143/menu.webp" alt="Recherche dans le menu Add" width={1440} height={1000} windowBounds={[787, 46, 312, 360]} href="/docs/img/open-science/v143/menu.webp" linkLabel="Recherche dans le menu Add" />
+
+2. Choisissez **PubMed**, saisissez la requête ci-dessous et cliquez sur **Search**. Ouvrez **Abstract** et comparez la déclaration de [Page et al. (2021)](https://pubmed.ncbi.nlm.nih.gov/33782057/) à son extension pour les revues vivantes par [Akl et al. (2024)](https://pubmed.ncbi.nlm.nih.gov/39562017/). Les résultats évoluent, vérifiez la revue et l’année.
+
+   `PRISMA 2020 statement[Title] AND BMJ[Journal]`
+
+3. Cochez les deux articles. La sélection reste active entre les pages. Dans **Import to**, choisissez **PRISMA reading list** et cliquez sur **Import 2 references**. Lorsque les deux notices indiquent **Already in this collection**, fermez la fenêtre et ouvrez la collection.
+
+<Screenshot src="/img/open-science/v143/abstract.webp" alt="Deux articles du BMJ sélectionnés pour la collection PRISMA" width={1440} height={1000} windowBounds={[350, 50, 740, 900]} href="/docs/img/open-science/v143/abstract.webp" linkLabel="Deux articles du BMJ sélectionnés pour la collection PRISMA" />
+
+Ici, **Attachment** est vide pour les deux notices. Utilisez séparément **Find full-text PDF**. Pour un article déjà en bibliothèque, choisissez **Add to this collection** si proposé. Restaurez d’abord les notices **In Trash** et vérifiez les conflits d’identifiants avant l’import.
+
+<Screenshot src="/img/open-science/v143/collection.webp" alt="Deux références enregistrées sans pièces jointes" width={1440} height={1000} windowBounds={[248, 18, 1183, 342]} href="/docs/img/open-science/v143/collection.webp" linkLabel="Deux références enregistrées sans pièces jointes" />
 
 <ToolOperationGroup>
 <summary>Importer les PDF sélectionnés d'un dossier</summary>
@@ -156,12 +177,12 @@ Cliquez sur **Import references**, attendez **Import complete**, inspectez Creat
 
 ## Ajouter des références à partir des identifiants ou des liens {/* #doi-link-import */}
 
-L'entrée identifiant-importation est nommée **Ajouter des identifiants ou des liens** dans v1.1.0 et plus tard; des captures d'écran plus anciennes peuvent apparaître **Ajouter à partir de la DOI ou du lien**. Les identifiants pris en charge et les étapes d'examen ci-dessous s'appliquent toujours.
+**View examples** montre les formats de lien DOI, DOI, identifiant arXiv, PMID et PMCID. Suivez chaque ligne et utilisez **Retry** pour relancer uniquement celle-ci. Filtrez les conflits et les entrées invalides avant l’import. Identifiez la source. Sans résultat Crossref, vérifiez le DOI. Après un délai dépassé ou une limitation de débit, attendez et relancez seulement cette ligne.
 
 
-1. Ouvrir **Library → All references → Add → Add from DOI or link**.
+1. **Library → All references → Add → Add from identifiers or links**
 2. Saisissez un identifiant ou un lien par ligne. Les entrées prises en charge comprennent les liens DOI, doi.org, arXiv IDs ou les liens abstraits/PDF, PMID, PMCID et les liens officiels de l'article PubMed/PMC. Utiliser des préfixes explicites comme `PMID: 19621072` pour une carte d'identité PubMed. Les URL des éditeurs ordinaires ne sont pas acceptées par cette entrée.
-3. Sélectionner **Find reference**. Chaque lot permet jusqu'à **100 non-empty lines**, compté avant la déduplication. Diviser une liste plus longue en petits lots. La recherche normalise les identifiants et combine des entrées équivalentes.
+3. Sélectionner **Find references**. Chaque lot permet jusqu'à **100 non-empty lines**, compté avant la déduplication. Diviser une liste plus longue en petits lots. La recherche normalise les identifiants et combine des entrées équivalentes.
 4. Avec plusieurs entrées, inspecter les résultats et sélectionner **Review references**. Résoudre les recherches ratées ou les laisser dehors; ils n'ont pas été sauvés. Dans **Import references**, inspecter les dossiers sélectionnés et **When identifiers match**, puis sélectionner **Import references**.
 5. Pour une seule entrée, utiliser **Review reference details**, vérifiez ou modifiez les métadonnées, choisissez la politique dupliquée et sélectionnez **Save** à la place.
 6. Lire **Import complete** et ses comptes Created/Reused/Skipped/Failed, puis rouvrir les références sauvegardées. **Reuse existing reference** conserver les métadonnées existantes; utiliser une autre politique offerte seulement après avoir comparé les dossiers. Récupérer les PDF séparément avec **Find full-text PDF** ou **Ajouter des fichiers**.
@@ -200,7 +221,7 @@ Si une source est demandée, ajoutez un résumé ou un PDF lisible. Dans le navi
 
 <p className="example-label"><strong>Exemple pratique</strong> Lire le résumé d’un article sur un catalyseur à atomes isolés</p>
 
-Ajoutez le DOI `10.1038/s41467-018-08136-3` avec **Add from DOI or link**. Ouvrez **Non defect-stabilized thermally stable single-atom catalyst**, vérifiez **Abstract**, puis sélectionnez **Generate overview**. Cet exemple utilise Codex avec `gpt-6-astra`, sans PDF joint.
+Ajoutez le DOI `10.1038/s41467-018-08136-3` avec **Add from identifiers or links**. Ouvrez **Non defect-stabilized thermally stable single-atom catalyst**, vérifiez **Abstract**, puis sélectionnez **Generate overview**. Cet exemple utilise Codex avec `gpt-6-astra`, sans PDF joint.
 
 <Screenshot src="/img/open-science/v108/study-overview.webp" alt="Aperçu enregistré en anglais avec cinq rubriques, la source résumé et le modèle Codex" width={2082} height={1239} windowBounds={[661, 200, 760, 664]} href="/docs/img/open-science/v108/study-overview.webp" linkLabel="Aperçu enregistré en anglais avec cinq rubriques, la source résumé et le modèle Codex" />
 
@@ -344,7 +365,7 @@ Effacer la recherche et les filtres avant de conclure un enregistrement a dispar
 
 ## Ajouter et lire le texte intégral {/* #add-and-read-full-text */}
 
-**Find full-text PDF** vérifie les fournisseurs publics applicables: Europe PMC/PMC, OpenAlex, Unpaywall et arXiv. Les identifiants disponibles et les contacts/crédences configurés déterminent l'applicabilité. Inspectez la source, l'étiquette de la version et l'URL avant **Add attachment**.
+**Find full-text PDF** vérifie les fournisseurs publics applicables: Europe PMC/PMC, OpenAlex, Unpaywall et arXiv. Les identifiants disponibles et les contacts/crédences configurés déterminent l'applicabilité. Inspectez la source, l'étiquette de la version et l'URL avant **Add attachment**. Si l’éditeur refuse le téléchargement, Open-Science peut chercher le même article sur les miroirs officiels en libre accès. Vérifiez la version du PDF.
 
 <p className="example-label"><strong>Exemple pratique</strong> Joindre l'éditeur PDF à l'enregistrement PRISMA 2020</p>
 

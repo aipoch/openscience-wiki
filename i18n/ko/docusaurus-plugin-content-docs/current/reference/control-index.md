@@ -3,7 +3,7 @@ sidebar_position: 1
 title: "페이지 및 제어 색인"
 description: "모든 문서화 된 Open-Science 버튼, 입력, 스위치 및 페이지에 의해 결과."
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # 페이지 및 제어 색인 {/* #page-and-control-index */}
@@ -57,6 +57,7 @@ last_update:
 | 세션 작업 | Pin/Unpin, Edit..., 모든 artifacts 다운로드, 노트북보기, 수출 대화 ..., Archive, Delete |
 | 메시지, 설정, GitHub | 알림, 설정, 또는 공식 저장소 열기 |
 | 왼쪽 / 오른쪽, 붕괴 미리보기 | 패널 또는 붕괴 미리보기를 조정 |
+| Sessions / Open previews | [탭으로 대화와 미리보기 정리](../guides/navigation.md#workspace-tabs) |
 
 ## 대화 및 작곡 {/* #conversation-and-composer */}
 
@@ -72,6 +73,8 @@ last_update:
 | 에이전트 제어 | Specialist, 위임, 자동검토, 권한 모드 | 나중에 요청에 대한 정책 변경 |
 | 모델 | 능동태 모델, Reasoning 노력 | 나중에 요청을 위해 모델 또는 노력 변경 |
 | 큐 / 종료 | Queue edit/delete/reorder, 지금, 보내기, 계획 먼저, 사이드 채팅, 지점, 정지 | 단계 또는 후속 제출, 모드를 선택, 또는 현재 실행 중지 |
+| macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [오프라인으로 초안 받아쓰기](../guides/composer.md#dictation) |
+| 로컬 웹 앱 | Voice input, Open Settings | [로컬 웹 앱에서 받아쓰기](../guides/composer.md#web-dictation) |
 | 끝까지 스크롤 | 최신 메시지로 이동 |
 
 ## 이미지 및 발표 편집 {/* #creation-editors */}
@@ -114,6 +117,7 @@ last_update:
 | --- | --- | --- |
 | 사이드바 | Inbox, 모든 참조, 중복, 쓰레기, 프로젝트, 컬렉션, 인용 설정 | 카탈로그 범위 또는 인용 스타일 관리자 선택 |
 | 추가 | 참고, 가져 오기 PDF, 수입 참조 | metadata 또는 미리보기 PDF/BibTeX/RIS/NBIB 가져 오기 |
+| Add | Search databases and import | [PubMed에서 문헌 검색 및 가져오기](../guides/library.md#pubmed-search) |
 | 회사 소개 | 검색, 정렬, 필터, 사용자 지정 열, 페이지 크기 | 좁은 및 배치 참조 |
 | 선택 레일 | Collection/project destination, 전체 텍스트 조회, Trash로 이동, 수출 | 선택된 참조에 바인딩된 대량 작업을 적용 |
 | 견적 요청 | Metadata 편집 / 완료, 식별자, 수집, 프로젝트, 첨부 파일, 인용, 전체 텍스트 | 검사 또는 갱신 1 참고 |
@@ -121,7 +125,7 @@ last_update:
 | 중복 문헌 | 그룹 선택, 비교, 필드 선택, Merge | 예약 협회가 있는 동안 검토 및 합병 기록 |
 | 백그라운드 작업 | Pause, Resume, 리뷰, 취소 | 대량 metadata/full-text 가동을 통제하십시오 |
 
- **Add from DOI or link** 식별자의 검토 배치에 대한, 그리고 **Study overview → Generate overview / Regenerate** 유효한 근원을 요약하는 참고 안쪽에. 이름 * [도서관 지침](../guides/library.md#doi-link-import).
+**Add from identifiers or links** 식별자의 검토 배치에 대한, 그리고 **Study overview → Generate overview / Regenerate** 유효한 근원을 요약하는 참고 안쪽에. 이름 * [도서관 지침](../guides/library.md#doi-link-import).
 
 ## Notebook 및 Provenance {/* #notebook-and-provenance */}
 
@@ -188,6 +192,8 @@ Python/R; 환경 Enable, 해석기 추가, 다운로드/설정, 수리, 패키�
 ### 저장소 {/* #storage */}
 
 신청 저장 Reveal/Repair; 데이터 위치 변경, 경로, 검색, 체크, 마이그레이션/Adopt/Cancel; 이동 진행 취소/재/재시작/Discard; 확장 가능한 디스크 사용 범주.
+
+[Notebook 캐시 지우기](../guides/storage.md#notebook-cache)
 
 ### General {/* #general */}
 

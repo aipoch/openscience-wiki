@@ -1,7 +1,7 @@
 ---
 title: "Preparar un paquete de lectura de clubes de revistas enfocados"
 last_update:
-  date: '2026-09-16'
+  date: '2026-12-17'
 ---
 
 # Preparar un paquete de lectura de clubes de revistas enfocados {/* #prepare-a-focused-journal-club-reading-pack */}
@@ -38,7 +38,7 @@ El <a href="/docs/examples/research-workflows/single-atom-search-log.md" downloa
 
 ## Revisar y salvar a los candidatos {/* #review-and-save-the-candidates */}
 
-Abre **Library → Inbox**. Seleccione un título para comparar su DOI, autores, año y página de editor. Aceptar los registros pertinentes, dejar los pendientes indecisos y desestimar los irrelevantes. **Search references** filtra la Biblioteca guardada; empezar el descubrimiento en línea en la conversación.
+En **Library → Inbox**, comprueba el DOI, los autores, el año y la página editorial. Usa **Accept** para los artículos relevantes y **Dismiss** para los que descartes. Deja pendientes las dudas. **Search references** filtra los registros guardados. También puedes [consultar PubMed desde la biblioteca](../guides/library.md#pubmed-search).
 
 La primera selección incluía documentos cuyos textos completos no podían añadirse. Para que esta reunión utilice fuentes legibles en todo el mundo, el ejemplo retenía Lang y buscó cuatro sustituciones dentro del mismo tema:
 

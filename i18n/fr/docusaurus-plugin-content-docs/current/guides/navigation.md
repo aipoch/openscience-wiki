@@ -1,8 +1,10 @@
 ---
 title: "Navigation et recherche"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Navigation et recherche {/* #navigation-and-search */}
 
@@ -32,6 +34,20 @@ Dans un espace de travail, **All projects** retourne à la maison. Le menu nom d
 L'espace de travail dispose d'une barre latérale de session, d'une conversation et d'une zone d'aperçu optionnelle. **Files** ouvre la bibliothèque de fichiers; **Library** ouvre des références; **Open notebook** ouvre l'exécution enregistrée. Sélectionnez un onglet de prévisualisation pour modifier le fichier visible. Ouvrir un autre résultat peut ajouter un onglet alors que les onglets précédemment ouverts restent disponibles.
 
 Faites glisser le diviseur **Resize left panel** ou **Resize right panel** pour allouer l'espace. Réduire la barre latérale ou le panneau de prévisualisation en lisant un large contenu; rouvrir en utilisant le contrôle de bord correspondant. Ce sont des changements de disposition. Ils n'annulent pas une tâche en cours d'exécution, suppriment un fichier ou suppriment son historique de version. La navigation en plein écran et les prévisualisations en plein écran sont des contrôles séparés; fermer la bonne surface pour revenir à la disposition précédente.
+
+### Organiser conversations et aperçus par onglet {/* #workspace-tabs */}
+
+<p className="example-label"><strong>Exemple pratique</strong> Comparer deux questions pour la réunion</p>
+
+1. Dans un projet, posez une question sur le plan d’étude. Cliquez sur **New** pour discuter des résultats et laissez une question en brouillon. Si vous ne voyez qu’un volet, ouvrez celui de droite avec **Files**.
+
+   <Screenshot src="/img/open-science/v144/opened.webp" alt="Deux conversations à gauche et Files à droite" width={1440} height={1000} windowBounds={[12, 8, 1416, 346]} href="/docs/img/open-science/v144/opened.webp" linkLabel="Deux conversations à gauche et Files à droite" />
+
+2. Glissez le second onglet près de **Files** en haut à droite. Vérifiez le brouillon avant l’envoi. Vous pouvez aussi déplacer un aperçu. Enregistrez vos modifications si demandé. Les actions de l’aperçu restent liées à la conversation d’origine.
+
+   <Screenshot src="/img/open-science/v144/compare.webp" alt="Plan d’étude à gauche, résultats et brouillon à droite" width={1440} height={1000} windowBounds={[249, 8, 1182, 981]} href="/docs/img/open-science/v144/compare.webp" linkLabel="Plan d’étude à gauche, résultats et brouillon à droite" />
+
+La disposition est mémorisée par projet. Gardez un volet ouvert. Sur un onglet, utilisez **← / →** pour naviguer, **Home / End** pour les extrémités et **Delete** pour le fermer.
 
 ## Choisissez la bonne portée de recherche {/* #choose-the-right-search-scope */}
 

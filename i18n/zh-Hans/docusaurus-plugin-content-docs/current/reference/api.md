@@ -1,7 +1,7 @@
 ---
 title: "Task SDK 与本地 API"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Task SDK 与本地 API
@@ -189,6 +189,17 @@ console.log(state);
 [SDK 源码](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/index.mjs)、[契约说明](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/README.md)。Shell 自动化见 [CLI](./cli.md)，发现与生命周期见[无界面服务](./server.md)。
 
 源码：[方法签名](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.d.ts)、[路由](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.mjs)。配置及诊断边界见 [CLI 管理字段](cli.md)。
+
+## 研究影片 {/* #film-api */}
+
+操作[研究影片](../guides/research-films.md#film-cli)时沿用返回的 **projectId**、**sessionId**、**branchId** 和 **mode**。用 SDK 或 MCP 取消任务时，将 **progress.startedAt** 传给 **expectedStartedAt**。导出时指定 **filmId**，将 **format** 设为 **html** 或 **mp4**。
+
+| CLI | SDK | MCP | HTTP |
+| --- | --- | --- | --- |
+| `generate` | `generateSessionFilm` | `generate_session_film` | `POST /api/v1/sessions/:id/film/generate` |
+| `status` | `getSessionFilm` | `get_session_film` | `POST /api/v1/sessions/:id/film/status` |
+| `cancel` | `cancelSessionFilm` | `cancel_session_film` | `POST /api/v1/sessions/:id/film/cancel` |
+| `export` | `exportSessionFilm` | `export_session_film` | `POST /api/v1/sessions/:id/film/export` |
 
 ## 无人值守任务 {/* #unattended-runs */}
 

@@ -3,7 +3,7 @@ sidebar_position: 1
 title: 完整页面与控件索引
 description: 按页面查找 Open-Science 的按钮、输入、开关和结果。
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # 完整页面与控件索引
@@ -57,6 +57,7 @@ last_update:
 | Session actions | Pin/Unpin、Rename、View notebook、Archive、Delete |
 | Messages、Settings、GitHub | 通知、设置、官方仓库 |
 | Resize left/right、Collapse preview | 拖动面板或收起预览 |
+| Sessions / Open previews | [用标签页整理会话和预览](../guides/navigation.md#workspace-tabs) |
 
 ## Conversation 与 Composer
 
@@ -72,6 +73,8 @@ last_update:
 | Agent controls | Specialist、Delegation、Auto-review、Permission mode | 改变后续 request 策略 |
 | Model | Active model、Reasoning effort | 改变后续 request 的模型/强度 |
 | Queue/Send | Queue edit/delete/reorder、Send now、Send、Plan first、Side chat、Branch、Stop | 暂存或发送 follow-up、选择模式、停止运行 |
+| macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [离线听写草稿](../guides/composer.md#dictation) |
+| 本地网页版 | Voice input, Open Settings | [在本地网页版听写](../guides/composer.md#web-dictation) |
 | Scroll to end | 回到最新消息 |
 
 ## 图片与演示文稿编辑 {/* #creation-editors */}
@@ -113,7 +116,8 @@ last_update:
 | 区域 | 控件 | 结果 |
 | --- | --- | --- |
 | 侧栏 | Inbox、All references、Duplicates、Trash、Projects、Collections、Citation settings | 选择 catalog scope 或管理引用样式 |
-| Add | Add reference、Import PDF、Import references | 创建元数据或预览 PDF/BibTeX/RIS/NBIB 导入 |
+| Add | Add reference、Import PDFs、Import references | 创建元数据或预览 PDF/BibTeX/RIS/NBIB 导入 |
+| Add | Search databases and import | [检索 PubMed 并导入文献](../guides/library.md#pubmed-search) |
 | Catalog | Search、Sort、Filters、Customize columns、page size | 筛选并排列文献 |
 | Selection rail | 集合/项目目标、全文查找、Trash、export | 对已选文献执行有边界的批量操作 |
 | 文献详情 | 元数据 edit/complete、标识符、集合、项目、附件、citation、full text | 检查或更新单条文献 |
@@ -121,7 +125,7 @@ last_update:
 | Duplicates | Select groups、Compare、字段选择、Merge | 复核并合并记录，同时保留关联 |
 | Background tasks | Pause、Resume、Review、Cancel | 控制批量元数据/全文任务 |
 
-通过 **Add from DOI or link** 审核并导入一批编号；在文献详情中，通过 **Study overview → Generate overview / Regenerate** 整理可用来源。详见[文献库操作](../guides/library.md#doi-link-import)。
+通过 **Add from identifiers or links** 审核并导入一批编号；在文献详情中，通过 **Study overview → Generate overview / Regenerate** 整理可用来源。详见[文献库操作](../guides/library.md#doi-link-import)。
 
 ## Notebook 与 Provenance
 
@@ -188,6 +192,8 @@ Python/R；环境 Enable、Add interpreter、Download/setup、Repair、Allow pac
 ### Storage
 
 Application storage Reveal/Repair；Data location Change、Path、Browse、检查、Migrate/Adopt/Cancel；迁移进度 Cancel/Retry/Restart/Discard；Disk usage 分类展开。
+
+[清理 Notebook 缓存](../guides/storage.md#notebook-cache)
 
 ### General
 

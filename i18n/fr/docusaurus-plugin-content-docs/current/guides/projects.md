@@ -1,7 +1,7 @@
 ---
 title: "Projets et dossiers sources"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Projets et dossiers sources {/* #projects-and-source-folders */}
@@ -46,6 +46,10 @@ Write outputs in English.
 Créer un projet n'expose pas automatiquement les dossiers de votre ordinateur. Ouvrez **Files** et choisissez l'entrée du dossier local lorsque vous souhaitez travailler avec un répertoire existant. Le sélectionneur de dossiers sélectionne un emplacement; l'invite de permission subséquente détermine l'accès autorisé. Lire le chemin sélectionné et le mode d'accès avant de confirmer.
 
 Utilisez l'accès en lecture seule lors de l'examen du matériel source. Enregistrez une copie de projet gérée si vous avez besoin de la source conservée avec le projet. Un prévisualisation de fichier local et un téléchargement géré ont différents cycles de vie : déplacer un fichier externe peut briser le chemin d'origine, tandis qu'une copie gérée reste dans le stockage d'applications.
+
+### Chemins transmis au modèle {/* #folder-context */}
+
+Les dossiers autorisés sont visibles dans les autres projets. Le fournisseur du modèle reçoit les chemins et le répertoire de travail une fois par session et à chaque changement. Vérifiez les noms avant d’autoriser l’accès.
 
 Un changement d'accès peut déclencher une confirmation Notebook car les noyaux actifs peuvent conserver l'accès depuis leur configuration antérieure. Terminer ou arrêter le travail pertinent avant d'accepter un redémarrage du noyau. Choisir un dossier n'est pas une preuve que chaque fichier dans ce dossier a été lu par le modèle.
 

@@ -1949,5 +1949,17 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "実行中の指示変更、再試行、Team スキルの共有とスケジュール権限"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "PubMed 検索、オフライン音声入力、ローカル Web 版と研究パッケージの添付ファイル"
+  },
+  "docs.outline.reference.v144.title": {
+    "message": "v1.4.4"
+  },
+  "docs.outline.reference.v144.scope": {
+    "message": "ワークスペースのタブ、ローカル Web 音声入力、研究パッケージのリソースフォルダー"
   }
 }

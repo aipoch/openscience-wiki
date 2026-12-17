@@ -3,7 +3,7 @@ sidebar_position: 1
 title: Page and control index
 description: Find every documented Open-Science button, input, switch, and result by page.
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Page and control index
@@ -57,6 +57,7 @@ See [First-time setup](../guides/onboarding.md) and [Provider configuration](../
 | Session actions | Pin/Unpin, Edit…, Download all artifacts, View notebook, Export conversation…, Archive, Delete |
 | Messages, Settings, GitHub | Open notifications, settings, or the official repository |
 | Resize left/right, Collapse preview | Resize a panel or collapse Preview |
+| Sessions / Open previews | [Arrange conversations and previews in tabs](../guides/navigation.md#workspace-tabs) |
 
 ## Conversation and Composer
 
@@ -72,6 +73,8 @@ See [First-time setup](../guides/onboarding.md) and [Provider configuration](../
 | Agent controls | Specialist, Delegation, Auto-review, Permission mode | Change the policy for later requests |
 | Model | Active model, Reasoning effort | Change the model or effort for later requests |
 | Queue/Send | Queue edit/delete/reorder, Send now, Send, Plan first, Side chat, Branch, Stop | Stage or submit follow-ups, choose a mode, or stop the current run |
+| macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Dictate a draft offline](../guides/composer.md#dictation) |
+| Local web app | Voice input, Open Settings | [Dictate in the local web app](../guides/composer.md#web-dictation) |
 | Scroll to end | Jump to the latest message |
 
 ## Image and presentation editing {/* #creation-editors */}
@@ -113,7 +116,8 @@ Use [Image services](../guides/image-generation.md#configure) for the image API 
 | Area | Controls | Result |
 | --- | --- | --- |
 | Sidebar | Inbox, All references, Duplicates, Trash, Projects, Collections, Citation settings | Choose the catalog scope or citation-style manager |
-| Add | Add reference, Import PDF, Import references | Create metadata or preview PDF/BibTeX/RIS/NBIB import |
+| Add | Add reference, Import PDFs, Import references | Create metadata or preview PDF/BibTeX/RIS/NBIB import |
+| Add | Search databases and import | [Search PubMed and import references](../guides/library.md#pubmed-search) |
 | Catalog | Search, Sort, Filters, Customize columns, page size | Narrow and arrange references |
 | Selection rail | Collection/project destination, full-text lookup, move to Trash, export | Apply a bounded bulk action to selected references |
 | Reference detail | Metadata edit/complete, identifiers, collections, projects, attachments, citation, full text | Inspect or update one reference |
@@ -121,7 +125,7 @@ Use [Image services](../guides/image-generation.md#configure) for the image API 
 | Duplicates | Select groups, Compare, field choices, Merge | Review and merge records while preserving associations |
 | Background tasks | Pause, Resume, Review, Cancel | Control bulk metadata/full-text operations |
 
-Use **Add from DOI or link** for a reviewed batch of identifiers, and **Study overview → Generate overview / Regenerate** inside a reference to summarize its available source. See [library instructions](../guides/library.md#doi-link-import).
+Use **Add from identifiers or links** for a reviewed batch of identifiers, and **Study overview → Generate overview / Regenerate** inside a reference to summarize its available source. See [library instructions](../guides/library.md#doi-link-import).
 
 ## Notebook and Provenance
 
@@ -188,6 +192,8 @@ Python/R; environment Enable, Add interpreter, Download/setup, Repair, Allow pac
 ### Storage
 
 Application storage Reveal/Repair; Data location Change, Path, Browse, checks, Migrate/Adopt/Cancel; migration progress Cancel/Retry/Restart/Discard; expandable Disk usage categories.
+
+[Clear Notebook caches](../guides/storage.md#notebook-cache)
 
 ### General
 

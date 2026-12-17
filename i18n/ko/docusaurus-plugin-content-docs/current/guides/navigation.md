@@ -1,8 +1,10 @@
 ---
 title: "탐색 및 검색"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 탐색 및 검색 {/* #navigation-and-search */}
 
@@ -32,6 +34,20 @@ last_update:
 작업 공간에는 세션 사이드 바, 대화 및 옵션 미리보기 영역이 있습니다. **Files** 파일 라이브러리를 엽니다; **Library**는 참고를 엽니다; **Open notebook**은 기록된 실행을 엽니다. 보기 탭을 선택하여 볼 수 있는 파일을 변경합니다. 다른 결과를 열어 탭을 추가 할 수 있습니다. 이전에 열린 탭은 사용할 수 있습니다.
 
 **Resize left panel** 또는 **Resize right panel** 디버터를 드래그하여 공간을 할당합니다. 넓은 내용을 읽을 때 sidebar 또는 미리보기 패널을 붕괴; 해당 Edge 컨트롤을 사용하여 다시 열 수 있습니다. 이 레이아웃 변경 사항입니다. 그들은 실행 작업을 취소하지 않습니다, 파일을 삭제하거나 버전의 역사를 제거. 풀스크린 파일 탐색 및 풀스크린 미리보기는 별도의 컨트롤입니다. 이전 레이아웃으로 돌아 가기 위해 올바른 표면을 닫습니다.
+
+### 탭으로 대화와 미리보기 정리 {/* #workspace-tabs */}
+
+<p className="example-label"><strong>실습 예시</strong> 회의 질문 두 개 나란히 보기</p>
+
+1. 한 프로젝트에서 연구 설계를 질문한 뒤 **New**로 결과를 논의하세요. 두 번째 대화에 후속 질문을 초안으로 남기세요. 한 패널만 보이면 **Files**로 오른쪽 패널을 여세요.
+
+   <Screenshot src="/img/open-science/v144/opened.webp" alt="왼쪽의 대화 탭 두 개와 오른쪽의 Files" width={1440} height={1000} windowBounds={[12, 8, 1416, 346]} href="/docs/img/open-science/v144/opened.webp" linkLabel="왼쪽의 대화 탭 두 개와 오른쪽의 Files" />
+
+2. 두 번째 탭을 오른쪽 상단 **Files** 옆으로 끌고 초안이 오른쪽에 있는지 확인한 뒤 보내세요. 미리보기도 옮길 수 있습니다. 안내가 나오면 편집 내용을 저장하세요. 미리보기 작업은 원래 대화에 적용됩니다.
+
+   <Screenshot src="/img/open-science/v144/compare.webp" alt="왼쪽의 연구 설계와 오른쪽의 결과 및 미전송 초안" width={1440} height={1000} windowBounds={[249, 8, 1182, 981]} href="/docs/img/open-science/v144/compare.webp" linkLabel="왼쪽의 연구 설계와 오른쪽의 결과 및 미전송 초안" />
+
+레이아웃은 프로젝트별로 저장됩니다. 한 패널은 열어 두세요. 탭에 포커스를 두고 **← / →**로 이동하고 **Home / End**로 처음과 끝을 선택하며 **Delete**로 닫습니다.
 
 ## 올바른 검색 범위 선택 {/* #choose-the-right-search-scope */}
 

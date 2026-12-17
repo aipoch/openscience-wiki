@@ -1,8 +1,10 @@
 ---
 title: "ナビゲーションと検索"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # ナビゲーションと検索 {/* #navigation-and-search */}
 
@@ -32,6 +34,20 @@ last_update:
 ワークスペースにはセッションサイドバー、会話、オプションのプレビューエリアがあります。 **Files** はファイルライブラリを開きます。 **Library**は参照を開けます; **Open notebook** は記録された実行を開きます。 表示されるファイルを変更するには、プレビュータブを選択します。 別の結果を開くと、以前に開いたタブが利用可能なままタブを追加できます。
 
 **Resize left panel**または**Resize right panel**ディバイダーをドラッグしてスペースを割り当てます。 広い内容を読むときのサイドバーか下検分のパネルを崩壊して下さい; 対応するエッジコントロールを使用して再オープンします。 レイアウトの変更です。 実行中のタスクをキャンセルしたり、ファイルを削除したり、バージョン履歴を削除したりすることはありません。 フルスクリーンファイルブラウジングとフルスクリーンプレビューは、別々の制御です。 正しい表面を閉じて、前のレイアウトに戻ります。
+
+### 会話とプレビューをタブで整理する {/* #workspace-tabs */}
+
+<p className="example-label"><strong>実例</strong> ミーティング用の質問を二つ並べる</p>
+
+1. 同じプロジェクトで研究デザインについて質問し、**New** で結果についての会話を始めます。追質問は下書きに残します。表示が一列なら **Files** で右側を開きます。
+
+   <Screenshot src="/img/open-science/v144/opened.webp" alt="左に二つの会話タブ、右に Files" width={1440} height={1000} windowBounds={[12, 8, 1416, 346]} href="/docs/img/open-science/v144/opened.webp" linkLabel="左に二つの会話タブ、右に Files" />
+
+2. 二つ目のタブを右上の **Files** の隣にドラッグし、右の下書きを確認して送信します。プレビューも移動できます。確認が出たら編集を保存します。プレビューの操作対象は元の会話です。
+
+   <Screenshot src="/img/open-science/v144/compare.webp" alt="左は研究デザイン、右は結果と未送信の下書き" width={1440} height={1000} windowBounds={[249, 8, 1182, 981]} href="/docs/img/open-science/v144/compare.webp" linkLabel="左は研究デザイン、右は結果と未送信の下書き" />
+
+配置はプロジェクトごとに保存されます。一列は開いておきます。タブにフォーカスし、**← / →** で移動、**Home / End** で先頭と末尾、**Delete** で閉じます。
 
 ## 適切な検索スコープを選択します。 {/* #choose-the-right-search-scope */}
 

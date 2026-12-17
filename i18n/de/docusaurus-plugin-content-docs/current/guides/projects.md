@@ -1,7 +1,7 @@
 ---
 title: "Projekte und Quellordner"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Projekte und Quellordner {/* #projects-and-source-folders */}
@@ -46,6 +46,10 @@ Write outputs in English.
 Das Erstellen eines Projekts zeigt nicht automatisch die Ordner Ihres Computers an. Öffnen Sie **Files** und wählen Sie den lokalen Ordnereintrag, wenn Sie mit einem vorhandenen Verzeichnis arbeiten möchten. Der Ordnerwähler wählt einen Standort aus; die nachfolgende Berechtigungsaufforderung den erlaubten Zugriff bestimmt. Lesen Sie den ausgewählten Pfad und den Zugriffsmodus, bevor Sie bestätigen.
 
 Verwenden Sie Read-Only-Zugriff bei der Überprüfung von Quellmaterial. Speichern Sie eine verwaltete Projektkopie, wenn Sie die Quelle für das Projekt benötigen. Eine lokale Dateivorschau und ein verwalteter Upload haben unterschiedliche Lebenszyklen: Das Verschieben einer externen Datei kann den ursprünglichen Pfad unterbrechen, während eine verwaltete Kopie im Anwendungsspeicher verbleibt.
+
+### Welche Pfade das Modell erhält {/* #folder-context */}
+
+Freigegebene Ordner sind projektübergreifend sichtbar. Der Modellanbieter erhält Pfade und Arbeitsverzeichnis einmal pro Sitzung und bei Änderungen. Prüfen Sie die Namen vor der Freigabe.
 
 Eine Zugriffsänderung kann eine Notebook-Bestätigung veranlassen, da aktive Kernel möglicherweise den Zugriff aus ihrer früheren Konfiguration beibehalten. Beenden oder beenden Sie die entsprechende Arbeit, bevor Sie einen Kernel-Neustart akzeptieren. Das Auswählen eines Ordners ist kein Beweis dafür, dass jede Datei darin vom Modell gelesen wurde.
 

@@ -1,8 +1,10 @@
 ---
 title: "Stockage et travaux archivés"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Stockage et travaux archivés {/* #storage-and-archived-work */}
 
@@ -26,6 +28,12 @@ Lire **Data location** avant de sauvegarder ou de diagnostiquer un fichier manqu
 | Total / Espace disponible | Total géré actuel et espace libre de l'appareil | Mesures, non prescriptions d'installation |
 
 L'utilisation du disque change avec vos fichiers et runtimes. Inspecter chaque catégorie avant d'utiliser ses contrôles de gestion; une catégorie d'utilisation ne signifie pas que son contenu peut être supprimé en toute sécurité dans une seule action.
+
+### Vider les caches de Notebook {/* #notebook-cache */}
+
+Dans **Settings → Storage**, **Clear Notebook caches** supprime les téléchargements en cache des paquets, modèles et jeux de données. Les environnements, fichiers et résultats restent disponibles. Si vous travaillez hors ligne, attendez de pouvoir télécharger à nouveau ces données. Confirmez avec **Clear** et vérifiez l’espace libéré. Les fichiers utilisés peuvent être conservés.
+
+<Screenshot src="/img/open-science/v143/caches.webp" alt="Confirmation de suppression des téléchargements en cache" width={1440} height={1000} windowBounds={[464, 393, 512, 214]} href="/docs/img/open-science/v143/caches.webp" linkLabel="Confirmation de suppression des téléchargements en cache" />
 
 <span id="review-relocation-before-submitting" />
 

@@ -27,6 +27,8 @@ Le moteur de parole fonctionne localement après l'installation, mais l'auteur d
 4. Lorsque **Research film ready** apparaît, vérifiez le titre et la durée, puis choisissez **Play research film**.
 5. Regardez tout le film. Vérifiez les numéros, les unités, les explications, les visuels, la narration et les limites indiquées par rapport à la session source. Porter une attention particulière à la question de savoir si des exemples hypothétiques ou des résultats préliminaires sont encore décrits comme tels.
 
+Comparez colonnes, filtres, ordre des lignes et valeurs tracées au tableau source. Pour une conversation chinoise, les sous-titres chinois apparaissent au-dessus de l’anglais. La voix lit uniquement l’anglais.
+
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Modes Research explanation, Operation replay et Scene video" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Modes Research explanation, Operation replay et Scene video" />
 
 Chaque branche de conversation conserve sa propre sortie de film. Ouvrez la branche prévue avant de générer ou de visionner un film; un film sur une branche n'est pas automatiquement le film pour une autre. L'auteur du film consomme des jetons de modèle même si la narration fonctionne localement.
@@ -55,28 +57,45 @@ Dans v1.2.1, passer à une autre session n'arrête pas la génération de films.
 
  Ouvrez le lecteur généré dans l'aperçu. Sélectionnez **More actions → Download** pour enregistrer le lecteur portable HTML. Pour un fichier vidéo, sélectionnez **Export MP4**; si vous l'invitez, choisissez **Install and export**. Enregistrez dans la boîte de dialogue de bureau ou le flux de téléchargement du navigateur, puis vérifiez le fichier résultant.
 
+Les menus de l’aperçu et de l’onglet préservent la même narration sans perte pour un même film.
+
 Attendez que l'exportation finisse, puis rouvrez le fichier sauvegardé en dehors d'Open-Science. Vérifiez la lecture, le son, les légendes et la fin. L'annulation d'une boîte de dialogue de sauvegarde ne produit pas de fichier exporté. Conserver la session originale ou [`.science` programme de recherche](research-packages.md) lorsque les destinataires ont besoin d'inspecter les preuves sous-jacentes; un MP4 seul est une présentation.
 
 ![Lecteur de films de recherche et contrôle des exportations de MP4](/img/open-science/v120/film-player.webp)
 
 ##  Préparer un film de la scène 3D {/* #scene-video */}
 
-1. Dans la branche prévue, demandez à la Agent d'utiliser la **3d-assets** pour préparer une scène prête à filmer à partir des résultats de recherche existants et de la publier en tant qu'artefact.
+1. Dans la branche prévue, demandez à la Agent d'utiliser la **3D Assets** pour préparer une scène prête à filmer à partir des résultats de recherche existants et de la publier en tant qu'artefact.
 2. Finissez cette réponse, puis ouvrez **Generate research film → Film mode → Scene video**.
 3. Si **This branch needs a film-ready 3D scene.** apparaît, retournez à la même branche et préparez ou corrigez la scène. Sélectionner ce mode seul ne crée pas la scène préalable.
 4. Démarrer la génération lorsque les exigences sont satisfaites. Examiner le lecteur complet, la narration et la navigation de scène avant d'exporter.3D présentation n'ajoute aucune nouvelle preuve expérimentale. Vérifiez le nom, les éléments et les commandes de la scène. Si une figure peut être projetée en 3D, essayez cette commande avant le partage.
 
-Le dialogue suggère cette requête ; l'adapter à vos matériaux :
+Si la scène manque, choisissez **Copy prompt → Go to conversation** dans une branche modifiable. Collez le texte et vérifiez la mention de compétence **/3D Assets** avant l’envoi. Le film suit la conversation visible depuis le premier message et reprend les dernières modifications de la scène.
 
-```text
-Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
-```
+<Screenshot src="/img/open-science/v144/scene-original.webp" alt="Copy prompt et Go to conversation dans Scene video" width={1440} height={1000} windowBounds={[360, 140, 720, 551]} href="/docs/img/open-science/v144/scene-original.webp" linkLabel="Copy prompt et Go to conversation dans Scene video" />
 
 ##  Générer et partager depuis un navigateur {/* #web-film */}
 
 L'application web locale authentifiée prend en charge la génération et l'exportation de films. Lors de la première utilisation, le rendu a besoin d'un composant de navigateur d'environ **100 MB**, téléchargé et mis en cache sur l'ordinateur hôte. Gardez l'hôte en ligne pour ce téléchargement et en cours d'exécution pendant la génération/exportation.
 
 Un navigateur jumelé peut générer et jouer un film sans prendre en charge la vue de session du bureau. Playback utilise un document isolé sans requêtes réseau externes, formulaires, pop-ups ou contrôle d'application. Exportez le lecteur portable HTML lorsque les destinataires ont besoin d'une copie autonome, et rouvrez cette copie avant de partager.
+
+## Gérer un film de recherche dans le terminal {/* #film-cli */}
+
+[Préparez la session et la narration](#prepare-film). Remplacez les identifiants du projet, de la session et de la branche. Gardez la même branche et le même mode pour chaque commande. Choisissez **research-explanation**, **operation-replay** ou **scene-video**.
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+Répétez **status** jusqu’à la fin de la tâche. L’ancien film peut rester disponible pendant la génération. Pour interrompre la tâche, remplacez **status** par **cancel**. Utilisez le **result.filmId** de la version voulue comme **FILM_ID**.
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+Pour le lecteur HTML, indiquez **./film.html** dans **--output** et omettez **--resolution**. Vérifiez **bytes** et **sha256** dans le compte rendu puis lisez le fichier. [SDK / MCP](../reference/api.md#film-api)
 
 ## Régénérer ou récupérer {/* #film-recovery */}
 

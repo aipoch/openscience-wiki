@@ -56,6 +56,24 @@ Le sélecteur de modèle choisit parmi les modèles configurés. Ses options de 
 | Ajouter un message à la file d'attente | Préparer un suivi en cours d'exécution | En attente de la demande reste Non sauvegardé jusqu'à la livraison |
 | Annuler l'exécution | Arrêter l'exécution en cours | Attendre l'annulation; les résultats déjà enregistrés ne sont pas automatiquement annulés |
 
+## Dicter un brouillon hors ligne {/* #dictation */}
+
+1. Sous macOS ou Windows x64, placez le curseur dans le brouillon ou le champ du modèle. Cliquez sur **Voice input** à côté de **Send**. Au premier usage, téléchargez le moteur et le modèle de base pour le mandarin, l’anglais, le cantonais, le japonais et le coréen. Installez le modèle commun au français et à l’espagnol dans **Settings → Model → Local capabilities**.
+2. Autorisez le microphone et choisissez **Start dictation** si nécessaire. Parlez dès que **Recording…** apparaît. La transcription se fait sur cet ordinateur. Vérifiez l’aperçu, puis choisissez **Stop dictation** pour garder le texte ou **Esc** pour l’abandonner. Aucune de ces actions n’envoie le message.
+3. Si vous changez de conversation, revenez au champ initial. Le texte se place à la position d’origine du curseur. Si le brouillon a changé, relisez-le avant de choisir **Insert dictation**. Vérifiez les noms et les chiffres avant l’envoi.
+
+### Dicter dans l’application web locale {/* #web-dictation */}
+
+1. Connectez-vous à l’application web sur l’ordinateur qui exécute Open-Science. Choisissez **Voice input** près de **Send**. Si **Enable offline dictation** ou **Update available** apparaît, ouvrez **Open Settings** pour vérifier **Model → Local capabilities**. Le micro web ne lance pas le téléchargement.
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="Open Settings avant l’installation du modèle vocal" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="Open Settings avant l’installation du modèle vocal" />
+
+2. Sur Mac ou PC Windows compatible, cherchez **Offline voice input → Install**. Le moteur vocal est inaccessible depuis un autre appareil. Le bureau Linux n’affiche pas de micro.
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Saisie vocale hors ligne dans Local capabilities" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Saisie vocale hors ligne dans Local capabilities" />
+
+3. Une fois le modèle prêt, sélectionnez de nouveau **Voice input** et autorisez le micro dans les paramètres du site. L’audio reste sur cet ordinateur. **Stop dictation** ou un changement de conversation insère le texte dans le brouillon initial. **Cancel** ou **Esc** annule l’enregistrement. Relisez avant **Send**.
+
 ## Raffiner un projet de question {/* #optimize-question */}
 
 Dans un projet, rédiger un projet **Ask anything**, puis sélectionner **Optimize question** à côté des contrôles de l'agent. Un modèle configuré et disponible est requis. L'action utilise le modèle de tâche **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** suit Main.
@@ -122,7 +140,7 @@ Demandez la moyenne et la médiane de 2, 4, 6, 8, 12. Pendant le calcul, mettez 
 
 ### Récupérer un brouillon ou relancer un tour {/* #retry-turn */}
 
-**Stop** retire un complément encore en préparation. Après **Message not sent**, vérifiez le texte et les pièces jointes récupérés. En cas de **Message delivery unconfirmed**, consultez d’abord la conversation pour éviter un doublon.
+Si l’enregistrement est lent, le message reste en attente. Attendez la confirmation pour éviter un doublon. **Stop** retire un complément encore en préparation. Après **Message not sent**, vérifiez le texte et les pièces jointes récupérés. En cas de **Message delivery unconfirmed**, consultez d’abord la conversation pour éviter un doublon.
 
 Si le dernier tour a échoué, corrigez la cause et vérifiez les actions et fichiers déjà produits. **Retry** reprend le même message et le même tour en conservant résultats, erreur, brouillon et pièces jointes. Pour modifier la demande, [créez une révision](sessions.md).
 
@@ -178,7 +196,9 @@ Sources: [contrôle de la file d'attente](https://github.com/aipoch/open-science
 
 ## Déposez les fichiers dans une conversation {/* #conversation-drop */}
 
-Vous pouvez faire glisser des fichiers locaux sur la zone de conversation, pas seulement le Compositeur. Attendez que les puces de pièce jointe et tout téléchargement finissent, inspectez les noms de fichiers, puis envoyez la demande. La dépose de fichiers n'envoie pas le message. Pour importer un paquet de recherche `.science`, utilisez **Import previous research** sur la page de conversation vide; Voir [Dossiers de recherche](research-packages.md).
+Déposez des fichiers dans la conversation pour les joindre sans envoyer le message. Pour [importer un paquet](research-packages.md#import-and-inspect-a-package), déposez ou collez un seul fichier `.science`, sans autres pièces jointes.
+
+Après le chargement, vérifiez l’ordre des fichiers. Le modèle reçoit des références ordonnées aux versions jointes. Si vous modifiez l’original, joignez la nouvelle version et précisez laquelle utiliser. Les images compatibles vont directement au modèle de vision. Si un avis signale une image illisible, les autres fichiers restent utilisables. Remplacez l’image avant de la faire analyser.
 
 ## Mentionnez un fichier en le faisant glisser {/* #drag-file-mention */}
 

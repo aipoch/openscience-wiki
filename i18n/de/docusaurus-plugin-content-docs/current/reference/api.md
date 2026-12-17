@@ -1,7 +1,7 @@
 ---
 title: "Task SDK und lokales API"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Task SDK und lokales API {/* #task-sdk-and-local-api */}
@@ -189,6 +189,17 @@ Verbindungsherzschläge sind Kontrollrahmen und werden nicht als gewöhnliche Fo
 [SDK Quelle](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/index.mjs), [SDK-Kontraktnotizen](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/README.md). Siehe [CLI](./cli.md) für Shell Automation und [Kopfloser Dienst](./server.md) für Discovery/Lifecycle.
 
 Quellen: [Unterschriften](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.d.ts), [Strecken](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.mjs). Siehe [CLI Managementfelder](cli.md#manage-connectors-and-credentials) für Konfigurations- und Diagnosegrenzen.
+
+## Forschungsfilme {/* #film-api */}
+
+Verwenden Sie für [Filme](../guides/research-films.md#film-cli) die zurückgegebenen Werte **projectId**, **sessionId**, **branchId** und **mode**. Übergeben Sie zum Abbrechen mit SDK oder MCP **progress.startedAt** als **expectedStartedAt**. Exportieren Sie die gewählte **filmId** mit **format** gleich **html** oder **mp4**.
+
+| CLI | SDK | MCP | HTTP |
+| --- | --- | --- | --- |
+| `generate` | `generateSessionFilm` | `generate_session_film` | `POST /api/v1/sessions/:id/film/generate` |
+| `status` | `getSessionFilm` | `get_session_film` | `POST /api/v1/sessions/:id/film/status` |
+| `cancel` | `cancelSessionFilm` | `cancel_session_film` | `POST /api/v1/sessions/:id/film/cancel` |
+| `export` | `exportSessionFilm` | `export_session_film` | `POST /api/v1/sessions/:id/film/export` |
 
 ## Unbeaufsichtigte Aufgaben {/* #unattended-runs */}
 
