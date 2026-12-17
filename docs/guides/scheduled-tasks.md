@@ -1,8 +1,10 @@
 ---
 title: "Schedule a research task"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Schedule a research task
 
@@ -19,8 +21,10 @@ First complete the intended action once in the project. Check the inputs, model 
 3. For a message, write the task under **Instructions**. Under **How to run**, choose **Continue an existing conversation** or **New conversation for each run**. Select **Target conversation** when continuing one.
 4. For a script, choose an existing conversation and its **Language**: Python, R or Shell. Enter the complete **Script**. Avoid relying on temporary variables from an earlier kernel; load the required inputs explicitly.
 5. Set **Repeat** to **Once**, **Fixed interval**, **Daily** or **Weekly**. Check the start time, interval or weekdays as applicable, then confirm **Time zone** and **Next run**.
-6. Review **Execution permissions**. Use only the access the task needs. An existing conversation can follow its conversation permissions; a schedule's permission setting does not supply credentials or bypass Strict network rules.
+6. Review **Execution permissions**. When you create a task with **New conversation for each run**, the default is **Full access**. It can run commands, edit files, execute Notebook code and make network requests without asking. For a text-only summary, choose **Existing permissions only**. **Auto** allows eligible actions automatically. Both narrower modes decline actions that still need approval. Existing tasks keep their saved profile. **Follow conversation permissions** inherits the target conversation’s permissions. Check the saved choice, credentials and network rules.
 7. Under **Advanced**, optionally set an end time or maximum run count. For scripts, review the execution timeout. Choose **Create** and check the saved task and next run.
+
+<Screenshot src="/img/open-science/v142/permissions.webp" alt="Execution permissions with Full access selected by default" width={1440} height={1000} windowBounds={[406, 310, 628, 506]} href="/docs/img/open-science/v142/permissions.webp" linkLabel="Execution permissions with Full access selected by default" />
 
 <p className="example-label"><strong>Example</strong> Prepare a weekly literature digest</p>
 

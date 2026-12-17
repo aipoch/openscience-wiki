@@ -2,14 +2,16 @@
 title: ".science 研究包"
 description: "將會話、檔案和證據一起匯出，再匯入專案檢視與交接研究記錄。"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science 研究包 {/* #science-研究包 */}
 
-**.science** 研究包把對話分支、文件和記錄的證據放在一起，便於交接。導入項目後可以查看只讀研究歷史；需要繼續時，在桌面應用中 **Fork**，或通過本地 [CLI/MCP 流程](#cli-package-transfer) 創建自己的可寫會話。
+**.science** 研究包用於交接對話分支、檔案和證據。匯入後原始紀錄唯讀。需要繼續分析時，在桌面版、本機網頁版或透過 [CLI/MCP](#cli-package-transfer) 使用 **Fork** 建立可寫入的副本。
 
 ## 選擇要分享的內容 {/* #选择要分享的内容 */}
 
@@ -153,16 +155,24 @@ Keep everything in English and return links to both new files.
 
 從 v1.0.5 起，經過身份驗證的**本地 Web** 工作區通過瀏覽器上傳、下載 `.science` 研究包。遠程 Web 會話不因此獲得這項能力。[網站向桌面應用傳包](#browser-import)仍是另一條流程。
 
-### 在本地 Web 中上傳或下載 {/* #web-package-transfer */}
+### 在本機網頁版匯入、下載和 Fork {/* #web-package-transfer */}
 
 1. 開啟目標本地工作區，等待來源工作階段閒置。在工作階段選單選擇 **Export → Export Session package**，選擇包內材料，再點擊 **Choose save location…** 準備研究包。
 2. 等待研究包準備完成，再點擊已完成包文件名旁的 **Download**，通過瀏覽器保存。後臺準備好研究包不等於瀏覽器已經保存下載；分享前確認實際下載到了 `.science` 文件。
-3. 導入時，使用項目的研究包導入入口，從電腦中選擇一個 `.science` 文件。等待上傳與校驗，檢查包內容和目標項目，再確認導入。
-4. 打開導入會話並檢查文件。研究記錄爲只讀；需要繼續時，在桌面應用中點 **Fork to continue**，或使用本地 [CLI](#cli-package-transfer)。網頁界面不提供 Fork。
+3. 在新對話頁按 **Import previous research**，選擇 `.science` 檔案。核對目標專案並依畫面提示操作。看到 **Session imported** 後，再確認專案名稱，按 **Open imported Session**。
+4. 在本機網頁版檢查匯入紀錄，按 **Fork to continue**。看到 **Fork completed** 後，核對新對話編號和所選模型，再傳送下一則請求。副本與原對話屬於同一擁有者，原件保持唯讀。也可使用本機 [CLI](#cli-package-transfer)。
 
 ![研究包準備完成後顯示瀏覽器 Download 按鈕](/img/open-science/v105/package-download.webp)
 
 上傳、下載或導入失敗時，先檢查界面結果與目標項目再重試。收到文件或上傳成功，並不等於導入已經完成。
+
+<p className="example-label"><strong>案例示範</strong> 在副本中複核匯入資料</p>
+
+在[修正指令的案例](composer.md#send-now)中，原提問的末項是 12，回答用的是修正後的 30。在副本中請 Agent 列表比較 2、4、6、8、12 和 2、4、6、8、30 兩組數的平均數與中位數。對照表中第二列就能解釋匯入紀錄裡的平均數 10。
+
+<Screenshot src="/img/open-science/v142/imported.webp" alt="匯入紀錄底部的 Fork to continue 按鈕" width={1440} height={1000} windowBounds={[270, 876, 579, 114]} href="/docs/img/open-science/v142/imported.webp" linkLabel="匯入紀錄底部的 Fork to continue 按鈕" />
+
+<Screenshot src="/img/open-science/v142/fork-checked.webp" alt="可寫入副本中新增的對照表，平均數分別為 6.4 和 10" width={1440} height={1000} windowBounds={[406, 131, 862, 291]} href="/docs/img/open-science/v142/fork-checked.webp" linkLabel="可寫入副本中新增的對照表，平均數分別為 6.4 和 10" />
 
 ### 使用 CLI {/* #cli-package-transfer */}
 
@@ -188,7 +198,7 @@ open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-默認期限爲一小時，大型傳輸可通過 **--timeout-ms** 延長。檢查返回路徑及保存的研究包。工具參數見 [v1.4.1 CLI 文檔](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md)。
+默認期限爲一小時，大型傳輸可通過 **--timeout-ms** 延長。檢查返回路徑及保存的研究包。工具參數見 [v1.4.2 CLI 文檔](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md)。
 
 ## 在 Sharing marketplace 中找研究案例 {/* #use-case-gallery */}
 
@@ -215,11 +225,11 @@ Notebook 與 Compute 運行在研究包中複用內容相同的證據，同時�
 
 取消導入不代表導入完成。超時使結果未確認時，先查找目標項目與導入會話，再決定是否重新導入；找到會話後，打開檢查文件。研究包缺失或無效時，重新選擇完整的 `.science` 文件，求助時保留界面錯誤或關聯標識。不要在未檢查前次結果的情況下反覆導入同一個研究包。
 
-## 分享與匯入組織案例 {/* #organization-cases */}
+## 分享與匯入團隊案例 {/* #organization-cases */}
 
-先在桌面版[登入 Lab](providers.md#lab-account)，確認所屬組織。在首頁 **Use Cases** 選擇 **Organization**，按案例名稱或八位分享碼搜尋。開啟案例，檢查作者、研究包摘要、包含檔案和省略項，再選擇 **Import** 並核對目標專案。等待匯入完成後開啟收到的記錄；要繼續分析，使用 **Fork to continue**。
+先在桌面版[登入 Team](providers.md#lab-account)，確認所屬組織。在首頁 **Use Cases** 選擇 **Team**，按案例名稱或八位分享碼搜尋。開啟案例，檢查作者、研究包摘要、包含檔案和省略項，再選擇 **Import** 並核對目標專案。等待匯入完成後開啟收到的記錄；要繼續分析，使用 **Fork to continue**。
 
-分享自己的會話時，開啟研究包匯出對話方塊，檢查所選內容。選擇 **Export and upload**，填寫 **Case name** 和 **Description**，再點 **Confirm and upload**。這會把所選研究包直接傳送到配置的 Lab 伺服器，供組織使用。等待 **Session package uploaded** 後再複製 **Share code**。確認上傳前，檢查包內是否有不應共享的內容；僅登入賬戶不會自動上傳會話。
+分享自己的會話時，開啟研究包匯出對話方塊，檢查所選內容。選擇 **Export and upload**，填寫 **Case name** 和 **Description**，再點 **Confirm and upload**。這會把所選研究包直接傳送到配置的 Team 伺服器，供組織使用。等待 **Session package uploaded** 後再複製 **Share code**。確認上傳前，檢查包內是否有不應共享的內容；僅登入賬戶不會自動上傳會話。
 
 ## 恢復首頁案例下載 {/* #case-download-recovery */}
 

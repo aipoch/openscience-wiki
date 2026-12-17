@@ -1,7 +1,7 @@
 ---
 title: "Conversations et demandes en attente"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -104,9 +104,27 @@ Pour une tâche en cours d'exécution, utilisez la file d'attente lorsque vous d
 4. **Remove queued message** supprime l'article en attente, pas une instruction déjà livrée.
 5. Faites glisser la poignée de réordre. Pour réorganiser le clavier, focalisez-le, appuyez sur **Espace** pour récupérer l'élément, **En haut/en bas** pour le déplacer, puis **Espace** pour le déposer.
 6. **Send now** demande la livraison par le biais du chemin de suivi supporté par le cadre.
-7. Confirmez que le texte apparaît comme un message utilisateur et que l'agent reconnaît le changement.
+7. Vérifiez que la réponse tient compte de la correction.
 
 Lire **Sending…**, **Stopping…** ou **Message en attente envoyé après la fin de l'exécution en cours**. Certains États-cadres reportent l'exécution. **Non enregistré** signifie que le texte n'est pas encore un message de transcription durable; préserver le texte en attente avant de fermer/recharger. Un avertissement de branche signifie que la file d'attente appartient à un autre chemin de message. Résoudre une erreur d'envoi sur l'élément existant avant d'ajouter des duplicatas.
+
+### Corriger la consigne avant le prochain appel d’outil {/* #send-now */}
+
+Pendant l’exécution de l’Agent intégré, choisissez **Send now** dans la file. La correction passe avant les appels d’outils en attente, sans annuler les actions effectuées. Après confirmation du modèle, elle apparaît comme un message distinct. Un échec confirmé la reporte au tour suivant. En cas de doute, copiez le texte et vérifiez la conversation avant de le supprimer ou de le renvoyer.
+
+<p className="example-label"><strong>Exemple pratique</strong> Corriger la dernière observation</p>
+
+Demandez la moyenne et la médiane de 2, 4, 6, 8, 12. Pendant le calcul, mettez en file la correction de 12 en 30 et cliquez sur **Send now**. La moyenne passe de 6,4 à 10 et la médiane reste à 6. Joignez les données corrigées au résultat.
+
+<Screenshot src="/img/open-science/v142/queued.webp" alt="Correction en attente et bouton Send now" width={1440} height={1000} windowBounds={[389, 793, 891, 195]} href="/docs/img/open-science/v142/queued.webp" linkLabel="Correction en attente et bouton Send now" />
+
+<Screenshot src="/img/open-science/v142/ack.webp" alt="Correction affichée en cours de tâche" width={1440} height={1000} windowBounds={[400, 84, 862, 228]} href="/docs/img/open-science/v142/ack.webp" linkLabel="Correction affichée en cours de tâche" />
+
+### Récupérer un brouillon ou relancer un tour {/* #retry-turn */}
+
+**Stop** retire un complément encore en préparation. Après **Message not sent**, vérifiez le texte et les pièces jointes récupérés. En cas de **Message delivery unconfirmed**, consultez d’abord la conversation pour éviter un doublon.
+
+Si le dernier tour a échoué, corrigez la cause et vérifiez les actions et fichiers déjà produits. **Retry** reprend le même message et le même tour en conservant résultats, erreur, brouillon et pièces jointes. Pour modifier la demande, [créez une révision](sessions.md).
 
 ### Modifier et réorganiser les suivis pendant la rédaction d'un rapport {/* #edit-and-reorder-follow-ups-while-a-report-is-being-written */}
 

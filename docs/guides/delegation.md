@@ -1,7 +1,7 @@
 ---
 title: "Delegation and Side Chat"
 last_update:
-  date: '2026-09-22'
+  date: '2026-12-17'
 ---
 
 # Delegation and Side Chat
@@ -33,7 +33,7 @@ Private **For me** bookmarks are a different reading tool; see [Reading bookmark
 
 - **Model settings:** A new Side Chat inherits the current main conversation's model and reasoning effort. You can change them in Side Chat; the selection applies to its next send. Codex subscriptions are supported. Check the selector before sending.
 - **Delivery and actions:** Ordinary replies are not automatically sent to Main. Side Chat cannot grant Main's permissions; confirm delivery before asking Main to take action.
-- **Closing a tab:** Read **Close Side chat?** before confirming. Closing stops that Side Chat and removes its conversation. Select **Cancel** to keep it; switch tabs or collapse the preview area when you only want to return to Main. If cleanup fails, the tab returns with an error.
+- **Closing a tab:** Read **Close Side chat?** before confirming. Closing stops that Side Chat and removes its conversation. Select **Cancel** to keep it; switch tabs or collapse the preview area when you only want to return to Main. If cleanup fails, the tab returns with an error. Main can deliver queued follow-ups while Side Chat is open. To skip future close prompts, select **Don't ask again** and confirm the close. **Cancel** leaves the preference unchanged.
 - **Restarting the app:** Side Chat conversations and advice not yet delivered to Main exist only during the current application run. Reloading the interface or switching projects can reconnect to that in-memory state; fully restarting the app clears it. Transfer useful advice to Main or save it in a report before quitting. Messages already accepted into Main remain in its saved conversation.
 - **Availability:** In v0.30.2, Main running or waiting for approval does not by itself block Side Chat. Send at least one message in Main first. Read-only imported sessions and unavailable parent sessions cannot open Side Chat. Side Chat does not accept file attachments. Follow the actual button explanation; connection problems are covered in [Troubleshooting](troubleshooting.md).
 

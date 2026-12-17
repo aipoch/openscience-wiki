@@ -2,7 +2,7 @@
 title: Skill marketplace
 description: Discover, install, update and manage research methods from the Skill marketplace.
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
 
 # Skill marketplace
@@ -54,7 +54,12 @@ For a catalog or package verification error, retain the message and retry throug
 
 If installation completes but a task cannot run, inspect the missing dependency or tool named in the error. Follow [runtime setup](../guides/runtimes.md) for software dependencies or [Connector setup](../guides/connectors.md) for required services, then retry the task with the intended input and check the saved result.
 
-## Submit your own Skill to the marketplace {/* #submit-a-skill */}
+## Install and share Team skills {/* #team-skills */}
+
+1. On desktop, [sign in to Team](../guides/providers.md#lab-account), then open **Resource center → Skills → Marketplace → Team**. If you only see the official catalog, check your Team connection. Filter by **Category**, open a Skill and review its version, instructions and files. **Install** downloads the package from your team. Open-Science checks its digest against the publisher’s before installing. Review local changes before **Update** replaces files.
+2. In **Installed**, open the actions menu of a personal Skill you can distribute and choose **Share with team**. Remove private files and credentials first. Check **Display name**, **Description**, **Category** and a three-part **Version** such as 1.0.0. Confirm **Share with team** to upload the package to the Team server. Check the published version in **Team**. To publish a change, use **Update for team** with a higher version.
+
+## Submit a Skill to the public marketplace {/* #submit-a-skill */}
 
 Marketplace submissions use a GitHub source repository and maintainer review. **Upload skills** imports a method into your local application; **Publish** in the personal Skill editor saves a local Skill. Neither action lists it in the public marketplace.
 

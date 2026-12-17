@@ -1958,5 +1958,11 @@
   },
   "docs.outline.reference.v141.scope": {
     "message": "3D und Browserfilme, Session-Artefakte, Übersicht Mind Maps und Research Handoffs"
+  },
+  "docs.outline.reference.v142.title": {
+    "message": "v1.4.2"
+  },
+  "docs.outline.reference.v142.scope": {
+    "message": "Laufende Aufträge korrigieren, erneut versuchen, Team-Skills teilen und Berechtigungen für Zeitpläne prüfen"
   }
 }

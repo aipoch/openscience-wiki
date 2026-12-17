@@ -1,7 +1,7 @@
 ---
 title: "Proveedor y configuración del modelo local"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -69,7 +69,7 @@ Empieza seleccionando `Custom Gateway`. Cambiar el tipo de proveedor puede prese
 | Campo o control | Entrada y comportamiento |
 | --- | --- |
 | `Provider type` | Selecciona la familia proveedora y cambia la forma visible |
-| `Name` / `Provider name` | Nombre de la pantalla opcional, como `Lab gateway`; no un identificador modelo |
+| `Name` / `Provider name` | Nombre de la pantalla opcional, como `Research gateway`; no un identificador modelo |
 | `Base URL` | Dirección base obligatoria. Prefiera HTTPS. HTTP remoto validado se admite para proveedores personalizados, con aviso de texto sin cifrar y acceso Agent/Notebook compartido al guardar. Use la dirección real del operador. |
 | `API format` | Seleccione Compleciones de Chat, Mensajes o Respuestas; la ruta mostrada ayuda a identificar el protocolo correspondiente |
 | `API key` | Requerido para pasarelas remotas; opcional para una puerta de vuelta local que no necesita autenticación. Ingrese una verdadera credencial si su servidor local requiere uno |
@@ -235,6 +235,10 @@ v0.34.1 añade **gpt-6.1-sol** al catálogo modelo Codex. Seleccione explícitam
 
 v0.35.0 amplía el catálogo **OpenCode Zen** y añade soporte de clasificación Jev. Revise el selector de función específica: un modelo disponible para una tarea de clasificación no es automáticamente el modelo Main. Mantenga su proveedor Main configurado a menos que cambie deliberadamente; La configuración de clasificación está cubierta en [Modelos](models.md#classification-models).
 
+### MiniMax M4 {/* #minimax-m4 */}
+
+Las conexiones nuevas usan **MiniMax M4** por defecto. Comprueba la región y el modelo guardado. M4 admite un millón de tokens de contexto, imágenes y cinco niveles de razonamiento. El Agent integrado también admite vídeo con M4.
+
 ## Añadir Requesty {/* #requesty */}
 
 1. Abre **Settings → Model → Add provider**.
@@ -275,13 +279,15 @@ Elija la conexión de inicio existente compatible o el flujo de registro del nav
 
 Espera la verificación de conexión y los modelos descubiertos de la cuenta. Seleccione un modelo disponible y envíe una solicitud corta antes de una tarea más larga. Si el sitio o el registro es incorrecto, corregir esa conexión de cuenta y refrescarlo; una fila de proveedor ahorrado no prueba que un modelo es accesible.
 
-## Conectar una cuenta de laboratorio {/* #lab-account */}
+## Conectar una cuenta de Team {/* #lab-account */}
 
-Utilice la aplicación de escritorio y la dirección del servidor Lab suministrada por su organización. En **Settings → Lab → Connection**, introduzca **Server address**, utilice **Test connection**, luego **Save**. Elija **Sign in with browser**, complete el registro de su organización y vuelva a Open-Science. La ficha de autorización se cierra cuando el registro termina.
+Lab ahora se llama **Team**. Tras actualizar, vuelve a introducir la dirección del servidor e inicia sesión una vez. Los casos y Skills siguen en el mismo servidor.
 
-Compruebe la cuenta, asignado **Modelos** y **Uso**. Seleccione un modelo de laboratorio disponible en los controles del modelo y envíe una pequeña solicitud. **Refresh models** actualiza la lista asignada; una lista vacía significa que esta cuenta no tiene modelos asignados de laboratorio, no que sus otros proveedores desaparecieron.
+Utilice la aplicación de escritorio y la dirección del servidor Team suministrada por su organización. En **Settings → Team → Connection**, introduzca **Server address**, utilice **Test connection**, luego **Save**. Elija **Sign in with browser**, complete el registro de su organización y vuelva a Open-Science. La ficha de autorización se cierra cuando el registro termina.
 
-Las solicitudes utilizando un modelo Lab pasan por el servidor Lab configurado. La versión del navegador no proporciona Lab sign-in. El intercambio de casos de organización se describe en [paquetes de investigación](research-packages.md#organization-cases).
+Compruebe la cuenta, asignado **Modelos** y **Uso**. Seleccione un modelo de Team disponible en los controles del modelo y envíe una pequeña solicitud. **Refresh models** actualiza la lista asignada; una lista vacía significa que esta cuenta no tiene modelos asignados de Team, no que sus otros proveedores desaparecieron.
+
+Las solicitudes utilizando un modelo Team pasan por el servidor Team configurado. La versión del navegador no proporciona Team sign-in. El intercambio de casos de organización se describe en [paquetes de investigación](research-packages.md#organization-cases).
 
 ## Refrescar los modelos de un proveedor {/* #refresh-models */}
 

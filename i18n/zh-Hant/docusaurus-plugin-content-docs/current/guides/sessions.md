@@ -1,7 +1,7 @@
 ---
 title: "會話與分支"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -165,7 +165,7 @@ GSE60450 實際執行完成後，透過 **Edit…** 儲存了以下內容：
 
 ![新會話資訊卡中的來源會話及繼承的 QC 檔案](/img/open-science/v0311/fork-info.webp)
 
-Fork 目前在桌面端提供。匯入會話仍為只讀，應在其副本中繼續工作。專案設定和記憶不會變成另一個獨立複製的專案。舊的審閱或驗證記錄只描述原記錄版本；使用前檢查是否已經過期。
+本機網頁版的匯入紀錄也可透過 [Fork to continue](research-packages.md#web-package-transfer) 建立副本。匯入會話仍為只讀，應在其副本中繼續工作。專案設定和記憶不會變成另一個獨立複製的專案。舊的審閱或驗證記錄只描述原記錄版本；使用前檢查是否已經過期。
 
 ### 在 QC 副本中繼續計算 {/* #在-qc-副本中继续计算 */}
 

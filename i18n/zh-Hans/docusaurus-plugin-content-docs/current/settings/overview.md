@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: 设置中心总览
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-17'
 ---
 
 # 设置中心总览
@@ -39,7 +39,7 @@ last_update:
 |  | [Memory](../guides/memory.md) | 按需启用的全局与项目记忆 |
 | Connections | [Network](../guides/network.md) | 代理、软件包镜像与 Notebook Relaxed/Strict 访问规则 |
 |  | [Remote](../guides/remote-access.md) | 浏览器访问、配对与可信设备 |
-|  | [Lab](../guides/providers.md#lab-account) | 桌面版组织登录、分配模型和用量 |
+|  | [Team](../guides/providers.md#lab-account) | 桌面版组织登录、分配模型和用量 |
 |  | [Credentials](../tools/credentials.md) | 密钥、令牌、OAuth 与凭据恢复 |
 |  | [Compute](../guides/remote-compute.md) | SSH · Slurm · Kubernetes · Hugging Face Jobs · Modal · Ray |
 | Workspace | [Tags](../guides/tags.md) | 标签与收藏排序 |

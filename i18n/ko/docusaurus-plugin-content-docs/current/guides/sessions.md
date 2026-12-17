@@ -1,7 +1,7 @@
 ---
 title: "세션 및 지점"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -162,7 +162,7 @@ Branch 가용성은 메시지 및 프레임 워크 상태에 따라 다릅니다
 
 ![새로운 세션 정보 소스를 표시하고 QC 파일을 상속](/img/open-science/v0311/fork-info.webp)
 
-Fork는 데스크톱 앱에서 사용할 수 있습니다. 수입 세션은 포크에서 작업 할 때까지 읽기 전용 남아. 프로젝트 설정 및 메모리는 별도의 copied 프로젝트가 아닙니다. 오래된 검토 또는 검증 기록은 기록 된 버전을 설명합니다; 현재 체크로 치료하기 전에 모든 결과를 검사합니다.
+로컬 웹에서 가져온 기록에는 [Fork to continue](research-packages.md#web-package-transfer)를 사용하세요. 수입 세션은 포크에서 작업 할 때까지 읽기 전용 남아. 프로젝트 설정 및 메모리는 별도의 copied 프로젝트가 아닙니다. 오래된 검토 또는 검증 기록은 기록 된 버전을 설명합니다; 현재 체크로 치료하기 전에 모든 결과를 검사합니다.
 
 ### 복사에 QC 계산을 계속 {/* #continue-a-qc-calculation-in-the-copy */}
 

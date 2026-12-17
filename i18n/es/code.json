@@ -1944,5 +1944,11 @@
   },
   "docs.outline.reference.v141.scope": {
     "message": "3D y las películas del navegador, artefactos de sesión, mapas de mentes de visión general y entregas de investigación"
+  },
+  "docs.outline.reference.v142.title": {
+    "message": "v1.4.2"
+  },
+  "docs.outline.reference.v142.scope": {
+    "message": "Correcciones en curso, reintentos, Skills de Team y permisos de tareas programadas"
   }
 }

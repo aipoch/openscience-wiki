@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "Aperçu des paramètres"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-17'
 ---
 
 # Aperçu des paramètres {/* #settings-overview */}
@@ -39,7 +39,7 @@ Cette recherche couvre les paramètres représentatifs de chaque panel, pas de c
 |  | [Mémoire](../guides/memory.md) | Notes de projet et notes globales d'acceptation |
 | Connexions | [Réseau](../guides/network.md) | Proxy, miroirs de paquet et règles d'accès détendue/strict Notebook |
 |  | [À distance](../guides/remote-access.md) | Accès au navigateur, appariement et dispositifs de confiance |
-|  | [Lab](../guides/providers.md#lab-account) | Organisation de bureau signature, modèles assignés et utilisation |
+|  | [Team](../guides/providers.md#lab-account) | Organisation de bureau signature, modèles assignés et utilisation |
 |  | [Informations d'identification](../tools/credentials.md) | Clés, jetons, OAuth et récupération des titres de compétence |
 |  | [Calculer](../guides/remote-compute.md) | SSH · Slurm · Kubernetes · Câblage des emplois face · Modal · Ray |
 | Espace de travail | [Balises](../guides/tags.md) | Mots-clés et Favoris commande |

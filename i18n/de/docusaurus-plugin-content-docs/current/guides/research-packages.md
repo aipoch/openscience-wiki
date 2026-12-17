@@ -2,14 +2,16 @@
 title: ".science-Forschungspakete"
 description: "Exportieren Sie eine Sitzung mit ihren Dateien und Beweisen, importieren und inspizieren Sie dann die Forschungsaufzeichnungen in einem anderen Projekt."
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science-Forschungspakete {/* #science-research-packages */}
 
-Ein **.science**-Forschungspaket bringt Konversationszweige, Dateien und aufgezeichnete Beweise für eine Übergabe zusammen. Importieren Sie sie in ein Projekt, um die schreibgeschützte Forschungsgeschichte zu überprüfen. Verwenden Sie **Fork** in der Desktop-App oder dem lokalen [CLI/MCP Workflow](#cli-package-transfer), um Ihre eigene beschreibbare Sitzung zu erstellen.
+Ein **.science**-Paket enthält Gesprächszweige, Dateien und Belege. Der Import ist schreibgeschützt. Erstellen Sie mit **Fork** am Desktop, lokal im Browser oder per [CLI/MCP](#cli-package-transfer) eine Arbeitskopie.
 
 ## Wählen Sie, was zu teilen {/* #choose-what-to-share */}
 
@@ -153,16 +155,24 @@ Für Website-Autoren, die [Browser-Import SDK Guide](https://github.com/aipoch/o
 
 Ab v1.0.5, die authentifizierte **local Web** verwendet die Upload- und Download-Funktionen des Browsers für `.science` Packungen. Remote-Web-Sitzungen erhalten diese Fähigkeit nicht. Die [Website-to-Desktop Handoff](#browser-import) bleibt ein separater Fluss.
 
-### Hochladen oder Herunterladen im lokalen Web {/* #web-package-transfer */}
+### Import, Download und Fork im lokalen Browser {/* #web-package-transfer */}
 
 1. Öffnen Sie den gewünschten lokalen Arbeitsbereich und warten Sie, bis die Quellsitzung inaktiv ist. Wählen Sie im Sitzungsmenü **Export → Export Session package**, legen Sie den Inhalt fest und wählen Sie **Choose save location…**, um das Paket vorzubereiten.
 2. Warten Sie, bis das Paket die Vorbereitung abgeschlossen hat. Wählen **Download** Neben dem abgeschlossenen Paketdateinamen speichern Sie ihn dann über den Browser. Ein vorbereitetes Backend-Paket ist noch kein gespeicherter Browser-Download; überprüfen Sie das heruntergeladene `.science` Datei vor dem Teilen.
-3. Verwenden Sie zum Importieren die Paketimportsteuerung des Projekts und wählen Sie eine `.science` Datei von Ihrem Computer. Warten Sie auf Upload und Validierung, überprüfen Sie das Paket und das Zielprojekt und bestätigen Sie dann den Import.
-4. Öffnen Sie die importierte Sitzung und inspizieren Sie deren Dateien. Der Forschungsdatensatz ist schreibgeschützt. Um fortzufahren, wählen Sie **Fork to continue** in der Desktop-App oder verwenden Sie das lokale [CLI](#cli-package-transfer). Die Weboberfläche bietet keine Abzweigung an.
+3. Wählen Sie im neuen Gespräch **Import previous research** und die `.science`-Datei. Prüfen Sie Ziel und Hinweise. Kontrollieren Sie nach **Session imported** den Projektnamen und wählen Sie **Open imported Session**.
+4. Prüfen Sie den Import im lokalen Browser und wählen Sie **Fork to continue**. Prüfen Sie nach **Fork completed** die neue Sitzungsnummer und das Modell, bevor Sie fortfahren. Der Eigentümer bleibt gleich, das Original schreibgeschützt. Alternativ steht die lokale [CLI](#cli-package-transfer) bereit.
 
 ![Vorbereitetes Forschungspaket mit Download-Schaltfläche](/img/open-science/v105/package-download.webp)
 
 Wenn das Hochladen, Herunterladen oder Importieren fehlschlägt, überprüfen Sie das angezeigte Ergebnis und das Ziel, bevor Sie es erneut versuchen. Behandeln Sie eine empfangene Datei oder einen erfolgreichen Upload nicht als abgeschlossenen Import.
+
+<p className="example-label"><strong>Praxisbeispiel</strong> Werte in der Kopie prüfen</p>
+
+Im [Korrekturbeispiel](composer.md#send-now) endet die Anfrage mit 12, die Antwort verwendet 30. Vergleichen Sie in der Kopie die Reihen 2, 4, 6, 8, 12 und 2, 4, 6, 8, 30 in einer Tabelle. So lässt sich der Mittelwert 10 nachvollziehen.
+
+<Screenshot src="/img/open-science/v142/imported.webp" alt="Fork to continue unter dem Import" width={1440} height={1000} windowBounds={[270, 876, 579, 114]} href="/docs/img/open-science/v142/imported.webp" linkLabel="Fork to continue unter dem Import" />
+
+<Screenshot src="/img/open-science/v142/fork-checked.webp" alt="Vergleich der Mittelwerte 6,4 und 10 in der Kopie" width={1440} height={1000} windowBounds={[406, 131, 862, 291]} href="/docs/img/open-science/v142/fork-checked.webp" linkLabel="Vergleich der Mittelwerte 6,4 und 10 in der Kopie" />
 
 ### Verwenden Sie die CLI {/* #cli-package-transfer */}
 
@@ -190,7 +200,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 Das Standardzeitlimit beträgt eine Stunde; **--timeout-ms** verlängert es. Prüfen Sie den zurückgegebenen Pfad und die Datei.
 
-Die Werkzeugparameter stehen im [CLI-Vertrag für v1.4.1](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
+Die Werkzeugparameter stehen im [CLI-Vertrag für v1.4.2](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md).
 
 ## Finden Sie einen Forschungsfall in Sharing Marketplace {/* #use-case-gallery */}
 
@@ -217,11 +227,11 @@ Exportieren Sie durch den normalen Session-Paketfluss und warten Sie auf den Abs
 
 Wenn ein Import storniert wird, behandeln Sie ihn nicht als abgeschlossen. Wenn ein Timeout das Ergebnis unbestätigt lässt, suchen Sie nach dem Zielprojekt und der importierten Sitzung, bevor Sie einen weiteren Import starten. Öffnen Sie jede resultierende Sitzung und überprüfen Sie ihre Dateien. Wählen Sie für ein fehlendes oder ungültiges Paket die intakte `.science`-Datei aus und behalten Sie die angezeigte Fehler- oder Korrelationskennung bei, wenn Sie Hilfe anfordern. Importieren Sie nicht wiederholt dasselbe Paket, ohne zu prüfen, ob bereits ein vorheriger Versuch die Sitzung erstellt hat.
 
-## Fälle von Aktien- und Importorganisationen {/* #organization-cases */}
+## Team-Beispiele teilen und importieren {/* #organization-cases */}
 
-Zuerst [Melden Sie sich in Lab an](providers.md#lab-account) in der Desktop-App und bestätigen Sie Ihre Organisation. Wählen Sie im **Anwendungsfälle** der Startseite **Organization** aus. Suchen Sie nach dem Fallnamen oder seinem achtstelligen Share-Code. Öffnen Sie den Fall, prüfen Sie den Autor, die Paketzusammenfassung, enthaltene Dateien und Auslassungen, wählen Sie dann **Importieren** und überprüfen Sie das Zielprojekt. Warten Sie, bis der Import abgeschlossen ist, bevor Sie den empfangenen Datensatz öffnen; Verwenden Sie **Fork to continue** für neue Analysen.
+Zuerst [Melden Sie sich in Team an](providers.md#lab-account) in der Desktop-App und bestätigen Sie Ihre Organisation. Wählen Sie im **Anwendungsfälle** der Startseite **Team** aus. Suchen Sie nach dem Fallnamen oder seinem achtstelligen Share-Code. Öffnen Sie den Fall, prüfen Sie den Autor, die Paketzusammenfassung, enthaltene Dateien und Auslassungen, wählen Sie dann **Importieren** und überprüfen Sie das Zielprojekt. Warten Sie, bis der Import abgeschlossen ist, bevor Sie den empfangenen Datensatz öffnen; Verwenden Sie **Fork to continue** für neue Analysen.
 
-Um Ihre eigene Sitzung zu teilen, öffnen Sie den Exportdialog des Forschungspakets und überprüfen Sie die ausgewählten Inhalte. Wählen Sie **Export and upload**, geben Sie **Case name** und **Description** ein, dann **Confirm and upload**. Dies sendet das ausgewählte Paket direkt an den konfigurierten Lab-Server für Ihre Organisation. Warten Sie auf **Session package uploaded**, bevor Sie seinen **Share code** kopieren. Überprüfen Sie das Paket auf Material, das Sie nicht teilen sollten, bevor Sie es bestätigen; Die Anmeldung allein lädt keine Sitzung hoch.
+Um Ihre eigene Sitzung zu teilen, öffnen Sie den Exportdialog des Forschungspakets und überprüfen Sie die ausgewählten Inhalte. Wählen Sie **Export and upload**, geben Sie **Case name** und **Description** ein, dann **Confirm and upload**. Dies sendet das ausgewählte Paket direkt an den konfigurierten Team-Server für Ihre Organisation. Warten Sie auf **Session package uploaded**, bevor Sie seinen **Share code** kopieren. Überprüfen Sie das Paket auf Material, das Sie nicht teilen sollten, bevor Sie es bestätigen; Die Anmeldung allein lädt keine Sitzung hoch.
 
 ## Wiederherstellen eines Home Page Case Download {/* #case-download-recovery */}
 

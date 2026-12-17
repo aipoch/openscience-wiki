@@ -1,7 +1,7 @@
 ---
 title: "Delegación y Side Chat"
 last_update:
-  date: '2026-09-22'
+  date: '2026-12-17'
 ---
 
 # Delegación y Side Chat {/* #delegation-and-side-chat */}
@@ -33,7 +33,7 @@ Los marcadores privados **For me** son una herramienta de lectura diferente; ver
 
 - **Configuración del modelo:** Un nuevo Side Chat hereda el modelo y el esfuerzo de razonamiento de la conversación principal actual. Puedes cambiarlos en Side Chat; la selección se aplica a su próximo envío. Se admiten suscripciones Codex. Compruebe el selector antes de enviar.
 - **Envío y acciones:** Las respuestas ordinarias no se envían automáticamente a Main. Side Chat no puede conceder permisos de Main; confirmar la entrega antes de pedir a Main que tome acción.
-- **Cerrar una pestaña:** Lea **Close Side chat?** antes de confirmar. Al cerrar, se detiene ese Side Chat y se elimina su conversación. Seleccione **Cancel** para conservarla. Si solo quiere volver a Main, cambie de pestaña o contraiga el panel de vista previa. Si la limpieza falla, la pestaña vuelve a aparecer con un error.
+- **Cerrar una pestaña:** Lea **Close Side chat?** antes de confirmar. Al cerrar, se detiene ese Side Chat y se elimina su conversación. Seleccione **Cancel** para conservarla. Si solo quiere volver a Main, cambie de pestaña o contraiga el panel de vista previa. Si la limpieza falla, la pestaña vuelve a aparecer con un error. Main envía mensajes en cola aunque Side Chat esté abierto. Para omitir futuros avisos, marca **Don't ask again** y confirma el cierre. **Cancel** no guarda la preferencia.
 - **Reiniciar la aplicación:** Las conversaciones de Side Chat y los consejos aún no entregados a Main solo se conservan durante la ejecución actual. Al recargar la interfaz o cambiar de proyecto se puede recuperar ese estado en memoria; reiniciar por completo la aplicación lo borra. Antes de salir, envíe los consejos útiles a Main o guárdelos en un informe. Los mensajes ya guardados en Main permanecen en su historial.
 - **Disponibilidad:** En v0.30.2, Main corriendo o esperando la aprobación no bloquea por sí mismo Side Chat. Envía al menos un mensaje en Main primero. Solo las sesiones importadas y las sesiones de padres no disponibles no pueden abrir Side Chat. Side Chat no acepta archivos adjuntos. Siga la explicación del botón real; Los problemas de conexión están cubiertos en [Solución de problemas](troubleshooting.md).
 

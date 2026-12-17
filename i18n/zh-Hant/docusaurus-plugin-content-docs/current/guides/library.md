@@ -1,7 +1,7 @@
 ---
 title: "文獻庫與引用"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -211,7 +211,7 @@ DOI 和 DOI 鏈接指向同一篇論文，因此查找後得到兩條文獻：BM
 
 1. 打開已保存的 **Paper overview**，或根據文獻的摘要／可讀全文生成概覽。先確認 **Based on abstract**、**Based on full text** 或 **Based on selected passages** 的來源範圍。
 2. 從 **Text** 切換到 **Mind map**，複用同一份概覽，不會新增模型請求。五類分別是 **Research question**、**Study population**、**Research methods**、**Main findings** 和 **Study limitations**。
-3. 選擇類別或論文主題節點，閱讀引用原文及來源標記，再回到原摘要或對應 PDF 頁覈查。沒有報告某項信息，不代表研究得到了否定結果。
+3. 選擇類別或論文主題節點，閱讀引用原文及來源標記，再回到原摘要或對應 PDF 頁覈查。沒有報告某項信息，不代表研究得到了否定結果。 面板較窄時，說明會出現在所選主題正下方。用鍵盤切換焦點時，畫面會自動捲動到對應節點。
 4. 使用縮放控件查看導圖；點 **Export full overview as SVG** 保存完整概覽，再打開 SVG 檢查文字和來源。
 
 較早保存的概覽可能沒有論文主題節點數據。需要重新生成導圖內容時使用 **Regenerate**，這會使用所選模型；僅切換視圖或導出已保存概覽不會重新生成。

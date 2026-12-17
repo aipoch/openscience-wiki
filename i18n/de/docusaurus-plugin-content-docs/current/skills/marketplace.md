@@ -2,7 +2,7 @@
 title: "Skill-Marktplatz"
 description: "Entdecken, installieren, aktualisieren und verwalten Sie Forschungsmethoden vom Skill-Marktplatz aus."
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
 
 # Skill-Marktplatz {/* #skill-marketplace */}
@@ -54,7 +54,12 @@ Bei einem Katalog- oder Paketverifizierungsfehler behalten Sie die Nachricht bei
 
 Wenn die Installation abgeschlossen ist, eine Aufgabe jedoch nicht ausgeführt werden kann, überprüfen Sie die fehlende Abhängigkeit oder das im Fehler genannte Tool. Folgen Sie [Laufzeit-Einstellung](../guides/runtimes.md) für Softwareabhängigkeiten oder [Connector Setup](../guides/connectors.md) für erforderliche Dienste, wiederholen Sie dann die Aufgabe mit der beabsichtigten Eingabe und überprüfen Sie das gespeicherte Ergebnis.
 
-## Reichen Sie Ihren eigenen Skill auf den Markt ein {/* #submit-a-skill */}
+## Team-Skills installieren und teilen {/* #team-skills */}
+
+1. [Melden Sie sich am Desktop bei Team an](../guides/providers.md#lab-account) und öffnen Sie **Resource center → Skills → Marketplace → Team**. Ist nur der offizielle Katalog sichtbar, prüfen Sie die Verbindung. Filtern Sie nach **Category** und prüfen Sie Version, Anweisungen und Dateien. **Install** lädt das Paket vom Team und prüft den Hashwert des Herausgebers. Prüfen Sie vor **Update** die lokalen Änderungen, die überschrieben werden.
+2. Entfernen Sie private Dateien und Zugangsdaten aus einem eigenen Skill, den Sie weitergeben dürfen. Wählen Sie unter **Installed** im Aktionsmenü **Share with team**. Prüfen Sie **Display name**, **Description**, **Category** und die dreiteilige **Version** (etwa 1.0.0). Bestätigen Sie **Share with team** zum Hochladen und prüfen Sie die Version unter **Team**. Nutzen Sie **Update for team** mit einer höheren Version für Änderungen.
+
+## Einen Skill für den öffentlichen Marktplatz einreichen {/* #submit-a-skill */}
 
 Marketplace-Einreichungen verwenden ein GitHub-Source-Repository und eine Maintainer-Review. **Upload skills** importiert eine Methode in Ihre lokale Anwendung; **Publish** speichert im persönlichen Skill-Editor ein lokales Skill. Keine Aktion listet es auf dem öffentlichen Markt.
 

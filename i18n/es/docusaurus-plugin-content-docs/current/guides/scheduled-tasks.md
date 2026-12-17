@@ -1,8 +1,10 @@
 ---
 title: "Programar una tarea de investigación"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Programar una tarea de investigación {/* #schedule-a-research-task */}
 
@@ -19,8 +21,10 @@ Primero completa la acción prevista una vez en el proyecto. Compruebe las entra
 3. Para un mensaje, escriba la tarea bajo **Instructions**. Bajo **How to run**, elija **Continue an existing conversation** o **New conversation for each run**. Seleccione **Target conversation** cuando continúe.
 4. Para un guión, elija una conversación existente y su **Language**: Python, R o Shell. Introduzca el **Script** completo. Evite depender de variables temporales de un kernel anterior; cargar las entradas requeridas explícitamente.
 5. Establecer **Repeat** a **Once**, **Fixed interval**, **Daily** o **Weekly**. Compruebe el tiempo de inicio, el intervalo o los días de semana según corresponda, a continuación, confirme **Time zone** y **Next run**.
-6. Revisión **Execution permissions**. Utilice sólo el acceso a las necesidades de la tarea. Una conversación existente puede seguir sus permisos de conversación; la configuración de permiso de un programa no proporciona credenciales o pasa por alto reglas de red estrictas.
+6. Revisa **Execution permissions**. Una tarea nueva con **New conversation for each run** empieza con **Full access** y puede ejecutar comandos, editar archivos, ejecutar código de Notebook y hacer solicitudes de red sin pedir permiso. Para resumir texto, elige **Existing permissions only**. **Auto** autoriza las acciones aptas. Ambos modos rechazan las que aún requieren aprobación. Se conservan los perfiles guardados. **Follow conversation permissions** hereda los permisos de la conversación. Comprueba permisos, credenciales y reglas de red al guardar.
 7. Bajo **Advanced**, opcionalmente establece un tiempo final o un recuento máximo de ejecución. Para scripts, revise el tiempo de ejecución. Elija **Create** y compruebe la tarea guardada y la próxima carrera.
+
+<Screenshot src="/img/open-science/v142/permissions.webp" alt="Permisos con Full access predeterminado" width={1440} height={1000} windowBounds={[406, 310, 628, 506]} href="/docs/img/open-science/v142/permissions.webp" linkLabel="Permisos con Full access predeterminado" />
 
 <p className="example-label"><strong>Ejemplo</strong> Preparar una literatura semanal digerir</p>
 

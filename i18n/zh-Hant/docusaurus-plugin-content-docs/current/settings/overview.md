@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "設定中心總覽"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-17'
 ---
 
 # 設定中心總覽 {/* #设置中心总览 */}
@@ -39,7 +39,7 @@ last_update:
 |  | [Memory](../guides/memory.md) | 按需啟用的全域與專案記憶 |
 | Connections | [Network](../guides/network.md) | 代理、軟體包映象與 Notebook Relaxed/Strict 訪問規則 |
 |  | [Remote](../guides/remote-access.md) | 瀏覽器訪問、配對與可信裝置 |
-|  | [Lab](../guides/providers.md#lab-account) | 桌面版組織登入、分配模型和用量 |
+|  | [Team](../guides/providers.md#lab-account) | 桌面版組織登入、分配模型和用量 |
 |  | [Credentials](../tools/credentials.md) | 金鑰、令牌、OAuth 與憑據恢復 |
 |  | [Compute](../guides/remote-compute.md) | SSH · Slurm · Kubernetes · Hugging Face Jobs · Modal · Ray |
 | Workspace | [Tags](../guides/tags.md) | 標籤與收藏排序 |

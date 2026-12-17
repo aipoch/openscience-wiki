@@ -1441,6 +1441,17 @@
         "title": "Changelog",
         "chapters": [
           {
+            "id": "v142",
+            "title": "v1.4.2",
+            "scope": "Correct a running task, retry a turn, share Team skills and review scheduled permissions",
+            "currentDoc": "changelog/v1-4-2",
+            "proposedUrl": "/docs/changelog/v1-4-2/",
+            "kind": "existing",
+            "relatedDocs": [
+              "changelog/v1-4-1"
+            ]
+          },
+          {
             "id": "v141",
             "title": "v1.4.1",
             "scope": "3D and browser films, session artifacts, overview mind maps and research handoffs",

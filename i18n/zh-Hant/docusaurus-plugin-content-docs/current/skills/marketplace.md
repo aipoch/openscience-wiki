@@ -2,7 +2,7 @@
 title: "Skill 市場"
 description: "從 Skill 市場發現、安裝、更新和管理科研方法。"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
 
 # Skill 市場 {/* #skill-市场 */}
@@ -54,7 +54,12 @@ last_update:
 
 安裝完成但任務無法執行時，檢查報錯指向的依賴或工具。軟體依賴按[執行環境說明](../guides/runtimes.md)處理，所需服務按 [Connector 說明](../guides/connectors.md)配置；然後使用預期輸入重試任務，並檢查儲存結果。
 
-## 將自己的 Skill 提交到市場 {/* #submit-a-skill */}
+## 安裝和分享團隊技能 {/* #team-skills */}
+
+1. 在桌面版[登入 Team](../guides/providers.md#lab-account)，開啟 **Resource center → Skills → Marketplace → Team**。若只看到官方目錄，先檢查 Team 連線。按 **Category** 篩選，開啟技能核對版本、指令和檔案。按 **Install** 會從團隊伺服器下載，應用程式會先對照發佈者提供的摘要驗證安裝包。看到 **Update** 時，先檢查本機變更，避免檔案被覆寫。
+2. 在 **Installed** 找到有權散布的個人技能，開啟操作選單，選 **Share with team**。事先移除私人檔案和憑證。核對 **Display name**、**Description** 和 **Category**，在 **Version** 填寫三段式版本號，如 1.0.0。確認 **Share with team** 後，技能包會上傳至團隊伺服器。回到 **Team** 核對發佈版本。之後發佈變更時，選 **Update for team** 並提高版本號。
+
+## 向公開市場提交 Skill {/* #submit-a-skill */}
 
 市場上架透過 GitHub 源倉庫提交，並由維護者稽核。**Upload skills** 是匯入到本機；個人 Skill 編輯器中的 **Publish** 是儲存本機 Skill。這兩個操作都不會直接將方法上架到公開市場。
 

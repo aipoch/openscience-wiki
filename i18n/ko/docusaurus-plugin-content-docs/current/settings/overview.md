@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "설정 개요"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-17'
 ---
 
 # 설정 개요 {/* #settings-overview */}
@@ -39,7 +39,7 @@ last_update:
 |  | [메모리](../guides/memory.md) | 글로벌 및 프로젝트 노트 |
 | 연결 | [네트워크](../guides/network.md) | 프록시, 패키지 미러 및 Notebook Relaxed/Strict 액세스 규칙 |
 |  | [원격](../guides/remote-access.md) | 브라우저 액세스, 페어링 및 신뢰할 수있는 장치 |
-|  | [Lab](../guides/providers.md#lab-account) | 데스크톱 조직 로그인, 할당 된 모델 및 사용 |
+|  | [Team](../guides/providers.md#lab-account) | 데스크톱 조직 로그인, 할당 된 모델 및 사용 |
 |  | [자격 증명](../tools/credentials.md) | 키, 토큰, OAuth 및 자격 복구 |
 |  | [컴퓨팅](../guides/remote-compute.md) | SSH · Slurm · 쿠버네티스 · Hugging Face Jobs · Modal · Ray |
 | 워크스페이스 | [태그](../guides/tags.md) | 태그 및 즐겨찾기 주문 |

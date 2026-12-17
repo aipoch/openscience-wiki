@@ -2,14 +2,16 @@
 title: ".science 연구 패키지"
 description: "파일 및 증거와 함께 세션을 내보내고 다른 프로젝트에 대한 연구 기록을 검사합니다."
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science 연구 패키지 {/* #science-research-packages */}
 
-**.science** 연구 패키지는 대화 분기, 파일과 기록된 근거를 담습니다. 프로젝트에 가져오면 읽기 전용 기록을 검토할 수 있습니다. 계속하려면 데스크톱 앱 또는 로컬 [CLI/MCP 절차](#cli-package-transfer)에서 **Fork**로 자신의 쓰기 가능한 세션을 만드세요.
+**.science**는 대화 분기, 파일과 근거를 담습니다. 읽기 전용으로 가져온 뒤 데스크톱, 로컬 웹 또는 [CLI/MCP](#cli-package-transfer)에서 **Fork**로 작업 사본을 만듭니다.
 
 ## 공유하기 {/* #choose-what-to-share */}
 
@@ -153,16 +155,24 @@ Keep everything in English and return links to both new files.
 
 v1.0.5부터 인증된 **local Web**에서 `.science` 패키지를 브라우저로 업로드하고 다운로드합니다. 원격 Web에는 이 기능이 추가되지 않습니다. [웹사이트에서 데스크톱으로 전달](#browser-import)하는 기능과는 별도입니다.
 
-### 로컬 Web에서 업로드 또는 다운로드 {/* #web-package-transfer */}
+### 로컬 웹에서 가져오기, 다운로드 및 Fork {/* #web-package-transfer */}
 
 1. 대상 로컬 작업 공간을 열고 원본 세션이 유휴 상태가 될 때까지 기다립니다. 메뉴에서 **Export → Export Session package**를 선택하고 포함할 내용을 정한 뒤 **Choose save location…**을 눌러 패키지를 준비합니다.
 2. 준비가 완료되면 파일명 옆 **Download**를 선택하고 브라우저에서 저장합니다. 백엔드 준비 완료만으로 다운로드가 저장되지는 않습니다. 공유 전 실제 `.science` 파일을 확인합니다.
-3. 프로젝트의 가져오기에서 컴퓨터의 `.science` 파일을 선택합니다. 업로드와 검증을 기다리고 내용 및 대상 프로젝트를 확인한 뒤 가져옵니다.
-4. 가져온 읽기 전용 세션의 파일을 확인합니다. 계속하려면 데스크톱의 **Fork to continue** 또는 로컬 [CLI](#cli-package-transfer)를 사용합니다. 웹 인터페이스에는 Fork가 없습니다.
+3. 새 대화에서 **Import previous research**로 `.science` 파일을 선택합니다. 대상과 안내를 확인하세요. **Session imported**가 표시되면 프로젝트명을 확인하고 **Open imported Session**을 누르세요.
+4. 로컬 웹에서 기록을 확인하고 **Fork to continue**를 누르세요. **Fork completed** 후 새 세션 번호와 모델을 확인하고 요청을 보내세요. 소유자는 같고 원본은 읽기 전용입니다. 로컬 [CLI](#cli-package-transfer)도 사용할 수 있습니다.
 
 ![준비된 연구 패키지와 브라우저 Download 버튼](/img/open-science/v105/package-download.webp)
 
 실패하면 표시 결과와 대상을 확인한 뒤 다시 시도합니다. 파일 수신 또는 업로드 성공을 가져오기 완료로 해석하지 마세요.
+
+<p className="example-label"><strong>실습 예시</strong> 사본에서 입력값 확인</p>
+
+[수정 사례](composer.md#send-now)에서 원래 질문의 마지막 값은 12지만 답변은 30을 사용합니다. 사본에서 2, 4, 6, 8, 12와 2, 4, 6, 8, 30을 표로 비교해 평균 10의 근거를 확인하세요.
+
+<Screenshot src="/img/open-science/v142/imported.webp" alt="가져온 기록 아래의 Fork to continue" width={1440} height={1000} windowBounds={[270, 876, 579, 114]} href="/docs/img/open-science/v142/imported.webp" linkLabel="가져온 기록 아래의 Fork to continue" />
+
+<Screenshot src="/img/open-science/v142/fork-checked.webp" alt="사본의 평균 6.4와 10 비교" width={1440} height={1000} windowBounds={[406, 131, 862, 291]} href="/docs/img/open-science/v142/fork-checked.webp" linkLabel="사본의 평균 6.4와 10 비교" />
 
 ### CLI 사용 {/* #cli-package-transfer */}
 
@@ -190,7 +200,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 기본 제한은 한 시간이며 **--timeout-ms**로 늘릴 수 있습니다. 반환 경로와 저장된 파일을 확인하세요.
 
-도구 인수는 [v1.4.1 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md)을 참고하세요.
+도구 인수는 [v1.4.2 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md)을 참고하세요.
 
 ## 공유 마켓에서 연구 사례 찾기 {/* #use-case-gallery */}
 
@@ -217,11 +227,11 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 수입이 취소되면 완료된대로 취급하지 마십시오. 타임 아웃이 확정되지 않은 경우, 다른 수입을 시작하기 전에 대상 프로젝트 및 수입 세션을 찾습니다. 어떤 결과 세션을 열고 파일을 검사합니다. 누락되거나 잘못된 패키지를 위해, intact `.science` 파일을 선택하고 도움을 요청할 때 표시된 오류 또는 상관 관계 식별자를 유지합니다. 이전 시도가 이미 세션을 생성했는지 검사하지 않고 동일한 패키지를 반복하지 마십시오.
 
-## 공유 및 수입 조직 사례 {/* #organization-cases */}
+## 팀 사례 공유 및 가져오기 {/* #organization-cases */}
 
-데스크탑 앱에서 첫 번째 [Lab에 로그인](providers.md#lab-account) 및 조직 확인. 홈 페이지의 **사용 사례**에서 **Organization**을 선택하십시오. 케이스 이름 또는 8문자 공유 코드로 검색합니다. 케이스를 열고, 저자, 패키지 요약, 포함 된 파일 및 배출을 검사, 다음 **가져오기**을 선택하고 대상 프로젝트를 검토합니다. 주어진 기록을 열기 전에 끝내기 위하여 수입품을 기다리십시오; 새로운 분석에 **Fork to continue**을 사용합니다.
+데스크탑 앱에서 첫 번째 [Team에 로그인](providers.md#lab-account) 및 조직 확인. 홈 페이지의 **사용 사례**에서 **Team**을 선택하십시오. 케이스 이름 또는 8문자 공유 코드로 검색합니다. 케이스를 열고, 저자, 패키지 요약, 포함 된 파일 및 배출을 검사, 다음 **가져오기**을 선택하고 대상 프로젝트를 검토합니다. 주어진 기록을 열기 전에 끝내기 위하여 수입품을 기다리십시오; 새로운 분석에 **Fork to continue**을 사용합니다.
 
-자신의 세션을 공유하려면 연구 패키지 내보내기 대화 상자를 열고 선택한 내용을 검토하십시오. **Export and upload**을 선택하면 **Case name** 및 **Description**를 입력하고 **Confirm and upload**를 입력합니다. 선택된 패키지를 직접 구성한 실험실 서버에 전달합니다. **Share code**을 복사하기 전에 **Session package uploaded**에 대한 대기. 확인하기 전에 자료를 위한 포장을 검사하십시오; 혼자서 가입은 세션을 업로드하지 않습니다.
+자신의 세션을 공유하려면 연구 패키지 내보내기 대화 상자를 열고 선택한 내용을 검토하십시오. **Export and upload**을 선택하면 **Case name** 및 **Description**를 입력하고 **Confirm and upload**를 입력합니다. 선택된 패키지를 직접 구성한 Team 서버에 전달합니다. **Share code**을 복사하기 전에 **Session package uploaded**에 대한 대기. 확인하기 전에 자료를 위한 포장을 검사하십시오; 혼자서 가입은 세션을 업로드하지 않습니다.
 
 ## 홈 페이지 케이스 다운로드 복구 {/* #case-download-recovery */}
 

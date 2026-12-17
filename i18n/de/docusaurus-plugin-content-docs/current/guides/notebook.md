@@ -1,7 +1,7 @@
 ---
 title: "Notebook und Ausführungsnachweise"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -313,7 +313,7 @@ Verwenden Sie für wiederholte Ausführung [geplante Aufgaben](scheduled-tasks.m
 
 ## Verwalten von Notebook Speicher und Ressourcen {/* #memory-resources */}
 
-Eine Speicherverweigerung wird beim ursprünglichen Notebook-Aufruf gespeichert. Das Verschwinden des Hinweises startet nichts erneut. Geben Sie unnötige Ressourcen frei und wählen Sie bei Bedarf **Recheck and retry**.
+Eine Speicherverweigerung wird beim ursprünglichen Notebook-Aufruf gespeichert. Das Verschwinden des Hinweises startet nichts erneut. Geben Sie unnötige Ressourcen frei und wählen Sie bei Bedarf **Recheck and retry**. Wählen Sie in der Speicherwarnung **Manage Notebook resources** für weitere Projekte. Prüfen Sie vor dem Beenden die Projektzugehörigkeit.
 
 1. Öffnen Sie **Compute → Local computer → Notebook resources**. Wählen Sie **All projects** oder **Current project**, um die gewünschte Sitzung zu finden.
 2. Klappen Sie die Sitzung auf, um Kernel und Gesamtwerte zu prüfen. **Open session** öffnet das zugehörige Gespräch.

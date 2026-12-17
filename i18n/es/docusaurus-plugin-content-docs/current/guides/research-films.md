@@ -1,7 +1,7 @@
 ---
 title: "Crear y compartir una película de investigación"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -64,7 +64,7 @@ Espera a que la exportación termine, y luego vuelve a abrir el archivo guardado
 1. En la rama prevista, pida al Agent que utilice **3d-assets** para preparar una escena lista para películas de las salidas de investigación existentes y publicarla como un artefacto. Estado que figura, modelos y explicaciones que debe utilizar. Inspeccione la escena y evidencia fuente antes de continuar.
 2. Termina esa respuesta, y luego abre **Generate research film → Film mode → Scene video**.
 3. Si aparece **This branch needs a film-ready 3D scene.**, vuelva a la misma rama y prepare o corrija la escena. La selección de este modo por sí sola no crea la escena previa.
-4. Generación de inicio cuando se cumplen los requisitos. Revise el reproductor completo, narración y navegación de escena antes de exportar. Una presentación de 3D no añade ninguna nueva evidencia experimental.
+4. Generación de inicio cuando se cumplen los requisitos. Revise el reproductor completo, narración y navegación de escena antes de exportar. Una presentación de 3D no añade ninguna nueva evidencia experimental. Comprueba el nombre, los objetos y los controles de la escena. Si permite proyectar una figura en 3D, prueba esa opción antes de compartirla.
 
 El cuadro de diálogo sugiere esta solicitud; adaptarla a sus materiales:
 

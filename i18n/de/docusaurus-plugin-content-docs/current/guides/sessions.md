@@ -1,7 +1,7 @@
 ---
 title: "Sitzungen und Verzweigungen"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -162,7 +162,7 @@ Verwenden Sie **Fork**, wenn Sie eine unabhängige Arbeitskopie einer lokalen od
 
 ![Neue Sitzungsinformationen, die die Quelle und die geerbte QC-Datei zeigen](/img/open-science/v0311/fork-info.webp)
 
-Fork ist in der Desktop-App verfügbar. Importierte Sitzungen bleiben schreibgeschützt, bis Sie in ihrer Gabel arbeiten. Projekteinstellungen und Speicher sind kein separates kopiertes Projekt. Alte Überprüfungs- oder Überprüfungsaufzeichnungen beschreiben ihre aufgezeichneten Versionen; überprüfen Sie alle veralteten Status, bevor Sie sie als aktuelle Kontrollen behandeln.
+Verwenden Sie für importierte Sitzungen im lokalen Browser [Fork to continue](research-packages.md#web-package-transfer). Importierte Sitzungen bleiben schreibgeschützt, bis Sie in ihrer Gabel arbeiten. Projekteinstellungen und Speicher sind kein separates kopiertes Projekt. Alte Überprüfungs- oder Überprüfungsaufzeichnungen beschreiben ihre aufgezeichneten Versionen; überprüfen Sie alle veralteten Status, bevor Sie sie als aktuelle Kontrollen behandeln.
 
 ### Fortsetzung einer QC-Berechnung in der Kopie {/* #continue-a-qc-calculation-in-the-copy */}
 

@@ -1,8 +1,10 @@
 ---
 title: "安排定时研究任务"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 安排定时研究任务
 
@@ -19,8 +21,10 @@ last_update:
 3. 消息任务在 **Instructions** 中填写要求。通过 **How to run** 选择 **Continue an existing conversation** 或 **New conversation for each run**；继续已有会话时，再选择 **Target conversation**。
 4. 脚本任务选择已有会话，并在 **Language** 中选择 Python、R 或 Shell，填写完整的 **Script**。显式读取所需输入，不要依赖旧内核中的临时变量。
 5. **Repeat** 可选 **Once**、**Fixed interval**、**Daily** 或 **Weekly**。按需设置开始时间、间隔或星期，再核对 **Time zone** 和 **Next run**。
-6. 检查 **Execution permissions**，只授予任务所需权限。已有会话可沿用会话权限；定时任务的权限选择不会提供账户凭据，也不会绕过 Strict 网络规则。
+6. 检查 **Execution permissions**。新建任务选择 **New conversation for each run** 时，默认为 **Full access**，可直接运行命令、编辑文件、执行 Notebook 代码和发送网络请求。只需文字摘要时，选 **Existing permissions only**。**Auto** 会自动放行符合条件的操作。这两种模式都会拒绝仍需审批的操作。已有任务沿用之前保存的设置，**Follow conversation permissions** 则沿用目标会话的权限。保存后再核对权限、凭据和网络规则。
 7. 在 **Advanced** 中按需设置结束时间或最大运行次数；脚本还可检查执行超时。选择 **Create**，确认已保存的任务及下一次运行时间。
+
+<Screenshot src="/img/open-science/v142/permissions.webp" alt="新建独立任务默认选中 Full access，另有 Auto 和 Existing permissions only" width={1440} height={1000} windowBounds={[406, 310, 628, 506]} href="/docs/img/open-science/v142/permissions.webp" linkLabel="新建独立任务默认选中 Full access，另有 Auto 和 Existing permissions only" />
 
 <p className="example-label"><strong>示例</strong> 准备每周文献摘要</p>
 

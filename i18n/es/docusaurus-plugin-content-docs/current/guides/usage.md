@@ -1,7 +1,7 @@
 ---
 title: "Uso y actividad de fichas"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # Uso y actividad de fichas {/* #token-usage-and-activity */}
@@ -55,9 +55,11 @@ Fuente: [Controles de panel de uso y gráficos](https://github.com/aipoch/open-s
 
 Muévete a través de la gráfica **Daily token usage** para inspeccionar fechas sucesivas y su desglose de entrada, caché y salida. Para el acceso al teclado, utilice **Tab / Shift+Tab** para enfocar un día, y **Escape** para cerrar el detalle. Compare la fecha y los componentes mostrados; este gráfico todavía cubre los últimos días 30 y no reconstruye la telemetría del proveedor desaparecido.
 
-## Lea los puntos de Lab y los costos del modelo {/* #lab-points */}
+## Puntos de Team y coste de los modelos {/* #lab-points */}
 
-Después de [conectar una cuenta de Lab](providers.md#lab-account), inspeccione **Models** y **Usage**. La pantalla distingue la escala de puntos, la cartera de organización, la asignación de miembros y el saldo efectivo. Utilice el saldo efectivo para la cantidad actualmente disponible para este miembro; la cartera de la organización no es un subsidio personal. Compruebe el multiplicador de precio de cada modelo antes de elegirlo.
+Después de [conectar una cuenta de Team](providers.md#lab-account), inspeccione **Models** y **Usage**. La pantalla distingue la escala de puntos, la cartera de organización, la asignación de miembros y el saldo efectivo. Utilice el saldo efectivo para la cantidad actualmente disponible para este miembro; la cartera de la organización no es un subsidio personal. Compruebe el multiplicador de precio de cada modelo antes de elegirlo.
+
+Abre **Calls** bajo una respuesta terminada para ver **Team points used this turn**. Selecciona una llamada en **Context window** para consultar **Team points used**. Cada llamada comunica el uso al servidor de Team para facturación. Un guion indica un dato no disponible. Al cerrar sesión se borran los totales de la caché local.
 
 Un modelo que el actual Agent no puede conducir sigue siendo visible con una razón. Seleccione un modelo compatible o cambie deliberadamente el Agent, a continuación, verifique la conexión. La visibilidad en el catálogo no establece la disponibilidad para la sesión actual.
 

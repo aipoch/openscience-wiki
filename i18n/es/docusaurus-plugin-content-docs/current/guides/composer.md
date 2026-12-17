@@ -1,7 +1,7 @@
 ---
 title: "Conversaciones y solicitudes en cola"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -104,9 +104,27 @@ Para una tarea en ejecución, utilice la cola cuando necesite cambiar la siguien
 4. **Remove queued message** elimina el elemento pendiente, no una instrucción ya entregada.
 5. Arrastre la manija del reorden. Para la reordenación del teclado, concéntrelo, presione **Espacio** para recoger el elemento, **Up/Down** para moverlo, luego **Espacio** para soltarlo.
 6. **Send now** solicita la entrega a través de la ruta de seguimiento apoyada por el marco.
-7. Confirme el texto aparece como un mensaje de usuario y el agente reconoce el cambio.
+7. Comprueba que la respuesta incorpora la corrección.
 
 Lea **Sending…**, **Stopping…** o **Mensaje solicitado se enviará después de los acabados de ejecución actuales**. Algunos estados marco retrasan la entrega. **No se salva** significa que el texto aún no es un mensaje de transcripción duradero; preservar el texto pendiente importante antes de cerrar/recargar. Una advertencia de rama significa que la cola pertenece a otro camino de mensaje. Resolver un error de envío sobre el elemento existente antes de añadir duplicados.
+
+### Corregir la instrucción antes de la próxima llamada {/* #send-now */}
+
+Con el Agent integrado en ejecución, elige **Send now** en la cola. La corrección precede a las llamadas aún pendientes y no deshace acciones realizadas. Cuando el modelo la confirma, aparece como un mensaje independiente. Si se confirma que no llegó, espera al siguiente turno. En caso de duda, copia el texto y revisa la conversación antes de eliminarlo o reenviarlo.
+
+<p className="example-label"><strong>Ejemplo práctico</strong> Corregir la última observación</p>
+
+Pide la media y la mediana de 2, 4, 6, 8, 12. Durante el cálculo, añade a la cola la corrección de 12 a 30 y pulsa **Send now**. La media pasa de 6,4 a 10 y la mediana sigue en 6. Incluye los datos corregidos al entregar el resultado.
+
+<Screenshot src="/img/open-science/v142/queued.webp" alt="Corrección en cola y botón Send now" width={1440} height={1000} windowBounds={[389, 793, 891, 195]} href="/docs/img/open-science/v142/queued.webp" linkLabel="Corrección en cola y botón Send now" />
+
+<Screenshot src="/img/open-science/v142/ack.webp" alt="Corrección visible durante la ejecución" width={1440} height={1000} windowBounds={[400, 84, 862, 228]} href="/docs/img/open-science/v142/ack.webp" linkLabel="Corrección visible durante la ejecución" />
+
+### Recuperar el borrador o reintentar un turno {/* #retry-turn */}
+
+Usa **Stop** para retirar un mensaje aún en preparación. Tras **Message not sent**, revisa el texto y los adjuntos recuperados. Si aparece **Message delivery unconfirmed**, consulta antes la conversación para evitar duplicados.
+
+Si falla el último turno, corrige la causa y comprueba los archivos y las acciones ya realizados. **Retry** retoma el mismo mensaje y turno y conserva los resultados, los detalles del error y el borrador con adjuntos. Para cambiar la petición, [edita el mensaje](sessions.md).
 
 ### Editar y reordenar las medidas de seguimiento mientras se está redactando un informe {/* #edit-and-reorder-follow-ups-while-a-report-is-being-written */}
 

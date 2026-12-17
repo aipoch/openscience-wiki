@@ -1,7 +1,7 @@
 ---
 title: "Notebook y pruebas de ejecución"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -313,7 +313,7 @@ Para ejecuciones repetidas, utilice [Tareas programadas](scheduled-tasks.md) des
 
 ## Administrar la memoria y los recursos Notebook {/* #memory-resources */}
 
-Un rechazo por falta de memoria queda registrado con la llamada Notebook original. Que desaparezca el aviso no vuelve a ejecutar nada. Libere trabajo innecesario y use **Recheck and retry** cuando se ofrezca.
+Un rechazo por falta de memoria queda registrado con la llamada Notebook original. Que desaparezca el aviso no vuelve a ejecutar nada. Libere trabajo innecesario y use **Recheck and retry** cuando se ofrezca. En el aviso de memoria, elige **Manage Notebook resources** para ver otros proyectos. Confirma el proyecto de la sesión antes de detenerla.
 
 1. Abra **Compute → Local computer → Notebook resources**. Use **All projects** o **Current project** para localizar la sesión.
 2. Expanda la sesión para revisar sus núcleos y totales. **Open session** abre la conversación correspondiente.

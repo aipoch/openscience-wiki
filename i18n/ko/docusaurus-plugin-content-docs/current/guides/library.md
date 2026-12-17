@@ -1,7 +1,7 @@
 ---
 title: "문학 도서관 및 인용"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -211,7 +211,7 @@ DOI 및 DOI 링크는 동일한 종이를 식별하므로, 검색은 두 개의 
 
 1. **Paper overview**의 출처가 **Based on abstract**, **Based on full text**, **Based on selected passages** 중 무엇인지 확인합니다.
 2. **Text**에서 **Mind map**으로 전환합니다. 같은 개요를 재사용하며 추가 모델 요청이 없습니다. 범주는 **Research question**, **Study population**, **Research methods**, **Main findings**, **Study limitations**입니다.
-3. 주제나 범주를 선택하고 인용문과 출처 위치를 원문 초록 또는 PDF 페이지에서 확인합니다. 보고되지 않은 정보가 부정적 연구 결과를 뜻하지는 않습니다.
+3. 주제나 범주를 선택하고 인용문과 출처 위치를 원문 초록 또는 PDF 페이지에서 확인합니다. 보고되지 않은 정보가 부정적 연구 결과를 뜻하지는 않습니다. 좁은 패널에서는 선택한 주제 바로 아래에 설명이 나옵니다. 키보드로 초점을 옮기면 해당 노드로 스크롤됩니다.
 4. 확대·축소하고 **Export full overview as SVG**로 전체를 저장합니다. SVG를 다시 열어 텍스트와 출처를 확인합니다.
 
 이전 개요에는 논문별 주제가 없을 수 있습니다. **Regenerate**는 선택한 모델로 새 개요를 만듭니다. 보기 전환과 저장된 개요 내보내기는 다시 생성하지 않습니다.

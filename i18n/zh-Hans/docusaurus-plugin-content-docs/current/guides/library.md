@@ -1,7 +1,7 @@
 ---
 title: "文献库与引用"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -211,7 +211,7 @@ DOI 和 DOI 链接指向同一篇论文，因此查找后得到两条文献：BM
 
 1. 打开已保存的 **Paper overview**，或根据文献的摘要／可读全文生成概览。先确认 **Based on abstract**、**Based on full text** 或 **Based on selected passages** 的来源范围。
 2. 从 **Text** 切换到 **Mind map**，复用同一份概览，不会新增模型请求。五类分别是 **Research question**、**Study population**、**Research methods**、**Main findings** 和 **Study limitations**。
-3. 选择类别或论文主题节点，阅读引用原文及来源标记，再回到原摘要或对应 PDF 页核查。没有报告某项信息，不代表研究得到了否定结果。
+3. 选择类别或论文主题节点，阅读引用原文及来源标记，再回到原摘要或对应 PDF 页核查。没有报告某项信息，不代表研究得到了否定结果。 面板较窄时，说明会出现在所选主题正下方。用键盘切换焦点时，视图会自动滚动到相应节点。
 4. 使用缩放控件查看导图；点 **Export full overview as SVG** 保存完整概览，再打开 SVG 检查文字和来源。
 
 较早保存的概览可能没有论文主题节点数据。需要重新生成导图内容时使用 **Regenerate**，这会使用所选模型；仅切换视图或导出已保存概览不会重新生成。

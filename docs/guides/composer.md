@@ -1,7 +1,7 @@
 ---
 title: "Conversations and queued requests"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -104,9 +104,27 @@ For a running task, use the queue when you need to change the next instruction. 
 4. **Remove queued message** removes the pending item, not an already delivered instruction.
 5. Drag the reorder handle. For keyboard reordering, focus it, press **Space** to pick up the item, **Up/Down** to move it, then **Space** to drop it.
 6. **Send now** requests delivery through the framework's supported follow-up path.
-7. Confirm the text appears as a user message and the agent acknowledges the change.
+7. Check the reply against your correction.
 
 Read **Sending…**, **Stopping…** or **Queued message will send after the current run finishes**. Some framework states defer delivery. **Not saved** means the text is not yet a durable transcript message; preserve important pending text before closing/reloading. A branch warning means the queue belongs to another message path. Resolve a send error on the existing item before adding duplicates.
+
+### Send a correction before the next tool call {/* #send-now */}
+
+With the built-in Agent running, open the queue and choose **Send now** on the correction. It takes priority over tool calls that have yet to start. It cannot undo an action already taken. After the model acknowledges it, look for a separate user message during the run. If the app confirms the correction did not reach the running turn, it queues it for the next one. If delivery is unclear, copy the queued text and check the conversation before removing or resending it.
+
+<p className="example-label"><strong>Worked example</strong> Change the last observation</p>
+
+Ask for the mean and median of 2, 4, 6, 8, 12. While the Agent works, queue a correction replacing 12 with 30 and choose **Send now**. Check the final numbers. The mean changes from 6.4 to 10 and the median stays 6. Include the corrected inputs when handing off the result.
+
+<Screenshot src="/img/open-science/v142/queued.webp" alt="Queued correction and Send now" width={1440} height={1000} windowBounds={[389, 793, 891, 195]} href="/docs/img/open-science/v142/queued.webp" linkLabel="Queued correction and Send now" />
+
+<Screenshot src="/img/open-science/v142/ack.webp" alt="Correction shown during the run" width={1440} height={1000} windowBounds={[400, 84, 862, 228]} href="/docs/img/open-science/v142/ack.webp" linkLabel="Correction shown during the run" />
+
+### Recover a draft or retry a turn {/* #retry-turn */}
+
+**Stop** can withdraw a follow-up still being prepared. After **Message not sent**, check the restored text and attachments before sending again. With **Message delivery unconfirmed**, check the conversation first to avoid sending twice.
+
+If the latest turn failed after submission, fix the cause and check any files or actions already completed. Choose **Retry** on that turn. It reuses the same message and turn, keeping previous output, error details and any unsent draft with attachments. To change the original request, [edit it as a revision](sessions.md).
 
 ### Edit and reorder follow-ups while a report is being written
 

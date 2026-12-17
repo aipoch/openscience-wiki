@@ -2,14 +2,16 @@
 title: "Paquetes de investigación .science"
 description: "Exportar una sesión con sus archivos y pruebas, luego importar e inspeccionar el registro de investigación en otro proyecto."
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # Paquetes de investigación .science {/* #science-research-packages */}
 
-Un paquete de investigación de **.science** reúne ramas de conversación, archivos y pruebas grabadas para una entrega. Importarlo en un proyecto para inspeccionar la historia de la investigación sólo lectura. Para continuar, utilice **Fork** en la aplicación de escritorio o el [Corriente de trabajo CLI/MCP](#cli-package-transfer) local para crear su propia sesión de trabajo.
+Un paquete **.science** contiene ramas de conversación, archivos y evidencias. Se importa en modo de solo lectura. Usa **Fork** en escritorio, en la web local o mediante [CLI/MCP](#cli-package-transfer) para crear una copia editable.
 
 ## Elija qué compartir {/* #choose-what-to-share */}
 
@@ -153,16 +155,24 @@ Para los autores del sitio web, [guía SDK navegador-import](https://github.com/
 
 De v1.0.5, el autentificado **local Web** utiliza los controles del navegador para subir y descargar los `.science` paquetes. Las sesiones web remotas no obtienen esta capacidad. El [sitio web a escritorio](#browser-import) sigue siendo un flujo separado.
 
-### Subir o descargar en Web local {/* #web-package-transfer */}
+### Importar, descargar y crear una copia en la web local {/* #web-package-transfer */}
 
 1. Abra el espacio de trabajo local y espere a que la sesión de origen esté inactiva. En su menú, seleccione **Export → Export Session package**, elija el contenido y pulse **Choose save location…** para preparar el paquete.
 2. Espera a que el paquete termine de prepararse. Seleccione **Download** junto al nombre de archivo del paquete completo, a continuación, guardarlo a través del navegador. Un paquete de backend preparado todavía no es una descarga del navegador guardado; comprobar el descargado `.science` archivo antes de compartirlo.
-3. Para importar, utilice el control de importación de paquetes del proyecto y seleccione un `.science` archivo de tu computadora. Espere a subir y validar, revise el paquete y el proyecto de destino, a continuación, confirme la importación.
-4. Abrir la sesión importada e inspeccionar sus archivos. El registro de investigación es sólo lectura. Para continuar, elegir **Fork to continue** en la aplicación de escritorio o utilizar el [CLI](#cli-package-transfer) local. La interfaz web no proporciona Fork.
+3. En una conversación nueva, elige **Import previous research** y el archivo `.science`. Revisa el destino y los avisos. Tras **Session imported**, comprueba el proyecto y pulsa **Open imported Session**.
+4. En la web local, revisa el registro y pulsa **Fork to continue**. Tras **Fork completed**, comprueba el nuevo número de sesión y el modelo antes de continuar. Se mantiene el propietario y el original sigue siendo de solo lectura. También puedes usar la [CLI](#cli-package-transfer) local.
 
 ![Paquete preparado con el botón Download del navegador](/img/open-science/v105/package-download.webp)
 
 Si la carga, descarga o importación falla, inspeccione el resultado mostrado y el destino antes de reintentar. No trate un archivo recibido o una carga exitosa como una importación completa.
+
+<p className="example-label"><strong>Ejemplo práctico</strong> Verificar los datos en la copia</p>
+
+En el [ejemplo de corrección](composer.md#send-now), el mensaje inicial termina en 12 y la respuesta usa 30. En la copia, compara las series 2, 4, 6, 8, 12 y 2, 4, 6, 8, 30 en una tabla para explicar la media de 10.
+
+<Screenshot src="/img/open-science/v142/imported.webp" alt="Fork to continue bajo el registro importado" width={1440} height={1000} windowBounds={[270, 876, 579, 114]} href="/docs/img/open-science/v142/imported.webp" linkLabel="Fork to continue bajo el registro importado" />
+
+<Screenshot src="/img/open-science/v142/fork-checked.webp" alt="Comparación de las medias 6,4 y 10 en la copia" width={1440} height={1000} windowBounds={[406, 131, 862, 291]} href="/docs/img/open-science/v142/fork-checked.webp" linkLabel="Comparación de las medias 6,4 y 10 en la copia" />
 
 ### Use el CLI {/* #cli-package-transfer */}
 
@@ -190,7 +200,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 El plazo predeterminado es una hora; **--timeout-ms** permite ampliarlo. Compruebe la ruta y el archivo guardado.
 
-Consulte los parámetros en el [contrato CLI de v1.4.1](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md).
+Consulte los parámetros en el [contrato CLI de v1.4.2](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md).
 
 ## Encontrar un caso de investigación en Compartir mercado {/* #use-case-gallery */}
 
@@ -217,11 +227,11 @@ Exportar a través del flujo normal del paquete de sesión y esperar a la termin
 
 Si se cancela una importación, no la trate como completada. Si un tiempo deja sin confirmar el resultado, busque el proyecto de destino y la sesión importada antes de comenzar otra importación. Abrir cualquier sesión resultante e inspeccionar sus archivos. Para un paquete perdido o inválido, seleccione el archivo `.science` intacto y mantenga el identificador de error o correlación mostrado al solicitar ayuda. No importa en repetidas ocasiones el mismo paquete sin comprobar si un intento anterior ya creó la sesión.
 
-## Casos de organizaciones de importación y distribución {/* #organization-cases */}
+## Compartir e importar casos de Team {/* #organization-cases */}
 
-Primero [ingrese a Lab](providers.md#lab-account) en la aplicación de escritorio y confirmar su organización. En la página de inicio **Casos de uso**, elija **Organization**. Búsqueda por nombre de caso o su código de participación de ocho caracteres. Abra el caso, inspeccione a su autor, resumen de paquetes, incluye archivos y omisiones, luego elija **Importar** y revise el proyecto de destino. Esperar a que la importación termine antes de abrir el registro recibido; use **Fork to continue** para un nuevo análisis.
+Primero [ingrese a Team](providers.md#lab-account) en la aplicación de escritorio y confirmar su organización. En la página de inicio **Casos de uso**, elija **Team**. Búsqueda por nombre de caso o su código de participación de ocho caracteres. Abra el caso, inspeccione a su autor, resumen de paquetes, incluye archivos y omisiones, luego elija **Importar** y revise el proyecto de destino. Esperar a que la importación termine antes de abrir el registro recibido; use **Fork to continue** para un nuevo análisis.
 
-Para compartir su propia sesión, abra su diálogo de exportación de paquetes de investigación y revise el contenido seleccionado. Elija **Export and upload**, entre **Case name** y **Description**, luego **Confirm and upload**. Esto envía el paquete seleccionado directamente al servidor Lab configurado para su organización. Espera a **Session package uploaded** antes de copiar su **Share code**. Revise el paquete para el material que no debe compartir antes de confirmar; Firmar solo no sube una sesión.
+Para compartir su propia sesión, abra su diálogo de exportación de paquetes de investigación y revise el contenido seleccionado. Elija **Export and upload**, entre **Case name** y **Description**, luego **Confirm and upload**. Esto envía el paquete seleccionado directamente al servidor Team configurado para su organización. Espera a **Session package uploaded** antes de copiar su **Share code**. Revise el paquete para el material que no debe compartir antes de confirmar; Firmar solo no sube una sesión.
 
 ## Recuperar una descarga casera {/* #case-download-recovery */}
 
