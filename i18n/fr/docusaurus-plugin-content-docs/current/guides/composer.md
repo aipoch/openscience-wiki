@@ -56,6 +56,12 @@ Le sélecteur de modèle choisit parmi les modèles configurés. Ses options de 
 | Ajouter un message à la file d'attente | Préparer un suivi en cours d'exécution | En attente de la demande reste Non sauvegardé jusqu'à la livraison |
 | Annuler l'exécution | Arrêter l'exécution en cours | Attendre l'annulation; les résultats déjà enregistrés ne sont pas automatiquement annulés |
 
+## Dicter un brouillon hors ligne {/* #dictation */}
+
+1. Sous macOS ou Windows x64, placez le curseur dans le brouillon ou le champ du modèle. Cliquez sur **Voice input** à côté de **Send**. Au premier usage, téléchargez le moteur et le modèle de base pour le mandarin, l’anglais, le cantonais, le japonais et le coréen. Installez le modèle commun au français et à l’espagnol dans **Settings → Model → Local capabilities**.
+2. Autorisez le microphone et choisissez **Start dictation** si nécessaire. Parlez dès que **Recording…** apparaît. La transcription se fait sur cet ordinateur. Vérifiez l’aperçu, puis choisissez **Stop dictation** pour garder le texte ou **Esc** pour l’abandonner. Aucune de ces actions n’envoie le message.
+3. Si vous changez de conversation, revenez au champ initial. Le texte se place à la position d’origine du curseur. Si le brouillon a changé, relisez-le avant de choisir **Insert dictation**. Vérifiez les noms et les chiffres avant l’envoi.
+
 ## Raffiner un projet de question {/* #optimize-question */}
 
 Dans un projet, rédiger un projet **Ask anything**, puis sélectionner **Optimize question** à côté des contrôles de l'agent. Un modèle configuré et disponible est requis. L'action utilise le modèle de tâche **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** suit Main.
@@ -122,7 +128,7 @@ Demandez la moyenne et la médiane de 2, 4, 6, 8, 12. Pendant le calcul, mettez 
 
 ### Récupérer un brouillon ou relancer un tour {/* #retry-turn */}
 
-**Stop** retire un complément encore en préparation. Après **Message not sent**, vérifiez le texte et les pièces jointes récupérés. En cas de **Message delivery unconfirmed**, consultez d’abord la conversation pour éviter un doublon.
+Si l’enregistrement est lent, le message reste en attente. Attendez la confirmation pour éviter un doublon. **Stop** retire un complément encore en préparation. Après **Message not sent**, vérifiez le texte et les pièces jointes récupérés. En cas de **Message delivery unconfirmed**, consultez d’abord la conversation pour éviter un doublon.
 
 Si le dernier tour a échoué, corrigez la cause et vérifiez les actions et fichiers déjà produits. **Retry** reprend le même message et le même tour en conservant résultats, erreur, brouillon et pièces jointes. Pour modifier la demande, [créez une révision](sessions.md).
 
@@ -178,7 +184,9 @@ Sources: [contrôle de la file d'attente](https://github.com/aipoch/open-science
 
 ## Déposez les fichiers dans une conversation {/* #conversation-drop */}
 
-Vous pouvez faire glisser des fichiers locaux sur la zone de conversation, pas seulement le Compositeur. Attendez que les puces de pièce jointe et tout téléchargement finissent, inspectez les noms de fichiers, puis envoyez la demande. La dépose de fichiers n'envoie pas le message. Pour importer un paquet de recherche `.science`, utilisez **Import previous research** sur la page de conversation vide; Voir [Dossiers de recherche](research-packages.md).
+Déposez des fichiers dans la conversation pour les joindre sans envoyer le message. Pour [importer un paquet](research-packages.md#import-and-inspect-a-package), déposez ou collez un seul fichier `.science`, sans autres pièces jointes.
+
+Après le chargement, vérifiez l’ordre des fichiers. Le modèle reçoit des références ordonnées aux versions jointes. Si vous modifiez l’original, joignez la nouvelle version et précisez laquelle utiliser. Les images compatibles vont directement au modèle de vision. Si un avis signale une image illisible, les autres fichiers restent utilisables. Remplacez l’image avant de la faire analyser.
 
 ## Mentionnez un fichier en le faisant glisser {/* #drag-file-mention */}
 

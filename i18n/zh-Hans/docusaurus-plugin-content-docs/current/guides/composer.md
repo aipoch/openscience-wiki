@@ -56,6 +56,12 @@ Composer 向当前会话发送指令与输入引用，并允许在执行期间�
 | Add message to queue | 运行中准备后续指令 | 送达前仍是 Not saved |
 | Cancel run | 停止当前执行 | 等待停止，已保存结果不自动撤销 |
 
+## 离线听写草稿 {/* #dictation */}
+
+1. 在 macOS 或 Windows x64 上，把光标放在草稿或模板字段中，点击 **Send** 旁的 **Voice input**。首次需联网下载语音引擎和基础模型，支持普通话、英语、粤语、日语和韩语。法语和西班牙语共用一个可选模型，在 **Settings → Model → Local capabilities** 中安装。
+2. 允许访问麦克风，按提示点击 **Start dictation**，看到 **Recording…** 后再说话。录音在本机转写。查看实时预览，点击 **Stop dictation** 保留文字，或按 **Esc** 放弃。本步不会发送消息。
+3. 切换会话后，请回到开始听写的会话或模板字段。草稿未改动时，文字会插回原光标位置。若已编辑，先核对新内容，再用 **Insert dictation** 插入。发送前请检查专有名词和数字。
+
 ## 优化问题草稿 {/* #optimize-question */}
 
 在项目的 **Ask anything** 中写好草稿，点击 Agent 控制旁的 **Optimize question**。此操作需要已配置且可用的模型，使用 **Settings → Model → Conversation models → Prompt optimization** 中的任务模型；**Same as main model** 表示跟随 Main。
@@ -122,7 +128,7 @@ original column-name mapping in the CSV/report.
 
 ### 找回草稿或重试当前回合 {/* #retry-turn */}
 
-追问还在准备时，可点 **Stop** 撤回并找回草稿。看到 **Message not sent**，先检查输入框中恢复的文字和附件，再发送。若提示 **Message delivery unconfirmed**，先查看对话里是否已有这条消息，避免重复发送。
+保存较慢时，消息会保持待发送状态。等待保存确认，避免重复发送。追问还在准备时，可点 **Stop** 撤回并找回草稿。看到 **Message not sent**，先检查输入框中恢复的文字和附件，再发送。若提示 **Message delivery unconfirmed**，先查看对话里是否已有这条消息，避免重复发送。
 
 如果消息已提交，但最近一轮执行失败，先排除错误并检查已写入的文件或已执行的操作。点这轮的 **Retry**，应用会沿用原消息和原回合，保留已有输出、错误详情以及尚未发送的草稿和附件。需要改动原指令时，改用[编辑消息创建修订](sessions.md)。
 
@@ -178,7 +184,9 @@ original column-name mapping in the CSV/report.
 
 ## 拖入会话附件 {/* #conversation-drop */}
 
-可把本地文件拖到整个会话区域，无需只对准输入框。等待附件标签出现、上传完成，核对文件名后再发送请求；拖入文件不会自动发送消息。导入 `.science` 研究包时，使用空白会话页的 **Import previous research**，详见[研究包](research-packages.md)。
+将普通文件拖入会话即可添加附件，消息不会自动发送。要[导入研究包](research-packages.md#import-and-inspect-a-package)，请单独拖入或粘贴一个 `.science` 文件，不要混入其他附件。
+
+等上传完成，按顺序核对文件名。模型收到的是按添加顺序排列的文件引用，指向添加时的版本。原文件改过后，请重新附上新版并说明用哪一份。支持的图片会直接交给视觉模型。若提示某张图片无法读取，其他附件仍可用。需要分析这张图时，请先换成可读的文件。
 
 ## 拖拽文件建立引用 {/* #drag-file-mention */}
 

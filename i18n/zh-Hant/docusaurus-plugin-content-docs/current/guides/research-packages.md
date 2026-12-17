@@ -31,9 +31,13 @@ Side Chat 對話、私人[閱讀書籤](bookmarks.md)及備註不會包含在研
 
 使用 **v0.33.0 或後續相容的讀取器** 開啟新匯出的研究包：它們宣告瞭必需的 `ro-crate` 能力。接收方版本較舊時，先更新應用再匯入；改名或刪除後設資料不能解決相容問題。原有舊研究包仍可讀取，無需遷移。
 
+若包含補充檔案，請讓接收方使用 v1.4.3 或相容版本。[閱讀清單範例](#package-files)產生的研究包要求讀取端同時支援 `attachment` 和 `ro-crate`。
+
 這些後設資料隨 `.science` 研究包儲存，不會重新執行計算、授予憑證，也不替代[針對產物版本的可復現性檢查](reproducibility.md)。
 
 ## 匯出研究包 {/* #export-the-session */}
+
+匯出工作階段或上傳 Team 案例前，請檢查附件和網頁研究紀錄。搜尋詞、來源連結、服務商傳回的摘錄和擷取的網頁內文都可能一起分享。若含有不宜分享的內容，請先暫停。
 
 1. 完成或停止會話中的工作，開啟會話選單，選擇 **Export → Export Session package**。
 2. 檢查匯出範圍，以及省略內容和大小限制。
@@ -56,9 +60,23 @@ Side Chat 對話、私人[閱讀書籤](bookmarks.md)及備註不會包含在研
 
 ![實際質控會話的匯出選項與預計大小](/img/open-science/v0311/package-export.webp)
 
+### 加入補充檔案 {/* #package-files */}
+
+1. 在匯出視窗開啟 **Attachments → Files**，選取 **Upload files**，或從上傳選單選取 **Upload folder**。用 **New category** 和 **Move to category** 區分原始資料和分析結果。檢查是否有檔案被略過。
+2. 在 **introduction.md** 中用 Markdown 寫明閱讀順序，輸入 **@** 連結已加入的檔案，用 **Preview** 檢查說明。等附件儲存好，再選擇匯出位置。
+3. 匯入後，在專案檔案中以 **Science package attachments** 篩選。可以唯讀預覽，也可以複製到對話中。建立分支副本或再次匯出時，這些檔案也會保留。
+
+<p className="example-label"><strong>案例示範</strong> 交接 PRISMA 閱讀順序</p>
+
+沿用[從 PubMed 匯入的兩篇論文](library.md#pubmed-search)，把閱讀順序寫進 **reading-order.md**，放在 **Reading notes** 分類下。加上 **introduction.md**，共顯示兩個檔案。
+
+<Screenshot src="/img/open-science/v143/package.webp" alt="匯出時預覽說明和 Reading notes 分類中的檔案" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="匯出時預覽說明和 Reading notes 分類中的檔案" />
+
+<Screenshot src="/img/open-science/v143/readonly.webp" alt="匯入後的附件和 introduction.md 預覽" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="匯入後的附件和 introduction.md 預覽" />
+
 ## 匯入到專案 {/* #import-and-inspect-a-package */}
 
-在專案的 **New conversation** 空白頁，點選 **Import previous research** 選擇 `.science` 檔案，或把檔案拖到該頁面。選擇已有會話中的附件入口不會替代研究包匯入。開啟匯入預覽後，檢查目標專案和內容，再確認匯入；等待完成後開啟只讀記錄。
+在 **New conversation** 頁面選取 **Import previous research**，也可以單獨拖入或貼上一個 `.science` 檔案。若未預設目標，在 **Destination project** 選取現有專案或 **New project**。核對摘要後按 **Import** 確認。關閉進度面板不會中斷匯入，可重新開啟查看結果。
 
 ![新會話中的 Import previous research 入口](/img/open-science/v0341/package-entry.webp)
 
@@ -198,7 +216,7 @@ open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-默認期限爲一小時，大型傳輸可通過 **--timeout-ms** 延長。檢查返回路徑及保存的研究包。工具參數見 [v1.4.2 CLI 文檔](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md)。
+默認期限爲一小時，大型傳輸可通過 **--timeout-ms** 延長。檢查返回路徑及保存的研究包。工具參數見 [v1.4.3 CLI 文檔](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md)。
 
 ## 在 Sharing marketplace 中找研究案例 {/* #use-case-gallery */}
 
@@ -227,7 +245,7 @@ Notebook 與 Compute 運行在研究包中複用內容相同的證據，同時�
 
 ## 分享與匯入團隊案例 {/* #organization-cases */}
 
-先在桌面版[登入 Team](providers.md#lab-account)，確認所屬組織。在首頁 **Use Cases** 選擇 **Team**，按案例名稱或八位分享碼搜尋。開啟案例，檢查作者、研究包摘要、包含檔案和省略項，再選擇 **Import** 並核對目標專案。等待匯入完成後開啟收到的記錄；要繼續分析，使用 **Fork to continue**。
+[登入 Team](providers.md#lab-account)。確認所屬組織。在首頁 **Use Cases** 選擇 **Team**，按案例名稱或八位分享碼搜尋。開啟案例，檢查作者、研究包摘要、包含檔案和省略項，再選擇 **Import** 並核對目標專案。等待匯入完成後開啟收到的記錄；要繼續分析，使用 **Fork to continue**。
 
 分享自己的會話時，開啟研究包匯出對話方塊，檢查所選內容。選擇 **Export and upload**，填寫 **Case name** 和 **Description**，再點 **Confirm and upload**。這會把所選研究包直接傳送到配置的 Team 伺服器，供組織使用。等待 **Session package uploaded** 後再複製 **Share code**。確認上傳前，檢查包內是否有不應共享的內容；僅登入賬戶不會自動上傳會話。
 

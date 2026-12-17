@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # プロバイダーとローカルモデルのセットアップ {/* #provider-and-local-model-setup */}
@@ -283,11 +285,13 @@ CodeBuddy サブスクリプションを選択する際に、CodeBuddy ランタ
 
 Lab は **Team** に変わりました。更新後に一度だけサーバーアドレスを再入力しログインします。既存の事例とスキルは同じサーバーに残ります。
 
-デスクトップアプリとTeamサーバーアドレスを組織が供給しています。 **Settings → Team → Connection** では、**Server address** を、**Test connection** を使用して、**Save** を書き入れて下さい。 **Sign in with browser**を選択し、組織のサインインを完了し、Open-Scienceに戻ります。 認証タブは、署名完了時に閉じます。
+Open-Science を実行するパソコンでデスクトップ版か[ローカル Web 版](../reference/server.md#local-web-tools)を開きます。**Settings → Team → Connection** の **Server address** に組織のアドレスを入力し、**Test connection**、**Save** の順に選びます。**Sign in with browser** を選び、元のページを開いたまま認証後に戻ります。リモート Web 版からは開始できません。
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="ローカル Web 版の Team サーバー設定と接続テスト" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="ローカル Web 版の Team サーバー設定と接続テスト" />
 
 口座、割り当てられた**モデル**と**使用量**を確認してください。 モデル制御で利用可能なTeamモデルを選択し、小さなリクエストを送信します。 **Refresh models** は、割り当てられたリストを更新します。 空のリストは、このアカウントがTeamモデルを割り当てていないことを意味します。他のプロバイダが消えたわけではありません。
 
-Teamモデルを使用したリクエストは、設定されたTeamサーバから行ってください。 ブラウザバージョンでは、Team のサインインを提供していません。 [研究パッケージ](research-packages.md#organization-cases)では組織ケースの共有が記述されています。
+Team モデルのリクエストは Team サーバーを経由します。[Team 事例の共有](research-packages.md#organization-cases)も参照してください。
 
 ## プロバイダーのモデルをリフレッシュ {/* #refresh-models */}
 

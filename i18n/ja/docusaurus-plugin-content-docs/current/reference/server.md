@@ -1,7 +1,7 @@
 ---
 title: "ヘッドレスサービスおよびブラウザアクセス"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # ヘッドレスサービスおよびブラウザアクセス {/* #headless-service-and-browser-access */}
@@ -119,6 +119,14 @@ CLI 更新機能は削除済みです。`open-science update --json` は使わ�
 デスクトップ更新で CLI サービスを止めて管理を切り替える確認が出る場合は、対象とタスクを確認します。キャンセルすれば元のサービスは継続します。この操作は独立 CLI のプログラムファイルを更新しません。占有・復旧の案内に従い、ロックや設定を削除しないでください。
 
 更新後、版と元のデータ、`status --json`、`doctor --json` を確認します。認証情報の保存モードは維持します。[1.x 互換性](../guides/installation.md#version-compatibility)は異なるデスクトップ／バックエンド版の混在を保証しません。[公式ランタイムガイド](https://github.com/aipoch/open-science/blob/v1.0.5/docs/standalone-runtime.md)、[CLI](cli.md)、[Task SDK](api.md)も参照してください。
+
+## 同じパソコンのブラウザーで作業する {/* #local-web-tools */}
+
+サービスを実行するパソコンでローカル Web 版にログインします。その端末の権限を使うためアクセスリンクを共有しないでください。リモート接続では以下の操作は使えません。
+
+**Skills** で Agent のディレクトリをスキャンし、説明を読んでから取り込みます。スキルの出力もできます。**Specialists** では専門家を作成または複製し、出力前にプレビューします。マーケットで提供元とダウンロード状況を確認できます。
+
+Connector の認証情報の入力や [Team へのログイン](../guides/providers.md#lab-account)ができます。引き継ぎを再試行または中止する前に履歴を確認します。会話、Notebook、[成果物](../guides/files.md#session-artifacts)、再現性情報の出力後はブラウザーの保存先を確認します。
 
 ## Web ワークスペースの Compute {/* #web-compute */}
 

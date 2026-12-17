@@ -78,6 +78,23 @@ La aplicación web local autenticada es compatible con la generación de pelícu
 
 Un navegador pareado puede generar y reproducir una película sin tomar la vista de la sesión de escritorio. Playback utiliza un documento aislado sin solicitudes de red externas, formularios, pop-ups o control de aplicaciones. Exportar el reproductor portátil HTML cuando los receptores necesitan una copia independiente, y reabrir esa copia antes de compartir. Estos controles de película no permiten funciones únicas de escritorio en el acceso remoto a la web.
 
+## Gestionar un vídeo de investigación desde la terminal {/* #film-cli */}
+
+[Prepara la sesión y la narración](#prepare-film). Sustituye los identificadores del proyecto, la sesión y la rama. Mantén la misma rama y el mismo modo en cada comando. Elige **research-explanation**, **operation-replay** o **scene-video**.
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+Repite **status** hasta que termine la tarea actual. El vídeo anterior puede seguir disponible mientras se genera otro. Para detener la tarea, cambia **status** por **cancel**. Sustituye **FILM_ID** por el **result.filmId** de la versión elegida.
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+Para el reproductor HTML, usa **./film.html** en **--output** y omite **--resolution**. Comprueba **bytes** y **sha256** en el resultado y reproduce el archivo. [SDK / MCP](../reference/api.md#film-api)
+
 ## Regenerar o recuperarse {/* #film-recovery */}
 
 Mientras una película de investigación está generando, su conversación permanece en **Active** con el estado de la película visible. Si un diálogo de película está bloqueado por la generación de otra conversación, seleccione **Go to conversation** para abrir ese propietario e inspeccionar el progreso antes de comenzar otro trabajo.

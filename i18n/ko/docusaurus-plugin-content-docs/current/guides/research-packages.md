@@ -31,9 +31,13 @@ Side Chat 대화, 개인 [독서 bookmarks](bookmarks.md) 및 메모는 패키�
 
 **v0.33.0 또는 나중에 호환 리더**을 사용하여이 새로운 수출을 엽니 다. 그들은 필요한 `ro-crate` 기능을 선언합니다. 수입하기 전에 오래된 수신 앱을 업데이트하십시오. metadata를 renaming 또는 제거하면 호환성 수정이 없습니다. 이전 패키지는 이전없이 읽을 수 있습니다.
 
+보충 파일이 있으면 받는 쪽에서 v1.4.3 또는 호환 버전을 사용하세요. [읽기 목록 예시](#package-files)의 패키지에는 `attachment`와 `ro-crate`가 모두 필요합니다.
+
 이 메타데이터는 `.science` 패키지 안에 여행합니다. 계산, 보조 자격 증명 또는 [artifact 버전의 재현성 검사](reproducibility.md)을 다시 실행하지 않습니다.
 
 ## 연구 패키지 수출 {/* #export-the-session */}
+
+세션을 내보내거나 Team 사례를 올리기 전에 첨부 파일과 웹 조사 기록을 검토하세요. 검색어, 출처 링크, 제공자의 발췌문과 가져온 웹 본문도 포함될 수 있습니다. 비공개 자료가 있다면 공유를 보류하세요.
 
 1. 종료 또는 세션에서 작업을 중지합니다. 메뉴를 열고 **Export → Export Session package**을 선택합니다.
 2. 수출 범위와 어떤 omitted 내용 또는 크기 제한을 검토하십시오.
@@ -56,9 +60,23 @@ Open-Science v0.31.1의 이 예는 [GSE60450 샘플 QC 테이블](../reference/e
 
 ![실제 QC 세션 수출 옵션 및 예상 크기](/img/open-science/v0311/package-export.webp)
 
+### 보충 파일 추가 {/* #package-files */}
+
+1. 내보내기 창에서 **Attachments → Files**를 열고 **Upload files** 또는 업로드 메뉴의 **Upload folder**를 선택하세요. **New category**와 **Move to category**로 입력과 결과를 구분하고 건너뛴 파일을 확인하세요.
+2. **introduction.md**에 Markdown으로 읽을 순서를 적고 **@**로 파일을 연결한 후 **Preview**에서 확인하세요. 첨부 파일이 저장된 후 내보낼 위치를 선택하세요.
+3. 가져온 후 프로젝트에서 **Science package attachments**로 필터링하세요. 파일을 읽기 전용으로 미리 보거나 대화로 복사할 수 있습니다. 포크하거나 다시 내보내도 파일이 유지됩니다.
+
+<p className="example-label"><strong>실습 예시</strong> PRISMA 읽기 순서 공유</p>
+
+[PubMed 문헌 두 건](library.md#pubmed-search)의 읽는 순서를 **reading-order.md**에 적고 **Reading notes**에 넣으세요. **introduction.md**를 포함해 두 파일이 표시됩니다.
+
+<Screenshot src="/img/open-science/v143/package.webp" alt="내보낼 소개문과 Reading notes 파일" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="내보낼 소개문과 Reading notes 파일" />
+
+<Screenshot src="/img/open-science/v143/readonly.webp" alt="가져온 첨부 파일과 introduction.md 미리보기" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="가져온 첨부 파일과 introduction.md 미리보기" />
+
 ## 프로젝트로 가져 오기 {/* #import-and-inspect-a-package */}
 
-프로젝트의 빈 **New conversation** 페이지에 **이전 연구 가져오기**을 선택하고 `.science` 파일을 선택하고 해당 페이지에 파일을 드래그하십시오. 기존 대화에 파일을 첨부하는 것은 연구 패키지 수입 흐름이 아닙니다. 가져오기 미리보기에서 대상 프로젝트와 내용을 검토하고, 확인, 그리고 읽기 전용 기록을 열기 전에 완료 기다립니다.
+**New conversation**에서 **Import previous research**를 선택하거나 `.science` 파일 하나를 끌어 놓거나 붙여넣으세요. 대상이 지정되지 않았다면 **Destination project**에서 기존 프로젝트 또는 **New project**를 선택하세요. 요약을 확인하고 **Import**를 누르세요. 진행 창을 닫아도 가져오기는 계속됩니다. 다시 열어 결과를 확인하세요.
 
 ![빈 대화 페이지에 이전 연구 가져 오기](/img/open-science/v0341/package-entry.webp)
 
@@ -200,7 +218,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 기본 제한은 한 시간이며 **--timeout-ms**로 늘릴 수 있습니다. 반환 경로와 저장된 파일을 확인하세요.
 
-도구 인수는 [v1.4.2 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md)을 참고하세요.
+도구 인수는 [v1.4.3 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md)을 참고하세요.
 
 ## 공유 마켓에서 연구 사례 찾기 {/* #use-case-gallery */}
 
@@ -229,7 +247,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 ## 팀 사례 공유 및 가져오기 {/* #organization-cases */}
 
-데스크탑 앱에서 첫 번째 [Team에 로그인](providers.md#lab-account) 및 조직 확인. 홈 페이지의 **사용 사례**에서 **Team**을 선택하십시오. 케이스 이름 또는 8문자 공유 코드로 검색합니다. 케이스를 열고, 저자, 패키지 요약, 포함 된 파일 및 배출을 검사, 다음 **가져오기**을 선택하고 대상 프로젝트를 검토합니다. 주어진 기록을 열기 전에 끝내기 위하여 수입품을 기다리십시오; 새로운 분석에 **Fork to continue**을 사용합니다.
+[Team 로그인](providers.md#lab-account). 소속 조직을 확인하세요. 홈 페이지의 **사용 사례**에서 **Team**을 선택하십시오. 케이스 이름 또는 8문자 공유 코드로 검색합니다. 케이스를 열고, 저자, 패키지 요약, 포함 된 파일 및 배출을 검사, 다음 **가져오기**을 선택하고 대상 프로젝트를 검토합니다. 주어진 기록을 열기 전에 끝내기 위하여 수입품을 기다리십시오; 새로운 분석에 **Fork to continue**을 사용합니다.
 
 자신의 세션을 공유하려면 연구 패키지 내보내기 대화 상자를 열고 선택한 내용을 검토하십시오. **Export and upload**을 선택하면 **Case name** 및 **Description**를 입력하고 **Confirm and upload**를 입력합니다. 선택된 패키지를 직접 구성한 Team 서버에 전달합니다. **Share code**을 복사하기 전에 **Session package uploaded**에 대한 대기. 확인하기 전에 자료를 위한 포장을 검사하십시오; 혼자서 가입은 세션을 업로드하지 않습니다.
 

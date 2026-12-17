@@ -3,7 +3,7 @@ sidebar_position: 1
 title: "Seite und Kontrollindex"
 description: "Finden Sie jede dokumentierte Open-Science-Taste, Eingabe, Switch und Ergebnis nach Seite."
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Seite und Kontrollindex {/* #page-and-control-index */}
@@ -72,6 +72,7 @@ Siehe [Ersteinrichtung](../guides/onboarding.md) und [Anbieterkonfiguration](../
 | Agentenkontrollen | Specialist, Delegation, Auto-Review, Berechtigungsmodus | Ändern Sie die Richtlinie für spätere Anfragen |
 | Modell | Aktives Modell, Reasoning effort | Ändern des Modells oder des Aufwands für spätere Anforderungen |
 | Warteschlange/Send | Warteschlangen bearbeiten/löschen/neu bestellen, Jetzt senden, Zuerst planen, Nebenchat, Zweigstellen, Stoppen | Folgemaßnahmen durchführen oder einreichen, einen Modus auswählen oder den aktuellen Lauf stoppen |
+| macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Entwurf offline diktieren](../guides/composer.md#dictation) |
 | Zum Ende scrollen | Springen Sie zur neuesten Nachricht |
 
 ## Bild- und Präsentationsbearbeitung {/* #creation-editors */}
@@ -113,7 +114,8 @@ Verwenden Sie [Bilddienste](../guides/image-generation.md#configure) für die Im
 | Bereich | Kontrollen | Ergebnis |
 | --- | --- | --- |
 | Seitenleiste | Posteingang, Alle Referenzen, Duplikate, Papierkorb, Projekte, Sammlungen, Zitateinstellungen | Wählen Sie den Katalogumfang oder den Citation-Style-Manager |
-| Hinzufügen | Referenz hinzufügen, Import PDF, Importreferenzen | Metadaten erstellen oder eine Vorschau PDF/BibTeX/RIS/NBIB importieren |
+| Hinzufügen | Referenz hinzufügen, Import PDFs, Importreferenzen | Metadaten erstellen oder eine Vorschau PDF/BibTeX/RIS/NBIB importieren |
+| Add | Search databases and import | [PubMed durchsuchen und Literatur importieren](../guides/library.md#pubmed-search) |
 | Katalog | Suchen, Sortieren, Filtern, Anpassen von Spalten, Seitengröße | Enge und ordnen Sie Referenzen an |
 | Auswahlschiene | Sammlungs-/Projektziel, Volltext-Lookup, Umstieg auf Papierkorb, Export | Anwendung einer begrenzten Massenaktion auf ausgewählte Referenzen |
 | Referenzdetails | Metadaten edit/complete, Identifiers, Collections, Projects, Attachments, Citation, Volltext | Überprüfen oder aktualisieren Sie eine Referenz |
@@ -121,7 +123,7 @@ Verwenden Sie [Bilddienste](../guides/image-generation.md#configure) für die Im
 | Duplikate | Gruppen auswählen, vergleichen, Feldauswahl, Merge | Überprüfen und Zusammenführen von Datensätzen unter Beibehaltung von Assoziationen |
 | Hintergrundaufgaben | Pause, Resume, Review, Abbrechen | Kontroll-Massen-Metadaten/Volltext-Operationen |
 
-Verwendung **Add from DOI or link** für eine überprüfte Charge von Kennzeichen und **Study overview → Generate overview / Regenerate** In einem Verweis, um seine verfügbare Quelle zusammenzufassen. Siehe [Bibliotheksanweisungen](../guides/library.md#doi-link-import).
+Verwendung **Add from identifiers or links** für eine überprüfte Charge von Kennzeichen und **Study overview → Generate overview / Regenerate** In einem Verweis, um seine verfügbare Quelle zusammenzufassen. Siehe [Bibliotheksanweisungen](../guides/library.md#doi-link-import).
 
 ## Notebook und Provenance {/* #notebook-and-provenance */}
 
@@ -188,6 +190,8 @@ Python/R; Umgebung Aktivieren, Interpreter hinzufügen, Herunterladen/Einrichten
 ### Speicher {/* #storage */}
 
 Appliance Storage Reveal/Repair; Datenstandortänderung, Pfad, Browse, Checks, Migration/Adopt/Cancel; Migrationsfortschritt Cancel/Retry/Restart/Discard; erweiterbare Festplattennutzungskategorien.
+
+[Notebook-Caches leeren](../guides/storage.md#notebook-cache)
 
 ### General {/* #general */}
 

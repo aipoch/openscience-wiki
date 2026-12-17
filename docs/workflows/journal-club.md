@@ -1,7 +1,7 @@
 ---
 title: Prepare a focused journal-club reading pack
 last_update:
-  date: '2026-09-16'
+  date: '2026-12-17'
 ---
 
 # Prepare a focused journal-club reading pack
@@ -38,7 +38,7 @@ The <a href="/docs/examples/research-workflows/single-atom-search-log.md" downlo
 
 ## Review and save the candidates
 
-Open **Library → Inbox**. Select a title to compare its DOI, authors, year and publisher page. Accept relevant records, leave undecided ones pending, and dismiss irrelevant ones. **Search references** filters the saved Library; start online discovery in the conversation.
+In **Library → Inbox**, open a candidate and check its DOI, authors, year and publisher page. Choose **Accept** for relevant papers and **Dismiss** for irrelevant ones. Leave uncertain records pending. **Search references** filters saved records. To run your own query, use [PubMed in the Library](../guides/library.md#pubmed-search).
 
 The first selection included papers whose full texts could not be added. To make this meeting use readable sources throughout, the example retained Lang and searched for four replacements within the same topic:
 

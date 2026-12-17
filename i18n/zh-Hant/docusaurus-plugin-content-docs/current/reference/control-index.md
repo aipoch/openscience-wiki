@@ -3,7 +3,7 @@ sidebar_position: 1
 title: "完整頁面與控制元件索引"
 description: "按頁面查詢 Open-Science 的按鈕、輸入、開關和結果。"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # 完整頁面與控制元件索引 {/* #完整页面与控件索引 */}
@@ -72,6 +72,7 @@ last_update:
 | Agent controls | Specialist、Delegation、Auto-review、Permission mode | 改變後續 request 策略 |
 | Model | Active model、Reasoning effort | 改變後續 request 的模型/強度 |
 | Queue/Send | Queue edit/delete/reorder、Send now、Send、Plan first、Side chat、Branch、Stop | 暫存或傳送 follow-up、選擇模式、停止執行 |
+| macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [離線聽寫草稿](../guides/composer.md#dictation) |
 | Scroll to end | 回到最新訊息 |
 
 ## 圖片與演示文稿編輯 {/* #creation-editors */}
@@ -113,7 +114,8 @@ last_update:
 | 區域 | 控制元件 | 結果 |
 | --- | --- | --- |
 | 側欄 | Inbox、All references、Duplicates、Trash、Projects、Collections、Citation settings | 選擇 catalog scope 或管理引用樣式 |
-| Add | Add reference、Import PDF、Import references | 建立後設資料或預覽 PDF/BibTeX/RIS/NBIB 匯入 |
+| Add | Add reference、Import PDFs、Import references | 建立後設資料或預覽 PDF/BibTeX/RIS/NBIB 匯入 |
+| Add | Search databases and import | [搜尋 PubMed 並匯入文獻](../guides/library.md#pubmed-search) |
 | Catalog | Search、Sort、Filters、Customize columns、page size | 篩選並排列文獻 |
 | Selection rail | 集合/專案目標、全文查詢、Trash、export | 對已選文獻執行有邊界的批次操作 |
 | 文獻詳情 | 後設資料 edit/complete、識別符號、集合、專案、附件、citation、full text | 檢查或更新單條文獻 |
@@ -121,7 +123,7 @@ last_update:
 | Duplicates | Select groups、Compare、欄位選擇、Merge | 複核併合並記錄，同時保留關聯 |
 | Background tasks | Pause、Resume、Review、Cancel | 控制批次後設資料/全文任務 |
 
-通過 **Add from DOI or link** 審覈並導入一批編號；在文獻詳情中，通過 **Study overview → Generate overview / Regenerate** 整理可用來源。詳見[文獻庫操作](../guides/library.md#doi-link-import)。
+通過 **Add from identifiers or links** 審覈並導入一批編號；在文獻詳情中，通過 **Study overview → Generate overview / Regenerate** 整理可用來源。詳見[文獻庫操作](../guides/library.md#doi-link-import)。
 
 ## Notebook 與 Provenance {/* #notebook-与-provenance */}
 
@@ -188,6 +190,8 @@ Python/R；環境 Enable、Add interpreter、Download/setup、Repair、Allow pac
 ### Storage {/* #storage */}
 
 Application storage Reveal/Repair；Data location Change、Path、Browse、檢查、Migrate/Adopt/Cancel；遷移進度 Cancel/Retry/Restart/Discard；Disk usage 分類展開。
+
+[清除 Notebook 快取](../guides/storage.md#notebook-cache)
 
 ### General {/* #general */}
 

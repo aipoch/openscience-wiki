@@ -31,9 +31,13 @@ Side Chatの会話、プライベート[読書ブックマーク](bookmarks.md)�
 
 これらの新しいエクスポートを開くには、**v0.33.0 以降対応リーダー** を使用します。必要な `ro-crate` 機能が宣言されます。 インポートする前に、古い受信アプリを更新します。 メタデータのリネームや削除は、互換性の修正ではありません。 移行せずに、古いパッケージを既存のパッケージが読みやすくなります。
 
+補足ファイルがある場合は受け取り側で v1.4.3 または互換版を使用します。[読書リストの例](#package-files)では `attachment` と `ro-crate` の両方が必要です。
+
 このメタデータは`.science`パッケージ内で移動します。 計算を再実行したり、認証を付与したり、[再現性は、アーティファクト版で確認します](reproducibility.md)を交換したりしません。
 
 ## 研究パッケージのエクスポート {/* #export-the-session */}
+
+エクスポートや Team への事例のアップロード前に、添付とウェブ調査の内容を確認します。検索語、出典リンク、プロバイダーの抜粋、取得した本文も含まれます。非公開の情報があれば共有を控えてください。
 
 1. セッションで作業を終了または停止します。 メニューを開き、**Export → Export Session package**を選択します。
 2. エクスポートスコープと省略されたコンテンツまたはサイズ制限を確認します。
@@ -56,9 +60,23 @@ Open-Science v0.31.1 では、[GSE60450サンプルQCテーブル](../reference/
 
 ![実際のQCセッションのエクスポートオプションと推定サイズ](/img/open-science/v0311/package-export.webp)
 
+### 補足ファイルを追加する {/* #package-files */}
+
+1. エクスポート画面の **Attachments → Files** で **Upload files** またはメニューの **Upload folder** を選びます。**New category** と **Move to category** で入力と結果を分け、除外されたファイルを確認します。
+2. **introduction.md** に Markdown で読む順序を書きます。**@** でファイルをリンクし、**Preview** で確認します。添付の保存後に出力先を選びます。
+3. 取り込み後はプロジェクトの **Science package attachments** で絞り込み、読み取り専用で確認するか会話にコピーします。フォークや再出力でも添付は保持されます。
+
+<p className="example-label"><strong>実例</strong> PRISMA の読む順序を共有する</p>
+
+[PubMed の 2 件](library.md#pubmed-search)の読む順序を **reading-order.md** に書き、**Reading notes** に入れます。**introduction.md** と合わせて 2 ファイルです。
+
+<Screenshot src="/img/open-science/v143/package.webp" alt="出力前の説明と Reading notes 内のファイル" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="出力前の説明と Reading notes 内のファイル" />
+
+<Screenshot src="/img/open-science/v143/readonly.webp" alt="取り込んだ添付と introduction.md のプレビュー" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="取り込んだ添付と introduction.md のプレビュー" />
+
 ## プロジェクトへのインポート {/* #import-and-inspect-a-package */}
 
-プロジェクトの空の **New conversation** ページで、**以前の研究をインポート** を選択し、`.science` ファイルを選択するか、そのページにファイルをドラッグします。 既存の会話にファイルを添付することは、研究パッケージのインポートフローではありません。 読み取り専用レコードを開く前に、ターゲットプロジェクトとコンテンツのインポートプレビュー、確認、完了を待ちます。
+**New conversation** で **Import previous research** を選ぶか、単一の `.science` ファイルをドロップまたは貼り付けます。保存先が未指定なら **Destination project** で既存のプロジェクトか **New project** を選びます。概要を確認して **Import** を押します。進捗画面を閉じても取り込みは続きます。再度開いて結果を確認します。
 
 ![空の会話ページで前の研究をインポートする](/img/open-science/v0341/package-entry.webp)
 
@@ -200,7 +218,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 既定期限は一時間で、**--timeout-ms** で延長できます。返されたパスとファイルを確認してください。
 
-[v1.4.2 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md)でツールの引数を確認してください。
+[v1.4.3 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md)でツールの引数を確認してください。
 
 ## マーケットプレースをシェアするリサーチケースを探す {/* #use-case-gallery */}
 
@@ -229,7 +247,7 @@ NotebookとComputeは、検証されたダイジェストを保持し、参照�
 
 ## Team の事例を共有・インポートする {/* #organization-cases */}
 
-デスクトップアプリで[Teamへのサインイン](providers.md#lab-account)を初めて使用し、組織を確認します。 このページの**ユースケース**では、**Team**を選択します。 ケース名または8文字の共有コードで検索します。 ケースを開き、著者、パッケージの要約、ファイルと省略を調べ、**インポート**を選択し、宛先プロジェクトを見直します。 受取された記録を開ける前に終わりに輸入を待って下さい; **Fork to continue** は、新しい解析に使用します。
+[Team にログイン](providers.md#lab-account)。所属組織を確認します。このページの**ユースケース**では、**Team**を選択します。 ケース名または8文字の共有コードで検索します。 ケースを開き、著者、パッケージの要約、ファイルと省略を調べ、**インポート**を選択し、宛先プロジェクトを見直します。 受取された記録を開ける前に終わりに輸入を待って下さい; **Fork to continue** は、新しい解析に使用します。
 
 独自のセッションを共有するには、研究パッケージエクスポートダイアログを開き、選択したコンテンツを確認します。 **Export and upload** を選択し、**Case name** と **Description** を入力し、**Confirm and upload** を選択します。 選択したパッケージを組織のTeamサーバーに直接送信します。 **Share code**をコピーする前に**Session package uploaded**を待ってください。 確認する前に共有してはならない材料のパッケージをチェックしてください。 単独でのサインは、セッションをアップロードしません。
 

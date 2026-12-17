@@ -1,7 +1,7 @@
 ---
 title: "檔案、產物與版本"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -18,7 +18,7 @@ import Screenshot from '@site/src/components/Screenshot';
 1. 開啟目標會話，選擇 **Session actions → View artifacts**，進入該會話的 **Artifacts** 標籤頁，查看與產生輪次關聯的產物。
 2. 在 **Search artifacts…** 中輸入文件名片段篩選。**Grid view** 適合看預覽卡片，**List view** 適合檢查名稱和詳情。
 3. 打開文件預覽，並對照產生它的那輪對話。保存成功不代表內容正確；複用前檢查版本與證據。
-4. 桌面端透過 **Download all** 開啟匯出選擇，確認後儲存；瀏覽器中逐個下載需要的檔案。儲存後在應用外重新開啟檢查，不要僅憑搜尋條件推斷桌面批量匯出的範圍。
+4. 在桌面版或本機網頁版開啟 **Download all**。即使搜尋過，也要核對匯出清單中實際勾選的檔案。選好儲存位置後逐一核對，尤其要留意瀏覽器是否只下載了部分檔案。
 
 需要跨會話查找輸入與結果時，使用下方的項目 **Files** 視圖。清空搜索會恢復被篩選隱藏的匹配項，不會恢復已刪除文件。如索引報錯，先重試，不能直接判斷會話沒有產物。
 

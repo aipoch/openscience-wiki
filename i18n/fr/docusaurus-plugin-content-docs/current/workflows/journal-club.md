@@ -1,7 +1,7 @@
 ---
 title: "Préparer un pack de lecture ciblé pour le club de journaux"
 last_update:
-  date: '2026-09-16'
+  date: '2026-12-17'
 ---
 
 # Préparer un pack de lecture ciblé pour le club de journaux {/* #prepare-a-focused-journal-club-reading-pack */}
@@ -38,7 +38,7 @@ Le <a href="/docs/examples/research-workflows/single-atom-search-log.md" downloa
 
 ## Examiner et sauver les candidats {/* #review-and-save-the-candidates */}
 
-Ouvrez **Library → Inbox**. Sélectionnez un titre pour comparer sa page DOI, les auteurs, l'année et l'éditeur. Accepter les dossiers pertinents, laisser les dossiers non résolus en suspens et rejeter les dossiers non pertinents. **Search references** filtre la bibliothèque enregistrée; commencer la découverte en ligne dans la conversation.
+Dans **Library → Inbox**, vérifiez le DOI, les auteurs, l’année et la page de l’éditeur. Choisissez **Accept** pour retenir un article et **Dismiss** pour l’écarter. Laissez les cas incertains en attente. **Search references** filtre les notices enregistrées. Vous pouvez aussi [interroger PubMed depuis la bibliothèque](../guides/library.md#pubmed-search).
 
 La première sélection comprenait des communications dont le texte intégral ne pouvait pas être ajouté. Pour faire en sorte que cette réunion utilise des sources lisibles tout au long de la séance, l'exemple a retenu Lang et a cherché quatre remplacements dans le même sujet :
 

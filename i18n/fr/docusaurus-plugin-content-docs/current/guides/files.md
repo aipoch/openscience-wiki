@@ -1,7 +1,7 @@
 ---
 title: "Fichiers, artefacts et versions"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -18,7 +18,7 @@ Conserver le fichier original, la copie téléchargée et l'artefact généré d
 1. Dans la session voulue, choisissez **Session actions → View artifacts**. L’onglet **Artifacts** présente les résultats associés aux tours qui les ont produits.
 2. Utilisez **Search artifacts…** pour filtrer par nom de fichier. Changez entre **Grid view** pour les cartes visuelles et **List view** pour les noms et les détails.
 3. Ouvrez un fichier pour le prévisualiser, puis comparez-le avec le tour de production. Un fichier sauvegardé n'est pas la preuve que son contenu est correct ; vérifiez sa version et les preuves avant de les réutiliser.
-4. Sur le bureau, **Download all** ouvre la sélection à exporter : vérifiez-la avant de sauvegarder. Dans le navigateur, téléchargez les fichiers individuellement. Rouvrez les copies hors de l’application. Le filtre de recherche ne suffit pas à définir la sélection d’exportation.
+4. Dans l’application de bureau ou le navigateur local, ouvrez **Download all**. Vérifiez la sélection indépendamment du filtre, choisissez une destination et comparez les fichiers enregistrés à la sélection. Sur le web, vérifiez que le téléchargement est complet.
 
  Utilisez la vue du projet **Files** ci-dessous pour les entrées et les résultats à travers les sessions. Effacer une recherche restaure les correspondances cachées; il ne recrée pas les fichiers supprimés. Si l'indexage signale un échec, reessayez-le avant de conclure que la session n'a pas d'artefacts.
 

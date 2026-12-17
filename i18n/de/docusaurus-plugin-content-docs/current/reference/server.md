@@ -1,7 +1,7 @@
 ---
 title: "Headless Service und Browserzugriff"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # Headless Service und Browserzugriff {/* #headless-service-and-browser-access */}
@@ -119,6 +119,14 @@ Vor dem Austausch der CLI-Dateien die Arbeit aller betroffenen Profile beenden. 
 Bei einem Desktop-Update wird möglicherweise aufgefordert, einen angehängten CLI-Dienst zu stoppen und zur Desktop-Verwaltung zu wechseln. Überprüfen Sie das Profil und die betroffenen Aufgaben, bevor Sie zustimmen; Abbrechen lässt es laufen. Dadurch werden die ursprünglichen eigenständigen CLI-Programmdateien nicht aktualisiert. Folgen Sie Belegungs- und Wiederherstellungshinweisen, ohne Sperren oder Konfiguration zu löschen.
 
 Nach dem Upgrade bestätigen Sie die Version und die Originaldaten und überprüfen Sie dann `status --json` und `doctor --json`. Bewahren Sie den Credential-Store-Modus auf. [1.x Kompatibilität](../guides/installation.md#version-compatibility) verspricht keine gemischten Desktop / Backend-Versionen. Siehe: [Offizieller Runtime Guide](https://github.com/aipoch/open-science/blob/v1.0.5/docs/standalone-runtime.md), [CLI](cli.md) und [Task SDK](api.md).
+
+## Im Browser desselben Rechners arbeiten {/* #local-web-tools */}
+
+Melden Sie sich auf dem Rechner des Dienstes in der lokalen Web-App an. Die Werkzeuge nutzen dessen Rechte. Geben Sie den Zugangslink nicht weiter. Entfernte Browser erhalten diese Funktionen nicht.
+
+Durchsuchen Sie unter **Skills** die Agent-Verzeichnisse und lesen Sie vor dem Import die Anweisungen. Sie können Skills auch exportieren. Erstellen oder duplizieren Sie unter **Specialists** einen Spezialisten und prüfen Sie die Paketvorschau vor dem Export. Im Marktplatz verwalten Sie Quellen und verfolgen Downloads.
+
+Beantworten Sie Anfragen nach Connector-Zugangsdaten oder [melden Sie sich bei Team an](../guides/providers.md#lab-account). Prüfen Sie vor erneutem Versuch oder Abbruch den Übergabeverlauf. Kontrollieren Sie exportierte Gespräche, Notebooks, [Artefakte](../guides/files.md#session-artifacts) und Reproduzierbarkeitsdaten im Downloadordner.
 
 ## Compute im Web Workspace {/* #web-compute */}
 

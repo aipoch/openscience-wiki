@@ -56,6 +56,12 @@ El selector de modelo elige entre los modelos configurados. Sus opciones de razo
 | Agregar mensaje a la cola | Preparar un seguimiento mientras se ejecuta | La solicitud pendiente no se guarda hasta que se entrega |
 | Cancelar ejecución | Detener la ejecución actual | Esperar la cancelación; los resultados ya guardados no se deshacen automáticamente |
 
+## Dictar un borrador sin conexión {/* #dictation */}
+
+1. En macOS o Windows x64, sitúa el cursor en el borrador o en un campo de la plantilla. Pulsa **Voice input** junto a **Send**. La primera vez descarga el motor y el modelo básico para mandarín, inglés, cantonés, japonés y coreano. Instala el modelo compartido de francés y español en **Settings → Model → Local capabilities**.
+2. Permite el acceso al micrófono y pulsa **Start dictation** si se solicita. Habla cuando veas **Recording…**. El audio se transcribe en este equipo. Revisa la vista previa y pulsa **Stop dictation** para conservar el texto o **Esc** para descartarlo. Ninguna acción envía el mensaje.
+3. Si cambias de conversación, vuelve al campo original. El texto se inserta donde estaba el cursor. Si has editado el borrador, revísalo antes de pulsar **Insert dictation**. Comprueba los nombres y las cifras antes de enviar.
+
 ## Refinar un proyecto de pregunta {/* #optimize-question */}
 
 En un proyecto, escriba un borrador **Ask anything**, entonces seleccione **Optimize question** al lado de los controles del Agente. Se requiere un modelo configurado y disponible. La acción utiliza el modelo de tarea bajo **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** sigue a Main.
@@ -122,7 +128,7 @@ Pide la media y la mediana de 2, 4, 6, 8, 12. Durante el cálculo, añade a la c
 
 ### Recuperar el borrador o reintentar un turno {/* #retry-turn */}
 
-Usa **Stop** para retirar un mensaje aún en preparación. Tras **Message not sent**, revisa el texto y los adjuntos recuperados. Si aparece **Message delivery unconfirmed**, consulta antes la conversación para evitar duplicados.
+Si el guardado tarda, el mensaje queda pendiente. Espera la confirmación para evitar duplicados. Usa **Stop** para retirar un mensaje aún en preparación. Tras **Message not sent**, revisa el texto y los adjuntos recuperados. Si aparece **Message delivery unconfirmed**, consulta antes la conversación para evitar duplicados.
 
 Si falla el último turno, corrige la causa y comprueba los archivos y las acciones ya realizados. **Retry** retoma el mismo mensaje y turno y conserva los resultados, los detalles del error y el borrador con adjuntos. Para cambiar la petición, [edita el mensaje](sessions.md).
 
@@ -178,7 +184,9 @@ Fuentes: [Controles de las colas](https://github.com/aipoch/open-science/blob/v0
 
 ## Suelta archivos en una conversación {/* #conversation-drop */}
 
-Puede arrastrar archivos locales en el área de conversación, no sólo el Compositor. Espere a que los chips adjuntos y cualquier subida a terminar, inspeccione los nombres de archivo, luego envíe la solicitud. Los archivos de desplegables no envían el mensaje. Para importar un paquete de investigación `.science`, utilice **Import previous research** en la página de conversación vacía; ver [Paquetes de investigación](research-packages.md).
+Arrastra archivos a la conversación para adjuntarlos sin enviar el mensaje. Para [importar un paquete](research-packages.md#import-and-inspect-a-package), arrastra o pega un único archivo `.science` sin otros adjuntos.
+
+Tras la carga, comprueba el orden de los archivos. El modelo recibe referencias ordenadas a las versiones adjuntas. Si modificas el original, adjunta la nueva versión e indica cuál usar. Las imágenes compatibles se envían directamente al modelo de visión. Si un aviso identifica una imagen ilegible, los demás adjuntos siguen disponibles. Sustituye esa imagen antes de analizarla.
 
 ## Mención de un archivo arrastrandolo {/* #drag-file-mention */}
 

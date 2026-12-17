@@ -1,7 +1,7 @@
 ---
 title: "Files, artifacts, and versions"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -18,7 +18,7 @@ Keep the original file, uploaded copy and generated artifact distinct. This page
 1. Open the intended session, then **Session actions → View artifacts**. This opens its **Artifacts** tab, with outputs associated with the conversation turns that produced them.
 2. Use **Search artifacts…** to filter by filename. Switch between **Grid view** for visual cards and **List view** for names and details.
 3. Open a file to preview it, then compare it with the producing turn. A saved file is not proof that its contents are correct; check its version and evidence before reuse.
-4. On desktop, **Download all** opens the export selection; inspect it before saving. In the browser, download the needed files individually. Reopen saved copies outside the app. A search filter alone does not define the desktop export selection.
+4. On desktop or in the local web app, open **Download all**. Verify the selection independently of the search filter, choose a destination and compare the saved files with the selection. In the browser, check for partial downloads.
 
 Use the project **Files** view below for inputs and results across sessions. Clearing a search restores hidden matches; it does not recreate deleted files. If indexing reports a failure, retry it before concluding that the session has no artifacts.
 

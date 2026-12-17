@@ -56,7 +56,7 @@ Wenn die Installation abgeschlossen ist, eine Aufgabe jedoch nicht ausgeführt w
 
 ## Team-Skills installieren und teilen {/* #team-skills */}
 
-1. [Melden Sie sich am Desktop bei Team an](../guides/providers.md#lab-account) und öffnen Sie **Resource center → Skills → Marketplace → Team**. Ist nur der offizielle Katalog sichtbar, prüfen Sie die Verbindung. Filtern Sie nach **Category** und prüfen Sie Version, Anweisungen und Dateien. **Install** lädt das Paket vom Team und prüft den Hashwert des Herausgebers. Prüfen Sie vor **Update** die lokalen Änderungen, die überschrieben werden.
+1. [Melden Sie sich bei Team an](../guides/providers.md#lab-account) und öffnen Sie **Resource center → Skills → Marketplace → Team**. Ist nur der offizielle Katalog sichtbar, prüfen Sie die Verbindung. Filtern Sie nach **Category** und prüfen Sie Version, Anweisungen und Dateien. **Install** lädt das Paket vom Team und prüft den Hashwert des Herausgebers. Prüfen Sie vor **Update** die lokalen Änderungen, die überschrieben werden.
 2. Entfernen Sie private Dateien und Zugangsdaten aus einem eigenen Skill, den Sie weitergeben dürfen. Wählen Sie unter **Installed** im Aktionsmenü **Share with team**. Prüfen Sie **Display name**, **Description**, **Category** und die dreiteilige **Version** (etwa 1.0.0). Bestätigen Sie **Share with team** zum Hochladen und prüfen Sie die Version unter **Team**. Nutzen Sie **Update for team** mit einer höheren Version für Änderungen.
 
 ## Einen Skill für den öffentlichen Marktplatz einreichen {/* #submit-a-skill */}

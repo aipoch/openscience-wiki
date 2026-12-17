@@ -20,7 +20,7 @@ import Screenshot from '@site/src/components/Screenshot';
 2. 填寫容易識別的 **Name**，在 **Action** 中選擇 **Send a message** 或 **Run a script**。
 3. 消息任務在 **Instructions** 中填寫要求。通過 **How to run** 選擇 **Continue an existing conversation** 或 **New conversation for each run**；繼續已有會話時，再選擇 **Target conversation**。
 4. 腳本任務選擇已有會話，並在 **Language** 中選擇 Python、R 或 Shell，填寫完整的 **Script**。顯式讀取所需輸入，不要依賴舊內核中的臨時變量。
-5. **Repeat** 可選 **Once**、**Fixed interval**、**Daily** 或 **Weekly**。按需設置開始時間、間隔或星期，再覈對 **Time zone** 和 **Next run**。
+5. **Repeat** 可選 **Once**、**Fixed interval**、**Daily** 或 **Weekly**。按需設置開始時間、間隔或星期，再覈對 **Time zone** 和 **Next run**。 日曆中的 **Today** 依任務時區計算，儲存前請核對日期。
 6. 檢查 **Execution permissions**。新建任務選擇 **New conversation for each run** 時，預設為 **Full access**，可直接執行命令、編輯檔案、執行 Notebook 程式碼和傳送網路請求。只需文字摘要時，選 **Existing permissions only**。**Auto** 會自動放行符合條件的操作。這兩種模式都會拒絕仍需核准的操作。既有任務保留已儲存的權限，**Follow conversation permissions** 則沿用目標對話的權限。儲存後再核對權限、憑證和網路規則。
 7. 在 **Advanced** 中按需設置結束時間或最大運行次數；腳本還可檢查執行超時。選擇 **Create**，確認已保存的任務及下一次運行時間。
 

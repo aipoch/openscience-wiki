@@ -10,7 +10,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # Literature library and citations
 
-To find new papers online, describe your topic, date range and selection criteria in a conversation, then review the proposed records in **Library → Inbox**. See the [topic-search journal-club workflow](../workflows/journal-club.md). **Search references** filters records already in the Library; it does not run an online literature search.
+For a direct search, open the full Library and choose **Add → Search databases and import**. Follow the [PubMed example](#pubmed-search) to save selected records. To have the Agent suggest candidates, describe your topic and criteria in a conversation and review **Library → Inbox**, as in the [journal-club workflow](../workflows/journal-club.md). **Search references** filters existing records.
 
 The Library is a shared local bibliography. Projects and collections link to its records; adding the same paper to another collection does not require another copy. This guide uses the three real PRISMA papers from the [core-reading workflow](../workflows/core-reading-list.md). That workflow owns the research goal and acceptance checklist; this page explains the Library's controls and record lifecycle.
 
@@ -82,9 +82,30 @@ Select **Add** and choose the source. Selecting one PDF opens its metadata edito
 | Entry | Input | Check before saving |
 | --- | --- | --- |
 | Add reference | Bibliographic fields or an identifier such as DOI or PMID | In v1.2.0 a title may be omitted when an identifier is supplied; review the generated title and complete the metadata before citing |
-| Import PDF | One or several local PDFs | Extracted metadata against each paper; multi-file selection uses the batch flow below |
+| Import PDFs | One or several local PDFs | Extracted metadata against each paper; multi-file selection uses the batch flow below |
 | Import references | BibTeX, RIS or NBIB | Valid/invalid entries, destination and identifier matches |
 | Import from Zotero | Local Zotero 10+ library or collection | Preview matches, collection scope and local PDFs; see [Zotero import](#zotero-import) |
+| Search databases and import | Keywords or a PubMed query | [PubMed search](#pubmed-search) |
+
+### Search PubMed and import references {/* #pubmed-search */}
+
+<p className="example-label"><strong>Worked example</strong> Build a PRISMA reading list</p>
+
+1. In **Library**, use **New collection** beside **Collections** to create **PRISMA reading list**. Open **All references → Add → Search databases and import**. You can start with keywords, without downloading papers.
+
+   <Screenshot src="/img/open-science/v143/menu.webp" alt="Database search in the Add menu" width={1440} height={1000} windowBounds={[787, 46, 312, 360]} href="/docs/img/open-science/v143/menu.webp" linkLabel="Database search in the Add menu" />
+
+2. Choose **PubMed**, enter the query below and select **Search**. Expand **Abstract** to compare [Page et al. (2021)](https://pubmed.ncbi.nlm.nih.gov/33782057/) with the extension for living reviews by [Akl et al. (2024)](https://pubmed.ncbi.nlm.nih.gov/39562017/). Check the journal and year as results change over time.
+
+   `PRISMA 2020 statement[Title] AND BMJ[Journal]`
+
+3. Select both records. Selections persist across pages. Under **Import to**, choose **PRISMA reading list** and click **Import 2 references**. When the records show **Already in this collection**, close the dialog and open the collection.
+
+<Screenshot src="/img/open-science/v143/abstract.webp" alt="Two BMJ records selected for the PRISMA collection" width={1440} height={1000} windowBounds={[350, 50, 740, 900]} href="/docs/img/open-science/v143/abstract.webp" linkLabel="Two BMJ records selected for the PRISMA collection" />
+
+Here **Attachment** is empty for both records. Use **Find full-text PDF** separately. For a paper already in Library, use **Add to this collection** if offered. Restore a paper marked **In Trash** first. Check conflicting identifiers before importing.
+
+<Screenshot src="/img/open-science/v143/collection.webp" alt="Two saved references with an empty Attachment column" width={1440} height={1000} windowBounds={[248, 18, 1183, 342]} href="/docs/img/open-science/v143/collection.webp" linkLabel="Two saved references with an empty Attachment column" />
 
 <ToolOperationGroup>
 <summary>Import a folder's selected PDFs</summary>
@@ -156,12 +177,12 @@ Click **Import references**, wait for **Import complete**, inspect Created/Reuse
 
 ## Add references from identifiers or links {/* #doi-link-import */}
 
-The identifier-import entry is named **Add from identifiers or links** in v1.1.0 and later; older screenshots may show **Add from DOI or link**. The supported identifiers and review steps below still apply.
+Use **View examples** to check the format of a DOI link, DOI, arXiv ID, PMID or PMCID. Watch the status of each row. **Retry** repeats just that lookup. In the review, filter for conflicts and invalid entries before importing.
 
 
-1. Open **Library → All references → Add → Add from DOI or link**.
+1. **Library → All references → Add → Add from identifiers or links**
 2. Enter one identifier or link per line. Supported inputs include DOI, doi.org links, arXiv IDs or abstract/PDF links, PMID, PMCID and official PubMed/PMC article links. Use explicit prefixes such as `PMID: 19621072` for a PubMed ID. Ordinary publisher URLs are not accepted by this entry.
-3. Select **Find reference**. Each batch allows up to **100 non-empty lines**, counted before deduplication. Split a longer list into smaller batches. The lookup normalizes identifiers and combines equivalent entries.
+3. Select **Find references**. Each batch allows up to **100 non-empty lines**, counted before deduplication. Split a longer list into smaller batches. The lookup normalizes identifiers and combines equivalent entries.
 4. With several inputs, inspect the results and select **Review references**. Resolve failed lookups or leave them out; they have not been saved. In **Import references**, inspect selected records and **When identifiers match**, then select **Import references**.
 5. For a single input, use **Review reference details**, check or edit the metadata, choose the duplicate policy and select **Save** instead.
 6. Read **Import complete** and its Created/Reused/Skipped/Failed counts, then reopen the saved references. **Reuse existing reference** keeps existing metadata; use another offered policy only after comparing records. Retrieve PDFs separately with **Find full-text PDF** or **Add files**.
@@ -344,7 +365,7 @@ Clear search and filters before concluding a record has disappeared. Project/col
 
 ## Add and read full text
 
-**Find full-text PDF** checks applicable public providers: Europe PMC/PMC, OpenAlex, Unpaywall and arXiv. Available identifiers and configured contact/credentials determine applicability. Inspect the source, version label and URL before **Add attachment**.
+**Find full-text PDF** checks applicable public providers: Europe PMC/PMC, OpenAlex, Unpaywall and arXiv. Available identifiers and configured contact/credentials determine applicability. Inspect the source, version label and URL before **Add attachment**. If a publisher rejects a download, Open-Science can try official open-access mirrors for the same paper. Check the version of the PDF you receive.
 
 <p className="example-label"><strong>Worked example</strong> Attach the publisher PDF to the PRISMA 2020 record</p>
 

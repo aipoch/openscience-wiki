@@ -78,6 +78,23 @@ The authenticated local web app supports film generation and export. On first us
 
 A paired browser can generate and play a film without taking over the desktop's session view. Playback uses an isolated document without external network requests, forms, pop-ups or app control. Export the portable HTML player when recipients need a standalone copy, and reopen that copy before sharing. These film controls do not enable unrelated desktop-only functions in remote web access.
 
+## Manage a research film from the terminal {/* #film-cli */}
+
+[Prepare the session and narration](#prepare-film) first. Replace the three IDs with the actual project, session and branch IDs. Keep the same branch and mode for each command. Choose **research-explanation**, **operation-replay** or **scene-video**.
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+Repeat **status** until the current job finishes. An earlier film can remain available while a replacement is being generated. To stop an active job, replace **status** with **cancel**. For export, use the chosen **result.filmId** as **FILM_ID**.
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+For an HTML player, set **--output** to **./film.html** and omit **--resolution**. Check **bytes** and **sha256** in the receipt, then play the saved file. [SDK / MCP](../reference/api.md#film-api)
+
 ## Regenerate or recover {/* #film-recovery */}
 
 While a research film is generating, its conversation stays in **Active** with the film status visible. If a film dialog is blocked by another conversation's generation, select **Go to conversation** to open that owner and inspect progress before starting another job.

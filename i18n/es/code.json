@@ -1950,5 +1950,11 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "Correcciones en curso, reintentos, Skills de Team y permisos de tareas programadas"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "Búsqueda en PubMed, dictado sin conexión, herramientas web locales y adjuntos"
   }
 }

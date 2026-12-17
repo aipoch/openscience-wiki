@@ -56,6 +56,12 @@ The model selector chooses among configured models. Its reasoning options depend
 | Add message to queue | Prepare a follow-up while running | Pending request remains Not saved until delivered |
 | Cancel run | Stop current execution | Wait for cancellation; already saved results are not automatically undone |
 
+## Dictate a draft offline {/* #dictation */}
+
+1. On macOS or Windows x64, place the cursor in the draft or template field. Select **Voice input** beside **Send**. Download the speech engine and base model once for Mandarin, English, Cantonese, Japanese and Korean. For French and Spanish, install the shared model under **Settings → Model → Local capabilities**.
+2. Allow microphone access. Check for **Recording…** and choose **Start dictation** if prompted. Speech is transcribed on this computer. Watch the preview, then choose **Stop dictation** to keep the text or press **Esc** to discard it. Neither action sends a message.
+3. If you switch conversations, return to the original draft or field. The text goes back to the original cursor position. If the draft has changed, use **Insert dictation** after checking the new text. Review names and numbers before **Send**.
+
 ## Refine a draft question {/* #optimize-question */}
 
 In a project, write a draft in **Ask anything**, then select **Optimize question** beside the Agent controls. A configured, available model is required. The action uses the task model under **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** follows Main.
@@ -122,7 +128,7 @@ Ask for the mean and median of 2, 4, 6, 8, 12. While the Agent works, queue a co
 
 ### Recover a draft or retry a turn {/* #retry-turn */}
 
-**Stop** can withdraw a follow-up still being prepared. After **Message not sent**, check the restored text and attachments before sending again. With **Message delivery unconfirmed**, check the conversation first to avoid sending twice.
+If saving takes longer, the message stays pending. Wait for confirmation before sending another copy. **Stop** can withdraw a follow-up still being prepared. After **Message not sent**, check the restored text and attachments before sending again. With **Message delivery unconfirmed**, check the conversation first to avoid sending twice.
 
 If the latest turn failed after submission, fix the cause and check any files or actions already completed. Choose **Retry** on that turn. It reuses the same message and turn, keeping previous output, error details and any unsent draft with attachments. To change the original request, [edit it as a revision](sessions.md).
 
@@ -178,7 +184,9 @@ Sources: [queue controls](https://github.com/aipoch/open-science/blob/v0.26.0/sr
 
 ## Drop files into a conversation {/* #conversation-drop */}
 
-You can drag local files onto the conversation area, not only the Composer. Wait for the attachment chips and any upload to finish, inspect the filenames, then send the request. Dropping files does not send the message. To import a `.science` research package, use **Import previous research** on the empty conversation page; see [Research packages](research-packages.md).
+Drag ordinary files onto the conversation to attach them without sending. Drop or paste a single `.science` file to [import a package](research-packages.md#import-and-inspect-a-package). Keep it separate from other files.
+
+Wait for uploads to finish and check the filenames in order. The model gets ordered file references tied to the attached versions. If you edit a source later, attach the new version and say which one to use. Supported images go directly to the vision model. If a notice names an unreadable image, the other files can still be used. Replace the image before asking about it.
 
 ## Mention a file by dragging it {/* #drag-file-mention */}
 

@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # 提供商与本地模型配置
@@ -282,11 +284,13 @@ Anthropic 模型目录还新增了支持 1M 上下文的 **Claude Fable 5.2**。
 
 Lab 已更名为 **Team**。升级后需要重新填写服务器地址并登录一次，原有案例和技能仍保存在原服务器上。
 
-在桌面版打开 **Settings → Team → Connection**，在 **Server address** 填入团队提供的服务器地址。点击 **Test connection**，连接成功后点 **Save**。选择 **Sign in with browser**，在浏览器完成登录后回到 Open-Science。
+在运行 Open-Science 的电脑上，打开桌面应用或[本地网页版](../reference/server.md#local-web-tools)。进入 **Settings → Team → Connection**，在 **Server address** 填写组织提供的地址，依次点击 **Test connection** 和 **Save**。选择 **Sign in with browser**，保留发起登录的页面，授权后返回该页。远程网页会话无法发起此登录。
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="本地网页版的 Team 服务器地址与连接测试" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="本地网页版的 Team 服务器地址与连接测试" />
 
 确认登录账户，在 **Models** 查看分配给你的模型，在 **Usage** 查看用量。选一个可用的 Team 模型，发送一个简短问题。点击 **Refresh models** 可以刷新列表。如果列表为空，先确认团队是否已为该账户分配模型。
 
-使用 Team 模型的请求会经过配置的 Team 服务器。浏览器版不提供 Team 登录。组织案例分享见[研究包教程](research-packages.md#organization-cases)。
+使用 Team 模型的请求会经过配置的 Team 服务器。参见[分享 Team 案例](research-packages.md#organization-cases)。
 
 ## 刷新提供商模型列表 {/* #refresh-models */}
 

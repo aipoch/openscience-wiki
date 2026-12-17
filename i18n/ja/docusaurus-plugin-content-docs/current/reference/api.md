@@ -1,7 +1,7 @@
 ---
 title: "タスクSDKとローカルAPI"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # タスクSDKとローカルAPI {/* #task-sdk-and-local-api */}
@@ -189,6 +189,17 @@ console.log(state);
 [SDK ソース](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/index.mjs), [SDKコントラクトノート](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/README.md). 発見/ライフサイクルのシェルオートメーションと[ヘッドレスサービス](./server.md)の[CLI](./cli.md)をご覧ください。
 
 ソース: [シグネチャー](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.d.ts)、[ルート](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.mjs)。 構成および診断境界のための[CLI管理分野](cli.md#manage-connectors-and-credentials)を見て下さい。
+
+## 研究動画 {/* #film-api */}
+
+[研究動画](../guides/research-films.md#film-cli)には返された **projectId**、**sessionId**、**branchId**、**mode** を使います。SDK または MCP での中止は **progress.startedAt** を **expectedStartedAt** に渡します。出力は **filmId** を指定し **format** を **html** か **mp4** にします。
+
+| CLI | SDK | MCP | HTTP |
+| --- | --- | --- | --- |
+| `generate` | `generateSessionFilm` | `generate_session_film` | `POST /api/v1/sessions/:id/film/generate` |
+| `status` | `getSessionFilm` | `get_session_film` | `POST /api/v1/sessions/:id/film/status` |
+| `cancel` | `cancelSessionFilm` | `cancel_session_film` | `POST /api/v1/sessions/:id/film/cancel` |
+| `export` | `exportSessionFilm` | `export_session_film` | `POST /api/v1/sessions/:id/film/export` |
 
 ## 無人タスク {/* #unattended-runs */}
 

@@ -2821,5 +2821,11 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "執行中補充指令、原地重試、Team 技能分享與排程任務權限"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "PubMed 檢索、離線聽寫、本機網頁版與研究包附件"
   }
 }

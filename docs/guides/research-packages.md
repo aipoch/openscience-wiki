@@ -31,9 +31,13 @@ Packages exported by **v0.33.0** include **RO-Crate 1.1** metadata in `ro-crate-
 
 Use **v0.33.0 or a later compatible reader** to open these new exports: they declare the required `ro-crate` capability. Update an older receiving app before importing; renaming or removing the metadata is not a compatibility fix. Existing older packages remain readable without migration.
 
+If you include supplementary files, ask the recipient to use v1.4.3 or a compatible reader. The package in the [reading-list example](#package-files) requires both `attachment` and `ro-crate`.
+
 This metadata travels inside the `.science` package. It does not rerun calculations, grant credentials or replace the [reproducibility checks on an artifact version](reproducibility.md).
 
 ## Export a research package {/* #export-the-session */}
+
+Before exporting a session or uploading a Team case, review its files and web research. Search terms, source links, provider excerpts and fetched page text can all travel with it. If any of that material must stay private, pause sharing.
 
 1. Finish or stop work in the session. Open its menu and choose **Export → Export Session package**.
 2. Review the export scope and any omitted contents or size limits.
@@ -56,9 +60,23 @@ Choose **Essential export**, check the contents and estimated size, then **Expor
 
 ![Actual QC session export options and estimated size](/img/open-science/v0311/package-export.webp)
 
+### Include supplementary files {/* #package-files */}
+
+1. In the export dialog, open **Attachments → Files**. Choose **Upload files** or **Upload folder** from the upload menu. Use **New category** and **Move to category** to separate inputs from results. Check for skipped files.
+2. Describe the reading order in **introduction.md** using Markdown. Type **@** to link a file, then check **Preview**. Wait for the attachments to save before choosing the export location.
+3. After import, filter by **Science package attachments** in the project. Preview a file read-only or copy it into a chat. A fork or re-export carries these files along.
+
+<p className="example-label"><strong>Worked example</strong> Pass on the PRISMA reading order</p>
+
+This handoff uses the [two PubMed records](library.md#pubmed-search). Add **reading-order.md** under **Reading notes**. With **introduction.md**, the package shows two files.
+
+<Screenshot src="/img/open-science/v143/package.webp" alt="Export with an introduction and a file in Reading notes" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="Export with an introduction and a file in Reading notes" />
+
+<Screenshot src="/img/open-science/v143/readonly.webp" alt="Imported attachments and preview of introduction.md" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="Imported attachments and preview of introduction.md" />
+
 ## Import into a project {/* #import-and-inspect-a-package */}
 
-On a project's empty **New conversation** page, choose **Import previous research** and select a `.science` file, or drag the file onto that page. Attaching a file to an existing conversation is not the research-package import flow. Review the target project and contents in the import preview, confirm, and wait for completion before opening the read-only record.
+On **New conversation**, choose **Import previous research** or drop or paste one `.science` file. If no project is preset, select an existing **Destination project** or **New project**. Review the summary and confirm **Import**. Closing the progress panel leaves the import running. Reopen it to check the result.
 
 ![Import previous research on the empty conversation page](/img/open-science/v0341/package-entry.webp)
 
@@ -198,7 +216,7 @@ To export an idle source session, choose an explicit `.science` output path:
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-The default deadline is one hour; **--timeout-ms** can extend it for a large transfer. Check the returned path and saved package. See the [v1.4.2 CLI contract](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md) for tool parameters.
+The default deadline is one hour; **--timeout-ms** can extend it for a large transfer. Check the returned path and saved package. See the [v1.4.3 CLI contract](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md) for tool parameters.
 
 ## Find a research case in Sharing marketplace {/* #use-case-gallery */}
 
@@ -226,7 +244,7 @@ If an import is cancelled, do not treat it as completed. If a timeout leaves the
 
 ## Share and import Team cases {/* #organization-cases */}
 
-First [sign in to Team](providers.md#lab-account) in the desktop app and confirm your organization. In the home page's **Use Cases**, choose **Team**. Search by case name or its eight-character share code. Open the case, inspect its author, package summary, included files and omissions, then choose **Import** and review the destination project. Wait for import to finish before opening the received record; use **Fork to continue** for new analysis.
+[Sign in to Team](providers.md#lab-account). Confirm your organization. In the home page's **Use Cases**, choose **Team**. Search by case name or its eight-character share code. Open the case, inspect its author, package summary, included files and omissions, then choose **Import** and review the destination project. Wait for import to finish before opening the received record; use **Fork to continue** for new analysis.
 
 To share your own session, open its research-package export dialog and review the selected contents. Choose **Export and upload**, enter **Case name** and **Description**, then **Confirm and upload**. This sends the selected package directly to the configured Team server for your organization. Wait for **Session package uploaded** before copying its **Share code**. Check the package for material you should not share before confirming; signing in alone does not upload a session.
 

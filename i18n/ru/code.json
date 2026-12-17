@@ -1964,5 +1964,11 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "Уточнения во время работы, повтор хода, общие навыки Team и права задач по расписанию"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "Поиск в PubMed, автономная диктовка, локальный веб-интерфейс и вложения пакетов"
   }
 }

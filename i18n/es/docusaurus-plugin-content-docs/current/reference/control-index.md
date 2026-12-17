@@ -3,7 +3,7 @@ sidebar_position: 1
 title: "Índice de página y control"
 description: "Encontrar cada botón Open-Science documentado, entrada, cambio y resultado por página."
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Índice de página y control {/* #page-and-control-index */}
@@ -72,6 +72,7 @@ Vea [Configuración de primera vez](../guides/onboarding.md) y [Configuración d
 | Controles de agentes | Specialist, Delegación, Revisión automática, Modo de permiso | Modificar la política de solicitudes posteriores |
 | Modelo | Modelo activo, esfuerzo de racionalización | Cambiar el modelo o el esfuerzo para las solicitudes posteriores |
 | Queue/Send | Queue edit/delete/reorder, Enviar ahora, Enviar, Plan primero, chat lateral, Branch, Stop | Etapa o envíe seguimientos, elija un modo o detenga el funcionamiento actual |
+| macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Dictar un borrador sin conexión](../guides/composer.md#dictation) |
 | Desplazarse hasta el final | Saltar al último mensaje |
 
 ## Edición de imagen y presentación {/* #creation-editors */}
@@ -114,6 +115,7 @@ Utilice [Servicios de imagen](../guides/image-generation.md#configure) para la A
 | --- | --- | --- |
 | Sidebar | Caja, Todas las referencias, Duplicates, Papelera, Proyectos, Colecciones, Ajustes de certificación | Elija el alcance del catálogo o el gestor de estilo de citación |
 | Agregar | Añada referencia, Importe PDF, Referencias de importación | Crear metadatos o previsualizar importación PDF/BibTeX/RIS/NBIB |
+| Add | Search databases and import | [Buscar en PubMed e importar referencias](../guides/library.md#pubmed-search) |
 | Catálogo | Buscar, Ordenar, Filtros, Personalizar columnas, tamaño de página | Reducir y organizar referencias |
 | Carril de selección | destino de la colección/proyecto, búsqueda de texto completo, pasar a la basura, exportación | Aplicar una acción a granel limitada a referencias seleccionadas |
 | Detalles de referencia | Metadatos edit/completo, identificadores, colecciones, proyectos, adjuntos, citación, texto completo | Inspeccionar o actualizar una referencia |
@@ -121,7 +123,7 @@ Utilice [Servicios de imagen](../guides/image-generation.md#configure) para la A
 | Duplicados | Seleccionar grupos, Comparar, opciones de campo, Combinar | Revisar y fusionar los registros mientras preserva las asociaciones |
 | Tareas en segundo plano | Pausa, Resumen, Comentario, Cancelar | Control de metadatos a granel/operaciones de texto completo |
 
-Uso **Add from DOI or link** para un lote revisado de identificadores, y **Study overview → Generate overview / Regenerate** dentro de una referencia para resumir su fuente disponible. Véase [Instrucciones de biblioteca](../guides/library.md#doi-link-import).
+Uso **Add from identifiers or links** para un lote revisado de identificadores, y **Study overview → Generate overview / Regenerate** dentro de una referencia para resumir su fuente disponible. Véase [Instrucciones de biblioteca](../guides/library.md#doi-link-import).
 
 ## Notebook y Provenance {/* #notebook-and-provenance */}
 
@@ -188,6 +190,8 @@ Python/R; entorno Permitir, Agregar intérprete, Descargar/configurar, Reparar, 
 ### Almacenamiento {/* #storage */}
 
 Almacenamiento de aplicaciones Reveal/Repair; Localización de datos Cambiar, Sendero, Explorar, comprobar, Migrar/Adopt/Cancel; de migración Cancelar/Retry/Restart/Discard; categorías de uso de discos expandibles.
+
+[Vaciar la caché de Notebook](../guides/storage.md#notebook-cache)
 
 ### General {/* #general */}
 

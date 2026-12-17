@@ -1,8 +1,10 @@
 ---
 title: "儲存與歸檔內容"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 儲存與歸檔內容 {/* #存储与归档内容 */}
 
@@ -26,6 +28,12 @@ last_update:
 | Total / Available space | 託管總量與裝置剩餘空間 | 是測量值，不是最低安裝要求 |
 
 磁碟佔用隨檔案與執行環境變化。讀取各類別的實際佔用，再使用對應管理入口；統計類別不意味著該類內容可以安全地一鍵清理。
+
+### 清除 Notebook 快取 {/* #notebook-cache */}
+
+在 **Settings → Storage** 按 **Clear Notebook caches**。此操作清除已快取的套件、模型和資料集下載，保留環境、檔案和結果。若近期要離線工作，請等能重新下載時再清除。按 **Clear** 確認並查看釋放的空間。使用中的檔案可能會保留。
+
+<Screenshot src="/img/open-science/v143/caches.webp" alt="清除 Notebook 下載快取前的確認視窗" width={1440} height={1000} windowBounds={[464, 393, 512, 214]} href="/docs/img/open-science/v143/caches.webp" linkLabel="清除 Notebook 下載快取前的確認視窗" />
 
 <span id="提交迁移前检查" />
 

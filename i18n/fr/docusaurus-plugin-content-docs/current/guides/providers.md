@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # Configuration du fournisseur et du modèle local {/* #provider-and-local-model-setup */}
@@ -283,11 +285,13 @@ Attendez la vérification de la connexion et les modèles découverts du compte.
 
 Lab devient **Team**. Après la mise à jour, saisissez à nouveau l’adresse du serveur et reconnectez-vous une fois. Les cas et les Skills restent sur le même serveur.
 
-Utilisez l'application de bureau et l'adresse du serveur Team fournie par votre organisation. Dans **Settings → Team → Connection**, saisissez **Server address**, utilisez **Test connection**, puis **Save**. Choisissez **Sign in with browser**, remplissez l'ouverture de session de votre organisation et retournez à Open-Science. L'onglet d'autorisation se ferme à la fin de l'inscription.
+Sur l’ordinateur où fonctionne Open-Science, ouvrez l’application de bureau ou l’[application web locale](../reference/server.md#local-web-tools). Dans **Settings → Team → Connection**, saisissez l’adresse de votre organisation dans **Server address**, cliquez sur **Test connection**, puis **Save**. Choisissez **Sign in with browser**. Gardez la page d’origine ouverte et revenez-y après autorisation. Cette connexion est indisponible à distance.
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="Adresse du serveur Team et test de connexion sur le web local" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="Adresse du serveur Team et test de connexion sur le web local" />
 
 Vérifiez le compte, assigné **Modèles** et **Utilisation**. Sélectionnez un modèle Team disponible dans les commandes du modèle et envoyez une petite demande. **Refresh models** met à jour la liste attribuée; une liste vide signifie que ce compte n'a pas de modèles Team assignés, et non que vos autres fournisseurs ont disparu.
 
-Les demandes utilisant un modèle Team passent par le serveur Team configuré. La version du navigateur ne fournit pas de connexion au Team. Le partage des cas d'organisation est décrit dans [les paquets de recherche](research-packages.md#organization-cases).
+Les requêtes aux modèles Team passent par votre serveur Team. Consultez le [partage de cas Team](research-packages.md#organization-cases).
 
 ## Actualiser les modèles d'un fournisseur {/* #refresh-models */}
 

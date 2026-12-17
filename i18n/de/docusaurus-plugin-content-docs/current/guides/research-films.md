@@ -78,6 +78,23 @@ Die authentifizierte lokale Web-App unterstützt Filmgenerierung und -export. Be
 
 Ein gepaarter Browser kann einen Film erzeugen und abspielen, ohne die Sitzungsansicht des Desktops zu übernehmen. Die Wiedergabe verwendet ein isoliertes Dokument ohne externe Netzwerkanforderungen, Formulare, Pop-ups oder App-Steuerung. Exportieren Sie den tragbaren HTML-Player, wenn Empfänger eine eigenständige Kopie benötigen, und öffnen Sie diese Kopie erneut, bevor Sie sie teilen. Diese Filmsteuerelemente ermöglichen keine nicht zusammenhängenden Desktop-Funktionen im Remote-Webzugriff.
 
+## Forschungsfilm im Terminal verwalten {/* #film-cli */}
+
+[Bereiten Sie Sitzung und Sprecherstimme vor](#prepare-film). Ersetzen Sie Projekt-, Sitzungs- und Zweig-ID. Verwenden Sie in jedem Befehl denselben Zweig und Modus. Zur Wahl stehen **research-explanation**, **operation-replay** und **scene-video**.
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+Prüfen Sie mit **status**, bis der aktuelle Auftrag abgeschlossen ist. Beim erneuten Erstellen kann der alte Film verfügbar bleiben. Zum Abbrechen ersetzen Sie **status** durch **cancel**. Setzen Sie für **FILM_ID** die **result.filmId** der gewünschten Version ein.
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+Für den HTML-Player setzen Sie **--output** auf **./film.html** und lassen **--resolution** weg. Prüfen Sie **bytes** und **sha256** in der Rückmeldung und spielen Sie die Datei ab. [SDK / MCP](../reference/api.md#film-api)
+
 ## Regenerieren oder Rückgewinnung {/* #film-recovery */}
 
 Während ein Forschungsfilm generiert, bleibt seine Konversation in **Active** mit dem sichtbaren Filmstatus. Wenn ein Filmdialog von der Generation einer anderen Konversation blockiert wird, wählen Sie **Go to conversation** aus, um diesen Besitzer zu öffnen und den Fortschritt zu überprüfen, bevor Sie einen anderen Job beginnen.

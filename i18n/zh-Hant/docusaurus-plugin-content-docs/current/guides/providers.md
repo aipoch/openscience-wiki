@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # 提供商與本地模型配置 {/* #提供商与本地模型配置 */}
@@ -283,11 +285,13 @@ Anthropic 模型目錄還新增了支持 1M 上下文的 **Claude Fable 5.2**。
 
 Lab 已更名為 **Team**。升級後需要重新填寫伺服器位址並登入一次，原有案例和技能仍保留在原伺服器上。
 
-在桌面版開啟 **Settings → Team → Connection**，在 **Server address** 填入團隊提供的伺服器位址。按 **Test connection**，連線成功後按 **Save**。選擇 **Sign in with browser**，在瀏覽器完成登入後回到 Open-Science。
+在執行 Open-Science 的電腦上，開啟桌面應用程式或[本機網頁版](../reference/server.md#local-web-tools)。進入 **Settings → Team → Connection**，在 **Server address** 填入組織提供的位址，依序按 **Test connection** 和 **Save**。選取 **Sign in with browser**，保留發起登入的頁面，授權後回到該頁。遠端網頁工作階段無法發起此登入。
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="本機網頁版的 Team 伺服器位址與連線測試" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="本機網頁版的 Team 伺服器位址與連線測試" />
 
 確認登入帳戶，在 **Models** 查看獲分配的模型，在 **Usage** 查看用量。選取可用的 Team 模型並傳送一個簡短問題。按 **Refresh models** 可以重新整理清單。若清單為空，請確認團隊是否已為此帳戶分配模型。
 
-使用 Team 模型的請求會經過配置的 Team 伺服器。瀏覽器版不提供 Team 登入。組織案例分享見[研究包教程](research-packages.md#organization-cases)。
+使用 Team 模型的請求會經過設定的 Team 伺服器。請參閱[分享 Team 案例](research-packages.md#organization-cases)。
 
 ## 重新整理提供商模型列表 {/* #refresh-models */}
 

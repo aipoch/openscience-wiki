@@ -78,6 +78,23 @@ Use the 3d-assets skill to create a film-ready scene from this conversation and 
 
 ペアリング済みブラウザーでもデスクトップの表示を切り替えず生成・再生できます。隔離された再生文書は外部通信、フォーム、ポップアップ、アプリ操作を許可しません。共有前に保存した HTML を開いて確認してください。他のデスクトップ専用機能まで有効になるわけではありません。
 
+## ターミナルで研究動画を管理する {/* #film-cli */}
+
+[セッションとナレーションを準備](#prepare-film)し、プロジェクト、セッション、ブランチの ID を置き換えます。各コマンドで同じブランチとモードを使用します。モードは **research-explanation**、**operation-replay**、**scene-video** から選びます。
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+今回の処理が終わるまで **status** で確認します。再作成中は前の動画が表示されることがあります。中止するには **status** を **cancel** に替えます。出力する版の **result.filmId** を **FILM_ID** に指定します。
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+HTML プレーヤーは **--output** に **./film.html** を指定し **--resolution** を省きます。出力結果の **bytes** と **sha256** を確認し、再生します。 [SDK / MCP](../reference/api.md#film-api)
+
 ## 再生または回復 {/* #film-recovery */}
 
 研究映画が生み出している間、その会話は**Active**にとどまり、映画のステータスが見える。 別の会話の生成によってフィルムダイアログがブロックされている場合は、**Go to conversation** を選択して、その所有者を開き、別のジョブを開始する前に進捗状況を調べます。

@@ -1,7 +1,7 @@
 ---
 title: "Headless service and browser access"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # Headless service and browser access
@@ -119,6 +119,14 @@ Before replacing standalone CLI files, finish work in every profile using that i
 A desktop update may ask to stop an attached CLI service and switch to desktop management. Check the profile and affected tasks before consenting; cancelling leaves it running. This does not update the original standalone CLI program files. Follow occupancy and recovery notices without deleting locks or configuration.
 
 After upgrading, confirm the version and original data, then inspect `status --json` and `doctor --json`. Preserve the credential-store mode. [1.x compatibility](../guides/installation.md#version-compatibility) does not promise mixed desktop/backend versions. See the [official runtime guide](https://github.com/aipoch/open-science/blob/v1.0.5/docs/standalone-runtime.md), [CLI](cli.md) and [Task SDK](api.md).
+
+## Work in a browser on the same computer {/* #local-web-tools */}
+
+Sign in to the local web workspace on the computer running the service. These tools use that computer’s permissions. Keep the local access link private. Remote browser sessions do not gain these controls.
+
+In **Skills**, scan Agent directories and read instructions before importing a package. Export the Skills you want to keep. In **Specialists**, create or duplicate a Specialist and preview its package before export. Check marketplace sources and download progress there.
+
+Respond to Connector credential prompts or [sign in to Team](../guides/providers.md#lab-account). Check handoff history before retrying or cancelling. For conversations, Notebooks, [artifacts](../guides/files.md#session-artifacts) and reproducibility exports, check the saved files in the browser’s download destination.
 
 ## Compute in the web workspace {/* #web-compute */}
 

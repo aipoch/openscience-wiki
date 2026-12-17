@@ -3,7 +3,7 @@ sidebar_position: 1
 title: "ページと管理のインデックス"
 description: "文書化されたOpen-Scienceボタン、入力、スイッチ、および結果をすべてページで見つけて下さい。"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # ページと管理のインデックス {/* #page-and-control-index */}
@@ -72,6 +72,7 @@ last_update:
 | エージェント制御 | Specialist、委任、オートレビュー、パーミッションモード | 後でリクエストするポリシーを変更する |
 | モデル | アクティブなモデル、適度な努力 | 後でリクエストするモデルや努力を変更する |
 | キュー・センド | Queue edit/delete/reorder, 今すぐ送信, 送信, 最初に計画, サイドチャット, ブランチ, 停止 | ステージまたはフォローアップを送信、モードを選択し、または現在の実行を停止します。 |
+| macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [オフラインで下書きを音声入力する](../guides/composer.md#dictation) |
 | 最後までスクロール | 最新のメッセージにジャンプ |
 
 ## 画像とプレゼンテーションの編集 {/* #creation-editors */}
@@ -114,6 +115,7 @@ last_update:
 | --- | --- | --- |
 | サイドバー | Inbox、すべての参照、重複、ゴミ箱、プロジェクト、コレクション、シテーション設定 | カタログスコープまたは引用スタイルマネージャを選択します。 |
 | 追加 | 参照、輸入PDF、輸入の参照を加えて下さい | メタデータを作成するか、PDF/BibTeX/RIS/NBIBの輸入をプレビューして下さい |
+| Add | Search databases and import | [PubMed で文献を検索して取り込む](../guides/library.md#pubmed-search) |
 | カタログ | 検索, ソート, フィルター, カラムをカスタマイズ, ページサイズ | 参照を絞り、整理する |
 | 選択の柵 | コレクション/プロジェクト目的地、全文検索、ゴミ箱に移動、エクスポート | 選択した参照にバインドされたバルクアクションを適用します |
 | 参考文献 | メタデータの編集/補完、識別子、コレクション、プロジェクト、添付ファイル、引用、完全なテキスト | 1つの参照を点検するか、または更新して下さい |
@@ -121,7 +123,7 @@ last_update:
 | 重複文献 | グループを選択, 比較, フィールドの選択肢, マージ | 協会を維持しながらレコードを見直し、マージする |
 | バックグラウンドタスク | Pause, Resume, レビュー, キャンセル | 一括メタデータ/全文操作の制御 |
 
- **Add from DOI or link** 識別子の検討されたバッチのため、 **Study overview → Generate overview / Regenerate** 利用可能なソースを要約する参照内。 。 [ライブラリの指示](../guides/library.md#doi-link-import).
+**Add from identifiers or links** 識別子の検討されたバッチのため、 **Study overview → Generate overview / Regenerate** 利用可能なソースを要約する参照内。 。 [ライブラリの指示](../guides/library.md#doi-link-import).
 
 ## NotebookとProvenance {/* #notebook-and-provenance */}
 
@@ -188,6 +190,8 @@ Python/R; 環境 有効化, 通訳者を追加, ダウンロード/セットア�
 ### ストレージ {/* #storage */}
 
 応用貯蔵のReveal/修理; データの場所 変更、パス、ブラウズ、チェック、マイグレート/アドプト/キャンセル; 移行の進行 キャンセル/再試行/再起動/無効; 拡張可能なディスク使用カテゴリ。
+
+[Notebook のキャッシュを削除する](../guides/storage.md#notebook-cache)
 
 ### General {/* #general */}
 

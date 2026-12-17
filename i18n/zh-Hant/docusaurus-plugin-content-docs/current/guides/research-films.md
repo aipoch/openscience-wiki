@@ -78,6 +78,23 @@ Use the 3d-assets skill to create a film-ready scene from this conversation and 
 
 已配對瀏覽器也可生成和播放影片，不會接管桌面端當前會話視圖。播放器使用隔離文檔，不允許外部網絡請求、表單、彈窗或應用控制。需要獨立副本時導出 HTML 播放器，分享前重新打開檢查。這些影片功能不會同時開放遠程網頁中其他僅限桌面的操作。
 
+## 在終端機管理研究影片 {/* #film-cli */}
+
+先[準備工作階段與旁白](#prepare-film)，把指令裡的專案、工作階段和分支 ID 換成實際值。每次操作都使用相同分支和模式。可選模式有 **research-explanation**、**operation-replay** 和 **scene-video**。
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+重複執行 **status** 查看本次任務是否完成。重新產生期間可能仍能看到舊影片。需要中止時，把 **status** 換成 **cancel**。匯出前確認要保留的版本，用其 **result.filmId** 取代 **FILM_ID**。
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+需要 HTML 播放器時，將 **--output** 改為 **./film.html** 並移除 **--resolution** 及其值。核對回執中的 **bytes** 和 **sha256**，再開啟檔案檢查播放效果。 [SDK / MCP](../reference/api.md#film-api)
+
 ## 重新生成或恢復 {/* #film-recovery */}
 
 研究影片生成期間，其所屬會話保留在 **Active** 中並顯示影片狀態。如果影片對話方塊被另一會話的生成任務阻塞，選擇 **Go to conversation** 開啟所屬會話，檢視進度後再決定是否開始其他任務。

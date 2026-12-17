@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # 공급자 및 지역 모델 설정 {/* #provider-and-local-model-setup */}
@@ -283,11 +285,13 @@ CodeBuddy 구독을 선택할 때 CodeBuddy 실행 시간을 사용하십시오.
 
 Lab이 **Team**으로 바뀌었습니다. 업데이트 후 서버 주소를 다시 입력하고 한 번 로그인하세요. 기존 사례와 스킬은 같은 서버에 남습니다.
 
-데스크탑 앱과 Team 서버 주소를 사용하여 조직에 의해 공급됩니다. **Settings → Team → Connection**에서 **Server address**을 입력하면 **Test connection**를 사용하며 **Save**를 사용하십시오. **Sign in with browser**을 선택하고 조직의 서명을 완료하고 Open-Science로 돌아갑니다. sign-in 끝이 있을 때 허가 탭 닫습니다.
+Open-Science를 실행하는 컴퓨터에서 데스크톱 앱이나 [로컬 웹 앱](../reference/server.md#local-web-tools)을 여세요. **Settings → Team → Connection**의 **Server address**에 조직 주소를 입력하고 **Test connection**, **Save**를 차례로 누르세요. **Sign in with browser**를 선택한 페이지를 열어 두고 인증 후 돌아오세요. 원격 웹 세션에서는 시작할 수 없습니다.
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="로컬 웹 앱의 Team 서버 주소 및 연결 테스트" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="로컬 웹 앱의 Team 서버 주소 및 연결 테스트" />
 
 **모델** 및 **사용량**을 할당한 계정을 확인합니다. 모델 컨트롤에서 사용할 수 있는 Team 모델을 선택하고 작은 요청을 보냅니다. **Refresh models**는 할당된 명부를 업데이트합니다; 빈 목록은이 계정이 할당 된 Team 모델이 없다는 것을 의미합니다. 다른 공급자가 사라지지 않습니다.
 
-Team 모델을 사용하여 요청은 구성 된 Team 서버를 통해 이동합니다. 브라우저 버전은 Team sign-in을 제공하지 않습니다. 조직의 경우 공유는 [연구 패키지](research-packages.md#organization-cases)에 설명됩니다.
+Team 모델 요청은 Team 서버를 거칩니다. [Team 사례 공유](research-packages.md#organization-cases)를 참고하세요.
 
 ## 공급자의 모델을 새로 고침 {/* #refresh-models */}
 

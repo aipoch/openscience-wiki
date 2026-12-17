@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # Provider and local model setup
@@ -282,11 +284,13 @@ Wait for connection verification and the account's discovered models. Select an 
 
 Lab is now **Team**. After upgrading, enter the server address and sign in again once. Existing cases and skills stay on the same server.
 
-Use the desktop app and the Team server address supplied by your organization. In **Settings → Team → Connection**, enter **Server address**, use **Test connection**, then **Save**. Choose **Sign in with browser**, complete your organization's sign-in and return to Open-Science. The authorization tab closes when sign-in finishes.
+Use the desktop app or the [local web app](../reference/server.md#local-web-tools) on the computer running Open-Science. In **Settings → Team → Connection**, enter your organization’s **Server address**, choose **Test connection**, then **Save**. Select **Sign in with browser**. Keep the initiating page open and return to it after authorization. Remote web sessions cannot start this sign-in.
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="Team server address and connection test in the local web app" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="Team server address and connection test in the local web app" />
 
 Check the account, assigned **Models** and **Usage**. Select an available Team model in the model controls and send a small request. **Refresh models** updates the assigned list; an empty list means this account has no assigned Team models, not that your other providers disappeared.
 
-Requests using a Team model go through the configured Team server. The browser version does not provide Team sign-in. Organization case sharing is described in [research packages](research-packages.md#organization-cases).
+Team model requests go through your Team server. See [sharing Team cases](research-packages.md#organization-cases).
 
 ## Refresh a provider's models {/* #refresh-models */}
 

@@ -78,6 +78,23 @@ Use the 3d-assets skill to create a film-ready scene from this conversation and 
 
 Подключённый браузер может генерировать и воспроизводить фильм без переключения вида настольного приложения. Изолированный плеер запрещает внешние запросы, формы, всплывающие окна и управление приложением. Перед передачей откройте сохранённый автономный HTML. Это не открывает другие функции, доступные только на рабочем столе.
 
+## Управление исследовательским фильмом из терминала {/* #film-cli */}
+
+[Подготовьте сеанс и озвучку](#prepare-film). Подставьте идентификаторы проекта, сеанса и ветки. Во всех командах используйте одну ветку и один режим. Доступны **research-explanation**, **operation-replay** и **scene-video**.
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+Повторяйте **status** до завершения текущей задачи. При повторной генерации старый фильм может оставаться доступным. Для остановки замените **status** на **cancel**. Вместо **FILM_ID** укажите **result.filmId** выбранной версии.
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+Для HTML-плеера укажите **./film.html** в **--output** и уберите **--resolution**. Проверьте **bytes** и **sha256** в ответе и воспроизведите файл. [SDK / MCP](../reference/api.md#film-api)
+
 ## Восстанавливаться или восстанавливаться {/* #film-recovery */}
 
 В то время как исследовательский фильм генерирует, его разговор остается в **Active** с видимым статусом фильма. Если диалог с фильмом заблокирован поколением другого собеседника, выберите **Go to conversation**, чтобы открыть этого владельца и проверить прогресс, прежде чем начать другую работу.

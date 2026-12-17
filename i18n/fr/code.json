@@ -1965,5 +1965,11 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "Corrections en cours de tâche, nouvelle tentative, partage de Skills et autorisations des tâches planifiées"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "Recherche PubMed, dictée hors ligne, outils web locaux et pièces jointes"
   }
 }

@@ -1,7 +1,7 @@
 ---
 title: "无界面服务与浏览器访问"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # 无界面服务与浏览器访问
@@ -119,6 +119,14 @@ CLI 应用更新命令仍已移除，不要使用 `open-science update --json`�
 桌面更新可能要求停止已连接的 CLI 服务并转为桌面管理。确认配置和受影响任务后再同意；取消会让原服务继续运行。这不会更新原独立 CLI 程序文件。按占用与恢复提示操作，不要删除锁或配置。
 
 升级后确认版本及原有数据，再检查 `status --json` 和 `doctor --json`。保留凭据存储模式。[1.x 兼容政策](../guides/installation.md#version-compatibility)不保证桌面与后台混用不同版本。另见[官方运行说明](https://github.com/aipoch/open-science/blob/v1.0.5/docs/standalone-runtime.md)、[CLI](cli.md) 和 [Task SDK](api.md)。
+
+## 在同一台电脑的浏览器中工作 {/* #local-web-tools */}
+
+在运行服务的电脑上登录本地网页版。以下功能使用这台电脑的权限，请勿分享本地访问链接。远程浏览器会话不具备这些权限。
+
+在 **Skills** 中扫描 Agent 目录，先阅读技能说明再导入，也可以导出选定的技能。在 **Specialists** 中创建或复制专家，导出前预览内容。可在市场中管理来源、查看下载进度。
+
+根据 Connector 提示填写凭据，或[登录 Team](../guides/providers.md#lab-account)。重试或取消会话交接前，先查看交接历史。导出会话、Notebook、[产物](../guides/files.md#session-artifacts)或可复现性报告后，到浏览器下载位置核对文件。
 
 ## 网页工作区中的 Compute {/* #web-compute */}
 

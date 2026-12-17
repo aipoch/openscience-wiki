@@ -1,8 +1,10 @@
 ---
 title: "저장과 아카이브 작업"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 저장과 아카이브 작업 {/* #storage-and-archived-work */}
 
@@ -26,6 +28,12 @@ last_update:
 | 전체 / 이용 가능한 공간 | 현재 관리된 합계 및 장치 자유로운 공간 | 측정, 설치 요구 사항 없음 |
 
 Disk 사용은 파일 및 실행 시간과 함께 변경됩니다. 관리 제어를 사용하기 전에 각 범주를 검사; 사용 범주는 그 내용이 안전하게 한 행동에서 삭제 될 수 없다는 사실이 아닙니다.
+
+### Notebook 캐시 지우기 {/* #notebook-cache */}
+
+**Settings → Storage**에서 **Clear Notebook caches**를 선택하면 패키지, 모델, 데이터셋 다운로드 캐시가 삭제되고 환경, 파일, 결과는 유지됩니다. 오프라인 작업이 필요하면 다시 다운로드할 수 있을 때까지 기다리세요. **Clear**로 확인하고 확보된 공간을 확인하세요. 사용 중인 파일은 남을 수 있습니다.
+
+<Screenshot src="/img/open-science/v143/caches.webp" alt="다운로드 캐시 삭제 확인 창" width={1440} height={1000} windowBounds={[464, 393, 512, 214]} href="/docs/img/open-science/v143/caches.webp" linkLabel="다운로드 캐시 삭제 확인 창" />
 
 <span id="review-relocation-before-submitting" />
 

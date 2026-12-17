@@ -2898,5 +2898,11 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "运行中补充指令、原地重试、Team 技能共享与定时任务权限"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "PubMed 检索、离线听写、本地网页版与研究包附件"
   }
 }

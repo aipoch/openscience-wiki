@@ -56,7 +56,7 @@ Skillを会話で選択するには、[Skillsの使用](overview.md)を参照し
 
 ## チームのスキルをインストール・共有する {/* #team-skills */}
 
-1. デスクトップで [Team にログイン](../guides/providers.md#lab-account)し、**Resource center → Skills → Marketplace → Team** を開きます。公式カタログしかない場合は接続を確認します。**Category** で絞り込み、バージョン、指示、ファイルを確認します。**Install** でチームから取得し、配布元のダイジェストと照合してインストールします。**Update** 前に上書きされる変更を確認します。
+1. [Team にログイン](../guides/providers.md#lab-account)し、**Resource center → Skills → Marketplace → Team** を開きます。公式カタログしかない場合は接続を確認します。**Category** で絞り込み、バージョン、指示、ファイルを確認します。**Install** でチームから取得し、配布元のダイジェストと照合してインストールします。**Update** 前に上書きされる変更を確認します。
 2. 再配布できる個人スキルから非公開ファイルと認証情報を除き、**Installed** の操作メニューで **Share with team** を選びます。**Display name**、**Description**、**Category**、3 桁組の **Version**（例 1.0.0）を確認します。**Share with team** を確定するとチームにアップロードされます。**Team** で確認し、更新は **Update for team** でバージョンを上げます。
 
 ## 公開マーケットにスキルを申請する {/* #submit-a-skill */}

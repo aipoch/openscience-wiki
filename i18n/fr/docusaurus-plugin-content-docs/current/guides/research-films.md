@@ -78,6 +78,23 @@ L'application web locale authentifiée prend en charge la génération et l'expo
 
 Un navigateur jumelé peut générer et jouer un film sans prendre en charge la vue de session du bureau. Playback utilise un document isolé sans requêtes réseau externes, formulaires, pop-ups ou contrôle d'application. Exportez le lecteur portable HTML lorsque les destinataires ont besoin d'une copie autonome, et rouvrez cette copie avant de partager.
 
+## Gérer un film de recherche dans le terminal {/* #film-cli */}
+
+[Préparez la session et la narration](#prepare-film). Remplacez les identifiants du projet, de la session et de la branche. Gardez la même branche et le même mode pour chaque commande. Choisissez **research-explanation**, **operation-replay** ou **scene-video**.
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+Répétez **status** jusqu’à la fin de la tâche. L’ancien film peut rester disponible pendant la génération. Pour interrompre la tâche, remplacez **status** par **cancel**. Utilisez le **result.filmId** de la version voulue comme **FILM_ID**.
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+Pour le lecteur HTML, indiquez **./film.html** dans **--output** et omettez **--resolution**. Vérifiez **bytes** et **sha256** dans le compte rendu puis lisez le fichier. [SDK / MCP](../reference/api.md#film-api)
+
 ## Régénérer ou récupérer {/* #film-recovery */}
 
 Alors qu'un film de recherche est généré, sa conversation reste en **Active** avec le statut du film visible. Si une boîte de dialogue film est bloquée par une autre génération de conversation, sélectionnez **Go to conversation** pour ouvrir ce propriétaire et inspecter les progrès avant de commencer une autre tâche.

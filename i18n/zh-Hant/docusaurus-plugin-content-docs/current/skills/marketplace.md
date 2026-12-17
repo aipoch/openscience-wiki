@@ -56,7 +56,7 @@ last_update:
 
 ## 安裝和分享團隊技能 {/* #team-skills */}
 
-1. 在桌面版[登入 Team](../guides/providers.md#lab-account)，開啟 **Resource center → Skills → Marketplace → Team**。若只看到官方目錄，先檢查 Team 連線。按 **Category** 篩選，開啟技能核對版本、指令和檔案。按 **Install** 會從團隊伺服器下載，應用程式會先對照發佈者提供的摘要驗證安裝包。看到 **Update** 時，先檢查本機變更，避免檔案被覆寫。
+1. [登入 Team](../guides/providers.md#lab-account)，開啟 **Resource center → Skills → Marketplace → Team**。若只看到官方目錄，先檢查 Team 連線。按 **Category** 篩選，開啟技能核對版本、指令和檔案。按 **Install** 會從團隊伺服器下載，應用程式會先對照發佈者提供的摘要驗證安裝包。看到 **Update** 時，先檢查本機變更，避免檔案被覆寫。
 2. 在 **Installed** 找到有權散布的個人技能，開啟操作選單，選 **Share with team**。事先移除私人檔案和憑證。核對 **Display name**、**Description** 和 **Category**，在 **Version** 填寫三段式版本號，如 1.0.0。確認 **Share with team** 後，技能包會上傳至團隊伺服器。回到 **Team** 核對發佈版本。之後發佈變更時，選 **Update for team** 並提高版本號。
 
 ## 向公開市場提交 Skill {/* #submit-a-skill */}

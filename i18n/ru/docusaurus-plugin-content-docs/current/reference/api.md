@@ -1,7 +1,7 @@
 ---
 title: "Задание SDK и местный API"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Задание SDK и местный API {/* #task-sdk-and-local-api */}
@@ -189,6 +189,17 @@ console.log(state);
 [Источник SDK](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/index.mjs), [Контракты SDK](https://github.com/aipoch/open-science/blob/v0.26.0/packages/open-science/README.md). [CLI](./cli.md) для автоматизации оболочки и [Безголовый сервис](./server.md) для обнаружения / жизненного цикла.
 
 Источники: [подписи](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.d.ts), [маршруты](https://github.com/aipoch/open-science/blob/v0.27.0/packages/open-science/index.mjs). См. [Поля управления CLI](cli.md#manage-connectors-and-credentials) для конфигурационных и диагностических границ.
+
+## Исследовательские фильмы {/* #film-api */}
+
+Для [фильма](../guides/research-films.md#film-cli) используйте полученные **projectId**, **sessionId**, **branchId** и **mode**. Для отмены через SDK или MCP передайте **progress.startedAt** как **expectedStartedAt**. Для экспорта укажите **filmId** и **format** со значением **html** или **mp4**.
+
+| CLI | SDK | MCP | HTTP |
+| --- | --- | --- | --- |
+| `generate` | `generateSessionFilm` | `generate_session_film` | `POST /api/v1/sessions/:id/film/generate` |
+| `status` | `getSessionFilm` | `get_session_film` | `POST /api/v1/sessions/:id/film/status` |
+| `cancel` | `cancelSessionFilm` | `cancel_session_film` | `POST /api/v1/sessions/:id/film/cancel` |
+| `export` | `exportSessionFilm` | `export_session_film` | `POST /api/v1/sessions/:id/film/export` |
 
 ## Незапланированные задания {/* #unattended-runs */}
 

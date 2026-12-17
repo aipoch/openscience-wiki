@@ -1,7 +1,7 @@
 ---
 title: "집중된 저널 클럽 읽기 팩 준비"
 last_update:
-  date: '2026-09-16'
+  date: '2026-12-17'
 ---
 
 # 집중된 저널 클럽 읽기 팩 준비 {/* #prepare-a-focused-journal-club-reading-pack */}
@@ -38,7 +38,7 @@ them automatically. Stop before downloading PDFs. Keep everything in English.
 
 ## 검토 및 후보를 저장 {/* #review-and-save-the-candidates */}
 
-**Library → Inbox**을 엽니다. DOI, 저자, 연도 및 출판사 페이지를 비교하기 위해 제목을 선택하십시오. 관련 기록을 받아들이고, 비분명 한 번의 권총을 떠나고, 불분명 한 것을 멸망합니다. **Search references** 필터 저장 된 라이브러리; 대화에서 온라인 발견 시작.
+**Library → Inbox**에서 후보의 DOI, 저자, 연도, 출판사 페이지를 확인하세요. 관련 논문은 **Accept**, 관련 없는 논문은 **Dismiss**를 선택하고 불확실한 항목은 보류하세요. **Search references**는 기존 문헌만 필터링합니다. 직접 검색하려면 [라이브러리의 PubMed](../guides/library.md#pubmed-search)를 이용하세요.
 
 전체 텍스트가 추가되지 않을 수있는 첫 번째 선택 포함 된 종이. 이 회의 사용 읽기 쉬운 소스를 만들기 위해, 예를 들어 유지 Lang과 같은 주제 내에서 4 개의 교체에 대한 검색 :
 

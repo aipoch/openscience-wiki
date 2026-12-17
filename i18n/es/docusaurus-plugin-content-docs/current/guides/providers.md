@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # Proveedor y configuración del modelo local {/* #provider-and-local-model-setup */}
@@ -283,11 +285,13 @@ Espera la verificación de conexión y los modelos descubiertos de la cuenta. Se
 
 Lab ahora se llama **Team**. Tras actualizar, vuelve a introducir la dirección del servidor e inicia sesión una vez. Los casos y Skills siguen en el mismo servidor.
 
-Utilice la aplicación de escritorio y la dirección del servidor Team suministrada por su organización. En **Settings → Team → Connection**, introduzca **Server address**, utilice **Test connection**, luego **Save**. Elija **Sign in with browser**, complete el registro de su organización y vuelva a Open-Science. La ficha de autorización se cierra cuando el registro termina.
+En el equipo que ejecuta Open-Science, abre la aplicación de escritorio o la [web local](../reference/server.md#local-web-tools). En **Settings → Team → Connection** introduce la dirección de tu organización en **Server address**, pulsa **Test connection** y después **Save**. Elige **Sign in with browser**. Mantén abierta la página de origen y vuelve a ella tras autorizar el acceso. Las sesiones web remotas no permiten este inicio de sesión.
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="Dirección de Team y prueba de conexión en la web local" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="Dirección de Team y prueba de conexión en la web local" />
 
 Compruebe la cuenta, asignado **Modelos** y **Uso**. Seleccione un modelo de Team disponible en los controles del modelo y envíe una pequeña solicitud. **Refresh models** actualiza la lista asignada; una lista vacía significa que esta cuenta no tiene modelos asignados de Team, no que sus otros proveedores desaparecieron.
 
-Las solicitudes utilizando un modelo Team pasan por el servidor Team configurado. La versión del navegador no proporciona Team sign-in. El intercambio de casos de organización se describe en [paquetes de investigación](research-packages.md#organization-cases).
+Las solicitudes a modelos de Team pasan por tu servidor Team. Consulta [cómo compartir casos en Team](research-packages.md#organization-cases).
 
 ## Refrescar los modelos de un proveedor {/* #refresh-models */}
 

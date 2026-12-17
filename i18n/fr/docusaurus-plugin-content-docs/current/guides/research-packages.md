@@ -31,9 +31,13 @@ Les paquets exportés par **v0.33.0** incluent les métadonnées **RO-Crate 1.1*
 
 Utilisez **v0.33.0 ou un lecteur compatible ultérieur** pour ouvrir ces nouvelles exportations : ils déclarent la capacité requise de `ro-crate`. Mettre à jour une ancienne application de réception avant d'importer; le renommage ou la suppression des métadonnées n'est pas une correction de compatibilité. Les anciens paquets existants restent lisibles sans migration.
 
+Si vous joignez des fichiers, conseillez au destinataire la version v1.4.3 ou une version compatible. Le paquet de l’[exemple de liste de lecture](#package-files) nécessite `attachment` et `ro-crate`.
+
 Ces métadonnées se déplacent à l'intérieur du paquet `.science`. Il ne redirige pas les calculs, n'accorde pas d'accréditation ou ne remplace pas le [contrôle de reproductibilité sur une version d'artefact](reproducibility.md).
 
 ## Exportation d'un dossier de recherche {/* #export-the-session */}
+
+Avant d’exporter une session ou de publier un cas Team, vérifiez les fichiers et les recherches web. Les requêtes, liens, extraits des fournisseurs et textes des pages consultées peuvent accompagner la session. Suspendez le partage si ces données sont confidentielles.
 
 1. Terminer ou arrêter le travail pendant la session. Ouvrez son menu et choisissez **Export → Export Session package**.
 2. Examiner la portée de l'exportation et les limites de contenu ou de taille omises.
@@ -56,9 +60,23 @@ Choisissez **Essential export**, vérifiez le contenu et la taille estimée, pui
 
 ![Options d'exportation réelles de la session du CQ et taille estimée](/img/open-science/v0311/package-export.webp)
 
+### Ajouter des fichiers complémentaires {/* #package-files */}
+
+1. Dans la fenêtre d’export, ouvrez **Attachments → Files**. Choisissez **Upload files** ou **Upload folder** dans le menu. Séparez les entrées des résultats avec **New category** et **Move to category**. Vérifiez les fichiers ignorés.
+2. Dans **introduction.md**, précisez l’ordre de lecture en Markdown. Tapez **@** pour lier un fichier et vérifiez avec **Preview**. Attendez l’enregistrement des pièces jointes avant de choisir la destination.
+3. Après l’import, filtrez les fichiers du projet par **Science package attachments**. Consultez un fichier en lecture seule ou copiez-le dans une conversation. Les fichiers suivent aussi les forks et les nouveaux exports.
+
+<p className="example-label"><strong>Exemple pratique</strong> Transmettre l’ordre de lecture PRISMA</p>
+
+Pour les [deux articles PubMed](library.md#pubmed-search), placez **reading-order.md** dans **Reading notes**. Avec **introduction.md**, le paquet affiche deux fichiers.
+
+<Screenshot src="/img/open-science/v143/package.webp" alt="Présentation et fichier de la catégorie Reading notes avant export" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="Présentation et fichier de la catégorie Reading notes avant export" />
+
+<Screenshot src="/img/open-science/v143/readonly.webp" alt="Pièces jointes importées et aperçu de introduction.md" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="Pièces jointes importées et aperçu de introduction.md" />
+
 ## Importation dans un projet {/* #import-and-inspect-a-package */}
 
-Sur la page **New conversation** vide d'un projet, choisissez **Importer une recherche précédente** et sélectionnez un fichier `.science` ou faites glisser le fichier sur cette page. L'attachement d'un fichier à une conversation existante n'est pas le flux d'importation de paquets de recherche. Examiner le projet cible et le contenu dans l'aperçu d'importation, confirmer et attendre l'achèvement avant d'ouvrir l'enregistrement en lecture seule.
+Dans **New conversation**, choisissez **Import previous research** ou déposez ou collez un seul fichier `.science`. Si la destination est libre, choisissez un projet existant ou **New project** dans **Destination project**. Vérifiez le résumé et confirmez avec **Import**. Vous pouvez fermer le panneau de progression puis le rouvrir sans interrompre l’import.
 
 ![Importer des recherches antérieures sur la page de conversation vide](/img/open-science/v0341/package-entry.webp)
 
@@ -200,7 +218,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 Le délai par défaut est d’une heure ; **--timeout-ms** permet de l’allonger. Vérifiez le chemin et le fichier produits.
 
-Consultez le [contrat CLI v1.4.2](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md) pour les paramètres des outils.
+Consultez le [contrat CLI v1.4.3](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md) pour les paramètres des outils.
 
 ## Trouver un cas de recherche dans Partage du marché {/* #use-case-gallery */}
 
@@ -229,7 +247,7 @@ Si une importation est annulée, ne la traitez pas comme terminée. Si un timeou
 
 ## Partager et importer des cas Team {/* #organization-cases */}
 
-D'abord [connectez-vous à Team](providers.md#lab-account) dans l'application de bureau et de confirmer votre organisation. Dans le **Cas d’utilisation** de la page d'accueil, choisissez **Team**. Recherche par nom de cas ou son code de partage de huit caractères. Ouvrez le dossier, inspectez son auteur, le résumé du paquet, les fichiers inclus et les omissions, puis choisissez **Importer** et examinez le projet de destination. Attendez que l'importation se termine avant d'ouvrir le dossier reçu; utilisez **Fork to continue** pour une nouvelle analyse.
+[Connectez-vous à Team](providers.md#lab-account). Vérifiez votre organisation. Dans le **Cas d’utilisation** de la page d'accueil, choisissez **Team**. Recherche par nom de cas ou son code de partage de huit caractères. Ouvrez le dossier, inspectez son auteur, le résumé du paquet, les fichiers inclus et les omissions, puis choisissez **Importer** et examinez le projet de destination. Attendez que l'importation se termine avant d'ouvrir le dossier reçu; utilisez **Fork to continue** pour une nouvelle analyse.
 
 Pour partager votre propre session, ouvrez sa boîte de dialogue d'exportation recherche-paquet et examinez le contenu sélectionné. Choisissez **Export and upload**, entrez **Case name** et **Description**, puis **Confirm and upload**. Cela envoie le paquet sélectionné directement au serveur Team configuré pour votre organisation. Attendez **Session package uploaded** avant de copier son **Share code**. Vérifiez le paquet pour le matériel que vous ne devriez pas partager avant de confirmer; se connecter seul ne télécharge pas une session.
 

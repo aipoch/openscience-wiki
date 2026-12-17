@@ -4,6 +4,8 @@ last_update:
   date: '2026-12-17'
 ---
 
+import Screenshot from '@site/src/components/Screenshot';
+
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 # Anbieter und lokales Modell-Setup {/* #provider-and-local-model-setup */}
@@ -283,11 +285,13 @@ Warten Sie auf die Verbindungsüberprüfung und die entdeckten Modelle des Konto
 
 Lab heißt jetzt **Team**. Geben Sie nach dem Update einmal die Serveradresse erneut ein und melden Sie sich an. Fälle und Skills bleiben auf dem bisherigen Server.
 
-Verwenden Sie die Desktop-App und die Team-Server-Adresse, die von Ihrer Organisation bereitgestellt wird. Geben Sie in **Settings → Team → Connection** **Server address** ein, verwenden Sie **Test connection**, dann **Save**. Wählen Sie **Sign in with browser**, schließen Sie die Anmeldung Ihrer Organisation ab und kehren Sie zu Open-Science zurück. Der Autorisierungs-Tab wird geschlossen, wenn die Anmeldung abgeschlossen ist.
+Öffnen Sie auf dem Rechner mit Open-Science die Desktop-App oder die [lokale Web-App](../reference/server.md#local-web-tools). Geben Sie unter **Settings → Team → Connection** die **Server address** Ihrer Organisation ein. Wählen Sie **Test connection**, **Save** und **Sign in with browser**. Lassen Sie die Ausgangsseite offen und kehren Sie nach der Autorisierung dorthin zurück. Über eine entfernte Websitzung ist diese Anmeldung nicht möglich.
+
+<Screenshot src="/img/open-science/v143/team.webp" alt="Team-Serveradresse und Verbindungstest in der lokalen Web-App" width={1440} height={1000} windowBounds={[240, 156, 960, 323]} href="/docs/img/open-science/v143/team.webp" linkLabel="Team-Serveradresse und Verbindungstest in der lokalen Web-App" />
 
 Überprüfen Sie das Konto, **Modelle** und **Verwendung** zugewiesen. Wählen Sie in den Modellsteuerelementen ein verfügbares Team-Modell aus und senden Sie eine kleine Anfrage. **Refresh models** aktualisiert die zugewiesene Liste; eine leere Liste bedeutet, dass dieses Konto keine zugewiesenen Team-Modelle hat, nicht dass Ihre anderen Anbieter verschwunden sind.
 
-Anfragen mit einem Team-Modell gehen über den konfigurierten Team-Server. Die Browserversion bietet keine Team-Anmeldung. Die Organisations-Case-Sharing wird in [Forschungspakete](research-packages.md#organization-cases) beschrieben.
+Anfragen an Team-Modelle laufen über Ihren Team-Server. Siehe [Team-Beispiele teilen](research-packages.md#organization-cases).
 
 ## Erfrischen Sie die Modelle eines Anbieters {/* #refresh-models */}
 

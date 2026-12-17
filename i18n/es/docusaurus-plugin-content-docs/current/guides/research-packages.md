@@ -31,9 +31,13 @@ Los paquetes exportados por **v0.33.0** incluyen metadatos **RO-Crate 1.1** en `
 
 Utilice **v0.33.0 o un lector compatible más tarde** para abrir estas nuevas exportaciones: declaran la capacidad necesaria de `ro-crate`. Actualizar una aplicación receptora anterior antes de importar; renombrar o eliminar los metadatos no es una solución de compatibilidad. Los paquetes antiguos existentes siguen siendo legibles sin migración.
 
+Si añades archivos, pide al destinatario que use v1.4.3 o una versión compatible. El paquete del [ejemplo de lectura](#package-files) requiere tanto `attachment` como `ro-crate`.
+
 Este metadato viaja dentro del paquete `.science`. No reequilibra los cálculos, otorga credenciales o reemplaza el [verificación de la reproducibilidad en una versión del artefacto](reproducibility.md).
 
 ## Exportar un paquete de investigación {/* #export-the-session */}
+
+Antes de exportar la sesión o subir un caso a Team, revisa los archivos y la investigación web. Pueden incluirse consultas, enlaces, extractos de proveedores y textos de páginas recuperadas. Detén el envío si hay contenido confidencial.
 
 1. Terminar o dejar de trabajar en la sesión. Abra su menú y elija **Export → Export Session package**.
 2. Revise el alcance de la exportación y cualquier contenido omitido o límites de tamaño.
@@ -56,9 +60,23 @@ Elija **Essential export**, compruebe el contenido y el tamaño estimado, luego 
 
 ![Opciones de exportación y tamaño estimado del período de sesiones](/img/open-science/v0311/package-export.webp)
 
+### Añadir archivos complementarios {/* #package-files */}
+
+1. En el cuadro de exportación abre **Attachments → Files**. Elige **Upload files** o **Upload folder** en el menú. Separa entradas y resultados con **New category** y **Move to category**. Comprueba qué archivos se omitieron.
+2. En **introduction.md**, explica el orden de lectura en Markdown. Escribe **@** para enlazar un archivo y comprueba **Preview**. Espera a que se guarden los adjuntos antes de elegir el destino.
+3. Tras importar, filtra los archivos del proyecto por **Science package attachments**. Abre la vista previa de solo lectura o copia el archivo en un chat. Los adjuntos se conservan al crear una bifurcación o volver a exportar.
+
+<p className="example-label"><strong>Ejemplo práctico</strong> Compartir el orden de lectura de PRISMA</p>
+
+Para los [dos artículos de PubMed](library.md#pubmed-search), añade **reading-order.md** a **Reading notes**. Junto con **introduction.md** aparecen dos archivos.
+
+<Screenshot src="/img/open-science/v143/package.webp" alt="Introducción y archivo de Reading notes al exportar" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="Introducción y archivo de Reading notes al exportar" />
+
+<Screenshot src="/img/open-science/v143/readonly.webp" alt="Adjuntos importados y vista previa de introduction.md" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="Adjuntos importados y vista previa de introduction.md" />
+
 ## Importar en un proyecto {/* #import-and-inspect-a-package */}
 
-En la página **New conversation** vacía de un proyecto, elija **Importar investigación anterior** y seleccione un archivo `.science`, o arrastre el archivo en esa página. Adjuntar un archivo a una conversación existente no es el flujo de importación de paquetes de investigación. Revise el proyecto objetivo y el contenido en la vista previa de importación, confirme y espere a que se complete antes de abrir el registro de sólo lectura.
+En **New conversation** elige **Import previous research** o arrastra o pega un solo archivo `.science`. Si no hay destino asignado, elige un proyecto existente o **New project** en **Destination project**. Revisa el resumen y confirma con **Import**. Puedes cerrar el panel de progreso y volver a abrirlo sin interrumpir la importación.
 
 ![Importar investigación previa en la página de conversación vacía](/img/open-science/v0341/package-entry.webp)
 
@@ -200,7 +218,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 El plazo predeterminado es una hora; **--timeout-ms** permite ampliarlo. Compruebe la ruta y el archivo guardado.
 
-Consulte los parámetros en el [contrato CLI de v1.4.2](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md).
+Consulte los parámetros en el [contrato CLI de v1.4.3](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md).
 
 ## Encontrar un caso de investigación en Compartir mercado {/* #use-case-gallery */}
 
@@ -229,7 +247,7 @@ Si se cancela una importación, no la trate como completada. Si un tiempo deja s
 
 ## Compartir e importar casos de Team {/* #organization-cases */}
 
-Primero [ingrese a Team](providers.md#lab-account) en la aplicación de escritorio y confirmar su organización. En la página de inicio **Casos de uso**, elija **Team**. Búsqueda por nombre de caso o su código de participación de ocho caracteres. Abra el caso, inspeccione a su autor, resumen de paquetes, incluye archivos y omisiones, luego elija **Importar** y revise el proyecto de destino. Esperar a que la importación termine antes de abrir el registro recibido; use **Fork to continue** para un nuevo análisis.
+[Inicia sesión en Team](providers.md#lab-account). Comprueba tu organización. En la página de inicio **Casos de uso**, elija **Team**. Búsqueda por nombre de caso o su código de participación de ocho caracteres. Abra el caso, inspeccione a su autor, resumen de paquetes, incluye archivos y omisiones, luego elija **Importar** y revise el proyecto de destino. Esperar a que la importación termine antes de abrir el registro recibido; use **Fork to continue** para un nuevo análisis.
 
 Para compartir su propia sesión, abra su diálogo de exportación de paquetes de investigación y revise el contenido seleccionado. Elija **Export and upload**, entre **Case name** y **Description**, luego **Confirm and upload**. Esto envía el paquete seleccionado directamente al servidor Team configurado para su organización. Espera a **Session package uploaded** antes de copiar su **Share code**. Revise el paquete para el material que no debe compartir antes de confirmar; Firmar solo no sube una sesión.
 

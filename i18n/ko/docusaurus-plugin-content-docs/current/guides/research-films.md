@@ -78,6 +78,23 @@ Use the 3d-assets skill to create a film-ready scene from this conversation and 
 
 페어링한 브라우저에서도 데스크톱 세션 화면을 바꾸지 않고 생성·재생할 수 있습니다. 격리된 플레이어는 외부 네트워크 요청, 폼, 팝업과 앱 제어를 허용하지 않습니다. 독립적인 사본이 필요하면 HTML 플레이어를 내보내고 공유 전에 다시 열어 확인하세요. 연구 영상 지원이 다른 데스크톱 전용 기능까지 웹에 제공하는 것은 아닙니다.
 
+## 터미널에서 연구 영상 관리 {/* #film-cli */}
+
+[세션과 내레이션을 준비](#prepare-film)하고 프로젝트, 세션, 브랜치 ID를 실제 값으로 바꾸세요. 모든 명령에서 같은 브랜치와 모드를 사용하세요. **research-explanation**, **operation-replay**, **scene-video** 중 선택하세요.
+
+```bash
+open-science session film generate SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+open-science session film status SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --json
+```
+
+현재 작업이 끝날 때까지 **status**로 확인하세요. 다시 생성하는 동안 이전 영상이 표시될 수 있습니다. 중단하려면 **status**를 **cancel**로 바꾸세요. 내보낼 버전의 **result.filmId**를 **FILM_ID**에 넣으세요.
+
+```bash
+open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH_ID --mode operation-replay --film-id FILM_ID --output ./film.mp4 --resolution 1080p --json
+```
+
+HTML 플레이어는 **--output**에 **./film.html**을 지정하고 **--resolution**을 생략하세요. 결과에서 **bytes**와 **sha256**을 확인한 후 재생하세요. [SDK / MCP](../reference/api.md#film-api)
+
 ## 재생 또는 복구 {/* #film-recovery */}
 
 연구 영화가 생성되는 동안, 영화 상태가 눈에 보이는 **Active**의 대화 체재. 다른 대화의 세대에 의해 차단 된 영화 대화 상자가 있다면, **Go to conversation**을 선택하여 소유자를 열고 다른 일을 시작하기 전에 진행 상황을 검사합니다.

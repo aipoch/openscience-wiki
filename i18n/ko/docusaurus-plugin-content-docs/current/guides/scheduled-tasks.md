@@ -20,7 +20,7 @@ import Screenshot from '@site/src/components/Screenshot';
 2. 인식 가능한 **Name**를 입력합니다. **Action → Send a message** 또는 **Run a script**를 선택하십시오.
 3. 메시지를 위해, **Instructions** 아래 작업을 작성. **How to run**의 밑에, **Continue an existing conversation** 또는 **New conversation for each run**를 선택하십시오. **Target conversation**를 선택하세요.
 4. 스크립트의 경우 기존 대화와 **Language**: Python, R 또는 Shell을 선택하십시오. 완전한 **Script**를 입력하십시오. 이전 커널에서 임시 변수에 의존하지 마십시오. 필요한 입력을 명시적으로로드하십시오.
-5. **Repeat**를 **Once**, **Fixed interval**, **Daily** 또는 **Weekly**에 설치하십시오. 시작 시간, 간격 또는 평일을 적용 가능한 한 다음 **Time zone** 및 **Next run**를 확인하십시오.
+5. **Repeat**를 **Once**, **Fixed interval**, **Daily** 또는 **Weekly**에 설치하십시오. 시작 시간, 간격 또는 평일을 적용 가능한 한 다음 **Time zone** 및 **Next run**를 확인하십시오. **Today**는 작업 시간대를 따릅니다. 저장 전에 날짜를 확인하세요.
 6. **Execution permissions**를 확인하세요. 새 작업의 **New conversation for each run**은 기본적으로 **Full access**여서 명령, 파일 편집, Notebook 코드 및 네트워크 요청을 승인 없이 실행합니다. 텍스트 요약에는 **Existing permissions only**를 선택하세요. **Auto**는 대상 작업을 자동 허용합니다. 두 모드 모두 승인이 더 필요한 작업은 거절합니다. 기존 설정은 유지되며 **Follow conversation permissions**는 대상 대화의 권한을 따릅니다. 저장 후 권한, 자격 증명과 네트워크 규칙을 확인하세요.
 7. **Advanced**의 밑에, 선택적으로 끝 시간 또는 최대 뛰기 조사를 놓으십시오. 스크립트의 경우, 실행 timeout을 검토합니다. **Create**를 선택하고 저장된 작업을 확인하고 다음 실행을 확인합니다.
 

@@ -1954,5 +1954,11 @@
   },
   "docs.outline.reference.v142.scope": {
     "message": "실행 중 지시 변경, 재시도, Team 스킬 공유 및 예약 작업 권한"
+  },
+  "docs.outline.reference.v143.title": {
+    "message": "v1.4.3"
+  },
+  "docs.outline.reference.v143.scope": {
+    "message": "PubMed 검색, 오프라인 받아쓰기, 로컬 웹 도구 및 연구 패키지 첨부 파일"
   }
 }

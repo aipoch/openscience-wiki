@@ -1,8 +1,10 @@
 ---
 title: "貯蔵およびアーカイブされた仕事"
 last_update:
-  date: '2026-11-20'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 貯蔵およびアーカイブされた仕事 {/* #storage-and-archived-work */}
 
@@ -26,6 +28,12 @@ last_update:
 | 合計/空き容量 | 現在の管理された合計および装置自由なスペース | 測定、ない設置条件 |
 
 ファイルとランタイムでディスクの使用状況が変更されます。 管理制御を使用する前に各カテゴリを点検して下さい; 使用カテゴリは、そのコンテンツが1つのアクションで安全に削除することができることを意味するものではありません。
+
+### Notebook のキャッシュを削除する {/* #notebook-cache */}
+
+**Settings → Storage** の **Clear Notebook caches** はダウンロードしたパッケージ、モデル、データセットのキャッシュを削除し、環境、ファイル、結果を残します。オフラインで使うなら再取得できるまで待ちます。**Clear** で確定し、解放された容量を確認します。使用中のファイルは残る場合があります。
+
+<Screenshot src="/img/open-science/v143/caches.webp" alt="キャッシュ削除前の確認画面" width={1440} height={1000} windowBounds={[464, 393, 512, 214]} href="/docs/img/open-science/v143/caches.webp" linkLabel="キャッシュ削除前の確認画面" />
 
 <span id="review-relocation-before-submitting" />
 
