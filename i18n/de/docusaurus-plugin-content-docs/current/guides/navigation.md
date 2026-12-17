@@ -1,8 +1,10 @@
 ---
 title: "Navigation und Suche"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Navigation und Suche {/* #navigation-and-search */}
 
@@ -32,6 +34,20 @@ In einem Arbeitsbereich kehrt **All projects** zu Home zurück. Das Projektnamen
 Der Arbeitsbereich verfügt über eine Session Sidebar, eine Konversation und einen optionalen Vorschaubereich. **Files** öffnet die Dateibibliothek; **Library** öffnet Referenzen; **Open notebook** öffnet aufgezeichnete Ausführung. Wählen Sie eine Vorschau-Registerkarte, um die sichtbare Datei zu ändern. Das Öffnen eines anderen Ergebnisses kann einen Tab hinzufügen, während zuvor geöffnete Tabs verfügbar bleiben.
 
 Ziehen Sie den **Resize left panel**- oder **Resize right panel**-Teiler, um Platz zuzuweisen. Kollabieren der Seitenleiste oder des Vorschaufelds beim Lesen von breiten Inhalten; Öffnen Sie es mit der entsprechenden Kantensteuerung wieder. Das sind Layout-Änderungen. Sie stornieren keine laufende Aufgabe, löschen eine Datei oder entfernen den Versionsverlauf. Vollbild-Datei-Browsing und Vollbild-Vorschau sind separate Kontrollen; Schließen Sie die korrekte Oberfläche, um zum vorherigen Layout zurückzukehren.
+
+### Gespräche und Vorschauen in Tabs anordnen {/* #workspace-tabs */}
+
+<p className="example-label"><strong>Praxisbeispiel</strong> Zwei Fragen für die Besprechung vergleichen</p>
+
+1. Fragen Sie im Projekt nach dem Studiendesign. Besprechen Sie über **New** das Ergebnis und lassen Sie eine Rückfrage im Entwurf stehen. Bei nur einem Bereich öffnet **Files** den rechten.
+
+   <Screenshot src="/img/open-science/v144/opened.webp" alt="Zwei Gesprächs-Tabs links und Files rechts" width={1440} height={1000} windowBounds={[12, 8, 1416, 346]} href="/docs/img/open-science/v144/opened.webp" linkLabel="Zwei Gesprächs-Tabs links und Files rechts" />
+
+2. Ziehen Sie den zweiten Tab oben rechts neben **Files**. Prüfen Sie vor dem Senden den Entwurf rechts. Auch Vorschauen lassen sich verschieben. Speichern Sie Änderungen auf Nachfrage. Aktionen der Vorschau bleiben dem ursprünglichen Gespräch zugeordnet.
+
+   <Screenshot src="/img/open-science/v144/compare.webp" alt="Studiendesign links, Ergebnisse und Entwurf rechts" width={1440} height={1000} windowBounds={[249, 8, 1182, 981]} href="/docs/img/open-science/v144/compare.webp" linkLabel="Studiendesign links, Ergebnisse und Entwurf rechts" />
+
+Die Anordnung wird je Projekt gespeichert. Ein Bereich bleibt offen. Bei fokussiertem Tab wechseln Sie mit **← / →**, springen mit **Home / End** an den Rand und schließen den Tab mit **Delete**.
 
 ## Wählen Sie den richtigen Suchumfang {/* #choose-the-right-search-scope */}
 

@@ -1956,5 +1956,11 @@
   },
   "docs.outline.reference.v143.scope": {
     "message": "Búsqueda en PubMed, dictado sin conexión, herramientas web locales y adjuntos"
+  },
+  "docs.outline.reference.v144.title": {
+    "message": "v1.4.4"
+  },
+  "docs.outline.reference.v144.scope": {
+    "message": "Pestañas, dictado en la web local y carpetas de recursos en paquetes"
   }
 }

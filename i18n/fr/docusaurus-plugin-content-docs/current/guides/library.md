@@ -177,7 +177,7 @@ Cliquez sur **Import references**, attendez **Import complete**, inspectez Creat
 
 ## Ajouter des références à partir des identifiants ou des liens {/* #doi-link-import */}
 
-**View examples** montre les formats de lien DOI, DOI, identifiant arXiv, PMID et PMCID. Suivez chaque ligne et utilisez **Retry** pour relancer uniquement celle-ci. Filtrez les conflits et les entrées invalides avant l’import.
+**View examples** montre les formats de lien DOI, DOI, identifiant arXiv, PMID et PMCID. Suivez chaque ligne et utilisez **Retry** pour relancer uniquement celle-ci. Filtrez les conflits et les entrées invalides avant l’import. Identifiez la source. Sans résultat Crossref, vérifiez le DOI. Après un délai dépassé ou une limitation de débit, attendez et relancez seulement cette ligne.
 
 
 1. **Library → All references → Add → Add from identifiers or links**

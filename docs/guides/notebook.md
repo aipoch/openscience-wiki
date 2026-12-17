@@ -308,6 +308,8 @@ Open the project's Compute view and inspect the local process monitor. Match the
 
 Use **Process tree** for details and **Terminate** only for an owned task you intend to stop. This can interrupt execution and discard the live kernel's variables. A saved Notebook record is not erased by stopping a process, but unfinished output is not a completed result. If cleanup reports a problem and offers **Retry cleanup**, inspect the state before retrying. Reload the required inputs before rerunning code in a fresh kernel.
 
+If the app cannot confirm that the cell’s process ended, the network closed or temporary files were removed, check the indicated step. Choose **Retry stop** before running the cell again.
+
 For repeated executions, use [scheduled tasks](scheduled-tasks.md) after completing a manual run.
 
 ## Manage Notebook memory and resources {/* #memory-resources */}

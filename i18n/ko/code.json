@@ -1960,5 +1960,11 @@
   },
   "docs.outline.reference.v143.scope": {
     "message": "PubMed 검색, 오프라인 받아쓰기, 로컬 웹 도구 및 연구 패키지 첨부 파일"
+  },
+  "docs.outline.reference.v144.title": {
+    "message": "v1.4.4"
+  },
+  "docs.outline.reference.v144.scope": {
+    "message": "작업 공간 탭, 로컬 웹 받아쓰기, 연구 패키지 리소스 폴더"
   }
 }

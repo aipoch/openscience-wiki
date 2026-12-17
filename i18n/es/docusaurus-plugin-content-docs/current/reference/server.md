@@ -102,7 +102,7 @@ Utilice almacenamiento persistente cuando la configuración debe sobrevivir el r
 
 Si el navegador o el trabajo automatizado debe continuar después de dejar el escritorio, inicie explícitamente el mismo perfil primero. Cerrar una ventana a la bandeja no es renunciar. Terminar la investigación activa antes de una parada de servicio completo, luego comprobar `status --json`.
 
-Un escritorio desconectado ofrece **Reconnect** y **Quit app**. Reconnect no vuelve a presentar trabajo. Seguir [recuperación](../guides/troubleshooting.md#connection-recovery), e inspeccionar operaciones cuyas respuestas se perdieron antes de reintentar.
+Espera al servicio local. **Retry** comprueba primero si está activo. Si Windows ofrece **Quit and reopen** tras fallar la recuperación, guarda antes los borradores accesibles. Al volver a conectar, revisa la tarea antes de enviarla de nuevo. [Recuperar la conexión de escritorio](../guides/troubleshooting.md#connection-recovery).
 
 ### Reconectar después de un apagado de escritorio interrumpido {/* #desktop-service-recovery */}
 
@@ -123,6 +123,8 @@ Después de actualizar, confirme la versión y los datos originales, luego inspe
 ## Trabajar en el navegador del mismo equipo {/* #local-web-tools */}
 
 Inicia sesión en la web local desde el equipo que ejecuta el servicio. Las herramientas utilizan sus permisos. Mantén privado el enlace de acceso. Las sesiones remotas no disponen de estos controles.
+
+[Dictar en la aplicación web local](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 En **Skills**, examina las carpetas del agente y lee las instrucciones antes de importar. También puedes exportar habilidades. En **Specialists**, crea o duplica un especialista y revisa el paquete antes de exportarlo. Gestiona las fuentes y sigue las descargas en el mercado.
 

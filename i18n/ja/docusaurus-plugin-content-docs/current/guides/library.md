@@ -177,7 +177,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
 ## 識別子またはリンクから参照を追加する {/* #doi-link-import */}
 
-**View examples** で DOI リンク、DOI、arXiv ID、PMID、PMCID の形式を確認します。各行の状態を見て、**Retry** でその行だけ再検索します。取り込み前に競合や無効な項目を絞り込みます。
+**View examples** で DOI リンク、DOI、arXiv ID、PMID、PMCID の形式を確認します。各行の状態を見て、**Retry** でその行だけ再検索します。取り込み前に競合や無効な項目を絞り込みます。 失敗した情報源を確認します。Crossref に一致がなければ DOI を確認し、タイムアウトや利用制限なら時間を置いてその行だけ再試行します。
 
 
 1. **Library → All references → Add → Add from identifiers or links**

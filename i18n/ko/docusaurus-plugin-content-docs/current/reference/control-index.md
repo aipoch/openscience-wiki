@@ -57,6 +57,7 @@ last_update:
 | 세션 작업 | Pin/Unpin, Edit..., 모든 artifacts 다운로드, 노트북보기, 수출 대화 ..., Archive, Delete |
 | 메시지, 설정, GitHub | 알림, 설정, 또는 공식 저장소 열기 |
 | 왼쪽 / 오른쪽, 붕괴 미리보기 | 패널 또는 붕괴 미리보기를 조정 |
+| Sessions / Open previews | [탭으로 대화와 미리보기 정리](../guides/navigation.md#workspace-tabs) |
 
 ## 대화 및 작곡 {/* #conversation-and-composer */}
 
@@ -73,6 +74,7 @@ last_update:
 | 모델 | 능동태 모델, Reasoning 노력 | 나중에 요청을 위해 모델 또는 노력 변경 |
 | 큐 / 종료 | Queue edit/delete/reorder, 지금, 보내기, 계획 먼저, 사이드 채팅, 지점, 정지 | 단계 또는 후속 제출, 모드를 선택, 또는 현재 실행 중지 |
 | macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [오프라인으로 초안 받아쓰기](../guides/composer.md#dictation) |
+| 로컬 웹 앱 | Voice input, Open Settings | [로컬 웹 앱에서 받아쓰기](../guides/composer.md#web-dictation) |
 | 끝까지 스크롤 | 최신 메시지로 이동 |
 
 ## 이미지 및 발표 편집 {/* #creation-editors */}

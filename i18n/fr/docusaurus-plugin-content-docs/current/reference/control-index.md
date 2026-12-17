@@ -57,6 +57,7 @@ Voir [Configuration pour la première fois](../guides/onboarding.md) et [Configu
 | Sessions | Pin/Unpin, Éditer..., Télécharger tous les artefacts, Afficher le carnet, Exporter la conversation..., Archive, Supprimer |
 | Messages, paramètres, GitHub | Ouvrez les notifications, les paramètres ou le dépôt officiel |
 | Redimensionner gauche/droite, Aperçu d'effondrement | Redimensionner un panneau ou effondrement Aperçu |
+| Sessions / Open previews | [Organiser conversations et aperçus par onglet](../guides/navigation.md#workspace-tabs) |
 
 ## Conversation et compositeur {/* #conversation-and-composer */}
 
@@ -73,6 +74,7 @@ Voir [Configuration pour la première fois](../guides/onboarding.md) et [Configu
 | Modèle | Modèle actif, effort de raisonnement | Modifier le modèle ou l'effort pour les demandes ultérieures |
 | Queue/Envoyer | Queue edit/delete/reorder, Envoyer, Envoyer, Planifier d'abord, Clavardage latéral, Branche, Arrêt | Étape ou soumettre des suivis, choisir un mode, ou arrêter l'exécution en cours |
 | macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Dicter un brouillon hors ligne](../guides/composer.md#dictation) |
+| Application web locale | Voice input, Open Settings | [Dicter dans l’application web locale](../guides/composer.md#web-dictation) |
 | Faire défiler pour terminer | Aller au dernier message |
 
 ## Édition d'images et de présentations {/* #creation-editors */}

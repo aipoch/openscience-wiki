@@ -102,7 +102,7 @@ open-science start --credential-store=file --no-open
 
 若浏览器或自动化任务需要在退出桌面应用后继续，请先显式启动同一配置的服务。将窗口关闭到托盘不等于退出。停止整个服务前结束活跃研究，之后用 `status --json` 检查状态。
 
-断开连接的桌面应用提供 **Reconnect** 和 **Quit app**。Reconnect 不会重新提交工作。按[连接恢复](../guides/troubleshooting.md#connection-recovery)处理；重试前检查那些响应丢失的操作是否已经完成。
+先等本地服务恢复。点击 **Retry** 会先检查已有服务。若 Windows 恢复失败并显示 **Quit and reopen**，先保存还能访问的草稿，再点击重开。 重连后先查看原任务进度，避免重复提交。 [恢复桌面连接](../guides/troubleshooting.md#connection-recovery)。
 
 ### 桌面退出中断后重新连接 {/* #desktop-service-recovery */}
 
@@ -123,6 +123,8 @@ CLI 应用更新命令仍已移除，不要使用 `open-science update --json`�
 ## 在同一台电脑的浏览器中工作 {/* #local-web-tools */}
 
 在运行服务的电脑上登录本地网页版。以下功能使用这台电脑的权限，请勿分享本地访问链接。远程浏览器会话不具备这些权限。
+
+[在本地网页版听写](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 在 **Skills** 中扫描 Agent 目录，先阅读技能说明再导入，也可以导出选定的技能。在 **Specialists** 中创建或复制专家，导出前预览内容。可在市场中管理来源、查看下载进度。
 

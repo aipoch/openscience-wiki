@@ -31,7 +31,9 @@ Side Chat 대화, 개인 [독서 bookmarks](bookmarks.md) 및 메모는 패키�
 
 **v0.33.0 또는 나중에 호환 리더**을 사용하여이 새로운 수출을 엽니 다. 그들은 필요한 `ro-crate` 기능을 선언합니다. 수입하기 전에 오래된 수신 앱을 업데이트하십시오. metadata를 renaming 또는 제거하면 호환성 수정이 없습니다. 이전 패키지는 이전없이 읽을 수 있습니다.
 
-보충 파일이 있으면 받는 쪽에서 v1.4.3 또는 호환 버전을 사용하세요. [읽기 목록 예시](#package-files)의 패키지에는 `attachment`와 `ro-crate`가 모두 필요합니다.
+보충 파일이 있으면 받는 쪽에서 v1.4.4 또는 호환 버전을 사용하세요. [읽기 목록 예시](#package-files)의 패키지에는 `attachment`와 `ro-crate`가 모두 필요합니다.
+
+리소스 폴더 공유 시 양쪽에서 v1.4.4를 권장합니다. 받는 쪽은 `attachment-resources-v1`을 지원해야 합니다. **Files**에는 일반 파일을 최대 1,000개 담을 수 있으며 크기와 리소스 수 제한은 별도입니다.
 
 이 메타데이터는 `.science` 패키지 안에 여행합니다. 계산, 보조 자격 증명 또는 [artifact 버전의 재현성 검사](reproducibility.md)을 다시 실행하지 않습니다.
 
@@ -73,6 +75,28 @@ Open-Science v0.31.1의 이 예는 [GSE60450 샘플 QC 테이블](../reference/e
 <Screenshot src="/img/open-science/v143/package.webp" alt="내보낼 소개문과 Reading notes 파일" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="내보낼 소개문과 Reading notes 파일" />
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="가져온 첨부 파일과 introduction.md 미리보기" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="가져온 첨부 파일과 introduction.md 미리보기" />
+
+### 스킬, 커넥터 또는 전문가 폴더 공유 {/* #resource-folders */}
+
+<p className="example-label"><strong>실습 예시</strong> 읽기 체크리스트와 스킬 함께 공유</p>
+
+<ExampleDownload path="/examples/research-workflows/reading-check.zip">reading-check.zip</ExampleDownload>을 **reading-check** 폴더에 풀고 **templates** 하위 폴더를 유지하세요.
+
+1. 내보내기 창에서 **Attachments → Skills**를 열고 **Upload local file** 옆 화살표에서 **Upload folder**를 선택하세요. 전문가는 **Specialists**를 사용하세요.
+
+   <Screenshot src="/img/open-science/v144/folder.webp" alt="Skills의 Upload folder 메뉴" width={1440} height={1000} windowBounds={[795, 210, 380, 155]} href="/docs/img/open-science/v144/folder.webp" linkLabel="Skills의 Upload folder 메뉴" />
+
+2. **SKILL.md**와 **templates/checklist.md**가 있는 **reading-check** 폴더 전체를 선택하세요. **Folder packaged as reading-check.zip.**이 보이면 선택한 채 내보내세요.
+
+   <Screenshot src="/img/open-science/v144/attached.webp" alt="선택한 스킬이 reading-check.zip으로 압축된 상태" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="선택한 스킬이 reading-check.zip으로 압축된 상태" />
+
+3. [대화를 가져온](#import-and-inspect-a-package) 뒤 **Science package attachments → Skills → reading-check**를 여세요. **templates**를 펼쳐 **SKILL.md**와 대조하세요. ZIP을 열면 미리보기만 표시됩니다.
+
+   <Screenshot src="/img/open-science/v144/archive.webp" alt="가져온 SKILL.md와 templates의 체크리스트" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="가져온 SKILL.md와 templates의 체크리스트" />
+
+데스크톱 미리보기의 **Import details**에서 내용을 비교하세요. **Not imported**이면 출처를 확인하고 **Import**를 누르세요. **Different version installed**이면 로컬 변경을 먼저 확인하세요. **This Skill has been imported**이면 다시 설치할 필요가 없습니다.
+
+**Connectors**에서 루트에 JSON 템플릿 하나만 있는 폴더를 선택하세요. **Trust and import**로 설치하기 전에 서버 정의를 확인하세요. 자격 증명은 자리표시자로 바뀌므로 가져온 후 로컬에서 다시 입력하세요.
 
 ## 프로젝트로 가져 오기 {/* #import-and-inspect-a-package */}
 
@@ -218,7 +242,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 기본 제한은 한 시간이며 **--timeout-ms**로 늘릴 수 있습니다. 반환 경로와 저장된 파일을 확인하세요.
 
-도구 인수는 [v1.4.3 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md)을 참고하세요.
+도구 인수는 [v1.4.4 CLI 계약](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md)을 참고하세요.
 
 ## 공유 마켓에서 연구 사례 찾기 {/* #use-case-gallery */}
 

@@ -177,7 +177,7 @@ Inbox는 **Inbox is clear**을 보여줍니다. **현재 프로젝트**로 전�
 
 ## 식별자 또는 링크에서 참조 추가 {/* #doi-link-import */}
 
-**View examples**에서 DOI 링크, DOI, arXiv ID, PMID, PMCID 형식을 확인하세요. 행별 상태를 확인하고 **Retry**로 해당 행만 다시 조회하세요. 가져오기 전에 충돌하거나 유효하지 않은 항목을 필터링하세요.
+**View examples**에서 DOI 링크, DOI, arXiv ID, PMID, PMCID 형식을 확인하세요. 행별 상태를 확인하고 **Retry**로 해당 행만 다시 조회하세요. 가져오기 전에 충돌하거나 유효하지 않은 항목을 필터링하세요. 문제가 생긴 출처를 확인하세요. Crossref에서 찾지 못하면 DOI를 확인하고 시간 초과나 요청 제한이면 잠시 뒤 해당 행만 재시도하세요.
 
 
 1. **Library → All references → Add → Add from identifiers or links**

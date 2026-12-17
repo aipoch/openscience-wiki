@@ -1,7 +1,7 @@
 ---
 title: "Configuración de primera vez"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 
@@ -15,6 +15,8 @@ Desde v1.4.0: **bienvenida → conexión del proveedor → confirmación**. Elij
 2. En **Bring the AI you already use.**, elija un proveedor. Para Codex, use **Import existing Codex sign-in** o **Sign in with Open-Science**. Pase el puntero o enfoque la tarjeta para mostrar sus acciones. Espere si aparece preparación del runtime.
 3. Para API, use **Have an API key?** y el campo específico de clave. Otros proveedores están en **Advanced mode**. No incluya credenciales en capturas ni conversaciones.
 4. Tras conectar correctamente, compruebe el proveedor en **You’re ready to explore.** y pulse **Start exploring**. Revise el modelo principal antes de la [primera petición](first-project.md).
+
+Para una suscripción regional elige la tarjeta **CodeBuddy** y consulta [Conectar CodeBuddy en la configuración inicial](providers.md#codebuddy-welcome).
 
 ![Conectar un proveedor en el primer inicio](/img/open-science/v1.4.0/onboarding-connect.webp)
 

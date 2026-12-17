@@ -57,6 +57,7 @@ last_update:
 | セッションアクション | Pin/Unpin、編集...、すべてのアーティファクトをダウンロード、ノートブックを表示、会話をエクスポート...、アーカイブ、削除 |
 | メッセージ、設定、GitHub | 通知、設定、または公式リポジトリを開く |
 | 左/右のサイズ、崩壊プレビュー | パネルのサイズを変更したり、プレビューをコピーしたりする |
+| Sessions / Open previews | [会話とプレビューをタブで整理する](../guides/navigation.md#workspace-tabs) |
 
 ## 会話とコンポーザー {/* #conversation-and-composer */}
 
@@ -73,6 +74,7 @@ last_update:
 | モデル | アクティブなモデル、適度な努力 | 後でリクエストするモデルや努力を変更する |
 | キュー・センド | Queue edit/delete/reorder, 今すぐ送信, 送信, 最初に計画, サイドチャット, ブランチ, 停止 | ステージまたはフォローアップを送信、モードを選択し、または現在の実行を停止します。 |
 | macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [オフラインで下書きを音声入力する](../guides/composer.md#dictation) |
+| ローカル Web 版 | Voice input, Open Settings | [ローカル Web 版で音声入力する](../guides/composer.md#web-dictation) |
 | 最後までスクロール | 最新のメッセージにジャンプ |
 
 ## 画像とプレゼンテーションの編集 {/* #creation-editors */}

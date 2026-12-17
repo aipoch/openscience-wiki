@@ -62,6 +62,18 @@ Composer는 현재 세션에 대한 지침 및 입력 참조를 보내고 실행
 2. 마이크를 허용하고 안내가 나오면 **Start dictation**을 누르세요. **Recording…**이 표시되면 말하세요. 음성은 이 컴퓨터에서 텍스트로 변환됩니다. 미리보기를 확인하고 **Stop dictation**으로 보관하거나 **Esc**로 버리세요. 어느 쪽도 메시지를 전송하지 않습니다.
 3. 대화를 바꿨다면 원래 초안이나 필드로 돌아가세요. 수정하지 않았다면 원래 커서 위치에 들어갑니다. 초안을 수정했다면 내용을 확인하고 **Insert dictation**을 선택하세요. 전송 전에 이름과 숫자를 확인하세요.
 
+### 로컬 웹 앱에서 받아쓰기 {/* #web-dictation */}
+
+1. Open-Science를 실행하는 컴퓨터에서 로컬 웹 앱에 로그인하고 **Send** 옆의 **Voice input**을 누르세요. **Enable offline dictation** 또는 **Update available**이 표시되면 **Open Settings**로 **Model → Local capabilities**를 확인하세요. 웹 마이크에서는 모델 다운로드를 시작할 수 없습니다.
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="음성 모델을 설치하기 전 표시되는 Open Settings" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="음성 모델을 설치하기 전 표시되는 Open Settings" />
+
+2. 지원되는 Mac 또는 Windows PC에서 **Offline voice input → Install**을 찾으세요. 다른 기기에서는 이 음성 엔진을 쓸 수 없습니다. Linux 데스크톱에는 마이크 버튼이 없습니다.
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Local capabilities의 오프라인 음성 입력" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Local capabilities의 오프라인 음성 입력" />
+
+3. 모델이 준비되면 **Voice input**을 다시 누르고 사이트 설정에서 마이크를 허용하세요. 음성은 이 컴퓨터에서 처리합니다. **Stop dictation**을 누르거나 대화를 전환하면 녹음이 끝나고 원래 초안에 텍스트가 들어갑니다. **Cancel** 또는 **Esc**로 녹음을 버리세요. 확인 후 **Send**를 누르세요.
+
 ## 질문의 정의 {/* #optimize-question */}
 
 프로젝트에서 초안을 작성 **Ask anything**, 다음 선택 **Optimize question** 에이전트 제어 옆에. 구성 가능한 모델이 필요합니다. 작업은 아래의 작업 모델을 사용합니다. **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** 현재 위치

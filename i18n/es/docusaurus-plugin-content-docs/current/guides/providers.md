@@ -229,6 +229,8 @@ Seleccione el modelo exacto ofrecido para su agente activo, revise sus opciones 
 
 ## Nuevas opciones de catálogo {/* #catalog-models */}
 
+Selecciona **GPT-6.3 Astra** con una clave API de OpenAI o cualquiera de los dos métodos de acceso a la suscripción Codex. Admite 1.050.000 tokens de contexto y hasta 128.000 de salida. Elige el nivel de razonamiento entre **low / medium / high / xhigh / max**. El modelo predeterminado de OpenAI no cambia.
+
 Los catálogos de proveedores v0.33.1 añaden **GPT-6** y **Claude Opus 5.5**. Abra la lista de modelos del proveedor y elija una entrada apoyada por el marco activo y su cuenta. La presencia del catálogo no otorga acceso o cambia el modelo Main guardado. Validar al proveedor y enviar una pequeña solicitud antes de utilizar un modelo cambiado para la investigación.
 
 **MiniMax M3.1 Flash** es el modelo multimodal liberado con un contexto 1M-token, disponible en ambas regiones de MiniMax. Elija la región que emitió su llave, seleccione el modelo y pruebe la configuración guardada. v1.0.2 corrige su conexión integrada a través de Codex. **Claude Sonnet 5.5** permanece en el catálogo del proveedor. Seleccionar una entrada de catálogo no reemplaza automáticamente el modelo principal guardado.
@@ -280,6 +282,10 @@ Utilice el tiempo de ejecución CodeBuddy al elegir una suscripción a CodeBuddy
 Elija la conexión de inicio existente compatible o el flujo de registro del navegador mostrado por el formulario. Para un login existente, accede al sitio seleccionado en CodeBuddy CLI y luego usa **Connect**. Un perfil de WorkBuddy solo no es el registro obligatorio de CodeBuddy CLI. Para el registro del navegador, termine el flujo de cuenta y vuelva a Open-Science.
 
 Espera la verificación de conexión y los modelos descubiertos de la cuenta. Seleccione un modelo disponible y envíe una solicitud corta antes de una tarea más larga. Si el sitio o el registro es incorrecto, corregir esa conexión de cuenta y refrescarlo; una fila de proveedor ahorrado no prueba que un modelo es accesible.
+
+### Conectar CodeBuddy en la configuración inicial {/* #codebuddy-welcome */}
+
+En la tarjeta **CodeBuddy**, elige el sitio de tu cuenta (**CodeBuddy (China)** / **CodeBuddy (International)**). Si no existe la CLI, Open-Science instala el entorno gestionado desde el registro npm configurado. Inicia sesión en la CLI de CodeBuddy. Se configuran el agente, la suscripción y el modelo predeterminado. Solo CodeBuddy puede usar la suscripción.
 
 ## Conectar una cuenta de Team {/* #lab-account */}
 

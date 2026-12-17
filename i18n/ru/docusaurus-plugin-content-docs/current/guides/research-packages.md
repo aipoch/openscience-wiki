@@ -31,7 +31,9 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 
 Используйте **v0.33.0 или более поздний совместимый считыватель** для открытия нового экспорта: они заявляют о необходимых возможностях `ro-crate`. Обновление старого приложения-получателя перед импортом; Переименование или удаление метаданных не является исправлением совместимости. Существующие старые пакеты остаются читаемыми без миграции.
 
-Если добавлены файлы, получателю нужна версия v1.4.3 или совместимая с ней. Пакет из [примера со списком для чтения](#package-files) требует поддержки `attachment` и `ro-crate`.
+Если добавлены файлы, получателю нужна версия v1.4.4 или совместимая с ней. Пакет из [примера со списком для чтения](#package-files) требует поддержки `attachment` и `ro-crate`.
+
+Для папок ресурсов используйте v1.4.4 с обеих сторон. Получателю нужна поддержка `attachment-resources-v1`. В **Files** помещается до 1 000 обычных файлов. Ограничения размера и числа ресурсов сохраняются.
 
 Эти метаданные перемещаются внутри пакета `.science`. Он не повторяет расчеты, не предоставляет учетные данные и не заменяет [Проверка воспроизводимости на версии артефакта](reproducibility.md).
 
@@ -73,6 +75,28 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 <Screenshot src="/img/open-science/v143/package.webp" alt="Описание и файл в категории Reading notes при экспорте" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="Описание и файл в категории Reading notes при экспорте" />
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="Импортированные вложения и просмотр introduction.md" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="Импортированные вложения и просмотр introduction.md" />
+
+### Передача папки навыка, коннектора или специалиста {/* #resource-folders */}
+
+<p className="example-label"><strong>Практический пример</strong> Передача навыка вместе с памяткой для чтения</p>
+
+Распакуйте <ExampleDownload path="/examples/research-workflows/reading-check.zip">reading-check.zip</ExampleDownload> в папку **reading-check**, сохранив подпапку **templates**.
+
+1. В окне экспорта откройте **Attachments → Skills**. Нажмите стрелку у **Upload local file** и выберите **Upload folder**. Для специалиста используйте **Specialists**.
+
+   <Screenshot src="/img/open-science/v144/folder.webp" alt="Upload folder в разделе Skills" width={1440} height={1000} windowBounds={[795, 210, 380, 155]} href="/docs/img/open-science/v144/folder.webp" linkLabel="Upload folder в разделе Skills" />
+
+2. Выберите всю папку **reading-check** с **SKILL.md** и **templates/checklist.md**. Дождитесь **Folder packaged as reading-check.zip.** и завершите экспорт, оставив флажок установленным.
+
+   <Screenshot src="/img/open-science/v144/attached.webp" alt="Папка навыка упакована в reading-check.zip" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="Папка навыка упакована в reading-check.zip" />
+
+3. После [импорта беседы](#import-and-inspect-a-package) откройте **Science package attachments → Skills → reading-check**. Разверните **templates** и сверьте список с **SKILL.md**. Открытие ZIP даёт только предпросмотр.
+
+   <Screenshot src="/img/open-science/v144/archive.webp" alt="SKILL.md и памятка в templates после импорта" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="SKILL.md и памятка в templates после импорта" />
+
+В настольном приложении сравните содержимое в **Import details**. При **Not imported** проверьте источник перед **Import**. При **Different version installed** изучите локальные правки. При **This Skill has been imported** повторный импорт не нужен.
+
+В **Connectors** выберите папку с единственным шаблоном JSON в корне. Перед **Trust and import** проверьте устанавливаемое описание сервера. Экспорт заменяет секреты заполнителями. Введите их заново после импорта.
 
 ## Импорт в проект {/* #import-and-inspect-a-package */}
 
@@ -218,7 +242,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 Стандартный срок — один час; **--timeout-ms** увеличивает его. Проверьте возвращённый путь и файл.
 
-Параметры инструментов описаны в [контракте CLI v1.4.3](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md).
+Параметры инструментов описаны в [контракте CLI v1.4.4](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md).
 
 ## Найдите исследовательский случай на рынке совместного использования {/* #use-case-gallery */}
 

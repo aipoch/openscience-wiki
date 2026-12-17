@@ -2904,5 +2904,11 @@
   },
   "docs.outline.reference.v143.scope": {
     "message": "PubMed 检索、离线听写、本地网页版与研究包附件"
+  },
+  "docs.outline.reference.v144.title": {
+    "message": "v1.4.4"
+  },
+  "docs.outline.reference.v144.scope": {
+    "message": "工作区标签页、本地网页听写与研究包资源文件夹"
   }
 }

@@ -1,8 +1,10 @@
 ---
 title: "Navegación y búsqueda"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Navegación y búsqueda {/* #navigation-and-search */}
 
@@ -32,6 +34,20 @@ En un espacio de trabajo, **All projects** vuelve a casa. El menú del nombre de
 El espacio de trabajo tiene una barra lateral de sesión, una conversación y un área de vista previa opcional. **Files** abre la biblioteca de archivos; **Library** abre referencias; **Open notebook** abre la ejecución registrada. Seleccione una pestaña de vista previa para cambiar el archivo visible. Abrir otro resultado puede añadir una pestaña mientras que las pestañas previamente abiertas permanecen disponibles.
 
 Arrastre el separador **Resize left panel** o **Resize right panel** para asignar espacio. Collapse la barra lateral o el panel de vista previa al leer contenido amplio; reabrirlo usando el control de borde correspondiente. Estos son cambios de diseño. No cancelan una tarea de ejecución, eliminan un archivo o eliminan su historial de versiones. La navegación de archivos de pantalla completa y las previsiones de pantalla completa son controles separados; cerrar la superficie correcta para volver al diseño anterior.
+
+### Organizar conversaciones y vistas previas en pestañas {/* #workspace-tabs */}
+
+<p className="example-label"><strong>Ejemplo práctico</strong> Comparar dos preguntas para la reunión</p>
+
+1. Pregunta por el diseño del estudio. En el mismo proyecto, pulsa **New** para discutir el resultado y deja una pregunta en borrador. Si solo ves un panel, abre el derecho con **Files**.
+
+   <Screenshot src="/img/open-science/v144/opened.webp" alt="Dos pestañas de conversación a la izquierda y Files a la derecha" width={1440} height={1000} windowBounds={[12, 8, 1416, 346]} href="/docs/img/open-science/v144/opened.webp" linkLabel="Dos pestañas de conversación a la izquierda y Files a la derecha" />
+
+2. Arrastra la segunda pestaña junto a **Files**, arriba a la derecha. Comprueba el borrador antes de enviarlo. También puedes mover una vista previa. Guarda los cambios si se solicita. Las acciones de la vista previa siguen vinculadas a la conversación original.
+
+   <Screenshot src="/img/open-science/v144/compare.webp" alt="Diseño a la izquierda, resultados y borrador a la derecha" width={1440} height={1000} windowBounds={[249, 8, 1182, 981]} href="/docs/img/open-science/v144/compare.webp" linkLabel="Diseño a la izquierda, resultados y borrador a la derecha" />
+
+La disposición se guarda por proyecto. Mantén abierto un panel. Con el foco en una pestaña, usa **← / →** para cambiar, **Home / End** para ir a los extremos y **Delete** para cerrar la pestaña.
 
 ## Elija el alcance de la búsqueda correcta {/* #choose-the-right-search-scope */}
 

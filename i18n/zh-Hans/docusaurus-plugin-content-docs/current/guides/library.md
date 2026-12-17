@@ -177,7 +177,7 @@ Inbox 随后显示 **Inbox is clear**；切换到 **Current project** 可见 **2
 
 ## 从编号或链接添加文献 {/* #doi-link-import */}
 
-用 **View examples** 查看 DOI 链接、DOI、arXiv ID、PMID 和 PMCID 的格式。查询时逐行查看状态，点 **Retry** 只重试该行。导入前在审核页筛查冲突和无效记录。
+用 **View examples** 查看 DOI 链接、DOI、arXiv ID、PMID 和 PMCID 的格式。查询时逐行查看状态，点 **Retry** 只重试该行。导入前在审核页筛查冲突和无效记录。 先看是哪家来源返回提示。Crossref 无匹配记录时检查 DOI。遇到超时或限流，稍后只重试这一行。
 
 
 1. **Library → All references → Add → Add from identifiers or links**

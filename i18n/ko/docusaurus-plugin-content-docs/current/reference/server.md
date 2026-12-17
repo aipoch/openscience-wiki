@@ -102,7 +102,7 @@ open-science start --credential-store=file --no-open
 
 데스크톱 종료 후에도 브라우저 또는 자동화 작업을 계속하려면 같은 프로필을 명시적으로 시작합니다. 창을 트레이로 닫는 것은 앱 종료가 아닙니다. 전체 중지 전 작업을 마치고 `status --json`으로 확인합니다.
 
-연결이 끊긴 데스크톱에는 **Reconnect**와 **Quit app**이 있습니다. 재연결은 작업을 다시 제출하지 않습니다. [연결 복구](../guides/troubleshooting.md#connection-recovery)에 따라 처리하고 응답을 잃은 작업은 재시도 전에 결과를 확인합니다.
+로컬 서비스 복구를 기다리세요. **Retry**는 실행 중인 서비스를 먼저 확인합니다. Windows에서 복구 실패 후 **Quit and reopen**이 나타나면 접근 가능한 초안을 먼저 저장하세요. 다시 연결한 뒤 재제출 전에 기존 작업을 확인하세요. [데스크톱 연결 복구](../guides/troubleshooting.md#connection-recovery).
 
 ### 데스크톱 종료가 중단된 후 재연결 {/* #desktop-service-recovery */}
 
@@ -123,6 +123,8 @@ CLI 앱 업데이터는 제거된 상태입니다. `open-science update --json` 
 ## 같은 컴퓨터에서 브라우저로 작업하기 {/* #local-web-tools */}
 
 서비스가 실행되는 컴퓨터에서 로컬 웹 앱에 로그인하세요. 이 컴퓨터의 권한을 사용하므로 로컬 접속 링크를 공유하지 마세요. 원격 브라우저에서는 다음 기능을 사용할 수 없습니다.
+
+[로컬 웹 앱에서 받아쓰기](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 **Skills**에서 Agent 디렉터리를 검색하고 설명을 읽은 후 가져오세요. 스킬을 내보낼 수도 있습니다. **Specialists**에서 전문가를 만들거나 복제하고 내보내기 전에 미리 보세요. 마켓에서 출처와 다운로드 진행 상황을 확인하세요.
 

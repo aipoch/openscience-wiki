@@ -57,6 +57,7 @@ Siehe [Ersteinrichtung](../guides/onboarding.md) und [Anbieterkonfiguration](../
 | Sitzungen | Pin/Unpin, Edit..., Download aller Artefakte, View notebook, Export conversation..., Archive, Delete |
 | Nachrichten, Einstellungen, GitHub | Offene Benachrichtigungen, Einstellungen oder das offizielle Repository |
 | Größe nach links/rechts, Collapse Preview | Größe eines Panels ändern oder Preview zusammenklappen |
+| Sessions / Open previews | [Gespräche und Vorschauen in Tabs anordnen](../guides/navigation.md#workspace-tabs) |
 
 ## Gespräch und Komponist {/* #conversation-and-composer */}
 
@@ -73,6 +74,7 @@ Siehe [Ersteinrichtung](../guides/onboarding.md) und [Anbieterkonfiguration](../
 | Modell | Aktives Modell, Reasoning effort | Ändern des Modells oder des Aufwands für spätere Anforderungen |
 | Warteschlange/Send | Warteschlangen bearbeiten/löschen/neu bestellen, Jetzt senden, Zuerst planen, Nebenchat, Zweigstellen, Stoppen | Folgemaßnahmen durchführen oder einreichen, einen Modus auswählen oder den aktuellen Lauf stoppen |
 | macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Entwurf offline diktieren](../guides/composer.md#dictation) |
+| Lokale Web-App | Voice input, Open Settings | [In der lokalen Web-App diktieren](../guides/composer.md#web-dictation) |
 | Zum Ende scrollen | Springen Sie zur neuesten Nachricht |
 
 ## Bild- und Präsentationsbearbeitung {/* #creation-editors */}

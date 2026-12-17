@@ -1,7 +1,7 @@
 ---
 title: "Reviewer 与自动复核"
 last_update:
-  date: '2026-09-17'
+  date: '2026-12-17'
 ---
 
 # Reviewer 与自动复核
@@ -34,6 +34,8 @@ last_update:
 4. 点击 **Go to transcript** 进入 **Session Reviewer**，检查模型、时间、PASS/FAIL、证据引用与 **Reviewer log**。
 5. 若请求纠正，检查 Main Agent 后续及子任务授权；复核不会自动授予操作权限。
 6. 处理问题后使用 **Re-run review**。必要输入或操作仍不可用时，保留未解决结论。
+
+卡片显示 **Review incomplete** 时，在会话中点 **Re-run review**。OpenCode 审阅者只能读取本轮内容、查询执行日志、读取产物和提交发现。需要修改时，回到工作会话处理。
 
 <p className="example-label"><strong>案例演示</strong> 阅读仍有未解决问题的审查结果</p>
 

@@ -62,6 +62,18 @@ Le sélecteur de modèle choisit parmi les modèles configurés. Ses options de 
 2. Autorisez le microphone et choisissez **Start dictation** si nécessaire. Parlez dès que **Recording…** apparaît. La transcription se fait sur cet ordinateur. Vérifiez l’aperçu, puis choisissez **Stop dictation** pour garder le texte ou **Esc** pour l’abandonner. Aucune de ces actions n’envoie le message.
 3. Si vous changez de conversation, revenez au champ initial. Le texte se place à la position d’origine du curseur. Si le brouillon a changé, relisez-le avant de choisir **Insert dictation**. Vérifiez les noms et les chiffres avant l’envoi.
 
+### Dicter dans l’application web locale {/* #web-dictation */}
+
+1. Connectez-vous à l’application web sur l’ordinateur qui exécute Open-Science. Choisissez **Voice input** près de **Send**. Si **Enable offline dictation** ou **Update available** apparaît, ouvrez **Open Settings** pour vérifier **Model → Local capabilities**. Le micro web ne lance pas le téléchargement.
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="Open Settings avant l’installation du modèle vocal" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="Open Settings avant l’installation du modèle vocal" />
+
+2. Sur Mac ou PC Windows compatible, cherchez **Offline voice input → Install**. Le moteur vocal est inaccessible depuis un autre appareil. Le bureau Linux n’affiche pas de micro.
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Saisie vocale hors ligne dans Local capabilities" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Saisie vocale hors ligne dans Local capabilities" />
+
+3. Une fois le modèle prêt, sélectionnez de nouveau **Voice input** et autorisez le micro dans les paramètres du site. L’audio reste sur cet ordinateur. **Stop dictation** ou un changement de conversation insère le texte dans le brouillon initial. **Cancel** ou **Esc** annule l’enregistrement. Relisez avant **Send**.
+
 ## Raffiner un projet de question {/* #optimize-question */}
 
 Dans un projet, rédiger un projet **Ask anything**, puis sélectionner **Optimize question** à côté des contrôles de l'agent. Un modèle configuré et disponible est requis. L'action utilise le modèle de tâche **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** suit Main.

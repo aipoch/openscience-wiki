@@ -62,6 +62,18 @@ El selector de modelo elige entre los modelos configurados. Sus opciones de razo
 2. Permite el acceso al micrófono y pulsa **Start dictation** si se solicita. Habla cuando veas **Recording…**. El audio se transcribe en este equipo. Revisa la vista previa y pulsa **Stop dictation** para conservar el texto o **Esc** para descartarlo. Ninguna acción envía el mensaje.
 3. Si cambias de conversación, vuelve al campo original. El texto se inserta donde estaba el cursor. Si has editado el borrador, revísalo antes de pulsar **Insert dictation**. Comprueba los nombres y las cifras antes de enviar.
 
+### Dictar en la aplicación web local {/* #web-dictation */}
+
+1. Inicia sesión en la web local en el equipo que ejecuta Open-Science y pulsa **Voice input** junto a **Send**. Si ves **Enable offline dictation** o **Update available**, pulsa **Open Settings** y revisa **Model → Local capabilities**. El micrófono web no inicia la descarga del modelo.
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="Open Settings antes de instalar el modelo de voz" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="Open Settings antes de instalar el modelo de voz" />
+
+2. En un Mac o PC Windows compatible busca **Offline voice input → Install**. Otro dispositivo no puede usar este motor de voz. En el escritorio Linux no hay botón de micrófono.
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Entrada de voz sin conexión en Local capabilities" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Entrada de voz sin conexión en Local capabilities" />
+
+3. Con el modelo listo, vuelve a pulsar **Voice input** y permite el micrófono en los ajustes del sitio. El audio se queda en el equipo. **Stop dictation** o cambiar de conversación detiene la grabación e inserta el texto en el borrador original. **Cancel** o **Esc** descarta la grabación. Revisa antes de pulsar **Send**.
+
 ## Refinar un proyecto de pregunta {/* #optimize-question */}
 
 En un proyecto, escriba un borrador **Ask anything**, entonces seleccione **Optimize question** al lado de los controles del Agente. Se requiere un modelo configurado y disponible. La acción utiliza el modelo de tarea bajo **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** sigue a Main.

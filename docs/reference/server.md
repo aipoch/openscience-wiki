@@ -102,7 +102,7 @@ Use persistent storage when the configuration must survive container replacement
 
 If browser or automated work must continue after quitting the desktop, explicitly start the same profile first. Closing a window to the tray is not quitting. Finish active research before a whole-service stop, then check `status --json`.
 
-A disconnected desktop offers **Reconnect** and **Quit app**. Reconnect does not resubmit work. Follow [connection recovery](../guides/troubleshooting.md#connection-recovery), and inspect operations whose responses were lost before retrying.
+Wait for the local service. **Retry** looks for a running service first. If Windows offers **Quit and reopen** after recovery fails, save accessible drafts before choosing it. After reconnecting, check the original task before submitting it again. [Recover the desktop connection](../guides/troubleshooting.md#connection-recovery).
 
 ### Reconnect after an interrupted desktop shutdown {/* #desktop-service-recovery */}
 
@@ -123,6 +123,8 @@ After upgrading, confirm the version and original data, then inspect `status --j
 ## Work in a browser on the same computer {/* #local-web-tools */}
 
 Sign in to the local web workspace on the computer running the service. These tools use that computer’s permissions. Keep the local access link private. Remote browser sessions do not gain these controls.
+
+[Dictate in the local web app](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 In **Skills**, scan Agent directories and read instructions before importing a package. Export the Skills you want to keep. In **Specialists**, create or duplicate a Specialist and preview its package before export. Check marketplace sources and download progress there.
 

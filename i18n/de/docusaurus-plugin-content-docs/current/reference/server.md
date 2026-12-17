@@ -102,7 +102,7 @@ Verwenden Sie persistenten Speicher, wenn die Konfiguration den Containerwechsel
 
 Wenn der Browser oder die automatisierte Arbeit nach dem Beenden des Desktops fortgesetzt werden muss, starten Sie zuerst explizit dasselbe Profil. Das Schließen eines Fensters zum Tablett wird nicht beendet. Beenden Sie aktive Forschung vor einem Whole-Service-Stop, dann überprüfen `status --json`.
 
-Ein getrenntes Desktop-Angebot **Reconnect** und **Quit app**. Reconnect sendet keine Arbeit erneut ein. Folgen [Anschlusswiederherstellung](../guides/troubleshooting.md#connection-recovery), und inspizieren Sie Operationen, deren Antworten vor dem erneuten Versuch verloren gegangen sind.
+Warten Sie auf den lokalen Dienst. **Retry** prüft zuerst, ob er bereits läuft. Falls Windows nach einem Fehlschlag **Quit and reopen** anbietet, speichern Sie vorher erreichbare Entwürfe. Prüfen Sie nach der Wiederverbindung den Auftrag vor dem erneuten Senden. [Desktop-Verbindung wiederherstellen](../guides/troubleshooting.md#connection-recovery).
 
 ### Reconnect nach unterbrochenem Desktop-Shutdown {/* #desktop-service-recovery */}
 
@@ -123,6 +123,8 @@ Nach dem Upgrade bestätigen Sie die Version und die Originaldaten und überprü
 ## Im Browser desselben Rechners arbeiten {/* #local-web-tools */}
 
 Melden Sie sich auf dem Rechner des Dienstes in der lokalen Web-App an. Die Werkzeuge nutzen dessen Rechte. Geben Sie den Zugangslink nicht weiter. Entfernte Browser erhalten diese Funktionen nicht.
+
+[In der lokalen Web-App diktieren](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 Durchsuchen Sie unter **Skills** die Agent-Verzeichnisse und lesen Sie vor dem Import die Anweisungen. Sie können Skills auch exportieren. Erstellen oder duplizieren Sie unter **Specialists** einen Spezialisten und prüfen Sie die Paketvorschau vor dem Export. Im Marktplatz verwalten Sie Quellen und verfolgen Downloads.
 

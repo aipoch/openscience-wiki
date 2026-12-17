@@ -1,7 +1,7 @@
 ---
 title: "Revisor y revisión automática"
 last_update:
-  date: '2026-09-17'
+  date: '2026-12-17'
 ---
 
 # Revisor y revisión automática {/* #reviewer-and-auto-review */}
@@ -32,6 +32,8 @@ Antes de revisar, abra el resultado del niño y su salida Notebook usted mismo. 
 4. Seleccione **Go to transcript** para abrir **Session Reviewer**. Verifique el modelo, las declaraciones de los tiempos, las declaraciones PASS/FAIL, las referencias de evidencia y **Reviewer log**.
 5. Si se solicitan correcciones, inspeccione el seguimiento de Main Agent y cualquier solicitud de permiso para niños. La revisión no otorga esas operaciones automáticamente.
 6. Use **Re-run review** después de abordar el problema identificado. Preserve resultados no resueltos si una entrada o operación requerida aún no está disponible.
+
+Si ves **Review incomplete**, selecciona **Re-run review** en la conversación. El revisor de OpenCode solo puede leer el turno, consultar el registro, leer artefactos y enviar hallazgos. Corrige en la conversación de trabajo.
 
 <p className="example-label"><strong>Ejemplo práctico</strong> Leer una revisión con resultados sin resolver</p>
 

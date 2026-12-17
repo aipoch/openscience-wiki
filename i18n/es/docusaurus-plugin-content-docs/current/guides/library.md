@@ -177,7 +177,7 @@ Haga clic en **Import references**, espere a **Import complete**, inspeccionar C
 
 ## Añadir referencias de identificadores o enlaces {/* #doi-link-import */}
 
-**View examples** muestra los formatos de enlace DOI, DOI, identificador arXiv, PMID y PMCID. Revisa el estado de cada fila. **Retry** repite solo esa consulta. Filtra los conflictos y las entradas no válidas antes de importar.
+**View examples** muestra los formatos de enlace DOI, DOI, identificador arXiv, PMID y PMCID. Revisa el estado de cada fila. **Retry** repite solo esa consulta. Filtra los conflictos y las entradas no válidas antes de importar. Identifica la fuente. Si Crossref no encuentra coincidencias, comprueba el DOI. Ante un tiempo de espera agotado o un límite de solicitudes, repite solo esa fila más tarde.
 
 
 1. **Library → All references → Add → Add from identifiers or links**

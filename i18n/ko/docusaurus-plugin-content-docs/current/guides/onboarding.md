@@ -1,7 +1,7 @@
 ---
 title: "첫 번째 시간 설정"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 
@@ -15,6 +15,8 @@ v1.4.0부터 **환영 → 제공업체 연결 → 준비 확인** 순서로 진�
 2. **Bring the AI you already use.** 에서 제공업체를 고릅니다. Codex는 **Import existing Codex sign-in** 또는 **Sign in with Open-Science**를 사용합니다. 카드에 포인터를 올리거나 포커스하면 작업이 표시됩니다. 런타임 준비가 표시되면 기다립니다.
 3. API는 **Have an API key?** 에서 전용 칸에 키를 입력합니다. 다른 제공업체는 **Advanced mode**에서 선택합니다. 자격 증명을 캡처나 대화에 넣지 마세요.
 4. 연결 성공 후 **You’re ready to explore.** 의 제공업체를 확인하고 **Start exploring**을 누릅니다. [첫 요청](first-project.md) 전에 주 모델을 확인합니다.
+
+지역 구독은 **CodeBuddy** 카드를 선택하세요. 자세한 내용은 다음을 참고하세요. [초기 설정에서 CodeBuddy 연결](providers.md#codebuddy-welcome).
 
 ![첫 설정의 제공업체 연결](/img/open-science/v1.4.0/onboarding-connect.webp)
 

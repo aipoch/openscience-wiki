@@ -14,6 +14,8 @@ Use Side Chat to discuss a question alongside your current task, or delegation t
 
 Open Side Chat to explain a term in an analysis result, compare two approaches, or discuss how to word a report. After the discussion, send the advice you choose to the main conversation, Main.
 
+After ten idle minutes, Side Chat releases its background process. Reopen the tab to continue with the same history.
+
 ### How to use it
 
 1. In an existing session, open **More send options → Side chat** beside the send button. You can open it with an empty Composer: a new Side Chat draft appears immediately. Write the question there, check the model and reasoning effort, then send it.

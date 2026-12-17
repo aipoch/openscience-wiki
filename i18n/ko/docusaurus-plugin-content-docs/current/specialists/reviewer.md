@@ -1,7 +1,7 @@
 ---
 title: "리뷰 및 이용 후기"
 last_update:
-  date: '2026-09-17'
+  date: '2026-12-17'
 ---
 
 # 리뷰 및 이용 후기 {/* #reviewer-and-auto-review */}
@@ -32,6 +32,8 @@ last_update:
 4. **Go to transcript**을 선택하여 **Session Reviewer**을 엽니다. 모델, 타임스탬프, PASS/FAIL 문, 증거 참조 및 **Reviewer log**을 확인하십시오.
 5. 보정이 요청되면 Main Agent의 후속 및 모든 어린이 허가 요청을 검사합니다. 리뷰는 자동으로 해당 작업을 부여하지 않습니다.
 6. 확인된 문제점을 해결한 후에 **Re-run review**를 사용하십시오. 필요한 입력 또는 작업이 여전히 사용할 수 없는 경우 오염된 결과를 보존합니다.
+
+**Review incomplete**이면 대화에서 **Re-run review**를 선택하세요. OpenCode 검토자는 턴 읽기, 실행 로그 조회, 산출물 읽기, 결과 제출만 가능합니다. 수정은 작업 대화에서 하세요.
 
 <p className="example-label"><strong>실습 예제</strong> 해결되지 않은 발견과 리뷰를 읽으십시오</p>
 

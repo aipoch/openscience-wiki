@@ -27,6 +27,8 @@ import Screenshot from '@site/src/components/Screenshot';
 4. **Research film ready**가 나타나면 제목과 기간을 검사하고 **Play research film**를 선택하십시오.
 5. 전체 영화보기. 번호, 단위, 설명, 시각, 문헌 및 소스 세션에 대한 명시된 한계를 확인합니다. 갑상선 예제 또는 예비 결과가 여전히 같은 것과 같이 설명되는지 여부에 대한 특정주의를 지불하십시오.
 
+차트의 열, 필터, 행 순서, 값을 원본 표와 대조하세요. 중국어 대화에서는 영어 자막 위에 중국어 자막이 나오며 음성은 영어로만 제공됩니다.
+
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation·Operation replay·Scene video 모드" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation·Operation replay·Scene video 모드" />
 
 각 대화 지점은 자체 필름 출력을 유지합니다. 필름을 생성하거나보고하기 전에 의도 된 지점을 엽니 다. 한 분기에 필름은 다른 필름을 자동으로하지 않습니다. narration가 로컬로 실행되는 경우에도 모델 토큰을 소모합니다.
@@ -55,22 +57,22 @@ v1.2.1에서 다른 세션으로 전환하는 것은 영화 발생을 멈추지 
 
 예시에서 생성한 플레이어를 열고 **More actions → Download**로 독립 실행 HTML 플레이어를 저장합니다. 동영상 파일은 **Export MP4**를 선택하고 필요한 경우 **Install and export**를 누릅니다. 데스크톱 저장 창 또는 브라우저 다운로드로 저장한 뒤 결과 파일을 확인하세요. 내레이션 리소스와 MP4 내보내기 구성 요소는 별도 다운로드입니다.
 
+미리보기와 탭 메뉴 중 어디에서 같은 영상을 저장해도 동일한 무손실 내레이션이 유지됩니다.
+
 수출을 위해 끝내기 위하여, 그 후에 저장한 파일을 Open-Science 밖에 다시 엽니다. 재생, 소리, 캡션 및 종료를 확인합니다. 저장 대화 상자를 취소하면 수출 된 파일을 생성하지 않습니다. 원래 세션을 유지하거나 [`.science` 연구 패키지](research-packages.md) 수의자는 불완전한 증거를 검사해야 할 때; MP4 혼자는 발표입니다.
 
 ![연구 영화 선수와 MP4 수출 통제](/img/open-science/v120/film-player.webp)
 
 ## 3D 장면 영상 준비 {/* #scene-video */}
 
-1. 대상 분기에서 Agent에게 **3d-assets**로 기존 연구 산출물을 활용한 영상용 장면을 만들고 산출물로 게시하도록 요청합니다. 사용할 그림·모델·설명을 지정하고 장면과 근거를 확인하세요.
+1. 대상 분기에서 Agent에게 **3D Assets**로 기존 연구 산출물을 활용한 영상용 장면을 만들고 산출물로 게시하도록 요청합니다. 사용할 그림·모델·설명을 지정하고 장면과 근거를 확인하세요.
 2. 응답이 끝나면 **Generate research film → Film mode → Scene video**를 엽니다.
 3. **This branch needs a film-ready 3D scene.**이 표시되면 같은 분기에서 장면을 준비하거나 수정합니다. 모드 선택만으로 장면이 만들어지지는 않습니다.
 4. 조건을 충족한 뒤 생성합니다. 전체 재생·내레이션·장면 탐색을 확인하고 내보내세요. 3D 표현은 새로운 실험 근거를 추가하지 않습니다. 플레이어에서 장면 이름, 전시물과 조작 기능을 확인하고 그림을 3D로 투영할 수 있으면 공유 전에 시험하세요.
 
-대화 상자의 요청 예시를 자신의 자료에 맞게 수정할 수 있습니다:
+장면이 없으면 편집 가능한 분기에서 **Copy prompt → Go to conversation**을 선택하세요. 붙여넣은 뒤 **/3D Assets** 스킬 참조를 확인하고 보내세요. 영상은 현재 대화의 첫 메시지부터 시작하며 생성 시 장면 수정 사항을 반영합니다.
 
-```text
-Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
-```
+<Screenshot src="/img/open-science/v144/scene-original.webp" alt="Scene video의 Copy prompt와 Go to conversation" width={1440} height={1000} windowBounds={[360, 140, 720, 551]} href="/docs/img/open-science/v144/scene-original.webp" linkLabel="Scene video의 Copy prompt와 Go to conversation" />
 
 ## 브라우저에서 생성하고 공유하기 {/* #web-film */}
 

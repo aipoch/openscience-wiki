@@ -177,7 +177,7 @@ Inbox 隨後顯示 **Inbox is clear**；切換到 **Current project** 可見 **2
 
 ## 從編號或鏈接添加文獻 {/* #doi-link-import */}
 
-用 **View examples** 查看 DOI 連結、DOI、arXiv ID、PMID 和 PMCID 的格式。查詢時逐列查看狀態，按 **Retry** 只重試該列。匯入前在審核頁篩選衝突和無效紀錄。
+用 **View examples** 查看 DOI 連結、DOI、arXiv ID、PMID 和 PMCID 的格式。查詢時逐列查看狀態，按 **Retry** 只重試該列。匯入前在審核頁篩選衝突和無效紀錄。 先看哪個來源回報問題。Crossref 找不到相符紀錄時檢查 DOI。逾時或受限時，稍後只重試這一列。
 
 
 1. **Library → All references → Add → Add from identifiers or links**

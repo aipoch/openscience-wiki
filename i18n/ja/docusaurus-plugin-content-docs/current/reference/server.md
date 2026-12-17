@@ -102,7 +102,7 @@ open-science start --credential-store=file --no-open
 
 デスクトップ終了後もブラウザーや自動処理を続ける場合は、同じプロファイルを明示的に起動します。トレイへ閉じる操作は終了ではありません。全体停止前に作業を終え、その後 `status --json` で確認します。
 
-切断したデスクトップには **Reconnect** と **Quit app** があります。再接続は作業を再送信しません。[接続復旧](../guides/troubleshooting.md#connection-recovery)に従い、応答を失った操作は再試行前に結果を確認します。
+ローカルサービスの復旧を待ちます。**Retry** は稼働中のサービスを先に確認します。Windows で復旧できず **Quit and reopen** が出たら、下書きを保存してから選びます。 再接続後は再送前に元のタスクを確認します。 [デスクトップ接続の復旧](../guides/troubleshooting.md#connection-recovery)。
 
 ### デスクトップ終了中断後の再接続 {/* #desktop-service-recovery */}
 
@@ -123,6 +123,8 @@ CLI 更新機能は削除済みです。`open-science update --json` は使わ�
 ## 同じパソコンのブラウザーで作業する {/* #local-web-tools */}
 
 サービスを実行するパソコンでローカル Web 版にログインします。その端末の権限を使うためアクセスリンクを共有しないでください。リモート接続では以下の操作は使えません。
+
+[ローカル Web 版で音声入力する](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 **Skills** で Agent のディレクトリをスキャンし、説明を読んでから取り込みます。スキルの出力もできます。**Specialists** では専門家を作成または複製し、出力前にプレビューします。マーケットで提供元とダウンロード状況を確認できます。
 

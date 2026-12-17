@@ -229,6 +229,8 @@ v0.33.0 目錄加入 **Xiaomi MiMo v2.6**、**xAI Grok 4.7**，並更新 **OpenC
 
 ## 新增模型目錄選項 {/* #catalog-models */}
 
+使用 OpenAI API 金鑰或任一種 Codex 訂閱登入方式時，可選 **GPT-6.3 Astra**。上下文為 1,050,000 個 token，單次輸出上限為 128,000 個 token。推理強度可選 **low / medium / high / xhigh / max**。OpenAI 預設模型不變。
+
 v0.33.1 的提供商目錄新增 **GPT-6** 和 **Claude Opus 5.5**。開啟對應提供商的模型列表，選擇當前框架與賬戶支援的條目。出現在目錄中不代表賬戶已獲得權限，也不會自動切換已儲存的 Main 模型。更換後先驗證連線併傳送一個小請求，再用於研究。
 
 **MiniMax M3.1 Flash** 已爲正式多模態模型，支持 1M-token 上下文，並在兩個 MiniMax 區域提供。選擇簽發密鑰的區域、模型並測試保存的配置；v1.0.2 修復了它通過 Codex 使用內置連接時的問題。模型目錄中仍保留 **Claude Sonnet 5.5**。選擇目錄條目不會自動替換已保存的主模型。
@@ -280,6 +282,10 @@ Anthropic 模型目錄還新增了支持 1M 上下文的 **Claude Fable 5.2**。
 按表單提供的入口連接已有登錄，或通過瀏覽器登錄。使用已有登錄時，先在 CodeBuddy CLI 登錄所選站點，再選擇 **Connect**；只有 WorkBuddy 配置不等於已經完成 CodeBuddy CLI 登錄。選擇瀏覽器登錄時，完成賬戶流程後返回 Open-Science。
 
 等待連接驗證和賬戶可用模型列表，再選擇可用模型發送一個簡短請求。如果站點或登錄不匹配，修正該賬戶連接並刷新；提供商條目保存成功不代表模型一定可以調用。
+
+### 在首次設定時連接 CodeBuddy {/* #codebuddy-welcome */}
+
+在 **CodeBuddy** 卡片選取帳戶所屬站點（**CodeBuddy (China)** / **CodeBuddy (International)**）。Open-Science 會沿用已安裝的 CLI，若缺少則從設定的 npm 來源安裝受管執行環境。依 CodeBuddy CLI 提示登入，系統會一併設定 Agent、站點訂閱及預設模型。只有 CodeBuddy 能使用此訂閱。
 
 ## 連接 Team 帳戶 {/* #lab-account */}
 

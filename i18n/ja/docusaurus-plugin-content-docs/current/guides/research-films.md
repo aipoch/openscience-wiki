@@ -27,6 +27,8 @@ import Screenshot from '@site/src/components/Screenshot';
 4. **Research film ready**が表示された場合、タイトルと期間を調べ、**Play research film**を選択します。
 5. 映画全体を見る ソースセッションに対する数字、単位、説明、ビジュアル、ナレーション、および記載された制限をチェックします。 仮説的な例や予備的な結果が記述されているかどうかに特に注意を払ってください。
 
+グラフは列、フィルター、行順、値を元の表と照合します。中国語の会話では英語字幕の上に中国語字幕が付き、音声は英語のみです。
+
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation・Operation replay・Scene video の選択" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation・Operation replay・Scene video の選択" />
 
 各会話ブランチは、独自のフィルム出力を維持します。 フィルムを生成または視聴する前に、意図したブランチを開きます。 1つのブランチの映画は、自動的に別のフィルムではありません。 映画の作者は、ナレーションがローカルで実行してもモデルトークンを消費します。
@@ -55,22 +57,22 @@ v1.2.1 では、別のセッションへの切り替えは、映画の生成を�
 
 プレーヤーの **More actions → Download** で独立した HTML を保存します。動画には **Export MP4** を選び、必要なら **Install and export**。デスクトップ保存画面またはブラウザーで保存し、実際のファイルを確認します。ナレーションと MP4 のコンポーネントは別のダウンロードです。
 
+プレビューとタブのどちらのメニューから保存しても、同じ動画には同じロスレス音声が付きます。
+
 エクスポートが完了するまで待ってから、保存したファイルをOpen-Science以外に再オープンします。 再生、音、キャプション、終了をチェックします。 保存ダイアログをキャンセルすると、エクスポートされたファイルが生成されません。 元のセッションを保持するか、 [`.science` 研究パッケージ](research-packages.md) 受取人が基礎的な証拠を検査する必要がある場合、MP4単独はプレゼンテーションです。
 
 ![研究フィルムプレーヤーおよびMP4の輸出制御](/img/open-science/v120/film-player.webp)
 
 ## 3D シーン映画を準備する {/* #scene-video */}
 
-1. 対象分岐で Agent に **3d-assets** を使わせ、既存の図やモデルから映画用シーンを作成・成果物として公開するよう依頼します。場面と根拠を確認します。
+1. 対象分岐で Agent に **3D Assets** を使わせ、既存の図やモデルから映画用シーンを作成・成果物として公開するよう依頼します。場面と根拠を確認します。
 2. 応答完了後、**Generate research film → Film mode → Scene video** を選びます。
 3. **This branch needs a film-ready 3D scene.** と表示されたら同じ分岐でシーンを準備・修正します。モード選択だけではシーンは作られません。
 4. 条件を満たしてから生成し、再生、音声、場面移動を最後まで確認してエクスポートします。3D 表現は新しい実験証拠ではありません。 プレーヤーでシーン名、展示物、操作を確認し、図を 3D に投影できる場合は共有前に試します。
 
-ダイアログの依頼例を資料に合わせて編集してください：
+シーンがない場合は編集可能なブランチで **Copy prompt → Go to conversation** を選び、貼り付け後に **/3D Assets** がスキル参照になっていることを確認して送信します。動画は表示中の会話の最初から進み、生成時に最新のシーン編集を反映します。
 
-```text
-Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
-```
+<Screenshot src="/img/open-science/v144/scene-original.webp" alt="Scene video の Copy prompt と Go to conversation" width={1440} height={1000} windowBounds={[360, 140, 720, 551]} href="/docs/img/open-science/v144/scene-original.webp" linkLabel="Scene video の Copy prompt と Go to conversation" />
 
 ## ブラウザーで生成・共有する {/* #web-film */}
 

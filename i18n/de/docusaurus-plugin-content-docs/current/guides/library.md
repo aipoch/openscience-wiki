@@ -177,7 +177,7 @@ Klicken Sie auf **Import references**, warten Sie auf **Import complete**, prüf
 
 ## Referenzen von Identifiern oder Links hinzufügen {/* #doi-link-import */}
 
-**View examples** zeigt DOI-Link, DOI, arXiv-ID, PMID und PMCID. Prüfen Sie den Status pro Zeile und wiederholen Sie mit **Retry** nur diese Abfrage. Filtern Sie vor dem Import nach Konflikten und ungültigen Einträgen.
+**View examples** zeigt DOI-Link, DOI, arXiv-ID, PMID und PMCID. Prüfen Sie den Status pro Zeile und wiederholen Sie mit **Retry** nur diese Abfrage. Filtern Sie vor dem Import nach Konflikten und ungültigen Einträgen. Prüfen Sie die Quelle. Fehlt ein Treffer bei Crossref, prüfen Sie den DOI. Bei Zeitüberschreitung oder Ratenbegrenzung wiederholen Sie später nur diese Zeile.
 
 
 1. **Library → All references → Add → Add from identifiers or links**

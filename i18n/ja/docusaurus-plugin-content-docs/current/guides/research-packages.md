@@ -31,7 +31,9 @@ Side Chatの会話、プライベート[読書ブックマーク](bookmarks.md)�
 
 これらの新しいエクスポートを開くには、**v0.33.0 以降対応リーダー** を使用します。必要な `ro-crate` 機能が宣言されます。 インポートする前に、古い受信アプリを更新します。 メタデータのリネームや削除は、互換性の修正ではありません。 移行せずに、古いパッケージを既存のパッケージが読みやすくなります。
 
-補足ファイルがある場合は受け取り側で v1.4.3 または互換版を使用します。[読書リストの例](#package-files)では `attachment` と `ro-crate` の両方が必要です。
+補足ファイルがある場合は受け取り側で v1.4.4 または互換版を使用します。[読書リストの例](#package-files)では `attachment` と `ro-crate` の両方が必要です。
+
+リソースフォルダーの共有には双方で v1.4.4 を推奨します。受け手は `attachment-resources-v1` に対応する必要があります。**Files** は通常ファイル 1,000 件までで、容量とリソース数には別の上限があります。
 
 このメタデータは`.science`パッケージ内で移動します。 計算を再実行したり、認証を付与したり、[再現性は、アーティファクト版で確認します](reproducibility.md)を交換したりしません。
 
@@ -73,6 +75,28 @@ Open-Science v0.31.1 では、[GSE60450サンプルQCテーブル](../reference/
 <Screenshot src="/img/open-science/v143/package.webp" alt="出力前の説明と Reading notes 内のファイル" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="出力前の説明と Reading notes 内のファイル" />
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="取り込んだ添付と introduction.md のプレビュー" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="取り込んだ添付と introduction.md のプレビュー" />
+
+### スキル、Connector、専門家のフォルダーを共有する {/* #resource-folders */}
+
+<p className="example-label"><strong>実例</strong> 読書チェックリストをスキルと共有</p>
+
+<ExampleDownload path="/examples/research-workflows/reading-check.zip">reading-check.zip</ExampleDownload> を **reading-check** フォルダーに展開し、**templates** を残します。
+
+1. 書き出し画面で **Attachments → Skills** を開き、**Upload local file** 横の矢印から **Upload folder** を選びます。専門家は **Specialists** を使います。
+
+   <Screenshot src="/img/open-science/v144/folder.webp" alt="Skills の Upload folder" width={1440} height={1000} windowBounds={[795, 210, 380, 155]} href="/docs/img/open-science/v144/folder.webp" linkLabel="Skills の Upload folder" />
+
+2. **SKILL.md** と **templates/checklist.md** を含む **reading-check** フォルダー全体を選びます。**Folder packaged as reading-check.zip.** が出たらチェックを残して書き出します。
+
+   <Screenshot src="/img/open-science/v144/attached.webp" alt="選んだスキルを reading-check.zip に格納" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="選んだスキルを reading-check.zip に格納" />
+
+3. [会話を取り込み](#import-and-inspect-a-package)、**Science package attachments → Skills → reading-check** を開きます。**templates** を展開して **SKILL.md** と照合します。ZIP を開くだけではインストールされません。
+
+   <Screenshot src="/img/open-science/v144/archive.webp" alt="取り込んだ SKILL.md と templates 内のリスト" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="取り込んだ SKILL.md と templates 内のリスト" />
+
+デスクトップのプレビューで **Import details** を開き、内容を比較します。**Not imported** は出所を確認して **Import**、**Different version installed** はローカルの変更を先に確認します。**This Skill has been imported** なら再導入は不要です。
+
+**Connectors** では直下に JSON テンプレートが一つだけあるフォルダーを選びます。**Trust and import** で導入する前にサーバー定義を確認します。認証情報はプレースホルダーになるため取り込み後に再入力します。
 
 ## プロジェクトへのインポート {/* #import-and-inspect-a-package */}
 
@@ -218,7 +242,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 既定期限は一時間で、**--timeout-ms** で延長できます。返されたパスとファイルを確認してください。
 
-[v1.4.3 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md)でツールの引数を確認してください。
+[v1.4.4 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md)でツールの引数を確認してください。
 
 ## マーケットプレースをシェアするリサーチケースを探す {/* #use-case-gallery */}
 

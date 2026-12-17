@@ -229,6 +229,8 @@ Select the exact model offered for your active Agent, check its input and reason
 
 ## New catalog choices {/* #catalog-models */}
 
+Choose **GPT-6.3 Astra** with an OpenAI API key or either Codex subscription sign-in. Context is 1,050,000 tokens and output is capped at 128,000. Reasoning levels are **low / medium / high / xhigh / max**. The OpenAI default stays unchanged.
+
 The v0.33.1 provider catalogs add **GPT-6** and **Claude Opus 5.5**. Open the provider's model list and choose an entry supported by the active framework and your account. Catalog presence does not grant access or switch the saved Main model. Validate the provider and send a small request before using a changed model for research.
 
 **MiniMax M3.1 Flash** is the released multimodal model with a 1M-token context, available in both MiniMax regions. Choose the region that issued your key, select the model and test the saved configuration. v1.0.2 fixes its built-in connection through Codex. **Claude Sonnet 5.5** remains in the provider catalog. Selecting a catalog entry does not automatically replace the saved Main model.
@@ -279,6 +281,10 @@ Use the CodeBuddy runtime when choosing a CodeBuddy subscription. In **Settings 
 Choose the supported existing-login connection or browser sign-in flow shown by the form. For an existing login, sign in to the selected site in CodeBuddy CLI, then use **Connect**. A WorkBuddy profile alone is not the required CodeBuddy CLI sign-in. For browser sign-in, finish the account flow and return to Open-Science.
 
 Wait for connection verification and the account's discovered models. Select an available model and send a short request before a longer task. If the site or sign-in is wrong, correct that account connection and refresh it; a saved provider row does not prove that a model is accessible.
+
+### Connect CodeBuddy during setup {/* #codebuddy-welcome */}
+
+On the **CodeBuddy** card, select the site for your account (**CodeBuddy (China)** / **CodeBuddy (International)**). Open-Science reuses the installed CLI or installs a managed runtime from the configured npm registry. Complete sign-in through the CodeBuddy CLI. This sets the Agent, subscription and default model together. Only CodeBuddy can use this subscription.
 
 ## Connect a Team account {/* #lab-account */}
 

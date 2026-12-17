@@ -62,6 +62,18 @@ Der Modellwähler wählt zwischen konfigurierten Modellen. Seine Argumentationsm
 2. Erlauben Sie den Mikrofonzugriff und wählen Sie bei Bedarf **Start dictation**. Sprechen Sie, sobald **Recording…** erscheint. Die Erkennung erfolgt lokal. Prüfen Sie die Vorschau und wählen Sie **Stop dictation** zum Übernehmen oder **Esc** zum Verwerfen. Beides lässt die Nachricht ungesendet.
 3. Kehren Sie nach einem Gesprächswechsel zum ursprünglichen Feld zurück. Der Text erscheint an der bisherigen Cursorposition. Falls Sie den Entwurf geändert haben, prüfen Sie ihn vor **Insert dictation**. Kontrollieren Sie vor dem Senden Namen und Zahlen.
 
+### In der lokalen Web-App diktieren {/* #web-dictation */}
+
+1. Melden Sie sich auf dem Rechner mit Open-Science in der lokalen Web-App an. Wählen Sie **Voice input** neben **Send**. Bei **Enable offline dictation** oder **Update available** prüfen Sie über **Open Settings** den Bereich **Model → Local capabilities**. Die Mikrofontaste startet keinen Modelldownload.
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="Open Settings vor der Installation des Sprachmodells" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="Open Settings vor der Installation des Sprachmodells" />
+
+2. Suchen Sie auf einem unterstützten Mac oder Windows-PC **Offline voice input → Install**. Andere Geräte können die Spracherkennung nicht nutzen. Unter Linux fehlt die Mikrofontaste.
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Offline-Spracheingabe unter Local capabilities" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Offline-Spracheingabe unter Local capabilities" />
+
+3. Wählen Sie bei bereitem Modell erneut **Voice input** und erlauben Sie das Mikrofon in den Website-Einstellungen. Der Ton bleibt lokal. **Stop dictation** oder ein Gesprächswechsel beendet die Aufnahme und fügt Text in den ursprünglichen Entwurf ein. **Cancel** oder **Esc** verwirft die Aufnahme. Prüfen Sie den Text vor **Send**.
+
 ## Verfeinern eines Frageentwurfs {/* #optimize-question */}
 
 In einem Projekt schreiben Sie einen Entwurf in **Ask anything**, dann auswählen **Optimize question** Neben den Agentenkontrollen. Ein konfiguriertes, verfügbares Modell ist erforderlich. Die Aktion verwendet das Aufgabenmodell unter **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** folgt Main.

@@ -62,6 +62,18 @@ The model selector chooses among configured models. Its reasoning options depend
 2. Allow microphone access. Check for **Recording…** and choose **Start dictation** if prompted. Speech is transcribed on this computer. Watch the preview, then choose **Stop dictation** to keep the text or press **Esc** to discard it. Neither action sends a message.
 3. If you switch conversations, return to the original draft or field. The text goes back to the original cursor position. If the draft has changed, use **Insert dictation** after checking the new text. Review names and numbers before **Send**.
 
+### Dictate in the local web app {/* #web-dictation */}
+
+1. Sign in to the local web app on the computer running Open-Science. Choose **Voice input** beside **Send**. If you see **Enable offline dictation** or **Update available**, choose **Open Settings** to check **Model → Local capabilities**. The web microphone cannot start the model download.
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="Voice input offers Open Settings before the speech model is installed" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="Voice input offers Open Settings before the speech model is installed" />
+
+2. On a supported Mac or Windows PC, choose **Offline voice input → Install**. A remote browser cannot use the host’s speech engine. The Linux desktop has no microphone control.
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Offline voice input in Local capabilities" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Offline voice input in Local capabilities" />
+
+3. Once the model is ready, choose **Voice input** again and allow microphone access in the browser’s site settings. Audio stays on this computer. **Stop dictation** or switching conversations ends recording and inserts the text in the original draft. **Cancel** or **Esc** discards the recording. Review the text before pressing **Send**.
+
 ## Refine a draft question {/* #optimize-question */}
 
 In a project, write a draft in **Ask anything**, then select **Optimize question** beside the Agent controls. A configured, available model is required. The action uses the task model under **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** follows Main.

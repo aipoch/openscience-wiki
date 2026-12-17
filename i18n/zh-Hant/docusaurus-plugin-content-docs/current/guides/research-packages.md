@@ -31,7 +31,9 @@ Side Chat 對話、私人[閱讀書籤](bookmarks.md)及備註不會包含在研
 
 使用 **v0.33.0 或後續相容的讀取器** 開啟新匯出的研究包：它們宣告瞭必需的 `ro-crate` 能力。接收方版本較舊時，先更新應用再匯入；改名或刪除後設資料不能解決相容問題。原有舊研究包仍可讀取，無需遷移。
 
-若包含補充檔案，請讓接收方使用 v1.4.3 或相容版本。[閱讀清單範例](#package-files)產生的研究包要求讀取端同時支援 `attachment` 和 `ro-crate`。
+若包含補充檔案，請讓接收方使用 v1.4.4 或相容版本。[閱讀清單範例](#package-files)產生的研究包要求讀取端同時支援 `attachment` 和 `ro-crate`。
+
+分享資源資料夾時，建議雙方都用 v1.4.4。接收端需支援 `attachment-resources-v1`。**Files** 最多容納 1,000 個一般檔案，資源數量及檔案大小仍各有限制。
 
 這些後設資料隨 `.science` 研究包儲存，不會重新執行計算、授予憑證，也不替代[針對產物版本的可復現性檢查](reproducibility.md)。
 
@@ -73,6 +75,28 @@ Side Chat 對話、私人[閱讀書籤](bookmarks.md)及備註不會包含在研
 <Screenshot src="/img/open-science/v143/package.webp" alt="匯出時預覽說明和 Reading notes 分類中的檔案" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="匯出時預覽說明和 Reading notes 分類中的檔案" />
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="匯入後的附件和 introduction.md 預覽" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="匯入後的附件和 introduction.md 預覽" />
+
+### 分享技能、Connector 或專家資料夾 {/* #resource-folders */}
+
+<p className="example-label"><strong>案例示範</strong> 將閱讀清單和 Skill 一起交給同事</p>
+
+下載 <ExampleDownload path="/examples/research-workflows/reading-check.zip">reading-check.zip</ExampleDownload>，解壓縮至 **reading-check** 資料夾，保留 **templates** 子資料夾。
+
+1. 在匯出視窗開啟 **Attachments → Skills**，按 **Upload local file** 旁的箭頭選 **Upload folder**。分享專家時切換到 **Specialists**。
+
+   <Screenshot src="/img/open-science/v144/folder.webp" alt="Skills 下的 Upload folder 選單" width={1440} height={1000} windowBounds={[795, 210, 380, 155]} href="/docs/img/open-science/v144/folder.webp" linkLabel="Skills 下的 Upload folder 選單" />
+
+2. 選取含 **SKILL.md** 與 **templates/checklist.md** 的整個 **reading-check** 資料夾。看到 **Folder packaged as reading-check.zip.** 後保持勾選並完成匯出。
+
+   <Screenshot src="/img/open-science/v144/attached.webp" alt="已將選取的 Skill 資料夾封裝為 reading-check.zip" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="已將選取的 Skill 資料夾封裝為 reading-check.zip" />
+
+3. [匯入對話](#import-and-inspect-a-package)後開啟 **Science package attachments → Skills → reading-check**。展開 **templates**，對照 **SKILL.md** 檢查清單。開啟 ZIP 只會預覽內容。
+
+   <Screenshot src="/img/open-science/v144/archive.webp" alt="匯入後預覽 SKILL.md 與 templates 中的清單" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="匯入後預覽 SKILL.md 與 templates 中的清單" />
+
+在桌面版預覽開啟 **Import details**，依內容比對版本。看到 **Not imported** 時，確認來源可信再按 **Import**。看到 **Different version installed** 時先檢查本機修改。若顯示 **This Skill has been imported**，無須重裝。
+
+在 **Connectors** 選取根目錄只有一個 JSON 範本的資料夾。**Trust and import** 會安裝伺服器定義，請先檢查內容。匯出時憑證值會換成預留位置，匯入後請在本機重新填寫。
 
 ## 匯入到專案 {/* #import-and-inspect-a-package */}
 
@@ -216,7 +240,7 @@ open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-默認期限爲一小時，大型傳輸可通過 **--timeout-ms** 延長。檢查返回路徑及保存的研究包。工具參數見 [v1.4.3 CLI 文檔](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md)。
+默認期限爲一小時，大型傳輸可通過 **--timeout-ms** 延長。檢查返回路徑及保存的研究包。工具參數見 [v1.4.4 CLI 文檔](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md)。
 
 ## 在 Sharing marketplace 中找研究案例 {/* #use-case-gallery */}
 

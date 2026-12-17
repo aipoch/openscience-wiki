@@ -27,6 +27,8 @@ import Screenshot from '@site/src/components/Screenshot';
 4. 出现 **Research film ready** 后，检查标题和时长，选择 **Play research film**。
 5. 完整播放一次，对照源会话检查数值、单位、解释、画面、旁白与限制说明，尤其确认假设案例和初步结果仍被准确标明。
 
+有图表时，回到原表核对列、筛选条件、行顺序和绘制的数值。中文会话生成的影片把中文字幕放在英文字幕上方，旁白只读英文。
+
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation、Operation replay 与 Scene video 三种模式" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation、Operation replay 与 Scene video 三种模式" />
 
 每个会话分支分别保存自己的影片。生成或观看前先打开目标分支，一个分支的影片不会自动代表另一个分支。旁白虽然在本地生成，影片编写仍会消耗模型 Token。
@@ -55,22 +57,22 @@ v1.2.1 中，切换到其他会话不会停止影片生成。保持应用运行�
 
 在预览中打开生成的播放器，通过 **More actions → Download** 保存可独立播放的 HTML 文件。需要视频文件时选择 **Export MP4**；如有提示，先点 **Install and export**。通过桌面保存对话框或浏览器下载流程保存，再检查实际文件。旁白资源与 MP4 导出组件是两项独立下载。
 
+从预览菜单或标签页菜单保存同一部研究影片，都会保留相同的无损旁白。
+
 等待导出结束，然后在 Open-Science 之外重新打开保存的文件，检查画面、声音、字幕和结尾。取消保存对话框不会产生导出文件。如果接收者需要检查底层证据，保留原会话或 [`.science` 研究包](research-packages.md)；单独的 MP4 用于演示。
 
 ![研究影片播放器与 MP4 导出控件](/img/open-science/v120/film-player.webp)
 
 ## 准备 3D 场景影片 {/* #scene-video */}
 
-1. 在目标分支中，请 Agent 使用 **3d-assets**，根据已有研究产物制作可用于影片的场景并发布为产物。说明需要使用的图、模型和解释，先检查场景及其证据。
+1. 在目标分支中，请 Agent 使用 **3D Assets**，根据已有研究产物制作可用于影片的场景并发布为产物。说明需要使用的图、模型和解释，先检查场景及其证据。
 2. 等待该轮回复完成，打开 **Generate research film → Film mode → Scene video**。
 3. 如果出现 **This branch needs a film-ready 3D scene.**，返回同一分支准备或修正场景。只选择影片模式不会自动补齐场景。
 4. 条件满足后开始生成，完整检查播放器、旁白与场景导航，再导出。3D 展示不增加新的实验证据。 在播放器中核对所选场景的名称、展项和交互控件。如果场景支持将平面图投影到三维视图，分享前试一下这个操作。
 
-对话框提供以下请求示例，可按自己的材料调整：
+缺少场景时，在可编辑的分支里依次点 **Copy prompt → Go to conversation**。粘贴后确认 **/3D Assets** 显示为 Skill 引用，再发送。影片从当前可见会话的第一条消息开始播放，生成时会自动采用后来修改过的场景。
 
-```text
-Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
-```
+<Screenshot src="/img/open-science/v144/scene-original.webp" alt="Scene video 提供 Copy prompt 和 Go to conversation" width={1440} height={1000} windowBounds={[360, 140, 720, 551]} href="/docs/img/open-science/v144/scene-original.webp" linkLabel="Scene video 提供 Copy prompt 和 Go to conversation" />
 
 ## 在浏览器中生成与分享 {/* #web-film */}
 

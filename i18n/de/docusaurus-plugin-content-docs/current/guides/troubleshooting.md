@@ -1,7 +1,7 @@
 ---
 title: "Fehlerbehebung und häufige Fragen"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Fehlerbehebung und häufige Fragen {/* #troubleshooting-and-common-questions */}
@@ -42,7 +42,7 @@ Wenn **Desktop connection lost** erscheint, warten Sie mit neuen Vorgängen, bis
 
 1. Wählen Sie **Reconnect**. **Restoring desktop connection…** bedeutet, dass die App den Zustand des ursprünglichen Backends aktualisiert. Warten Sie, bis die Bedienelemente wieder verfügbar sind.
 2. Öffnen Sie die ursprüngliche Unterhaltung, den Notebook-Ausführungsdatensatz oder die Datei. Ein vor der Unterbrechung gesendeter Vorgang kann bereits abgeschlossen sein, auch wenn keine Antwort angezeigt wurde. Prüfen Sie vor einer erneuten Übermittlung den Zustand; die Wiederverbindung wiederholt keine bereits gesendeten Vorgänge automatisch.
-3. Ist das ursprüngliche Backend nicht mehr verfügbar, wählen Sie **Quit app** und öffnen Sie die App erneut. Reconnect startet kein beendetes Backend und wechselt nicht zu einer anderen Instanz.
+3. Warten Sie auf den lokalen Dienst. **Retry** prüft zuerst, ob er bereits läuft. Falls Windows nach einem Fehlschlag **Quit and reopen** anbietet, speichern Sie vorher erreichbare Entwürfe.
 4. Sichern Sie vor dem Beenden noch zugängliche, ungespeicherte Inhalte und lesen Sie die Bestätigung. Das Beenden bei unterbrochener Verbindung bestätigt nicht, dass das Backend angehalten wurde. Prüfen Sie bei einer CLI-Instanz dasselbe Profil mit `open-science status --json`; siehe [Backend-Zuordnung und Beenden](../reference/server.md#backend-ownership).
 
 Die Browseroberfläche pausiert die Bedienelemente, während fehlende Aktualisierungen wiederhergestellt werden. Bei **Reload required** sichern Sie eine Kopie nicht gesendeter Entwürfe, bevor Sie **Reload** wählen. Falls die Entwurfsspeicherung fehlgeschlagen ist, bestätigen Sie zuerst, dass Sie eine Kopie gesichert haben. Erwähnungen werden als Text wiederhergestellt; prüfen Sie vor dem Senden auch die Anhänge. **Pairing required** bedeutet, dass die Zugriffsberechtigung abgelaufen ist: Öffnen Sie den Weblink des Hosts erneut oder führen Sie die [Remote-Kopplung](remote-access.md) durch, statt die Aufgabe wiederholt zu senden.
@@ -267,6 +267,8 @@ Dies gewährt keinen Zugriff auf ein Paywalled-Papier oder eine institutionelle 
 Wenn der Arbeitsbereich die Wiederherstellung des lokalen Dienstes anzeigt, warten Sie auf die Rückkehr der Verbindung, bevor Sie eine Aktion wiederholen. Der Composer-Entwurf wird beibehalten, während nicht verfügbare Aktionen blockiert bleiben. Überprüfen Sie nach der Wiederverbindung die Konversation oder führen Sie die Aufzeichnung aus, um zu sehen, ob die vorherige Anfrage akzeptiert wurde. Resume aus dem tatsächlichen Zustand, anstatt die gleiche Aufgabe zweimal zu senden.
 
 ## Reagieren Sie auf einen Model-Provider-Fehler {/* #provider-errors */}
+
+Bei **Authentication required** verbinden Sie das Konto erneut oder prüfen den Schlüssel. Eine sichtbare Teilantwort fehlt nach Wiederaufnahme.
 
 Lesen Sie die Ursache, die mit der fehlgeschlagenen Antwort gezeigt wurde. Überprüfen Sie bei Authentifizierungs- oder Kontoberechtigungsfehlern die Providerverbindung; bei ausgeschöpfter Quote die Nutzung dieses Kontos überprüfen; für Tariflimits, warten Sie, bevor Sie es erneut versuchen. Für ein nicht verfügbares Modell aktualisieren Sie die unterstützte Liste und wählen Sie ein zugängliches Modell aus. Eine verlorene Verbindung oder eine unterbrochene Antwort erfordert die Überprüfung der aktuellen Sitzung und der abgeschlossenen Werkzeugarbeit vor dem erneuten Einreichen. Reduzieren Sie für eine Kontextbegrenzung das gelieferte Material oder starten Sie eine entsprechend umfangreiche Fortsetzung. Der Anbieterwechsel ist nicht bei jedem Fehler notwendig.
 

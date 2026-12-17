@@ -62,6 +62,18 @@ Composer 向当前会话发送指令与输入引用，并允许在执行期间�
 2. 允许访问麦克风，按提示点击 **Start dictation**，看到 **Recording…** 后再说话。录音在本机转写。查看实时预览，点击 **Stop dictation** 保留文字，或按 **Esc** 放弃。本步不会发送消息。
 3. 切换会话后，请回到开始听写的会话或模板字段。草稿未改动时，文字会插回原光标位置。若已编辑，先核对新内容，再用 **Insert dictation** 插入。发送前请检查专有名词和数字。
 
+### 在本地网页版听写 {/* #web-dictation */}
+
+1. 在运行 Open-Science 的电脑上登录本地网页版，点击 **Send** 旁的 **Voice input**。如果显示 **Enable offline dictation** 或 **Update available**，点 **Open Settings**，在 **Model → Local capabilities** 检查语音模型。网页麦克风无法直接启动模型下载。
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="尚未安装语音模型时，Voice input 显示 Open Settings" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="尚未安装语音模型时，Voice input 显示 Open Settings" />
+
+2. 在支持的 Mac 或 Windows 电脑上选择 **Offline voice input → Install**。其他设备上的浏览器不能借用这台电脑的语音引擎。Linux 桌面版没有麦克风入口。
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Local capabilities 中的离线语音输入" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Local capabilities 中的离线语音输入" />
+
+3. 模型就绪后，再点 **Voice input**，在浏览器的网站设置中允许使用麦克风。音频留在本机。选 **Stop dictation** 后，文字会插入原草稿。切换会话会停止录音，回到原会话即可编辑。选 **Cancel** 或按 **Esc** 放弃录音。校对后再点 **Send**。
+
 ## 优化问题草稿 {/* #optimize-question */}
 
 在项目的 **Ask anything** 中写好草稿，点击 Agent 控制旁的 **Optimize question**。此操作需要已配置且可用的模型，使用 **Settings → Model → Conversation models → Prompt optimization** 中的任务模型；**Same as main model** 表示跟随 Main。

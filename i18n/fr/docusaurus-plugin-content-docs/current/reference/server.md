@@ -102,7 +102,7 @@ Utiliser un stockage persistant lorsque la configuration doit survivre au rempla
 
 Si le navigateur ou le travail automatisé doit continuer après avoir quitté le bureau, démarrez explicitement le même profil d'abord. Fermer une fenêtre sur le plateau n'est pas quitter. Terminer la recherche active avant un arrêt complet, puis vérifier `status --json`.
 
-Un bureau déconnecté offre **Reconnect** et **Quit app**. Reconnect ne soumet pas de nouveau le travail. Suivre [récupération de connexion](../guides/troubleshooting.md#connection-recovery), et d'inspecter les opérations dont les réponses ont été perdues avant de réessayer.
+Attendez le service local. **Retry** cherche d’abord un service actif. Si Windows propose **Quit and reopen** après un échec, enregistrez les brouillons accessibles avant de le choisir. Après reconnexion, vérifiez la tâche avant de la soumettre de nouveau. [Rétablir la connexion du bureau](../guides/troubleshooting.md#connection-recovery).
 
 ### Reconnecter après un arrêt de bureau interrompu {/* #desktop-service-recovery */}
 
@@ -123,6 +123,8 @@ Après mise à jour, confirmer la version et les données originales, puis inspe
 ## Travailler dans le navigateur du même ordinateur {/* #local-web-tools */}
 
 Connectez-vous à l’application web locale sur l’ordinateur du service. Les outils utilisent ses autorisations. Gardez le lien d’accès privé. Les sessions distantes ne disposent pas de ces commandes.
+
+[Dicter dans l’application web locale](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 Dans **Skills**, analysez les dossiers de l’Agent et lisez les instructions avant l’import. Vous pouvez aussi exporter les compétences. Dans **Specialists**, créez ou dupliquez un spécialiste et prévisualisez le paquet avant l’export. Gérez les sources et suivez les téléchargements dans le catalogue.
 

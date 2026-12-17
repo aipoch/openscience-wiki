@@ -102,7 +102,7 @@ open-science start --credential-store=file --no-open
 
 若瀏覽器或自動化任務需要在退出桌面應用後繼續，請先顯式啓動同一配置的服務。將窗口關閉到托盤不等於退出。停止整個服務前結束活躍研究，之後用 `status --json` 檢查狀態。
 
-斷開連接的桌面應用提供 **Reconnect** 和 **Quit app**。Reconnect 不會重新提交工作。按[連接恢復](../guides/troubleshooting.md#connection-recovery)處理；重試前檢查那些響應丟失的操作是否已經完成。
+先等本機服務恢復。按 **Retry** 會先檢查現有服務。若 Windows 復原失敗並顯示 **Quit and reopen**，先儲存仍能存取的草稿再重新開啟。 重新連線後先檢查原任務進度，避免重複送出。 [恢復桌面連線](../guides/troubleshooting.md#connection-recovery)。
 
 ### 桌面退出中斷後重新連接 {/* #desktop-service-recovery */}
 
@@ -123,6 +123,8 @@ CLI 應用更新命令仍已移除，不要使用 `open-science update --json`�
 ## 在同一部電腦的瀏覽器中工作 {/* #local-web-tools */}
 
 在執行服務的電腦上登入本機網頁版。以下功能使用這部電腦的權限，請勿分享本機存取連結。遠端瀏覽器工作階段不具備這些權限。
+
+[在本機網頁版聽寫](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 在 **Skills** 中掃描 Agent 目錄，先閱讀技能說明再匯入，也可以匯出選取的技能。在 **Specialists** 中建立或複製專家，匯出前預覽內容。可在市集中管理來源、查看下載進度。
 

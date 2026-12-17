@@ -57,6 +57,7 @@ Vea [Configuración de primera vez](../guides/onboarding.md) y [Configuración d
 | Medidas de la sesión | Pin/Unpin, Editar..., Descargar todos los artefactos, Ver libreta, Exportar conversación..., Archivo, Eliminar |
 | Mensajes, Ajustes, GitHub | Notificaciones, ajustes o el repositorio oficial |
 | Resize izquierda/derecha, Collapse vista previa | Redimensionar un panel o colapsar Vista previa |
+| Sessions / Open previews | [Organizar conversaciones y vistas previas en pestañas](../guides/navigation.md#workspace-tabs) |
 
 ## Conversación y Compositor {/* #conversation-and-composer */}
 
@@ -73,6 +74,7 @@ Vea [Configuración de primera vez](../guides/onboarding.md) y [Configuración d
 | Modelo | Modelo activo, esfuerzo de racionalización | Cambiar el modelo o el esfuerzo para las solicitudes posteriores |
 | Queue/Send | Queue edit/delete/reorder, Enviar ahora, Enviar, Plan primero, chat lateral, Branch, Stop | Etapa o envíe seguimientos, elija un modo o detenga el funcionamiento actual |
 | macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Dictar un borrador sin conexión](../guides/composer.md#dictation) |
+| Web local | Voice input, Open Settings | [Dictar en la aplicación web local](../guides/composer.md#web-dictation) |
 | Desplazarse hasta el final | Saltar al último mensaje |
 
 ## Edición de imagen y presentación {/* #creation-editors */}

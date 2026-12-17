@@ -1,8 +1,10 @@
 ---
 title: "導航與搜尋"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 導航與搜尋 {/* #导航与搜索 */}
 
@@ -32,6 +34,20 @@ last_update:
 工作區包含會話側欄、對話區和可選預覽區。**Files** 開啟檔案庫，**Library** 開啟文獻，**Open notebook** 開啟執行記錄。點選預覽標籤切換檔案；開啟另一份結果可以增加標籤，原有標籤仍保留。
 
 拖動 **Resize left panel / Resize right panel** 調整寬度。閱讀寬表時可收起側欄或預覽面板，再用邊緣控制元件展開。這些佈局操作不會取消任務、刪除檔案或清除版本。檔案庫全屏與單檔案全屏是不同控制元件，關閉相應檢視才能回到原佈局。
+
+### 用分頁整理對話和預覽 {/* #workspace-tabs */}
+
+<p className="example-label"><strong>案例示範</strong> 並排看組會的兩個討論問題</p>
+
+1. 在同一專案先開一個對話討論研究設計。按 **New**，在第二個對話討論結果，寫下追問先不送出。若只有一欄，按 **Files** 開啟右欄。
+
+   <Screenshot src="/img/open-science/v144/opened.webp" alt="左側兩個對話分頁，右側已開啟 Files" width={1440} height={1000} windowBounds={[12, 8, 1416, 346]} href="/docs/img/open-science/v144/opened.webp" linkLabel="左側兩個對話分頁，右側已開啟 Files" />
+
+2. 將第二個對話分頁拖到右欄頂端的 **Files** 旁。對照兩邊的回答，確認草稿在右側再送出。預覽分頁也能跨欄移動，若有提示請先儲存修改。預覽操作仍屬於原對話。
+
+   <Screenshot src="/img/open-science/v144/compare.webp" alt="左側討論研究設計，右側討論結果並保留未送出的草稿" width={1440} height={1000} windowBounds={[249, 8, 1182, 981]} href="/docs/img/open-science/v144/compare.webp" linkLabel="左側討論研究設計，右側討論結果並保留未送出的草稿" />
+
+版面依專案儲存，至少保留一欄。焦點在分頁上時，按 **← / →** 切換，**Home / End** 跳至首尾，**Delete** 關閉分頁。
 
 ## 選擇正確的搜尋範圍 {/* #选择正确的搜索范围 */}
 

@@ -1441,6 +1441,17 @@
         "title": "Changelog",
         "chapters": [
           {
+            "id": "v144",
+            "title": "v1.4.4",
+            "scope": "Workspace tabs, local web dictation and resource folders in research packages",
+            "currentDoc": "changelog/v1-4-4",
+            "proposedUrl": "/docs/changelog/v1-4-4/",
+            "kind": "existing",
+            "relatedDocs": [
+              "changelog/v1-4-3"
+            ]
+          },
+          {
             "id": "v143",
             "title": "v1.4.3",
             "scope": "PubMed search, offline dictation, local web tools and package attachments",

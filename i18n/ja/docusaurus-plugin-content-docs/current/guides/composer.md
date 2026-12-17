@@ -62,6 +62,18 @@ Composer は、指示を送信し、現在のセッションに参照を入力�
 2. マイクを許可し、必要に応じて **Start dictation** を押します。**Recording…** が表示されたら話します。音声は端末上で文字に変換されます。プレビューを確認し、**Stop dictation** で残すか **Esc** で破棄します。どちらも送信はしません。
 3. 会話を切り替えた場合は元の下書きや欄に戻ります。変更がなければ元のカーソル位置に入ります。編集済みなら内容を確認して **Insert dictation** を選びます。送信前に固有名詞と数字を確認します。
 
+### ローカル Web 版で音声入力する {/* #web-dictation */}
+
+1. Open-Science を実行中の端末でローカル Web 版にログインし、**Send** 横の **Voice input** を選びます。**Enable offline dictation** または **Update available** が出たら **Open Settings** で **Model → Local capabilities** を確認します。マイクからモデルのダウンロードは開始できません。
+
+   <Screenshot src="/img/open-science/v144/voice.webp" alt="音声モデルの導入前に表示される Open Settings" width={1440} height={1000} windowBounds={[452, 500, 782, 304]} href="/docs/img/open-science/v144/voice.webp" linkLabel="音声モデルの導入前に表示される Open Settings" />
+
+2. 対応する Mac または Windows PC で **Offline voice input → Install** を探します。別端末から音声エンジンは利用できません。Linux デスクトップ版にマイクはありません。
+
+   <Screenshot src="/img/open-science/v144/speech.webp" alt="Local capabilities のオフライン音声入力" width={1440} height={1000} windowBounds={[445, 602, 744, 231]} href="/docs/img/open-science/v144/speech.webp" linkLabel="Local capabilities のオフライン音声入力" />
+
+3. 準備後、**Voice input** を再度選び、サイト設定でマイクを許可します。音声は端末内で処理されます。**Stop dictation** または会話の切り替えで録音が止まり、元の下書きに挿入されます。**Cancel** か **Esc** で録音を破棄できます。確認して **Send** を押します。
+
 ## ドラフト質問の削除 {/* #optimize-question */}
 
 プロジェクトでは、ドラフトを書く **Ask anything**、それから選ぶ **Optimize question** エージェントコントロールの横にある。 設定されたモデルが必要です。 アクションはタスクモデルを下で使用する **Settings → Model → Conversation models → Prompt optimization**; **Same as main model** メインページ

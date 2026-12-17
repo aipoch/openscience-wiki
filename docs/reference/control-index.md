@@ -57,6 +57,7 @@ See [First-time setup](../guides/onboarding.md) and [Provider configuration](../
 | Session actions | Pin/Unpin, Edit…, Download all artifacts, View notebook, Export conversation…, Archive, Delete |
 | Messages, Settings, GitHub | Open notifications, settings, or the official repository |
 | Resize left/right, Collapse preview | Resize a panel or collapse Preview |
+| Sessions / Open previews | [Arrange conversations and previews in tabs](../guides/navigation.md#workspace-tabs) |
 
 ## Conversation and Composer
 
@@ -73,6 +74,7 @@ See [First-time setup](../guides/onboarding.md) and [Provider configuration](../
 | Model | Active model, Reasoning effort | Change the model or effort for later requests |
 | Queue/Send | Queue edit/delete/reorder, Send now, Send, Plan first, Side chat, Branch, Stop | Stage or submit follow-ups, choose a mode, or stop the current run |
 | macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Dictate a draft offline](../guides/composer.md#dictation) |
+| Local web app | Voice input, Open Settings | [Dictate in the local web app](../guides/composer.md#web-dictation) |
 | Scroll to end | Jump to the latest message |
 
 ## Image and presentation editing {/* #creation-editors */}

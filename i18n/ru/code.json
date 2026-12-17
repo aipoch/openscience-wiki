@@ -1970,5 +1970,11 @@
   },
   "docs.outline.reference.v143.scope": {
     "message": "Поиск в PubMed, автономная диктовка, локальный веб-интерфейс и вложения пакетов"
+  },
+  "docs.outline.reference.v144.title": {
+    "message": "v1.4.4"
+  },
+  "docs.outline.reference.v144.scope": {
+    "message": "Вкладки, диктовка в локальном браузере и папки ресурсов в пакетах"
   }
 }

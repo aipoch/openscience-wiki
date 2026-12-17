@@ -27,6 +27,8 @@ El motor del habla funciona localmente después de la instalación, pero el auto
 4. Cuando aparezca **Research film ready**, inspeccione el título y la duración, luego elija **Play research film**.
 5. Mira toda la película. Compruebe los números, unidades, explicaciones, imágenes, narración y los límites declarados contra la sesión de origen. Preste especial atención a si los ejemplos hipotéticos o los resultados preliminares todavía se describen como tales.
 
+Contrasta columnas, filtros, orden de filas y valores con la tabla original. En conversaciones en chino, los subtítulos chinos aparecen encima de los ingleses. Solo se narra en inglés.
+
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Modos Research explanation, Operation replay y Scene video" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Modos Research explanation, Operation replay y Scene video" />
 
 Cada rama de conversación mantiene su propia salida de película. Abra la rama prevista antes de generar o ver una película; una película en una rama no es automáticamente la película para otra. El autor de la película consume tokens modelo aunque la narración funciona localmente.
@@ -55,22 +57,22 @@ En v1.2.1, cambiar a otra sesión no detiene la generación de cine. Mantenga la
 
 Abra el reproductor generado en la vista previa. Seleccione **More actions → Download** para guardar el reproductor portátil HTML. Para un archivo de vídeo, seleccione **Export MP4**; si se solicita, seleccione **Install and export**. Guarde mediante del diálogo de escritorio o el flujo de descarga del navegador, a continuación, compruebe el archivo resultante. Los recursos de Narración y el componente de exportación MP4 son descargas separadas.
 
+Al guardar la misma película desde el menú de vista previa o de la pestaña se mantiene la misma narración sin pérdida.
+
 Espera a que la exportación termine, y luego vuelve a abrir el archivo guardado fuera de Open-Science. Compruebe la reproducción, el sonido, las leyendas y el final. Cancelar un diálogo de ahorro no produce un archivo exportado. Mantener la sesión original o [`.science` paquete de investigación](research-packages.md) cuando los receptores necesitan inspeccionar las pruebas subyacentes; solo un MP4 es una presentación.
 
 ![Reproductor de películas de investigación y control de exportación MP4](/img/open-science/v120/film-player.webp)
 
 ## Preparar una película de escena 3D {/* #scene-video */}
 
-1. En la rama prevista, pida al Agent que utilice **3d-assets** para preparar una escena lista para películas de las salidas de investigación existentes y publicarla como un artefacto. Estado que figura, modelos y explicaciones que debe utilizar. Inspeccione la escena y evidencia fuente antes de continuar.
+1. En la rama prevista, pida al Agent que utilice **3D Assets** para preparar una escena lista para películas de las salidas de investigación existentes y publicarla como un artefacto. Estado que figura, modelos y explicaciones que debe utilizar. Inspeccione la escena y evidencia fuente antes de continuar.
 2. Termina esa respuesta, y luego abre **Generate research film → Film mode → Scene video**.
 3. Si aparece **This branch needs a film-ready 3D scene.**, vuelva a la misma rama y prepare o corrija la escena. La selección de este modo por sí sola no crea la escena previa.
 4. Generación de inicio cuando se cumplen los requisitos. Revise el reproductor completo, narración y navegación de escena antes de exportar. Una presentación de 3D no añade ninguna nueva evidencia experimental. Comprueba el nombre, los objetos y los controles de la escena. Si permite proyectar una figura en 3D, prueba esa opción antes de compartirla.
 
-El cuadro de diálogo sugiere esta solicitud; adaptarla a sus materiales:
+Si falta la escena, elige **Copy prompt → Go to conversation** en una rama editable. Pega el texto y comprueba la mención de la habilidad **/3D Assets** antes de enviarlo. La película sigue la conversación visible desde el primer mensaje e incorpora los últimos cambios de escena.
 
-```text
-Use the 3d-assets skill to create a film-ready scene from this conversation and publish it as an artifact.
-```
+<Screenshot src="/img/open-science/v144/scene-original.webp" alt="Copy prompt y Go to conversation en Scene video" width={1440} height={1000} windowBounds={[360, 140, 720, 551]} href="/docs/img/open-science/v144/scene-original.webp" linkLabel="Copy prompt y Go to conversation en Scene video" />
 
 ## Generar y compartir desde un navegador {/* #web-film */}
 

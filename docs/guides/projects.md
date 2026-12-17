@@ -1,7 +1,7 @@
 ---
 title: "Projects and source folders"
 last_update:
-  date: '2026-11-25'
+  date: '2026-12-17'
 ---
 
 # Projects and source folders
@@ -46,6 +46,10 @@ Write outputs in English.
 Creating a project does not automatically expose your computer's folders. Open **Files** and choose the local-folder entry when you want to work with an existing directory. The folder picker selects a location; the subsequent permission prompt determines permitted access. Read the selected path and access mode before confirming.
 
 Use read-only access when reviewing source material. Save a managed project copy if you need the source retained with the project. A local file preview and a managed upload have different lifecycles: moving an external file can break the original path, while a managed copy remains in application storage.
+
+### Which paths the model receives {/* #folder-context */}
+
+Folder grants are visible across projects. The selected model provider receives the granted paths and working directory once per session and again when they change. Check path names before granting access.
 
 An access change can prompt a Notebook confirmation because active kernels may retain access from their earlier configuration. Finish or stop the relevant work before accepting a kernel restart. Selecting a folder is not evidence that every file in it has been read by the model.
 

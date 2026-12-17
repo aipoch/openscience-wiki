@@ -1,7 +1,7 @@
 ---
 title: "首次设置"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 
@@ -15,6 +15,8 @@ last_update:
 2. 在 **Bring the AI you already use.** 选择提供方和可用的认证方式。使用 Codex 时，已有本机登录可选 **Import existing Codex sign-in**；也可选 **Sign in with Open-Science** 重新认证。将鼠标移到卡片上或用键盘聚焦以显示操作；若出现运行时准备进度，等待其完成。
 3. 使用 API 时，选择 **Have an API key?**，在专用字段填写密钥后继续。其他服务或自定义网关可从 **Advanced mode** 进入。不要把凭据放入截图或会话。
 4. 连接通过后，在 **You’re ready to explore.** 检查显示的提供方，点击 **Start exploring**。打开[第一个项目](first-project.md)，发送请求前确认当前主模型。
+
+使用地区订阅时，选择 **CodeBuddy** 卡片，参见[在首次设置时连接 CodeBuddy](providers.md#codebuddy-welcome)。
 
 ![首次设置中的模型连接选项](/img/open-science/v1.4.0/onboarding-connect.webp)
 

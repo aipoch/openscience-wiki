@@ -152,11 +152,15 @@ Fuentes: [editor de sesión](https://github.com/aipoch/open-science/blob/v0.26.0
 
 Utilice **Fork** cuando necesite una copia de trabajo independiente de una sesión local o importada. **Branch in new session** comienza a partir de un mensaje seleccionado; Fork copia el historial completo de investigación guardado de la sesión, incluyendo sus ramas, registros Notebook, versiones de archivos, literatura, anotaciones y marcadores privados. La sesión de origen permanece inalterada. Copiar un registro no lo reimprime o establece que su entorno está listo en este ordenador.
 
+Las conversaciones compatibles del mismo proyecto pueden compartir un proceso OpenCode. Los permisos se comprueban por sesión y las credenciales se eligen en cada turno.
+
 1. En la aplicación de escritorio, termine o pare la tarea actual. Espere a que cualquier transferencia de paquetes termine.
 2. Abra las acciones de la fila de sesión y elija **Fork**. La aplicación muestra los progresos en la transferencia; **Run in background** esconde esa ventana sin cancelarla.
 3. Espera a **Fork completed** y abre la nueva sesión. Abra su título para inspeccionar **Source session** y el nuevo número de sesión.
 4. Abra un archivo heredado y compruebe su contenido. Inspeccione el modelo seleccionado y el tiempo de ejecución antes de continuar; viejos caminos o permisos de la máquina pueden necesitar atención.
 5. Envíe la siguiente tarea en la copia y compruebe su nueva salida. Mantenga el original como el registro de referencia.
+
+La primera pregunta abre una nueva sesión del agente con el historial copiado. Para comparar las respuestas consulta [Organizar conversaciones y vistas previas en pestañas](navigation.md#workspace-tabs).
 
 ![Presione en el menú de acciones de sesión](/img/open-science/v0311/fork-menu.webp)
 

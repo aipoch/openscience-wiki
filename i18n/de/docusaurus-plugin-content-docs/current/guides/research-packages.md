@@ -31,7 +31,9 @@ Pakete, die von **v0.33.0** exportiert werden, enthalten **RO-Kate 1.1**-Metadat
 
 Verwenden Sie **v0.33.0 oder ein später kompatibler Reader**, um diese neuen Exporte zu öffnen: Sie deklarieren die erforderliche `ro-crate`-Fähigkeit. Aktualisieren einer älteren Empfangs-App vor dem Import; Das Umbenennen oder Entfernen der Metadaten ist kein Kompatibilitäts-Fix. Bestehende ältere Pakete bleiben ohne Migration lesbar.
 
-Bei Begleitdateien sollte der Empfänger v1.4.3 oder eine kompatible Version verwenden. Das Paket im [Leselistenbeispiel](#package-files) erfordert sowohl `attachment` als auch `ro-crate`.
+Bei Begleitdateien sollte der Empfänger v1.4.4 oder eine kompatible Version verwenden. Das Paket im [Leselistenbeispiel](#package-files) erfordert sowohl `attachment` als auch `ro-crate`.
+
+Verwenden Sie für Ressourcenordner auf beiden Seiten v1.4.4. Der Empfänger braucht Unterstützung für `attachment-resources-v1`. **Files** fasst bis zu 1.000 normale Dateien. Grenzen für Ressourcen und Größe gelten weiterhin.
 
 Diese Metadaten wandern innerhalb des `.science`-Pakets. Es führt keine Berechnungen erneut aus, gewährt keine Anmeldeinformationen oder ersetzt den [Überprüfung der Reproduzierbarkeit einer Artefaktversion](reproducibility.md).
 
@@ -73,6 +75,28 @@ Legen Sie die Lesereihenfolge der [zwei PubMed-Treffer](library.md#pubmed-search
 <Screenshot src="/img/open-science/v143/package.webp" alt="Einführung und Datei unter Reading notes vor dem Export" width={1440} height={1000} windowBounds={[220, 100, 1000, 295]} href="/docs/img/open-science/v143/package.webp" linkLabel="Einführung und Datei unter Reading notes vor dem Export" />
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="Importierte Anhänge und Vorschau von introduction.md" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="Importierte Anhänge und Vorschau von introduction.md" />
+
+### Ordner für Skills, Connectors oder Spezialisten teilen {/* #resource-folders */}
+
+<p className="example-label"><strong>Praxisbeispiel</strong> Leseliste mit dem Skill weitergeben</p>
+
+Entpacken Sie <ExampleDownload path="/examples/research-workflows/reading-check.zip">reading-check.zip</ExampleDownload> in den Ordner **reading-check** und behalten Sie den Unterordner **templates** bei.
+
+1. Öffnen Sie im Exportdialog **Attachments → Skills**. Wählen Sie über den Pfeil neben **Upload local file** die Option **Upload folder**. Für Spezialisten nehmen Sie **Specialists**.
+
+   <Screenshot src="/img/open-science/v144/folder.webp" alt="Upload folder unter Skills" width={1440} height={1000} windowBounds={[795, 210, 380, 155]} href="/docs/img/open-science/v144/folder.webp" linkLabel="Upload folder unter Skills" />
+
+2. Wählen Sie den Ordner **reading-check** mit **SKILL.md** und **templates/checklist.md**. Warten Sie auf **Folder packaged as reading-check.zip.** und schließen Sie den Export mit gesetztem Häkchen ab.
+
+   <Screenshot src="/img/open-science/v144/attached.webp" alt="Ausgewählter Skill als reading-check.zip verpackt" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="Ausgewählter Skill als reading-check.zip verpackt" />
+
+3. Öffnen Sie nach dem [Gesprächsimport](#import-and-inspect-a-package) **Science package attachments → Skills → reading-check**. Klappen Sie **templates** auf und vergleichen Sie die Liste mit **SKILL.md**. Das Öffnen der ZIP zeigt nur die Vorschau.
+
+   <Screenshot src="/img/open-science/v144/archive.webp" alt="Importierte SKILL.md und Checkliste in templates" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="Importierte SKILL.md und Checkliste in templates" />
+
+Vergleichen Sie in der Desktop-Vorschau unter **Import details** die Inhalte. Prüfen Sie bei **Not imported** vor **Import** die Quelle und bei **Different version installed** lokale Änderungen. Bei **This Skill has been imported** ist kein erneuter Import nötig.
+
+Unter **Connectors** wählen Sie einen Ordner mit genau einer JSON-Vorlage auf oberster Ebene. Prüfen Sie vor der Installation mit **Trust and import** die Serverdefinition. Der Export ersetzt Zugangsdaten durch Platzhalter. Geben Sie die Werte nach dem Import lokal neu ein.
 
 ## Import in ein Projekt {/* #import-and-inspect-a-package */}
 
@@ -218,7 +242,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 Das Standardzeitlimit beträgt eine Stunde; **--timeout-ms** verlängert es. Prüfen Sie den zurückgegebenen Pfad und die Datei.
 
-Die Werkzeugparameter stehen im [CLI-Vertrag für v1.4.3](https://github.com/aipoch/open-science/blob/v1.4.3/packages/open-science/CLI.md).
+Die Werkzeugparameter stehen im [CLI-Vertrag für v1.4.4](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md).
 
 ## Finden Sie einen Forschungsfall in Sharing Marketplace {/* #use-case-gallery */}
 

@@ -57,6 +57,7 @@ last_update:
 | Session actions | Pin/Unpin、Rename、View notebook、Archive、Delete |
 | Messages、Settings、GitHub | 通知、设置、官方仓库 |
 | Resize left/right、Collapse preview | 拖动面板或收起预览 |
+| Sessions / Open previews | [用标签页整理会话和预览](../guides/navigation.md#workspace-tabs) |
 
 ## Conversation 与 Composer
 
@@ -73,6 +74,7 @@ last_update:
 | Model | Active model、Reasoning effort | 改变后续 request 的模型/强度 |
 | Queue/Send | Queue edit/delete/reorder、Send now、Send、Plan first、Side chat、Branch、Stop | 暂存或发送 follow-up、选择模式、停止运行 |
 | macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [离线听写草稿](../guides/composer.md#dictation) |
+| 本地网页版 | Voice input, Open Settings | [在本地网页版听写](../guides/composer.md#web-dictation) |
 | Scroll to end | 回到最新消息 |
 
 ## 图片与演示文稿编辑 {/* #creation-editors */}

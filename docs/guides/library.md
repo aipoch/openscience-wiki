@@ -177,7 +177,7 @@ Click **Import references**, wait for **Import complete**, inspect Created/Reuse
 
 ## Add references from identifiers or links {/* #doi-link-import */}
 
-Use **View examples** to check the format of a DOI link, DOI, arXiv ID, PMID or PMCID. Watch the status of each row. **Retry** repeats just that lookup. In the review, filter for conflicts and invalid entries before importing.
+Use **View examples** to check the format of a DOI link, DOI, arXiv ID, PMID or PMCID. Watch the status of each row. **Retry** repeats just that lookup. In the review, filter for conflicts and invalid entries before importing. Check which source failed. If Crossref finds no match, verify the DOI. For a timeout or rate limit, wait and retry only that row.
 
 
 1. **Library → All references → Add → Add from identifiers or links**

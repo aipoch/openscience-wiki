@@ -57,6 +57,7 @@ last_update:
 | Сессионные действия | Pin/Unpin, Edit..., Download all artifacts, View notebook, Export conversation..., Archive, Delete |
 | Сообщения, настройки, GitHub | Открытые уведомления, настройки или официальный репозиторий |
 | Размер слева / справа, Collapse preview | Размер панели или коллапс Preview |
+| Sessions / Open previews | [Вкладки бесед и предпросмотра](../guides/navigation.md#workspace-tabs) |
 
 ## Беседа и композитор {/* #conversation-and-composer */}
 
@@ -73,6 +74,7 @@ last_update:
 | Модель | Активная модель, разумные усилия | Измените модель или усилие для последующих запросов |
 | Очередь/Отправить | Редактирование/удаление/заказ, Отправить сейчас, Отправить, Планировать сначала, Побочный чат, Отделение/Остановить | Стадия или отправка последующих действий, выберите режим или остановите текущий запуск |
 | macOS / Windows x64 | Voice input, Start dictation, Stop dictation | [Диктовка черновика без сети](../guides/composer.md#dictation) |
+| Локальное веб-приложение | Voice input, Open Settings | [Диктовка в локальном веб-интерфейсе](../guides/composer.md#web-dictation) |
 | Прокрутка до конца | Перейти к последнему сообщению |
 
 ## Редактирование изображений и презентаций {/* #creation-editors */}

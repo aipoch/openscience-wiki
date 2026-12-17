@@ -14,6 +14,8 @@ Utilice Side Chat para discutir una pregunta junto con su tarea actual, o delega
 
 Abrir Side Chat para explicar un término en un resultado de análisis, comparar dos enfoques, o discutir cómo hablar un informe. Después de la discusión, envía el consejo que eliges a la conversación principal, Main.
 
+Tras diez minutos de inactividad, Side Chat libera el proceso en segundo plano. Vuelve a abrir la pestaña para continuar con el mismo historial.
+
 ### Cómo usarlo {/* #how-to-use-it */}
 
 1. En una sesión existente, abra **More send options → Side chat** junto al botón de envío. Puede abrirlo con un Compositor vacío: un nuevo borrador Side Chat aparece inmediatamente. Escribe la pregunta allí, revisa el modelo y el esfuerzo de razonamiento, y luego envíala.
