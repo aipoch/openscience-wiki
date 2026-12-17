@@ -1966,5 +1966,11 @@
   },
   "docs.outline.reference.v144.scope": {
     "message": "작업 공간 탭, 로컬 웹 받아쓰기, 연구 패키지 리소스 폴더"
+  },
+  "docs.outline.reference.v145.title": {
+    "message": "v1.4.5"
+  },
+  "docs.outline.reference.v145.scope": {
+    "message": "팀 문헌, 패키지 HTML 소개 및 다국어 내레이션"
   }
 }

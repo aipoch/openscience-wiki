@@ -1,7 +1,7 @@
 ---
 title: "Modèles et politiques de travail"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Modèles et politiques de travail {/* #models-and-task-policies */}
@@ -137,6 +137,8 @@ Le catalogue anthropique officiel comprend **Claude Haiku 5.5**. La visibilité 
 ## Gérer les capacités locales {/* #local-capabilities */}
 
 Ouvrir **Settings → Model → Local capabilities**. Dans v1.2.0, ceci remplace **Local parsing models** onglet. Ces ressources fonctionnent sur l'ordinateur hôte et ne remplacent pas le modèle de conversation principal.
+
+**Scenario models → Text to speech** · [Choisir la langue et la voix de narration](research-films.md#speech-services)
 
 | Ressources | Objet | Avant de l'utiliser |
 | --- | --- | --- |

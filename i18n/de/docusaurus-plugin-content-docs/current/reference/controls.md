@@ -1,7 +1,7 @@
 ---
 title: "Bedienelemente und Tastaturreferenz"
 last_update:
-  date: '2026-09-24'
+  date: '2026-12-17'
 ---
 
 # Bedienelemente und Tastaturreferenz {/* #controls-and-keyboard-reference */}
@@ -39,7 +39,7 @@ Das [vollständiger Kontrollindex](control-index.md) listet Kontrollen nach Anwe
 | Vorheriger/nächster prompter Entwurf | `↑` / `↓` | `↑` / `↓` | Starten Sie die Historie mit dem Caret am Anfang und keine Auswahl; Ein offener Erwähnenspicker hat Vorrang |
 | Undo Entwurf | `⌘Z` | `Ctrl+Z` | Composer Draft Geschichte |
 | Redo-Entwurf | `⌘Shift+Z` | `Ctrl+Shift+Z` | Composer Draft Geschichte |
-| Nahe aktive Oberfläche | `⌘W` | `Ctrl+W` | Desktop-App: Transiente Vorschau zuerst, falls zutreffend, dann Vorschau-Tab / Fenster, dann Fenster; Browser-Zugriff kann Browser-Verknüpfungen verwenden |
+| Nahe aktive Oberfläche | `⌘W` | `Ctrl+W` | Schließt am Desktop den fokussierten Gesprächstab. Im Web kann der Browser den Kurzbefehl abfangen. |
 | Dismiss Overlay | `Esc` | `Esc` | soweit unterstützt; Speichern oder Sperrbestätigung kann Kündigungsverhalten verändern |
 
 Drücken Sie nicht wiederholt die enge Verknüpfung und erwarten Sie, dass sie nur eine Datei versteckt. Nachdem die Vorschau geschlossen wurde, kann der nächste Aufruf das Anwendungsfenster schließen. Fensterschließung und Prozessabschaltung sind separate plattformabhängige Verhaltensweisen.

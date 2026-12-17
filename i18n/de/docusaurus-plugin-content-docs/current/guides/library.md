@@ -5,6 +5,7 @@ last_update:
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
+import ExampleDownload from '@site/src/components/ExampleDownload';
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
@@ -74,6 +75,17 @@ Der Posteingang zeigt dann **Inbox is clear** an. Wechseln Sie zu **Aktuelles Pr
 ### Anzeigejournaldaten {/* #journal-attributes */}
 
 **Library → Journals** importiert Journaldatensätze mit einer Quelle und einem Jahr und zeigt übereinstimmende Attribute in Referenzdetails und Tabellen an. Folgen Sie [Journal-Datensätze und Referenzattribute](journal-datasets.md) für die vollständigen Schritte, Beispiel CSV und Screenshots.
+
+## Literatur im Team teilen {/* #team-literature */}
+
+1. [Melden Sie sich am Desktop bei Team an](providers.md#lab-account). Öffnen Sie **Team → All team literature** in der Bibliothek, um Einträge anzulegen, zu bearbeiten und in Untergruppen zu ordnen.
+2. Wählen Sie persönliche Einträge und **Share to team library**. Bei gleichen Kennungen ergänzt **Fill missing fields** leere Felder. Für verschiedene Arbeiten wählen Sie **Keep separate**. Prüfen Sie Konflikte vor **Overwrite with my changes**.
+
+Alle Mitglieder können die Inhalte herunterladen. Der Teamserver erhält Metadaten, bereinigte Links und ausgewählte PDFs, Anhänge und KI-Übersichten. Prüfen Sie eingebettete Notizen in den Originalen. Lesestatus, Bewertungen, private Notizen und Open-Science-Anmerkungen bleiben lokal.
+
+Nutzen Sie **Save to personal library** oder **Link to project**. Übertragen Sie ergänzte Angaben mit **Sync local bibliographic details** in den passenden Eintrag. Stellen Sie Einträge aus **Team trash** wieder her. Endgültiges Löschen betrifft alle.
+
+[Zeitschriftendaten und Zitierstile im Team](journal-datasets.md#team-styles)
 
 ## Hinzufügen oder Importieren eines Datensatzes {/* #add-or-import-a-record */}
 
@@ -166,7 +178,7 @@ Eine **Stop**-Anforderung ermöglicht das Ausführen des aktuellen Elements. Üb
 | Vorhandenen Eintrag verwenden | RIS wiederverwendet einen Datensatz, wobei Null erstellt, übersprungen oder fehlgeschlagen ist |
 | Leere Felder ergänzen | Die [PubMed NBIB Rekord](https://pubmed.ncbi.nlm.nih.gov/19621072/) Hinzugefügt PMID `19621072` und PMCID `PMC2707599`; bestehender Titel und fünf Schöpfer blieben |
 
-Klicken Sie auf **Import references**, warten Sie auf **Import complete**, prüfen Sie Created/Reused/Skipped/Failed und wählen Sie dann **Done** aus. Öffnen Sie den Datensatz erneut: Eine Importzählung allein stellt keine korrekten Metadaten her. Durch das Ausfüllen leerer Felder können Bezeichner und ein abgekürzter Zeitschriftenname hinzugefügt werden, ohne den vollständigen Zeitschriftentitel zu ersetzen.
+Klicken Sie auf **Import selected**, warten Sie auf **Import complete**, prüfen Sie Created/Reused/Skipped/Failed und wählen Sie dann **Done** aus. Öffnen Sie den Datensatz erneut: Eine Importzählung allein stellt keine korrekten Metadaten her. Durch das Ausfüllen leerer Felder können Bezeichner und ein abgekürzter Zeitschriftenname hinzugefügt werden, ohne den vollständigen Zeitschriftentitel zu ersetzen.
 
 ![BibTeX-Import mit expliziter Doppelrichtlinie](/img/open-science/local-todo-batch/02-bibtex-import.webp)
 
@@ -183,7 +195,7 @@ Klicken Sie auf **Import references**, warten Sie auf **Import complete**, prüf
 1. **Library → All references → Add → Add from identifiers or links**
 2. Geben Sie eine Kennung oder einen Link pro Zeile ein. Unterstützte Inputs sind DOI, doi.org Links, arXiv IDs oder abstract/PDF Links, PMID, PMCID und offizielle PubMed/PMC Artikel Links. Verwenden Sie explizite Präfixe wie `PMID: 19621072` für eine PubMed ID. Gewöhnliche Publisher-URLs werden von diesem Eintrag nicht akzeptiert.
 3. Wählen **Find references**. Jede Charge erlaubt bis zu **100 non-empty lines**, vor der Deduplizierung gezählt. Teilen Sie eine längere Liste in kleinere Chargen. Der Lookup normalisiert Bezeichner und kombiniert äquivalente Einträge.
-4. Mit mehreren Eingaben, überprüfen Sie die Ergebnisse und wählen **Review references**. Lösen Sie fehlgeschlagene Lookups oder lassen Sie sie aus; Sie wurden nicht gespeichert. In **Import references**, inspizieren ausgewählte Aufzeichnungen und **When identifiers match**, dann auswählen **Import references**.
+4. Mit mehreren Eingaben, überprüfen Sie die Ergebnisse und wählen **Review references**. Lösen Sie fehlgeschlagene Lookups oder lassen Sie sie aus; Sie wurden nicht gespeichert. In **Import references**, inspizieren ausgewählte Aufzeichnungen und **When identifiers match**, dann auswählen **Import selected**.
 5. Für eine einzelne Eingabe, Verwendung **Review reference details**, die Metadaten überprüfen oder bearbeiten, die doppelte Richtlinie auswählen und **Save** Stattdessen.
 6. Lesen **Import complete** und deren Created/Reused/Skipped/Failed zählt, dann öffnen Sie die gespeicherten Referenzen erneut. **Reuse existing reference** behält vorhandene Metadaten; verwenden Sie eine andere angebotene Richtlinie nur nach dem Vergleich von Datensätzen. PDF separat abrufen mit **Find full-text PDF** oder **Dateien hinzufügen**.
 
@@ -541,6 +553,17 @@ Quellen: [Chargeneinfuhr](https://github.com/aipoch/open-science/blob/v0.27.0/sr
 Verwenden Sie das Kontrollkästchen "Alle auswählen" in Bibliothek oder Posteingang, um die in dieser Ansicht bereits geladenen Datensätze auszuwählen. Überprüfen Sie die ausgewählte Anzahl und die sichtbaren Zeilen, bevor Sie eine Batch-Aktion auswählen. Durch Auswählen dieses Kontrollkästchens wird die Auswahl durch die geladenen Zeilen ersetzt; Wenn Sie es löschen, wird die Auswahl gelöscht.
 
 Wenn zusätzliche übereinstimmende Bibliotheksdatensätze vorhanden sind, kann eine separate **Select all matching references**-Aktion die Auswahl über die geladene Seite hinaus erweitern. Überprüfen Sie die gesamten und aktiven Filter, bevor Sie sie verwenden. Die Checkbox der Seite allein tut dies nicht. Verwenden Sie **Clear selection**, um erneut zu starten. Das Auswählen von Datensätzen akzeptiert keine Posteingangskandidaten oder Exportdateien, bis Sie diese Aktion ausgewählt haben.
+
+<p className="example-label"><strong>Praxisbeispiel</strong> Drei PRISMA-Einträge prüfen</p>
+
+1. Öffnen Sie unter **All references** mit **Add → Import references** die Datei <ExampleDownload path="/examples/prisma/reading.ris">reading.ris</ExampleDownload>. Prüfen Sie die drei Einträge und Kennungen vor **Import selected**. Überspringen Sie den Import bei vorhandenen Einträgen.
+2. Klicken Sie die erste Zeile an und mit Umschalt die letzte Zeile oder das Kästchen. Strg oder ⌘ schaltet einzelne Zeilen um. Prüfen Sie per Rechtsklick die Anzahl. **Copy** kopiert Titel, DOIs oder formatierte Quellen. **Export** exportiert sie. Esc schließt das Menü und löscht beim zweiten Mal die Auswahl.
+
+   <Screenshot src="/img/open-science/v145/select.webp" alt="Kontextmenü für drei Einträge" width={1440} height={1000} windowBounds={[254, 8, 1172, 581]} href="/docs/img/open-science/v145/select.webp" linkLabel="Kontextmenü für drei Einträge" />
+
+3. Klicken Sie mit der rechten Maustaste auf die drei Einträge und wählen Sie **Find full-text PDF**. Vergleichen Sie Gesamtzahl, zu prüfende, abgeschlossene, übersprungene, ausstehende und fehlgeschlagene Einträge. Hier warten drei Treffer auf Prüfung. Fällt eine Quelle aus, prüfen Sie andere. Öffnen Sie hinzugefügte PDFs. **Retry** wiederholt geeignete Fehlerfälle, **Search again** startet eine neue Suche.
+
+   <Screenshot src="/img/open-science/v145/batch.webp" alt="Drei PDF-Quellen zur Prüfung" width={1440} height={1000} windowBounds={[303, 168, 834, 664]} href="/docs/img/open-science/v145/batch.webp" linkLabel="Drei PDF-Quellen zur Prüfung" />
 
 ## Eine fehlgeschlagene Smart-Collection-Charge fortsetzen {/* #smart-collection-retry */}
 

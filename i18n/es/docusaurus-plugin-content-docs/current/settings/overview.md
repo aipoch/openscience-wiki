@@ -57,6 +57,8 @@ Esta búsqueda cubre los ajustes representativos en cada panel, no en cada campo
 
 Dentro **Model**, uso **Conversation models** para proveedores y modelos de tareas, **Classification models** para la selección de capacidades opcionales y colecciones inteligentes, y **Local capabilities** para extracción de PDF, OCR y narración de investigación. Estas son pestañas dentro de los paneles Modelo, no de Ajustes adicionales. Véase [recursos locales](../guides/models.md#local-capabilities).
 
+**Conversation models → Scenario models → Text to speech** · [Elegir el idioma y la voz](../guides/research-films.md#speech-services)
+
 La búsqueda del encabezado utiliza **XXXK / Ctrl+K**. Para enfocar el panel actual o la propia búsqueda del diálogo, utilice **XXXK / Ctrl+Alt+K** cuando ese campo esté disponible. Ver [búsqueda atajos](../guides/shortcuts.md#local-settings-search).
 
 ## Abrir recursos instalados desde Ajustes {/* #resource-shortcuts */}

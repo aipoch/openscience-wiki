@@ -124,6 +124,8 @@ Après mise à jour, confirmer la version et les données originales, puis inspe
 
 Connectez-vous à l’application web locale sur l’ordinateur du service. Les outils utilisent ses autorisations. Gardez le lien d’accès privé. Les sessions distantes ne disposent pas de ces commandes.
 
+Core MCP · [Ouvrir une page dans le navigateur intégré de l’hôte](cli.md#builtin-browser)
+
 [Dicter dans l’application web locale](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 Dans **Skills**, analysez les dossiers de l’Agent et lisez les instructions avant l’import. Vous pouvez aussi exporter les compétences. Dans **Specialists**, créez ou dupliquez un spécialiste et prévisualisez le paquet avant l’export. Gérez les sources et suivez les téléchargements dans le catalogue.

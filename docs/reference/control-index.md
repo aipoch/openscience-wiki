@@ -221,7 +221,9 @@ Project Manage, Restore project, Delete project; Session Restore/Delete; deletio
 | Area | Controls | Guide |
 | --- | --- | --- |
 | Library | Smart collection, Scope, Inclusion criteria, Exclusion criteria, Use available full text, Live rule preview, Update automatically | [Smart collections](../guides/library.md#smart-collections) |
+| Library | Team literature · Share to team library | [Share references with your team](../guides/library.md#team-literature) |
 | Smart collection | Trial run, decision views, Evaluation details, Include, Exclude, Use model decision, export included references | [Screen and review papers](../workflows/screen-literature.md) |
 | Classification models | Independent Smart collections and Automatic capability selection bindings; Check model | [Model binding](../guides/models.md#smart-collection-model) |
+| Scenario models | Text to speech · Speech services | [Choose a narration language and voice](../guides/research-films.md#speech-services) |
 | Skills / Connectors | Manage access, Main Agent, Specialist associations, read-only role bindings | [Resource access](../guides/connectors.md#resource-access) |
 | Session | Export diagnostics, selected sources, Export, Show in folder | [Local diagnostic export](../guides/troubleshooting.md#session-diagnostics) |

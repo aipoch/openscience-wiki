@@ -1,7 +1,7 @@
 ---
 title: "Controls and keyboard reference"
 last_update:
-  date: '2026-09-24'
+  date: '2026-12-17'
 ---
 
 # Controls and keyboard reference
@@ -39,7 +39,7 @@ The [complete control index](control-index.md) lists controls by application pag
 | Previous/next prompt draft | `↑` / `↓` | `↑` / `↓` | Start history browsing with the caret at the beginning and no selection; an open mention picker takes precedence |
 | Undo draft | `⌘Z` | `Ctrl+Z` | Composer draft history |
 | Redo draft | `⌘Shift+Z` | `Ctrl+Shift+Z` | Composer draft history |
-| Close active surface | `⌘W` | `Ctrl+W` | Desktop app: transient preview first where applicable, then preview tab/pane, then window; browser access can use browser shortcuts |
+| Close active surface | `⌘W` | `Ctrl+W` | On desktop, closes the focused conversation tab. A browser may handle this shortcut itself. |
 | Dismiss overlay | `Esc` | `Esc` | Where supported; saving or a blocking confirmation can change dismissal behavior |
 
 Do not repeatedly press the close shortcut expecting it only to hide a file. After previews have closed, the next invocation can close the application window. Window closure and process shutdown are separate platform-dependent behaviors.

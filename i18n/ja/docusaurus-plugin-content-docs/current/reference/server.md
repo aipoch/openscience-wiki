@@ -124,6 +124,8 @@ CLI 更新機能は削除済みです。`open-science update --json` は使わ�
 
 サービスを実行するパソコンでローカル Web 版にログインします。その端末の権限を使うためアクセスリンクを共有しないでください。リモート接続では以下の操作は使えません。
 
+Core MCP · [ホストの内蔵ブラウザーで開く](cli.md#builtin-browser)
+
 [ローカル Web 版で音声入力する](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 **Skills** で Agent のディレクトリをスキャンし、説明を読んでから取り込みます。スキルの出力もできます。**Specialists** では専門家を作成または複製し、出力前にプレビューします。マーケットで提供元とダウンロード状況を確認できます。

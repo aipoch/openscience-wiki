@@ -1,7 +1,7 @@
 ---
 title: "Модели и политика в отношении задач"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Модели и политика в отношении задач {/* #models-and-task-policies */}
@@ -137,6 +137,8 @@ Main может продолжать использовать **Codex subscripti
 ## Управление местными возможностями {/* #local-capabilities */}
 
 Открыть **Settings → Model → Local capabilities**. В пункте 1.2.0 это заменяет **Local parsing models** вкладка. Эти ресурсы работают на хост-компьютере и не заменяют основную разговорную модель.
+
+**Scenario models → Text to speech** · [Выбор языка и голоса озвучки](research-films.md#speech-services)
 
 | Источник | Цель | Прежде чем использовать его |
 | --- | --- | --- |

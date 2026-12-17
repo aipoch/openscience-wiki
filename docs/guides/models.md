@@ -1,7 +1,7 @@
 ---
 title: "Models and task policies"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # Models and task policies
@@ -137,6 +137,8 @@ The official Anthropic catalog includes **Claude Haiku 5.5**. Model visibility a
 ## Manage local capabilities {/* #local-capabilities */}
 
 Open **Settings → Model → Local capabilities**. In v1.2.0 this replaces the **Local parsing models** tab. These resources run on the host computer and do not replace the main conversation model.
+
+**Scenario models → Text to speech** · [Choose a narration language and voice](research-films.md#speech-services)
 
 | Resource | Purpose | Before using it |
 | --- | --- | --- |

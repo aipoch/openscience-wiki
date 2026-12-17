@@ -1,7 +1,7 @@
 ---
 title: "Commandes et référence du clavier"
 last_update:
-  date: '2026-09-24'
+  date: '2026-12-17'
 ---
 
 # Commandes et référence du clavier {/* #controls-and-keyboard-reference */}
@@ -39,7 +39,7 @@ Le [indice de contrôle complet](control-index.md) liste les contrôles par page
 | Avant-projet/suivant | `↑` / `↓` | `↑` / `↓` | Commencer la navigation historique avec le caractere au début et pas de sélection; un sélectionneur de mention ouverte a priorité |
 | Annuler le projet | `⌘Z` | `Ctrl+Z` | Historique du projet de compositeur |
 | Rétablir le projet | `⌘Shift+Z` | `Ctrl+Shift+Z` | Historique du projet de compositeur |
-| Fermer la surface active | `⌘W` | `Ctrl+W` | Application Bureau : prévisualisation transitoire d'abord, le cas échéant, puis onglet/panneau de prévisualisation, puis fenêtre; accès au navigateur peut utiliser des raccourcis du navigateur |
+| Fermer la surface active | `⌘W` | `Ctrl+W` | Sur ordinateur, ferme l’onglet de conversation actif. Le navigateur peut intercepter ce raccourci. |
 | Rejet de la superposition | `Esc` | `Esc` | Lorsqu'ils sont soutenus; Enregistrer ou une confirmation de blocage peut changer le comportement de licenciement |
 
 N'appuyez pas à plusieurs reprises sur le raccourci fermé en s'attendant à ce qu'il cache seulement un fichier. Après la fermeture des prévisualisations, la prochaine invocation peut fermer la fenêtre de l'application. La fermeture de la fenêtre et l'arrêt du processus sont des comportements indépendants de la plate-forme.

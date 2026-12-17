@@ -57,6 +57,8 @@ last_update:
 
 внутри **Model**использовать **Conversation models** для поставщиков и моделей задач, **Classification models** для выбора дополнительных возможностей и умных коллекций, а также **Local capabilities** для извлечения PDF, OCR и исследовательского повествования. Это вкладки внутри модели, а не дополнительные панели настроек. Видишь? [Местные ресурсы](../guides/models.md#local-capabilities).
 
+**Conversation models → Scenario models → Text to speech** · [Выбор языка и голоса озвучки](../guides/research-films.md#speech-services)
+
 Поиск заголовка использует **&lt;unk>K / Ctrl+K**. Чтобы сфокусировать текущий поиск панели или диалога, используйте **&lt;unk>K/Ctrl+Alt+K**, когда это поле доступно. Смотрите [Поиск ярлыков](../guides/shortcuts.md#local-settings-search).
 
 ## Открытые установленные ресурсы из настроек {/* #resource-shortcuts */}

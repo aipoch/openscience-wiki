@@ -76,6 +76,33 @@ This handoff uses the [two PubMed records](library.md#pubmed-search). Add **read
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="Imported attachments and preview of introduction.md" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="Imported attachments and preview of introduction.md" />
 
+### Add an HTML introduction {/* #html-introduction */}
+
+For HTML use v1.4.5 or a compatible reader. You can also load a local HTML file. Use **@** to insert links or images from the attachments.
+
+<p className="example-label"><strong>Worked example</strong> Guide readers through a PRISMA reading list</p>
+
+1. Download <ExampleDownload path="/examples/prisma/core-reading-list.md">core-reading-list.md</ExampleDownload>. In a completed session, start a package export. Use **Attachments → Files → Upload files** to add the file.
+2. Choose **html** beside the introduction name. Paste this snippet, then type **@** on a new line and select **core-reading-list.md**.
+
+   ```html
+   <h1>PRISMA handoff</h1>
+   <p>Read the 2020 statement first. Compare its checklist with the 2009 version.</p>
+   ```
+
+   <Screenshot src="/img/open-science/v145/menu.webp" alt="Insert an attachment link in HTML with @" width={1440} height={1000} windowBounds={[221, 100, 998, 338]} href="/docs/img/open-science/v145/menu.webp" linkLabel="Insert an attachment link in HTML with @" />
+
+3. Check the link in **Preview**. Wait for the files to save, then select **Choose save location…**. Only the selected format is exported. HTML uses UTF-8, has an 8 MiB limit and opens in a sandbox. Older readers may need an update.
+4. After import, open the session. Follow the introduction link. The reading list opens in the center and **Session package guide** highlights it on the right. An open file is activated in place. Check resource status before installing anything.
+
+   <Screenshot src="/img/open-science/v145/guide.webp" alt="Imported introduction beside the package guide" width={1440} height={1000} windowBounds={[245, 8, 1189, 309]} href="/docs/img/open-science/v145/guide.webp" linkLabel="Imported introduction beside the package guide" />
+
+   <Screenshot src="/img/open-science/v145/reading.webp" alt="The PRISMA list opens in the center pane" width={1440} height={1000} windowBounds={[245, 8, 1189, 458]} href="/docs/img/open-science/v145/reading.webp" linkLabel="The PRISMA list opens in the center pane" />
+
+Drag categories to reorder or nest them up to four levels. **Flatten all files** removes the hierarchy. Check links after moving files. The **?** prompt includes attachment paths. Inspect it before sending.
+
+**Fork** retains inherited web searches, sources, excerpts and fetched text. The agent receives attachment names on each turn.
+
 ### Share a Skill, Connector or Specialist folder {/* #resource-folders */}
 
 <p className="example-label"><strong>Worked example</strong> Share a reading checklist with its Skill</p>
@@ -90,7 +117,7 @@ Extract <ExampleDownload path="/examples/research-workflows/reading-check.zip">r
 
    <Screenshot src="/img/open-science/v144/attached.webp" alt="The selected Skill folder is now reading-check.zip" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="The selected Skill folder is now reading-check.zip" />
 
-3. After [importing the session](#import-and-inspect-a-package), open **Science package attachments → Skills → reading-check**. Expand **templates** and check the list against **SKILL.md**. Opening the ZIP only previews it.
+3. After [importing the session](#import-and-inspect-a-package), open **Session package guide → Skills → reading-check**. Expand **templates** and check the list against **SKILL.md**. Opening the ZIP only previews it.
 
    <Screenshot src="/img/open-science/v144/archive.webp" alt="The imported archive contains SKILL.md and the checklist under templates" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="The imported archive contains SKILL.md and the checklist under templates" />
 
@@ -240,7 +267,7 @@ To export an idle source session, choose an explicit `.science` output path:
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-The default deadline is one hour; **--timeout-ms** can extend it for a large transfer. Check the returned path and saved package. See the [v1.4.4 CLI contract](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md) for tool parameters.
+The default deadline is one hour; **--timeout-ms** can extend it for a large transfer. Check the returned path and saved package. See the [v1.4.5 CLI contract](https://github.com/aipoch/open-science/blob/v1.4.5/packages/open-science/CLI.md) for tool parameters.
 
 ## Find a research case in Sharing marketplace {/* #use-case-gallery */}
 

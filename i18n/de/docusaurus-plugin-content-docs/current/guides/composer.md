@@ -144,6 +144,8 @@ Bei langsamem Speichern bleibt die Nachricht ausstehend. Warten Sie auf die Best
 
 Beheben Sie beim letzten fehlgeschlagenen Schritt die Ursache und prüfen Sie bereits erstellte Dateien und Aktionen. **Retry** verwendet dieselbe Nachricht in derselben Runde und erhält Ausgaben, Fehlerdetails, Entwurf und Anhänge. Für einen geänderten Auftrag [bearbeiten Sie die Nachricht](sessions.md).
 
+Vorschau, **Retry** und erneutes Senden nach Bearbeitung nutzen die ursprüngliche Version. Hängen Sie die neue Version an eine neue Nachricht an.
+
 ### Bearbeiten und Neubestellen von Follow-ups, während ein Bericht geschrieben wird {/* #edit-and-reorder-follow-ups-while-a-report-is-being-written */}
 
 Um mehrere in der Warteschlange stehende Nachrichten zu überarbeiten, bearbeiten Sie die beabsichtigte Anforderung, passen Sie ihre Reihenfolge an und entfernen Sie dann jede Anforderung, die Sie nicht mehr benötigen:

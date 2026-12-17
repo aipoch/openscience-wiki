@@ -8,16 +8,28 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # Create and share a research film
 
-Turn a completed conversation into a short narrated presentation for a group meeting or project handoff. Open-Science builds the film from a frozen record of the session and generates English narration locally. Film authoring still uses your configured model. The result explains existing work; it does not run the analysis again or certify its conclusions.
+Open-Science turns a snapshot of a finished conversation into a narrated presentation. The model writes the script without rerunning the analysis or validating the findings. English speech runs locally by default. You can choose an external voice.
 
 ## Prepare the session and narration {/* #prepare-film */}
 
 1. Use the desktop app or authenticated local web app and open the session and branch you want to present. Finish the current response first. A blank session or one still awaiting a reply cannot generate a film.
 2. Check the recorded inputs, results and limitations. Remove sensitive material from the source you intend to share before starting; review the generated film separately before distributing it.
 3. In **Settings → Model**, confirm a compatible Main model and working credentials. An existing Codex subscription can remain selected with the Codex runtime.
-4. Open **Local capabilities → Research narration → Install**. Wait for **Installed**. These resources provide English speech and are reused for later films. Alternatively, the film dialog offers **Install and generate** when narration is missing.
+4. For **Local Kokoro · English**, choose **Local capabilities → Research narration → Install** and wait for **Installed**, or use **Install and generate** in the film dialog.
 
-The speech engine runs locally after installation, but model-based film authoring uses the selected provider. Keep the computer running and enough free storage available for generated media.
+Each branch stores its own film. Select the right branch and keep the computer running during generation. Script writing uses model tokens.
+
+## Choose a narration language and voice {/* #speech-services */}
+
+1. Open **Settings → Model → Conversation models**. Under **Scenario models**, expand **Text to speech**. Keep the local voice or open **Speech services → Add speech service**.
+
+   <Screenshot src="/img/open-science/v145/scenario.webp" alt="Text to speech under Scenario models" width={1440} height={1000} windowBounds={[437, 154, 762, 685]} href="/docs/img/open-science/v145/scenario.webp" linkLabel="Text to speech under Scenario models" />
+
+2. Name the Audio Speech/WAV service. Enter its HTTPS base URL without `/audio/speech`, credentials or query parameters. Enter the API key separately. Only loopback services allow HTTP and an empty key. Redirects are blocked.
+
+   <Screenshot src="/img/open-science/v145/config.webp" alt="Speech service, model, voice ID and language" width={1440} height={1000} windowBounds={[437, 154, 762, 690]} href="/docs/img/open-science/v145/config.webp" linkLabel="Speech service, model, voice ID and language" />
+
+3. Enter **Model ID** and **Voice ID**. Set **Voice language**. **Test voice** sends a sample. After **Save**, select that voice under **Text to speech**. New films in all three modes send narration text to the service. Charges may apply. Existing films keep their audio.
 
 ## Generate and watch {/* #generate-film */}
 
@@ -27,11 +39,9 @@ The speech engine runs locally after installation, but model-based film authorin
 4. When **Research film ready** appears, inspect the title and duration, then choose **Play research film**.
 5. Watch the entire film. Check numbers, units, explanations, visuals, narration and the stated limits against the source session. Pay particular attention to whether hypothetical examples or preliminary results are still described as such.
 
-For charts, check columns, filters, row order and plotted values against the source table. Films from Chinese conversations show Chinese subtitles above English captions. Only English is spoken.
+Check chart columns, filters, row order and values. The conversation language appears above the narration language. Matching languages or incomplete translation leave only the narration subtitles.
 
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation, Operation replay and Scene video modes" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation, Operation replay and Scene video modes" />
-
-Each conversation branch keeps its own film output. Open the intended branch before generating or viewing a film; a film on one branch is not automatically the film for another. Film authoring consumes model tokens even though narration runs locally.
 
 <p className="example-label"><strong>Worked example</strong> Explain a five-number teaching example</p>
 
@@ -112,4 +122,4 @@ See [session replay](session-replay.md) for inspecting the retained steps and [r
 
 ## Remote narration for host integrations {/* #remote-narration */}
 
-v1.3.5 adds an opt-in remote HTTP speech backend to the [research-film library](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends). An integrating host can pass per-request speech settings using the audio-speech or chat-completions format; the service must return supported WAV audio. Omitting these settings keeps local narration. This library capability is not an image-service setting or a new desktop speech-service picker. Remote narration sends the spoken text to the configured endpoint and can incur provider charges.
+For integrations, the [research-film library](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends) accepts per-request audio-speech or chat-completions settings and requires WAV output. Without them, the library uses local speech.

@@ -49,6 +49,8 @@ Ziehen Sie den **Resize left panel**- oder **Resize right panel**-Teiler, um Pla
 
 Die Anordnung wird je Projekt gespeichert. Ein Bereich bleibt offen. Bei fokussiertem Tab wechseln Sie mit **← / →**, springen mit **Home / End** an den Rand und schließen den Tab mit **Delete**.
 
+Beim erneuten Öffnen erscheinen die gespeicherten Vorschautabs. **⌘W / Ctrl+W** — Schließt am Desktop den fokussierten Gesprächstab. Im Web kann der Browser den Kurzbefehl abfangen.
+
 ## Wählen Sie den richtigen Suchumfang {/* #choose-the-right-search-scope */}
 
 | Suchfläche | Durchsuchungen | Nützliches Beispiel |

@@ -1,7 +1,7 @@
 ---
 title: "期刊数据集与文献属性"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -42,6 +42,12 @@ import ExampleDownload from '@site/src/components/ExampleDownload';
 **Abbreviation** 和 **External journal ID** 作为标识。外部 ID 需要填写所属命名空间，不同目录的 ID 不能混用。属性类型包括 **Text**、**Number**、**Single choice** 和 **Multiple choices**。数值指标可选 Number，ISSN 和分区类别不应作为数值处理。
 
 行状态可能为 **Matched**、**New**、**Ambiguous match**、**Invalid** 或 **Duplicate**。导入前检查冲突标识和重复行。可返回 **Edit mapping** 修改列角色；提供相应入口时，导出问题行或明确跳过需要处理的行。New 创建的是期刊条目，不是在文献库中新增论文。
+
+## 团队期刊数据集与引文样式 {/* #team-styles */}
+
+在桌面版文献库打开 **Journals** 或 **Citation styles**。管理员可为整个团队发布、替换或删除期刊数据集和 CSL 样式。成员可点 **Import to local** 复制到本机。样式不可用时，检查提示中是否提到依赖父样式、缺少引文或参考文献部分。
+
+[与团队共享文献](library.md#team-literature)
 
 ## 在文献中显示属性 {/* #show-attributes */}
 

@@ -1,7 +1,7 @@
 ---
 title: "Journal datasets and reference attributes"
 last_update:
-  date: '2026-10-08'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -42,6 +42,12 @@ Choose each column's role first: an identity field used to match journals (name,
 **Abbreviation** and **External journal ID** are additional identity options. An external ID needs its namespace; identifiers from different catalogs are not interchangeable. Attribute types include **Text**, **Number**, **Single choice** and **Multiple choices**. Use Number for numeric metrics, not for ISSNs or categorical quartiles.
 
 Rows can be **Matched**, **New**, **Ambiguous match**, **Invalid** or **Duplicate**. Check conflicting identifiers and repeated rows before import. Return to **Edit mapping** to fix column roles; export problem rows or explicitly skip rows needing attention when offered. A row marked New creates a journal entry, not a new paper in your bibliography.
+
+## Team journal datasets and citation styles {/* #team-styles */}
+
+In the desktop Library, open **Journals** or **Citation styles**. Administrators can publish, replace or remove datasets and CSL styles for everyone. Members can copy an item with **Import to local**. Check the notice for styles that depend on a parent or lack citation or bibliography sections.
+
+[Share references with your team](library.md#team-literature)
 
 ## Display attributes on a reference {/* #show-attributes */}
 

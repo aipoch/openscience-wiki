@@ -5,6 +5,7 @@ last_update:
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
+import ExampleDownload from '@site/src/components/ExampleDownload';
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
@@ -74,6 +75,17 @@ Inbox 随后显示 **Inbox is clear**；切换到 **Current project** 可见 **2
 ### 显示期刊数据 {/* #journal-attributes */}
 
 **Library → Journals** 可导入带来源及年份的期刊数据集，并在文献详情和列表中显示匹配属性。完整操作、示例 CSV 和截图见[期刊数据集与文献属性](journal-datasets.md)。
+
+## 与团队共享文献 {/* #team-literature */}
+
+1. 在桌面版[登录团队账号](providers.md#lab-account)。在文献库打开 **Team → All team literature**，可以新建、编辑文献，用多级集合整理条目。
+2. 选中个人文献，点 **Share to team library**。标识符匹配时，选 **Fill missing fields** 补齐空字段。若确为不同文献，选 **Keep separate**。逐项核对冲突后再考虑 **Overwrite with my changes**。
+
+团队成员都能下载共享资料。元数据、经过清理的来源链接和勾选的 PDF、补充材料、AI 概览会上传到团队服务器。PDF 原样上传，先检查内嵌批注。阅读状态、评分、私人笔记和 Open-Science 批注留在本地。
+
+用 **Save to personal library** 保存个人副本，或用 **Link to project** 关联本地项目。补齐书目信息后，用 **Sync local bibliographic details** 回传到匹配条目。误删可到 **Team trash** 恢复，永久删除将影响全体成员。
+
+[团队期刊数据集与引文样式](journal-datasets.md#team-styles)
 
 ## 添加或导入条目
 
@@ -166,7 +178,7 @@ Inbox 随后显示 **Inbox is clear**；切换到 **Current project** 可见 **2
 | Reuse existing reference | RIS 复用一条记录，新增、跳过、失败均为零 |
 | Fill empty fields | [PubMed NBIB 记录](https://pubmed.ncbi.nlm.nih.gov/19621072/)补入 PMID `19621072` 和 PMCID `PMC2707599`，原题名与五个作者条目保留 |
 
-点击 **Import references**，等待 **Import complete**，核对 Created／Reused／Skipped／Failed 后选择 **Done**。重新打开条目检查字段，导入数量不能证明元数据准确。补空字段可以增加标识符和期刊缩写，同时保留完整期刊名。
+点击 **Import selected**，等待 **Import complete**，核对 Created／Reused／Skipped／Failed 后选择 **Done**。重新打开条目检查字段，导入数量不能证明元数据准确。补空字段可以增加标识符和期刊缩写，同时保留完整期刊名。
 
 ![明确选择重复策略的 BibTeX 导入](/img/open-science/local-todo-batch/02-bibtex-import.webp)
 
@@ -183,7 +195,7 @@ Inbox 随后显示 **Inbox is clear**；切换到 **Current project** 可见 **2
 1. **Library → All references → Add → Add from identifiers or links**
 2. 每行填写一个编号或链接，支持 DOI、doi.org 链接、arXiv ID 或摘要/PDF 链接、PMID、PMCID，以及官方 PubMed/PMC 论文链接。PubMed 编号建议明确写成 `PMID: 19621072`。此入口不接受普通出版商页面 URL。
 3. 选择 **Find references**。每批最多 **100 个非空行**，按去重前的输入行数计算；更长的清单应分批处理。查找时会规范化编号，并合并指向同一文献的等价输入。
-4. 多条输入时，检查查找结果，选择 **Review references**。修正失败条目或将其排除，失败的查找尚未保存。在 **Import references** 中核对所选文献和 **When identifiers match**，再点击 **Import references**。
+4. 多条输入时，检查查找结果，选择 **Review references**。修正失败条目或将其排除，失败的查找尚未保存。在 **Import references** 中核对所选文献和 **When identifiers match**，再点击 **Import selected**。
 5. 只有一条输入时，进入 **Review reference details**，检查或编辑元数据，选择重复记录处理方式，最后点击 **Save**。
 6. 查看 **Import complete** 的 Created/Reused/Skipped/Failed 数量，再重新打开文献核对。**Reuse existing reference** 保留已有元数据；选择其他策略前应先比较记录。全文需另用 **Find full-text PDF** 或 **Add files** 获取。
 
@@ -541,6 +553,17 @@ pages, doi, pmid, pmcid, arxiv_id, url, abstract, language
 使用 Library 或 Inbox 的全选复选框，选中该视图已加载的记录。选择批量操作前，核对已选数量与可见记录。勾选此框会用已加载行替换选择范围，取消勾选会清除选择。
 
 Library 中还有更多匹配记录时，独立的 **Select all matching references** 操作可以把范围扩展到已加载页面之外。使用前先核对总数与当前筛选条件；仅勾选页面复选框不会执行这一扩展。需要重新选择时，使用 **Clear selection**。选中记录不会直接接受 Inbox 候选或导出文件，还需要选择对应操作。
+
+<p className="example-label"><strong>案例演示</strong> 核对三篇 PRISMA 文献的候选来源</p>
+
+1. 在 **All references** 里点 **Add → Import references**，打开 <ExampleDownload path="/examples/prisma/reading.ris">reading.ris</ExampleDownload>。核对三条记录和标识符匹配情况，点 **Import selected**。库里已有这三篇可跳过导入。
+2. 点第一行，按住 Shift 点末行或其复选框，按显示顺序连续选择。按住 Ctrl 或 ⌘ 点击可单独切换一行。右键点选区，核对数量后选 **Copy** 复制标题、DOI 或格式化引文，也可选 **Export**。按一次 Esc 关闭菜单，再按一次清空选择。
+
+   <Screenshot src="/img/open-science/v145/select.webp" alt="选中三篇文献后的右键菜单" width={1440} height={1000} windowBounds={[254, 8, 1172, 581]} href="/docs/img/open-science/v145/select.webp" linkLabel="选中三篇文献后的右键菜单" />
+
+3. 选中这三篇，右键选择 **Find full-text PDF**。对照总数查看待审核、完成、跳过、待处理和失败的数量。图中三篇都找到了待审核的候选来源。某个来源不可用，仍可检查其他来源。添加后要打开 PDF 核对。**Retry** 只重试符合条件的失败项，重新检索用 **Search again**。
+
+   <Screenshot src="/img/open-science/v145/batch.webp" alt="三个待审核的 PDF 候选来源" width={1440} height={1000} windowBounds={[303, 168, 834, 664]} href="/docs/img/open-science/v145/batch.webp" linkLabel="三个待审核的 PDF 候选来源" />
 
 ## 继续失败的智能集合批次 {/* #smart-collection-retry */}
 

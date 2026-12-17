@@ -49,6 +49,8 @@ Arrastre el separador **Resize left panel** o **Resize right panel** para asigna
 
 La disposición se guarda por proyecto. Mantén abierto un panel. Con el foco en una pestaña, usa **← / →** para cambiar, **Home / End** para ir a los extremos y **Delete** para cerrar la pestaña.
 
+Al reabrir el proyecto se restauran las pestañas de vista previa guardadas. **⌘W / Ctrl+W** — En escritorio cierra la pestaña de conversación enfocada. El navegador puede interceptar el atajo.
+
 ## Elija el alcance de la búsqueda correcta {/* #choose-the-right-search-scope */}
 
 | Buscar superficie | Búsquedas | Ejemplo útil |

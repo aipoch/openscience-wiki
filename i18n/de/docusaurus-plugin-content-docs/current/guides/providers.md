@@ -299,6 +299,8 @@ Lab heißt jetzt **Team**. Geben Sie nach dem Update einmal die Serveradresse er
 
 Anfragen an Team-Modelle laufen über Ihren Team-Server. Siehe [Team-Beispiele teilen](research-packages.md#organization-cases).
 
+[Literatur im Team teilen](library.md#team-literature) · [Zeitschriftendaten und Zitierstile im Team](journal-datasets.md#team-styles)
+
 ## Erfrischen Sie die Modelle eines Anbieters {/* #refresh-models */}
 
 In **Settings → Model** fügen oder bearbeiten Sie einen offiziellen Anbieter. Wählen Sie unter **Supported models** **Refresh model list**, wenn Sie angeboten werden. Geben Sie zuerst den erforderlichen API-Schlüssel, die Region und alle Katalogparameter ein. Überprüfen Sie die zurückgegebene Liste, speichern Sie die vorgesehene Provider-Konfiguration, wählen Sie dann ein verfügbares Main-Modell aus und senden Sie eine kleine Anfrage.

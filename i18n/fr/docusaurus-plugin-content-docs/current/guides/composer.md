@@ -144,6 +144,8 @@ Si l’enregistrement est lent, le message reste en attente. Attendez la confirm
 
 Si le dernier tour a échoué, corrigez la cause et vérifiez les actions et fichiers déjà produits. **Retry** reprend le même message et le même tour en conservant résultats, erreur, brouillon et pièces jointes. Pour modifier la demande, [créez une révision](sessions.md).
 
+L’aperçu, **Retry** et le renvoi après modification conservent la version jointe au départ. Joignez la nouvelle version à un nouveau message.
+
 ### Modifier et réorganiser les suivis pendant la rédaction d'un rapport {/* #edit-and-reorder-follow-ups-while-a-report-is-being-written */}
 
 Pour réviser plusieurs messages en file d'attente, modifier la requête prévue, ajuster sa commande, puis supprimer toute demande dont vous n'avez plus besoin :

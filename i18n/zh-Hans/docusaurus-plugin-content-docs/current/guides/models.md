@@ -1,7 +1,7 @@
 ---
 title: "模型与任务策略"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # 模型与任务策略
@@ -138,6 +138,8 @@ PDF 阅读器提供独立的 **Translation method** 和 **Model** 控件。**Age
 ## 管理本地能力 {/* #local-capabilities */}
 
 打开 **Settings → Model → Local capabilities**。v1.2.0 中，这个标签页取代 **Local parsing models**。这里的资源在主机上运行，不会替换会话主模型。
+
+**Scenario models → Text to speech** · [选择旁白语言和声音](research-films.md#speech-services)
 
 | 资源 | 用途 | 使用前 |
 | --- | --- | --- |

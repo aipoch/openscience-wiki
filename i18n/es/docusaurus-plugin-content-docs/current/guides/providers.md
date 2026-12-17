@@ -299,6 +299,8 @@ Compruebe la cuenta, asignado **Modelos** y **Uso**. Seleccione un modelo de Tea
 
 Las solicitudes a modelos de Team pasan por tu servidor Team. Consulta [cómo compartir casos en Team](research-packages.md#organization-cases).
 
+[Compartir referencias con el equipo](library.md#team-literature) · [Datos de revistas y estilos de cita del equipo](journal-datasets.md#team-styles)
+
 ## Refrescar los modelos de un proveedor {/* #refresh-models */}
 
 En **Settings → Model**, agregue o edite un proveedor oficial. Bajo **Supported models**, elija **Refresh model list** cuando se ofrezca. Introduzca la tecla API requerida, región y cualquier parámetro de catálogo primero. Compruebe la lista devuelta, ahorre la configuración del proveedor previsto, a continuación, seleccione un modelo Main disponible y enviar una pequeña solicitud.

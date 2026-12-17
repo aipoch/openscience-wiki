@@ -76,6 +76,33 @@ Open-Science v0.31.1 では、[GSE60450サンプルQCテーブル](../reference/
 
 <Screenshot src="/img/open-science/v143/readonly.webp" alt="取り込んだ添付と introduction.md のプレビュー" width={1440} height={1000} windowBounds={[267, 49, 1168, 295]} href="/docs/img/open-science/v143/readonly.webp" linkLabel="取り込んだ添付と introduction.md のプレビュー" />
 
+### HTML の紹介ページを追加する {/* #html-introduction */}
+
+HTML には v1.4.5 または互換版が必要です。ローカル HTML を読み込み、**@** で添付リンクや画像を挿入できます。
+
+<p className="example-label"><strong>実例</strong> PRISMA の文献リストに案内する</p>
+
+1. <ExampleDownload path="/examples/prisma/core-reading-list.md">core-reading-list.md</ExampleDownload> をダウンロードします。完了したセッションでパッケージのエクスポートを開き、**Attachments → Files → Upload files** から追加します。
+2. 紹介ページ名の横で **html** を選びます。以下を貼り付け、次の行で **@** を入力して **core-reading-list.md** を選びます。
+
+   ```html
+   <h1>PRISMA handoff</h1>
+   <p>Read the 2020 statement first. Compare its checklist with the 2009 version.</p>
+   ```
+
+   <Screenshot src="/img/open-science/v145/menu.webp" alt="HTML 内で @ からリンクを挿入" width={1440} height={1000} windowBounds={[221, 100, 998, 338]} href="/docs/img/open-science/v145/menu.webp" linkLabel="HTML 内で @ からリンクを挿入" />
+
+3. **Preview** でリンクを確認します。保存後に **Choose save location…** を押します。選んだ形式のみが出力されます。HTML は UTF-8、上限 8 MiB で、サンドボックスで開きます。古い版では更新が必要な場合があります。
+4. インポートしたセッションで紹介ページのリンクを開くと、中央にリスト、右の **Session package guide** に選択状態が表示されます。開いているファイルは元のペインに戻ります。インストール前にリソースの状態を確認します。
+
+   <Screenshot src="/img/open-science/v145/guide.webp" alt="インポート後の紹介とガイド" width={1440} height={1000} windowBounds={[245, 8, 1189, 309]} href="/docs/img/open-science/v145/guide.webp" linkLabel="インポート後の紹介とガイド" />
+
+   <Screenshot src="/img/open-science/v145/reading.webp" alt="中央で開いた PRISMA リスト" width={1440} height={1000} windowBounds={[245, 8, 1189, 458]} href="/docs/img/open-science/v145/reading.webp" linkLabel="中央で開いた PRISMA リスト" />
+
+ドラッグで並べ替えや最大4階層の分類ができます。**Flatten all files** で階層を解除し、移動後はリンクを確認します。**?** のプロンプトには添付パスが入るので送信前に確認します。
+
+**Fork** はウェブ検索、出典、抜粋、取得した本文を引き継ぎます。毎ターン、エージェントに添付名が渡されます。
+
 ### スキル、Connector、専門家のフォルダーを共有する {/* #resource-folders */}
 
 <p className="example-label"><strong>実例</strong> 読書チェックリストをスキルと共有</p>
@@ -90,7 +117,7 @@ Open-Science v0.31.1 では、[GSE60450サンプルQCテーブル](../reference/
 
    <Screenshot src="/img/open-science/v144/attached.webp" alt="選んだスキルを reading-check.zip に格納" width={1440} height={1000} windowBounds={[795, 210, 380, 211]} href="/docs/img/open-science/v144/attached.webp" linkLabel="選んだスキルを reading-check.zip に格納" />
 
-3. [会話を取り込み](#import-and-inspect-a-package)、**Science package attachments → Skills → reading-check** を開きます。**templates** を展開して **SKILL.md** と照合します。ZIP を開くだけではインストールされません。
+3. [会話を取り込み](#import-and-inspect-a-package)、**Session package guide → Skills → reading-check** を開きます。**templates** を展開して **SKILL.md** と照合します。ZIP を開くだけではインストールされません。
 
    <Screenshot src="/img/open-science/v144/archive.webp" alt="取り込んだ SKILL.md と templates 内のリスト" width={1440} height={1000} windowBounds={[258, 44, 1177, 252]} href="/docs/img/open-science/v144/archive.webp" linkLabel="取り込んだ SKILL.md と templates 内のリスト" />
 
@@ -242,7 +269,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 既定期限は一時間で、**--timeout-ms** で延長できます。返されたパスとファイルを確認してください。
 
-[v1.4.4 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.4/packages/open-science/CLI.md)でツールの引数を確認してください。
+[v1.4.5 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.5/packages/open-science/CLI.md)でツールの引数を確認してください。
 
 ## マーケットプレースをシェアするリサーチケースを探す {/* #use-case-gallery */}
 

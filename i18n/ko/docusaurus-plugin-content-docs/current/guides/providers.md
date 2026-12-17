@@ -299,6 +299,8 @@ Open-Science를 실행하는 컴퓨터에서 데스크톱 앱이나 [로컬 웹 
 
 Team 모델 요청은 Team 서버를 거칩니다. [Team 사례 공유](research-packages.md#organization-cases)를 참고하세요.
 
+[팀과 문헌 공유하기](library.md#team-literature) · [팀 저널 데이터 세트와 인용 스타일](journal-datasets.md#team-styles)
+
 ## 공급자의 모델을 새로 고침 {/* #refresh-models */}
 
 **Settings → Model**에서 공식 공급자를 추가하거나 편집하십시오. **Supported models**의 밑에, 제안될 때 **Refresh model list**를 선택합니다. 필요한 API 열쇠, 지역 및 어떤 카탈로그 모수를 첫째로 입력하십시오. 반환된 목록을 확인, 의도 된 공급자 구성을 저장, 다음 사용할 수 Main 모델을 선택하고 작은 요청을 보냅니다.

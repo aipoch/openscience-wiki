@@ -8,16 +8,28 @@ import Screenshot from '@site/src/components/Screenshot';
 
 # 制作与分享研究影片
 
-把已完成的会话变成带旁白的短片，用于组会演示或项目交接。Open-Science 根据会话的冻结记录编排影片，并在本地生成英文旁白；影片编写仍使用你配置的模型。影片解释已有工作，不会重新执行分析，也不代表结论已经得到验证。
+Open-Science 根据已完成会话的快照制作讲解影片。模型撰写脚本，不会重新执行分析或验证结论。默认在本地生成英文旁白，也可选择外部语音。
 
 ## 准备会话与旁白 {/* #prepare-film */}
 
 1. 使用桌面应用或已认证的本地网页版，打开要展示的会话与分支。先等待当前回复完成；空会话或仍在等待回复的会话不能生成影片。
 2. 核对已记录的输入、结果和限制。开始前检查准备分享的来源并处理敏感内容；生成后还要单独检查影片，再决定是否分发。
 3. 在 **Settings → Model** 确认兼容的 Main 模型及有效凭据。现有 Codex 订阅可以继续搭配 Codex 运行时使用。
-4. 打开 **Local capabilities → Research narration → Install**，等待显示 **Installed**。这些资源提供英文语音，后续影片可重复使用。如果尚未安装，影片对话框也会提供 **Install and generate**。
+4. 使用 **Local Kokoro · English** 时，点 **Local capabilities → Research narration → Install**，等状态变为 **Installed**。也可在影片窗口选 **Install and generate**。
 
-安装后的语音引擎在本地运行，但影片编写会调用所选模型提供方。生成期间保持电脑运行，并为媒体文件留出足够存储空间。
+每个分支单独保存影片。生成前确认分支，生成期间保持电脑运行。编写脚本会消耗模型 Token。
+
+## 选择旁白语言和声音 {/* #speech-services */}
+
+1. 打开 **Settings → Model → Conversation models**。在 **Scenario models** 中展开 **Text to speech**。可保留本地声音，也可点 **Speech services → Add speech service**。
+
+   <Screenshot src="/img/open-science/v145/scenario.webp" alt="场景模型下的语音选择与服务入口" width={1440} height={1000} windowBounds={[437, 154, 762, 685]} href="/docs/img/open-science/v145/scenario.webp" linkLabel="场景模型下的语音选择与服务入口" />
+
+2. 为兼容 Audio Speech、返回 WAV 的服务命名。填写 HTTPS 基础地址，去掉 `/audio/speech`、凭据和查询参数。API 密钥单独填写。仅本机回环地址允许 HTTP 和留空密钥。服务不能依赖重定向。
+
+   <Screenshot src="/img/open-science/v145/config.webp" alt="语音服务地址、模型、声音 ID 和语言" width={1440} height={1000} windowBounds={[437, 154, 762, 690]} href="/docs/img/open-science/v145/config.webp" linkLabel="语音服务地址、模型、声音 ID 和语言" />
+
+3. 填写 **Model ID** 和 **Voice ID**，设置 **Voice language**。**Test voice** 会发送试听短句。点 **Save** 后回到 **Text to speech** 选中该声音。三种模式的新影片都会将旁白文本发送给服务商，可能产生费用。已有影片保留原声。
 
 ## 生成并播放 {/* #generate-film */}
 
@@ -27,11 +39,9 @@ import Screenshot from '@site/src/components/Screenshot';
 4. 出现 **Research film ready** 后，检查标题和时长，选择 **Play research film**。
 5. 完整播放一次，对照源会话检查数值、单位、解释、画面、旁白与限制说明，尤其确认假设案例和初步结果仍被准确标明。
 
-有图表时，回到原表核对列、筛选条件、行顺序和绘制的数值。中文会话生成的影片把中文字幕放在英文字幕上方，旁白只读英文。
+核对图表的列、筛选条件、行序和数值。双语字幕上方是会话主语言，下方是旁白语言。两者相同或翻译修正后仍不完整时，只显示与旁白对应的字幕。
 
 <Screenshot src="/img/open-science/v141/film-mode.webp" alt="Research explanation、Operation replay 与 Scene video 三种模式" width={1440} height={1000} windowBounds={[360, 140, 720, 411]} href="/docs/img/open-science/v141/film-mode.webp" linkLabel="Research explanation、Operation replay 与 Scene video 三种模式" />
-
-每个会话分支分别保存自己的影片。生成或观看前先打开目标分支，一个分支的影片不会自动代表另一个分支。旁白虽然在本地生成，影片编写仍会消耗模型 Token。
 
 <p className="example-label"><strong>案例演示</strong> 解释五个数的教学示例</p>
 
@@ -112,4 +122,4 @@ open-science session film export SESSION_ID --project PROJECT_ID --branch BRANCH
 
 ## 供集成方使用的远程旁白 {/* #remote-narration */}
 
-v1.3.5 的[研究影片库](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends)增加可选远程 HTTP 语音后端。集成方可逐次传入 audio-speech 或 chat-completions 格式的语音配置，服务须返回支持的 WAV 音频；省略配置仍使用本地旁白。这是库接口能力，不是图片服务设置，也不是新增的桌面语音服务选择器。使用远程旁白会把朗读文本发送到配置的端点，并可能产生提供商费用。
+开发集成时，[研究影片库](https://github.com/aipoch/open-science/blob/v1.3.5/packages/research-film/README.md#remote-speech-backends) 支持按请求传入 audio-speech 或 chat-completions 设置，要求返回 WAV。不传时使用本地语音。

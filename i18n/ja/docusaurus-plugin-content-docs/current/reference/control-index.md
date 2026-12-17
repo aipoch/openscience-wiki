@@ -221,7 +221,9 @@ Python/R; 環境 有効化, 通訳者を追加, ダウンロード/セットア�
 | 範囲 | コントロール | ガイド |
 | --- | --- | --- |
 | ライブラリ | スマートコレクション、スコープ、インクルージョン基準、除外基準、利用可能なフルテキスト、ライブルールプレビュー、自動更新 | [スマートコレクション](../guides/library.md#smart-collections) |
+| Library | Team literature · Share to team library | [チームで文献を共有する](../guides/library.md#team-literature) |
 | スマートコレクション | トライアルラン, 決定ビュー, 評価詳細, 含める, 除外, モデルの決定を使用してください。, エクスポートは、参照を含んだ | [スクリーンおよび検討のペーパー](../workflows/screen-literature.md) |
 | 分類モデル | 独立したスマートなコレクションおよび自動機能選択の結合; モデルをテスト | [モデル結合](../guides/models.md#smart-collection-model) |
+| Scenario models | Text to speech · Speech services | [ナレーションの言語と声を選ぶ](../guides/research-films.md#speech-services) |
 | Skills/コネクター | アクセス、Main エージェント、Specialist の関連付け、読み取り専用のロールバインディングの管理 | [リソースアクセス](../guides/connectors.md#resource-access) |
 | セッション | 輸出診断、選択された源、輸出は、ホールダーで示します | [ローカル診断輸出](../guides/troubleshooting.md#session-diagnostics) |

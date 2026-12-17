@@ -1961,5 +1961,11 @@
   },
   "docs.outline.reference.v144.scope": {
     "message": "ワークスペースのタブ、ローカル Web 音声入力、研究パッケージのリソースフォルダー"
+  },
+  "docs.outline.reference.v145.title": {
+    "message": "v1.4.5"
+  },
+  "docs.outline.reference.v145.scope": {
+    "message": "チーム文献、パッケージの HTML 紹介、多言語ナレーション"
   }
 }

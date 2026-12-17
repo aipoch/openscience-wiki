@@ -5,6 +5,7 @@ last_update:
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
+import ExampleDownload from '@site/src/components/ExampleDownload';
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 
@@ -74,6 +75,17 @@ La boîte de réception affiche ensuite **Inbox is clear**. Passez à **Projet a
 ### Afficher les données du journal {/* #journal-attributes */}
 
 **Library → Journals** importe des ensembles de données de journaux avec une source et une année et affiche des attributs correspondants dans les détails de référence et les tableaux. Suivez [Ensembles de données et attributs de référence](journal-datasets.md) pour les étapes complètes, échantillon CSV et captures d'écran.
+
+## Partager des références avec son équipe {/* #team-literature */}
+
+1. Sur ordinateur, [connectez-vous à Team](providers.md#lab-account). Dans la bibliothèque, ouvrez **Team → All team literature** pour créer ou modifier des références et les classer dans des collections imbriquées.
+2. Sélectionnez les références personnelles puis **Share to team library**. Si les identifiants correspondent, utilisez **Fill missing fields** pour compléter les champs vides ou **Keep separate** pour deux articles distincts. Vérifiez les conflits avant **Overwrite with my changes**.
+
+Toute l’équipe peut télécharger les documents. Le serveur reçoit les métadonnées, les liens nettoyés et les PDF, suppléments et résumés IA choisis. Vérifiez les annotations intégrées aux PDF originaux. État de lecture, évaluations, notes privées et annotations Open-Science restent en local.
+
+Choisissez **Save to personal library** ou **Link to project**. Renvoyez les champs complétés à la notice correspondante avec **Sync local bibliographic details**. Restaurez les éléments depuis **Team trash**. Une suppression définitive touche toute l’équipe.
+
+[Jeux de données de revues et styles de citation de l’équipe](journal-datasets.md#team-styles)
 
 ## Ajouter ou importer un enregistrement {/* #add-or-import-a-record */}
 
@@ -166,7 +178,7 @@ Ouvrez la collection de destination d'abord, puis choisissez **Import references
 | Réutiliser la référence existante | RIS réutilisé un enregistrement, avec zéro créé, sauté ou échoué |
 | Compléter les champs vides | Les [Dossier PubMed NBIB](https://pubmed.ncbi.nlm.nih.gov/19621072/) PMID ajouté `19621072` et PMCID `PMC2707599`; le titre existant et cinq créateurs sont restés |
 
-Cliquez sur **Import references**, attendez **Import complete**, inspectez Created/Reused/Skipped/Failed, puis sélectionnez **Done**. Réouvrir l'enregistrement : un compte d'importation seul n'établit pas les métadonnées correctes. Remplir des champs vides peut ajouter des identifiants et un nom abrégé de journal sans remplacer le titre complet de la revue.
+Cliquez sur **Import selected**, attendez **Import complete**, inspectez Created/Reused/Skipped/Failed, puis sélectionnez **Done**. Réouvrir l'enregistrement : un compte d'importation seul n'établit pas les métadonnées correctes. Remplir des champs vides peut ajouter des identifiants et un nom abrégé de journal sans remplacer le titre complet de la revue.
 
 ![Importation de BibTeX avec une politique explicite de duplication](/img/open-science/local-todo-batch/02-bibtex-import.webp)
 
@@ -183,7 +195,7 @@ Cliquez sur **Import references**, attendez **Import complete**, inspectez Creat
 1. **Library → All references → Add → Add from identifiers or links**
 2. Saisissez un identifiant ou un lien par ligne. Les entrées prises en charge comprennent les liens DOI, doi.org, arXiv IDs ou les liens abstraits/PDF, PMID, PMCID et les liens officiels de l'article PubMed/PMC. Utiliser des préfixes explicites comme `PMID: 19621072` pour une carte d'identité PubMed. Les URL des éditeurs ordinaires ne sont pas acceptées par cette entrée.
 3. Sélectionner **Find references**. Chaque lot permet jusqu'à **100 non-empty lines**, compté avant la déduplication. Diviser une liste plus longue en petits lots. La recherche normalise les identifiants et combine des entrées équivalentes.
-4. Avec plusieurs entrées, inspecter les résultats et sélectionner **Review references**. Résoudre les recherches ratées ou les laisser dehors; ils n'ont pas été sauvés. Dans **Import references**, inspecter les dossiers sélectionnés et **When identifiers match**, puis sélectionner **Import references**.
+4. Avec plusieurs entrées, inspecter les résultats et sélectionner **Review references**. Résoudre les recherches ratées ou les laisser dehors; ils n'ont pas été sauvés. Dans **Import references**, inspecter les dossiers sélectionnés et **When identifiers match**, puis sélectionner **Import selected**.
 5. Pour une seule entrée, utiliser **Review reference details**, vérifiez ou modifiez les métadonnées, choisissez la politique dupliquée et sélectionnez **Save** à la place.
 6. Lire **Import complete** et ses comptes Created/Reused/Skipped/Failed, puis rouvrir les références sauvegardées. **Reuse existing reference** conserver les métadonnées existantes; utiliser une autre politique offerte seulement après avoir comparé les dossiers. Récupérer les PDF séparément avec **Find full-text PDF** ou **Ajouter des fichiers**.
 
@@ -541,6 +553,17 @@ Ouvrez la pièce jointe PDF d'une référence et utilisez **Notes & Annotations*
 Utilisez la case à cocher sélectionner dans la bibliothèque ou la boîte de réception pour sélectionner les enregistrements déjà chargés dans cette vue. Vérifiez le nombre sélectionné et les lignes visibles avant de choisir une action par lots. Sélectionner cette case remplace la sélection par les lignes chargées; l'effacement de la sélection.
 
 Lorsqu'il existe des enregistrements de bibliothèque supplémentaires, une action séparée de **Select all matching references** peut étendre la sélection au-delà de la page chargée. Inspectez ses filtres complets et actifs avant de l'utiliser. La case à cocher seule ne le fait pas. Utilisez **Clear selection** pour recommencer. La sélection des dossiers n'accepte pas les candidats de la boîte de réception ou les fichiers d'exportation tant que vous n'avez pas choisi cette action.
+
+<p className="example-label"><strong>Exemple pratique</strong> Vérifier trois références PRISMA</p>
+
+1. Dans **All references**, ouvrez <ExampleDownload path="/examples/prisma/reading.ris">reading.ris</ExampleDownload> via **Add → Import references**. Vérifiez les trois références et les identifiants avant de choisir **Import selected**. Sautez l’import si elles sont déjà présentes.
+2. Cliquez sur la première ligne puis Maj-clic sur la dernière ligne ou case. Ctrl ou ⌘ inverse une ligne. Faites un clic droit, vérifiez le nombre et choisissez **Copy** pour les titres, DOI ou références formatées, ou **Export**. Échap ferme le menu puis annule la sélection.
+
+   <Screenshot src="/img/open-science/v145/select.webp" alt="Menu contextuel de trois références" width={1440} height={1000} windowBounds={[254, 8, 1172, 581]} href="/docs/img/open-science/v145/select.webp" linkLabel="Menu contextuel de trois références" />
+
+3. Faites un clic droit sur les trois références et choisissez **Find full-text PDF**. Comparez au total les éléments à vérifier, terminés, ignorés, en attente et en échec. Ici trois sources restent à vérifier. Une source indisponible n’empêche pas d’en examiner une autre. Ouvrez les PDF après ajout. **Retry** reprend les échecs admissibles, **Search again** relance la recherche.
+
+   <Screenshot src="/img/open-science/v145/batch.webp" alt="Trois PDF à vérifier" width={1440} height={1000} windowBounds={[303, 168, 834, 664]} href="/docs/img/open-science/v145/batch.webp" linkLabel="Trois PDF à vérifier" />
 
 ## Résumez un lot de collecte intelligente échoué {/* #smart-collection-retry */}
 

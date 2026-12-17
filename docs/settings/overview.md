@@ -59,6 +59,8 @@ Some switches are saved immediately. Longer forms use `Save`, `Add`, or `Import`
 
 Within **Model**, use **Conversation models** for providers and task models, **Classification models** for optional capability selection and Smart collections, and **Local capabilities** for PDF extraction, OCR and research narration. These are tabs within Model, not additional Settings panels. See [local resources](../guides/models.md#local-capabilities).
 
+**Conversation models → Scenario models → Text to speech** · [Choose a narration language and voice](../guides/research-films.md#speech-services)
+
 The header search uses **⌘K / Ctrl+K**. To focus the current panel or dialog's own search, use **⌘⌥K / Ctrl+Alt+K** when that field is available. See [search shortcuts](../guides/shortcuts.md#local-settings-search).
 
 ## Open installed resources from Settings {/* #resource-shortcuts */}

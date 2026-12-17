@@ -124,6 +124,8 @@ CLI 앱 업데이터는 제거된 상태입니다. `open-science update --json` 
 
 서비스가 실행되는 컴퓨터에서 로컬 웹 앱에 로그인하세요. 이 컴퓨터의 권한을 사용하므로 로컬 접속 링크를 공유하지 마세요. 원격 브라우저에서는 다음 기능을 사용할 수 없습니다.
 
+Core MCP · [호스트 내장 브라우저에서 열기](cli.md#builtin-browser)
+
 [로컬 웹 앱에서 받아쓰기](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 **Skills**에서 Agent 디렉터리를 검색하고 설명을 읽은 후 가져오세요. 스킬을 내보낼 수도 있습니다. **Specialists**에서 전문가를 만들거나 복제하고 내보내기 전에 미리 보세요. 마켓에서 출처와 다운로드 진행 상황을 확인하세요.

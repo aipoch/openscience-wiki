@@ -155,7 +155,7 @@ Sources: [session editor](https://github.com/aipoch/open-science/blob/v0.26.0/sr
 
 Use **Fork** when you need an independent working copy of a local or imported session. **Branch in new session** starts from a selected message; Fork copies the session's complete saved research history, including its branches, Notebook records, file versions, literature, annotations and private bookmarks. The source session stays unchanged. Copying a record does not rerun it or establish that its environment is ready on this computer.
 
-Compatible conversations in one project can share an OpenCode process. Permissions remain scoped to the session and credentials are selected for each turn.
+Compatible conversations in one project can share an OpenCode process. Permissions remain scoped to the session and credentials are selected for each turn. Even different permission profiles can share a worker. During changes the stricter profile applies. Rejection restores the previous profile. Delegate approvals are rechecked against the parent session.
 
 1. In the desktop app, finish or stop the current task. Wait for any package transfer to finish.
 2. Open the session row's actions and choose **Fork**. The app shows transfer progress; **Run in background** hides that window without cancelling it.

@@ -49,6 +49,8 @@ Drag the **Resize left panel** or **Resize right panel** divider to allocate spa
 
 The layout is saved per project. Keep one pane open. With focus on a tab, use **← / →** to switch, **Home / End** to jump to either end and **Delete** to close the tab.
 
+Reopening the project restores saved preview tabs. **⌘W / Ctrl+W** — On desktop, closes the focused conversation tab. A browser may handle this shortcut itself.
+
 ## Choose the right search scope
 
 | Search surface | Searches | Useful example |

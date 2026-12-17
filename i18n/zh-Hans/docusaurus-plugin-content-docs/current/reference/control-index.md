@@ -221,7 +221,9 @@ Project Manage、Restore project、Delete project；Session Restore/Delete；删
 | 区域 | 控件 | 指南 |
 | --- | --- | --- |
 | 文献库 | Smart collection、Scope、Inclusion criteria、Exclusion criteria、Use available full text、Live rule preview、Update automatically | [智能集合](../guides/library.md#smart-collections) |
+| Library | Team literature · Share to team library | [与团队共享文献](../guides/library.md#team-literature) |
 | 智能集合 | Trial run、判断视图、Evaluation details、Include、Exclude、Use model decision、导出纳入文献 | [筛选与复核文献](../workflows/screen-literature.md) |
 | 分类模型 | 独立的 Smart collections 与 Automatic capability selection 绑定；Check model | [模型绑定](../guides/models.md#smart-collection-model) |
+| Scenario models | Text to speech · Speech services | [选择旁白语言和声音](../guides/research-films.md#speech-services) |
 | Skills / Connectors | Manage access、Main Agent、Specialist associations、只读角色绑定 | [资源访问](../guides/connectors.md#resource-access) |
 | 会话 | Export diagnostics、所选来源、Export、Show in folder | [本地诊断导出](../guides/troubleshooting.md#session-diagnostics) |

@@ -1,7 +1,7 @@
 ---
 title: "モデルとタスクポリシー"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
 
 # モデルとタスクポリシー {/* #models-and-task-policies */}
@@ -137,6 +137,8 @@ PDF 翻訳は、**Translation method** と **Model** をリーダーに制御し
 ## ローカル機能の管理 {/* #local-capabilities */}
 
 オープン **Settings → Model → Local capabilities**お問い合わせ v1.2.0 では、これは **Local parsing models** タブ。 これらのリソースは、ホストコンピュータ上で実行され、メインの会話モデルを置き換えません。
+
+**Scenario models → Text to speech** · [ナレーションの言語と声を選ぶ](research-films.md#speech-services)
 
 | リソース | ミッション | 使用する前に |
 | --- | --- | --- |

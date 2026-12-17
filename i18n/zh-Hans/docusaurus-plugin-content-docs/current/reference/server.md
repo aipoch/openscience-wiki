@@ -124,6 +124,8 @@ CLI 应用更新命令仍已移除，不要使用 `open-science update --json`�
 
 在运行服务的电脑上登录本地网页版。以下功能使用这台电脑的权限，请勿分享本地访问链接。远程浏览器会话不具备这些权限。
 
+Core MCP · [在宿主应用的内置浏览器打开页面](cli.md#builtin-browser)
+
 [在本地网页版听写](../guides/composer.md#web-dictation) · **Voice input → Open Settings → Model → Local capabilities**
 
 在 **Skills** 中扫描 Agent 目录，先阅读技能说明再导入，也可以导出选定的技能。在 **Specialists** 中创建或复制专家，导出前预览内容。可在市场中管理来源、查看下载进度。
