@@ -1,7 +1,7 @@
 ---
 title: "Biblioteca de literatura y citas"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -211,7 +211,7 @@ El resultado guardado lleva la etiqueta **Based on abstract**. **Study limitatio
 
 1. Abra **Paper overview** y compruebe **Based on abstract**, **Based on full text** o **Based on selected passages**.
 2. Cambie de **Text** a **Mind map** sin otra solicitud al modelo. Las categorías son **Research question**, **Study population**, **Research methods**, **Main findings** y **Study limitations**.
-3. Seleccione un tema o categoría. Lea la cita y su ubicación y verifíquelas en el resumen o página PDF original. Una información ausente no es un resultado negativo.
+3. Seleccione un tema o categoría. Lea la cita y su ubicación y verifíquelas en el resumen o página PDF original. Una información ausente no es un resultado negativo. En un panel estrecho, la explicación aparece debajo del tema elegido. El nodo enfocado con el teclado se desplaza a la vista.
 4. Use el zoom y **Export full overview as SVG**. Reabra el SVG completo y revise texto y fuentes.
 
 Un resumen antiguo puede carecer de temas específicos del artículo. **Regenerate** crea uno nuevo con el modelo seleccionado; cambiar de vista o exportar el guardado no lo regenera.

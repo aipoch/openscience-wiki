@@ -1,7 +1,7 @@
 ---
 title: "Notebook et preuves d'exécution"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -313,7 +313,7 @@ Pour les exécutions répétées, utilisez [tâches prévues](scheduled-tasks.md
 
 ## Gérer la mémoire et les ressources Notebook {/* #memory-resources */}
 
-Un refus pour manque de mémoire reste enregistré avec l’appel Notebook d’origine. La disparition de l’avis ne relance rien : libérez les travaux inutiles, puis utilisez **Recheck and retry** si proposé.
+Un refus pour manque de mémoire reste enregistré avec l’appel Notebook d’origine. La disparition de l’avis ne relance rien : libérez les travaux inutiles, puis utilisez **Recheck and retry** si proposé. Dans l’alerte mémoire, choisissez **Manage Notebook resources** pour voir les autres projets. Vérifiez le projet de la session avant de l’arrêter.
 
 1. Ouvrez **Compute → Local computer → Notebook resources**. Choisissez **All projects** ou **Current project** pour trouver la session voulue.
 2. Développez la session pour consulter ses noyaux et ses totaux. **Open session** ouvre la conversation correspondante.

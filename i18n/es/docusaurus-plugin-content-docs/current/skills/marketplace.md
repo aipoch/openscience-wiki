@@ -2,7 +2,7 @@
 title: "Catálogo de Skills"
 description: "Descubre, instala, actualiza y gestiona métodos de investigación desde el mercado Skill."
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
 
 # Catálogo de Skills {/* #skill-marketplace */}
@@ -54,7 +54,12 @@ Para un error de verificación de catálogos o paquetes, mantenga el mensaje y v
 
 Si la instalación completa, pero una tarea no puede ejecutarse, inspeccione la dependencia o la herramienta que falta en el error. Siga [configuración de tiempo de ejecución](../guides/runtimes.md) para las dependencias de software o [Connector setup](../guides/connectors.md) para los servicios requeridos, luego vuelva a iniciar la tarea con la entrada prevista y compruebe el resultado guardado.
 
-## Presenta tu propio Skill al mercado {/* #submit-a-skill */}
+## Instalar y compartir Skills del equipo {/* #team-skills */}
+
+1. En escritorio, [inicia sesión en Team](../guides/providers.md#lab-account) y abre **Resource center → Skills → Marketplace → Team**. Si solo ves el catálogo oficial, comprueba la conexión. Filtra por **Category** y revisa versión, instrucciones y archivos. **Install** descarga el paquete del equipo y comprueba su hash con el del autor antes de instalar. Revisa los cambios locales antes de sobrescribirlos con **Update**.
+2. Quita archivos privados y credenciales de un Skill personal que puedas distribuir. En **Installed**, abre su menú y elige **Share with team**. Revisa **Display name**, **Description**, **Category** y una **Version** de tres partes (1.0.0). Confirma **Share with team** para subir el paquete al servidor. Comprueba la versión en **Team**. Para cambios posteriores, usa **Update for team** con una versión superior.
+
+## Proponer un Skill para el catálogo público {/* #submit-a-skill */}
 
 Las sumisiones de mercado utilizan un repositorio de origen GitHub y una revisión de mantenimiento. **Upload skills** importa un método en su aplicación local; **Publish** en el editor personal Skill ahorra un Skill. Ninguna acción lo enumera en el mercado público.
 

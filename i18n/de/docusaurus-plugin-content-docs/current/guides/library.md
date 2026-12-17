@@ -1,7 +1,7 @@
 ---
 title: "Literaturbibliothek und Zitate"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -211,7 +211,7 @@ Das gespeicherte Ergebnis trägt die Kennzeichnung **Based on abstract**. Unter 
 
 1. Öffnen Sie **Paper overview** und prüfen Sie **Based on abstract**, **Based on full text** oder **Based on selected passages**.
 2. Wechseln Sie von **Text** zu **Mind map**. Das nutzt dieselbe Übersicht ohne weitere Modellanfrage. Kategorien: **Research question**, **Study population**, **Research methods**, **Main findings**, **Study limitations**.
-3. Wählen Sie ein Thema oder eine Kategorie. Prüfen Sie Zitat und Quellenstelle am ursprünglichen Abstract oder der PDF-Seite. Fehlende Angaben sind kein negatives Forschungsergebnis.
+3. Wählen Sie ein Thema oder eine Kategorie. Prüfen Sie Zitat und Quellenstelle am ursprünglichen Abstract oder der PDF-Seite. Fehlende Angaben sind kein negatives Forschungsergebnis. In schmalen Ansichten steht die Erklärung direkt unter dem Thema. Per Tastatur fokussierte Knoten werden automatisch ins Bild gescrollt.
 4. Nutzen Sie Zoom und **Export full overview as SVG**. Öffnen Sie das vollständige SVG und kontrollieren Sie Text und Quellen.
 
 Ältere Übersichten können ohne artikelspezifische Themen gespeichert sein. **Regenerate** erzeugt mit dem ausgewählten Modell eine neue Übersicht. Ansichtswechsel und Export regenerieren sie nicht.

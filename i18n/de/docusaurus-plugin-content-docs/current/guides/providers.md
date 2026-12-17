@@ -1,7 +1,7 @@
 ---
 title: "Anbieter und lokales Modell-Setup"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -69,7 +69,7 @@ Beginnen Sie mit der Auswahl von `Custom Gateway`. Durch Ändern des Anbietertyp
 | Feld oder Steuerung | Input und Verhalten |
 | --- | --- |
 | `Provider type` | Wählen Sie die Anbieterfamilie aus und ändern Sie die sichtbare Form |
-| `Name` / `Provider name` | Optionaler Anzeigename wie z.B. `Lab gateway`; keine Modellkennung |
+| `Name` / `Provider name` | Optionaler Anzeigename wie z.B. `Research gateway`; keine Modellkennung |
 | `Base URL` | Erforderliche Basisadresse des Gateways. HTTPS bevorzugen. Validiertes entferntes HTTP ist mit Klartextwarnung möglich; Speichern teilt den Zugriff mit Agent/Notebook. Tatsächliche Betreiberadresse verwenden. |
 | `API format` | Wählen Sie Chat-Komplettionen, Nachrichten oder Antworten aus; die angezeigte Route hilft, das entsprechende Protokoll zu identifizieren |
 | `API key` | Erforderlich für Remote-Gateways; optional für ein lokales Loopback-Gateway, das keine Authentifizierung benötigt. Geben Sie einen echten Anmeldenachweis ein, wenn Ihr lokaler Server einen benötigt |
@@ -235,6 +235,10 @@ v0.34.1 fügt **gpt-6.1-sol** dem Codex-Modellkatalog hinzu. Wählen Sie es expl
 
 v0.35.0 erweitert den **OpenCode Zen**-Katalog und fügt Jev-Klassifizierungsunterstützung hinzu. Überprüfen Sie den rollenspezifischen Picker: Ein für eine Klassifizierungsaufgabe verfügbares Modell ist nicht automatisch das Main-Modell. Behalten Sie Ihren konfigurierten Main-Anbieter bei, es sei denn, Sie ändern ihn absichtlich; Der Klassifizierungsaufbau ist in [Modelle](models.md#classification-models) abgedeckt.
 
+### MiniMax M4 {/* #minimax-m4 */}
+
+Neue Verbindungen verwenden standardmäßig **MiniMax M4**. Prüfen Sie Region und gespeichertes Modell. M4 bietet eine Million Token Kontext, Bildeingabe und fünf Denkstufen. Der integrierte Agent akzeptiert mit M4 auch Videos.
+
 ## Requesty hinzufügen {/* #requesty */}
 
 1. Öffnen Sie **Settings → Model → Add provider**.
@@ -275,13 +279,15 @@ Wählen Sie den unterstützten vorhandenen Login-Verbindung oder Browser-Anmelde
 
 Warten Sie auf die Verbindungsüberprüfung und die entdeckten Modelle des Kontos. Wählen Sie ein verfügbares Modell aus und senden Sie eine kurze Anfrage vor einer längeren Aufgabe. Wenn die Website oder die Anmeldung falsch ist, korrigieren Sie diese Kontoverbindung und aktualisieren Sie sie; eine gespeicherte Anbieterzeile beweist nicht, dass ein Modell zugänglich ist.
 
-## Verbinden Sie ein Lab-Konto {/* #lab-account */}
+## Team-Konto verbinden {/* #lab-account */}
 
-Verwenden Sie die Desktop-App und die Lab-Server-Adresse, die von Ihrer Organisation bereitgestellt wird. Geben Sie in **Settings → Lab → Connection** **Server address** ein, verwenden Sie **Test connection**, dann **Save**. Wählen Sie **Sign in with browser**, schließen Sie die Anmeldung Ihrer Organisation ab und kehren Sie zu Open-Science zurück. Der Autorisierungs-Tab wird geschlossen, wenn die Anmeldung abgeschlossen ist.
+Lab heißt jetzt **Team**. Geben Sie nach dem Update einmal die Serveradresse erneut ein und melden Sie sich an. Fälle und Skills bleiben auf dem bisherigen Server.
 
-Überprüfen Sie das Konto, **Modelle** und **Verwendung** zugewiesen. Wählen Sie in den Modellsteuerelementen ein verfügbares Lab-Modell aus und senden Sie eine kleine Anfrage. **Refresh models** aktualisiert die zugewiesene Liste; eine leere Liste bedeutet, dass dieses Konto keine zugewiesenen Lab-Modelle hat, nicht dass Ihre anderen Anbieter verschwunden sind.
+Verwenden Sie die Desktop-App und die Team-Server-Adresse, die von Ihrer Organisation bereitgestellt wird. Geben Sie in **Settings → Team → Connection** **Server address** ein, verwenden Sie **Test connection**, dann **Save**. Wählen Sie **Sign in with browser**, schließen Sie die Anmeldung Ihrer Organisation ab und kehren Sie zu Open-Science zurück. Der Autorisierungs-Tab wird geschlossen, wenn die Anmeldung abgeschlossen ist.
 
-Anfragen mit einem Lab-Modell gehen über den konfigurierten Lab-Server. Die Browserversion bietet keine Lab-Anmeldung. Die Organisations-Case-Sharing wird in [Forschungspakete](research-packages.md#organization-cases) beschrieben.
+Überprüfen Sie das Konto, **Modelle** und **Verwendung** zugewiesen. Wählen Sie in den Modellsteuerelementen ein verfügbares Team-Modell aus und senden Sie eine kleine Anfrage. **Refresh models** aktualisiert die zugewiesene Liste; eine leere Liste bedeutet, dass dieses Konto keine zugewiesenen Team-Modelle hat, nicht dass Ihre anderen Anbieter verschwunden sind.
+
+Anfragen mit einem Team-Modell gehen über den konfigurierten Team-Server. Die Browserversion bietet keine Team-Anmeldung. Die Organisations-Case-Sharing wird in [Forschungspakete](research-packages.md#organization-cases) beschrieben.
 
 ## Erfrischen Sie die Modelle eines Anbieters {/* #refresh-models */}
 

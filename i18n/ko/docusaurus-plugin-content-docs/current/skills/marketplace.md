@@ -2,7 +2,7 @@
 title: "Skill 마켓플레이스"
 description: "Skill 마켓플레이스에서 연구 방법을 발견, 설치, 업데이트 및 관리합니다."
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
 
 # Skill 마켓플레이스 {/* #skill-marketplace */}
@@ -54,7 +54,12 @@ last_update:
 
 설치가 완료되면 작업이 실행될 수 없으므로 오류에 누락된 의존성 또는 도구를 검사합니다. 소프트웨어 의존성 또는 [Connector 설정](../guides/connectors.md)에 대한 [runtime 설정](../guides/runtimes.md)을 따르십시오. 필요한 서비스를 위해, 그 후에 주어진 입력으로 작업을 재시동하고 저장된 결과를 확인합니다.
 
-## 자신의 Skill을 마켓 플레이스에 제출 {/* #submit-a-skill */}
+## 팀 스킬 설치 및 공유 {/* #team-skills */}
+
+1. 데스크톱에서 [Team 로그인](../guides/providers.md#lab-account) 후 **Resource center → Skills → Marketplace → Team**을 여세요. 공식 목록만 보이면 연결을 확인하세요. **Category**로 필터링하고 버전, 지침, 파일을 검토하세요. **Install** 시 팀에서 받은 패키지를 게시자의 해시와 대조한 뒤 설치합니다. **Update**로 덮어쓰기 전에 로컬 변경을 확인하세요.
+2. 배포 권한이 있는 개인 스킬에서 비공개 파일과 자격 증명을 제거하세요. **Installed**의 작업 메뉴에서 **Share with team**을 선택하세요. **Display name**, **Description**, **Category**와 세 부분의 **Version**(예 1.0.0)을 확인하세요. **Share with team**을 확정하면 팀 서버로 업로드됩니다. **Team**에서 확인하고 변경 시 **Update for team**에서 버전을 올리세요.
+
+## 공개 마켓플레이스에 스킬 제출 {/* #submit-a-skill */}
 
 Marketplace 제출은 GitHub 소스 저장소 및 유지 보수 검토를 사용합니다. **Upload skills**는 로컬 애플리케이션에 메소드를 가져옵니다. **Publish** 개인 Skill 편집기에서 로컬 Skill를 저장합니다. Neither 활동은 대중 시장에서 그것을 나열합니다.
 

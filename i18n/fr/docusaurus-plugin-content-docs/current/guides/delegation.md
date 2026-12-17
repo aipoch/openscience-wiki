@@ -1,7 +1,7 @@
 ---
 title: "Délégation et Side Chat"
 last_update:
-  date: '2026-09-22'
+  date: '2026-12-17'
 ---
 
 # Délégation et Side Chat {/* #delegation-and-side-chat */}
@@ -33,7 +33,7 @@ Les signets privés **For me** sont un outil de lecture différent; Voir [Lectur
 
 - **Paramètres du modèle :** Un nouveau Side Chat hérite du modèle et de l'effort de raisonnement de la conversation principale actuelle. Vous pouvez les modifier dans Side Chat; la sélection s'applique à son prochain envoi. Les abonnements Codex sont pris en charge. Vérifiez le sélecteur avant d'envoyer.
 - **Transmission et actions :** Les réponses ordinaires ne sont pas automatiquement envoyées à Main. Side Chat ne peut pas accorder les permissions de Main; confirmer la livraison avant de demander à Main de prendre des mesures.
-- **Fermer un onglet :** Lisez **Close Side chat?** avant de confirmer. La fermeture arrête cette discussion et supprime sa conversation. Choisissez **Cancel** pour la conserver. Pour revenir à Main sans la supprimer, changez d’onglet ou réduisez la zone d’aperçu. Si le nettoyage échoue, l’onglet réapparaît avec une erreur.
+- **Fermer un onglet :** Lisez **Close Side chat?** avant de confirmer. La fermeture arrête cette discussion et supprime sa conversation. Choisissez **Cancel** pour la conserver. Pour revenir à Main sans la supprimer, changez d’onglet ou réduisez la zone d’aperçu. Si le nettoyage échoue, l’onglet réapparaît avec une erreur. Main peut envoyer les messages en attente pendant que Side Chat reste ouvert. Pour ne plus voir la confirmation, cochez **Don't ask again** puis confirmez la fermeture. **Cancel** ne change rien.
 - **Redémarrer l’application :** Les conversations Side Chat et les conseils non encore transmis à Main ne sont conservés que pendant l’exécution actuelle de l’application. Recharger l’interface ou changer de projet permet de retrouver cet état en mémoire ; un redémarrage complet l’efface. Avant de quitter, transmettez les conseils utiles à Main ou enregistrez-les dans un rapport. Les messages déjà enregistrés dans Main restent dans son historique.
 - **Disponibilité:** Dans v0.30.2, Main en cours d'exécution ou en attente d'approbation ne bloque pas en soi Side Chat. Envoyez d'abord au moins un message dans Main. Les sessions en lecture seule importées et les sessions parent non disponibles ne peuvent pas ouvrir Side Chat. Side Chat n'accepte pas les pièces jointes. Suivez l'explication du bouton; les problèmes de connexion sont couverts par [Dépannage](troubleshooting.md).
 

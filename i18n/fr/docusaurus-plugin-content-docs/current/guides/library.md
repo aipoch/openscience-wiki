@@ -1,7 +1,7 @@
 ---
 title: "Bibliothèque de littérature et citations"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -211,7 +211,7 @@ Le résultat enregistré porte la mention **Based on abstract**. **Study limitat
 
 1. Ouvrez **Paper overview** et vérifiez sa source : **Based on abstract**, **Based on full text** ou **Based on selected passages**.
 2. Passez de **Text** à **Mind map** sans nouvelle requête au modèle. Les catégories sont **Research question**, **Study population**, **Research methods**, **Main findings** et **Study limitations**.
-3. Sélectionnez un sujet ou une catégorie. Lisez la citation et son emplacement, puis vérifiez-les dans le résumé ou la page PDF d’origine. Une information absente n’est pas un résultat négatif.
+3. Sélectionnez un sujet ou une catégorie. Lisez la citation et son emplacement, puis vérifiez-les dans le résumé ou la page PDF d’origine. Une information absente n’est pas un résultat négatif. Dans un panneau étroit, l’explication apparaît sous le sujet choisi. Le nœud ciblé au clavier défile dans la vue.
 4. Zoomez et choisissez **Export full overview as SVG**. Rouvrez le SVG complet et vérifiez son texte et ses sources.
 
 Un ancien aperçu peut ne pas contenir de sujets propres à l’article. **Regenerate** crée un nouvel aperçu avec le modèle sélectionné ; changer de vue ou exporter l’aperçu sauvegardé ne le régénère pas.

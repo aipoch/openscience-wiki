@@ -1,7 +1,7 @@
 ---
 title: "Créer et partager un film de recherche"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -64,7 +64,7 @@ Attendez que l'exportation finisse, puis rouvrez le fichier sauvegardé en dehor
 1. Dans la branche prévue, demandez à la Agent d'utiliser la **3d-assets** pour préparer une scène prête à filmer à partir des résultats de recherche existants et de la publier en tant qu'artefact.
 2. Finissez cette réponse, puis ouvrez **Generate research film → Film mode → Scene video**.
 3. Si **This branch needs a film-ready 3D scene.** apparaît, retournez à la même branche et préparez ou corrigez la scène. Sélectionner ce mode seul ne crée pas la scène préalable.
-4. Démarrer la génération lorsque les exigences sont satisfaites. Examiner le lecteur complet, la narration et la navigation de scène avant d'exporter.3D présentation n'ajoute aucune nouvelle preuve expérimentale.
+4. Démarrer la génération lorsque les exigences sont satisfaites. Examiner le lecteur complet, la narration et la navigation de scène avant d'exporter.3D présentation n'ajoute aucune nouvelle preuve expérimentale. Vérifiez le nom, les éléments et les commandes de la scène. Si une figure peut être projetée en 3D, essayez cette commande avant le partage.
 
 Le dialogue suggère cette requête ; l'adapter à vos matériaux :
 

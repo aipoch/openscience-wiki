@@ -2,7 +2,7 @@
 title: "Catalogue de Skills"
 description: "Découvrez, installez, mettez à jour et gérez les méthodes de recherche du marché Skill."
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
 
 # Catalogue de Skills {/* #skill-marketplace */}
@@ -54,7 +54,12 @@ Pour une erreur de vérification de catalogue ou de paquet, conservez le message
 
 Si l'installation se termine mais qu'une tâche ne peut pas être exécutée, inspectez la dépendance manquante ou l'outil nommé dans l'erreur. Suivez [configuration de l'exécution](../guides/runtimes.md) pour les dépendances logicielles ou [Configuration de Connector](../guides/connectors.md) pour les services requis, puis réessayez la tâche avec l'entrée prévue et vérifiez le résultat enregistré.
 
-## Soumettre votre propre Skill sur le marché {/* #submit-a-skill */}
+## Installer et partager des Skills d’équipe {/* #team-skills */}
+
+1. Sur ordinateur, [connectez-vous à Team](../guides/providers.md#lab-account) et ouvrez **Resource center → Skills → Marketplace → Team**. Si seul le catalogue officiel apparaît, vérifiez la connexion. Filtrez par **Category** et examinez version, consignes et fichiers. **Install** récupère le paquet de l’équipe et vérifie son empreinte avant installation. Vérifiez les modifications locales avant de les écraser avec **Update**.
+2. Retirez fichiers privés et identifiants d’un Skill personnel que vous pouvez distribuer. Dans **Installed**, ouvrez son menu puis **Share with team**. Vérifiez **Display name**, **Description**, **Category** et **Version** en trois parties (1.0.0). Confirmez **Share with team** pour envoyer le paquet au serveur. Vérifiez la version dans **Team**. Utilisez **Update for team** avec une version supérieure pour les modifications.
+
+## Proposer un Skill au catalogue public {/* #submit-a-skill */}
 
 Les soumissions sur le marché utilisent un dépôt source GitHub et un examen de maintenance. **Upload skills** importe une méthode dans votre application locale; **Publish** dans l'éditeur personnel Skill enregistre un Skill local. Ni l'une ni l'autre ne l'énumère sur le marché public.
 

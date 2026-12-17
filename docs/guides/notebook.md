@@ -1,7 +1,7 @@
 ---
 title: "Notebook and execution evidence"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -312,7 +312,7 @@ For repeated executions, use [scheduled tasks](scheduled-tasks.md) after complet
 
 ## Manage Notebook memory and resources {/* #memory-resources */}
 
-Before execution, Open-Science checks available memory. A disappearing notice does not retry a refused request. Release work you no longer need, then choose **Recheck and retry** when offered. A memory refusal is recorded with the original Notebook call so its history retains the execution outcome. For a manual terminal, inspect its current code before running it again.
+Before execution, Open-Science checks available memory. A disappearing notice does not retry a refused request. Release work you no longer need, then choose **Recheck and retry** when offered. A memory refusal is recorded with the original Notebook call so its history retains the execution outcome. For a manual terminal, inspect its current code before running it again. From the memory warning, choose **Manage Notebook resources** to inspect sessions in other projects. Check which project owns a session before stopping it.
 
 1. Open **Compute → Local computer → Notebook resources**. Use **All projects** or **Current project** to find the intended session.
 2. Expand the session to inspect kernel details and totals. **Open session** opens its conversation so you can check whether the work is still needed.

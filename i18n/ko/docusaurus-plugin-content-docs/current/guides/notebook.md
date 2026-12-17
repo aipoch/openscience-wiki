@@ -1,7 +1,7 @@
 ---
 title: "Notebook 및 실행 증거"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -313,7 +313,7 @@ Python 또는 R로 CSV를 읽고 변환해 새 파일을 내보낸 뒤, 출력�
 
 ## Notebook 메모리 및 리소스 관리 {/* #memory-resources */}
 
-메모리 부족으로 거부된 실행은 원래 Notebook 호출에 기록됩니다. 알림이 사라져도 재실행되지 않습니다. 불필요한 작업을 해제하고 제공되는 **Recheck and retry**를 사용합니다.
+메모리 부족으로 거부된 실행은 원래 Notebook 호출에 기록됩니다. 알림이 사라져도 재실행되지 않습니다. 불필요한 작업을 해제하고 제공되는 **Recheck and retry**를 사용합니다. 메모리 경고에서 **Manage Notebook resources**를 누르면 다른 프로젝트도 볼 수 있습니다. 중지 전에 소속 프로젝트를 확인하세요.
 
 1. **Compute → Local computer → Notebook resources**를 열고 **All projects** 또는 **Current project**로 대상 세션을 찾습니다.
 2. 세션을 펼쳐 커널과 합계를 확인합니다. **Open session**으로 해당 대화를 열 수 있습니다.

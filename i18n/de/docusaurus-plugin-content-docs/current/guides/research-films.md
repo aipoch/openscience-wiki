@@ -1,7 +1,7 @@
 ---
 title: "Erstellen und Teilen eines Forschungsfilms"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -64,7 +64,7 @@ Warten Sie, bis der Export abgeschlossen ist, und öffnen Sie die gespeicherte D
 1. Bitten Sie die Agent in der beabsichtigten Branche, **3d-assets** zu verwenden, um eine filmreife Szene aus den vorhandenen Forschungsergebnissen vorzubereiten und sie als Artefakt zu veröffentlichen. Geben Sie an, welche Zahlen, Modelle und Erklärungen sie verwenden sollen. Inspizieren Sie die Szene und die Quellenbeweise, bevor Sie fortfahren.
 2. Beenden Sie diese Antwort und öffnen Sie dann **Generate research film → Film mode → Scene video**.
 3. Wenn **This branch needs a film-ready 3D scene.** erscheint, kehre zum selben Zweig zurück und bereite die Szene vor oder korrigiere sie.
-4. Beginnen Sie die Generierung, wenn die Anforderungen erfüllt sind. Überprüfen Sie die komplette Spieler-, Narrations- und Szenennavigation vor dem Export. Eine 3D-Präsentation fügt keine neuen experimentellen Beweise hinzu.
+4. Beginnen Sie die Generierung, wenn die Anforderungen erfüllt sind. Überprüfen Sie die komplette Spieler-, Narrations- und Szenennavigation vor dem Export. Eine 3D-Präsentation fügt keine neuen experimentellen Beweise hinzu. Prüfen Sie im Player Namen, Objekte und Steuerung der Szene. Testen Sie vor der Freigabe die Projektion einer Abbildung in die 3D-Ansicht, falls verfügbar.
 
 Der Dialog schlägt diese Anfrage vor; passen Sie sie an Ihre Materialien an:
 

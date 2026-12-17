@@ -1,7 +1,7 @@
 ---
 title: "提供商與本地模型配置"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -69,7 +69,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 | 欄位或控制元件 | 填寫方式與行為 |
 | --- | --- |
 | `Provider type` | 選擇提供方型別，並改變後續表單 |
-| `Name`／`Provider name` | 可選顯示名，例如 `Lab gateway`，不是模型標識 |
+| `Name`／`Provider name` | 可選顯示名，例如 `Research gateway`，不是模型標識 |
 | `Base URL` | 必填網關根地址。優先使用 HTTPS；通過校驗的自定義提供方支持遠程 HTTP，但有明文傳輸提示，保存後會共享 Agent/Notebook 網絡許可。填寫運營方提供的真實地址 |
 | `API format` | 選擇 Chat Completions、Messages 或 Responses，旁邊的路由幫助識別協議 |
 | `API key` | 遠端閘道器需要填寫；無需認證的本地迴環閘道器可留空。如果本地服務啟用了認證，仍需填寫真實憑據 |
@@ -235,6 +235,10 @@ v0.34.1 在 Codex 模型目錄中增加 **gpt-6.1-sol**。在模型選擇器中�
 
 v0.35.0 擴充套件 **OpenCode Zen** 模型目錄，並補充 Jev 分類支援。按所需用途檢查對應選擇器：可用於分類的模型不會自動成為 Main model。除非主動修改，否則保留原主模型；分類設定見[模型配置](models.md#classification-models)。
 
+### MiniMax M4 {/* #minimax-m4 */}
+
+新建 MiniMax 連線預設選擇 **MiniMax M4**。使用前核對區域和已儲存的模型。M4 支援 100 萬 token 上下文、圖片輸入和五種推理強度。內建 Agent 使用 M4 時還可接收影片。
+
 ## 新增 Requesty {/* #requesty */}
 
 1. 開啟 **Settings → Model → Add provider**。
@@ -275,13 +279,15 @@ Anthropic 模型目錄還新增了支持 1M 上下文的 **Claude Fable 5.2**。
 
 等待連接驗證和賬戶可用模型列表，再選擇可用模型發送一個簡短請求。如果站點或登錄不匹配，修正該賬戶連接並刷新；提供商條目保存成功不代表模型一定可以調用。
 
-## 連線 Lab 賬戶 {/* #lab-account */}
+## 連接 Team 帳戶 {/* #lab-account */}
 
-使用桌面版，以及組織提供的 Lab 伺服器地址。在 **Settings → Lab → Connection** 的 **Server address** 輸入地址，選擇 **Test connection**，再 **Save**。點選 **Sign in with browser**，完成組織登入後返回 Open-Science。授權完成時，登入標籤頁會自動關閉。
+Lab 已更名為 **Team**。升級後需要重新填寫伺服器位址並登入一次，原有案例和技能仍保留在原伺服器上。
 
-檢查賬戶、分配的 **Models** 和 **Usage**，在模型控制元件中選用可用的 Lab 模型，併傳送一個小請求。**Refresh models** 更新分配列表；列表為空表示該賬戶沒有分配到 Lab 模型，不代表其他提供商消失。
+在桌面版開啟 **Settings → Team → Connection**，在 **Server address** 填入團隊提供的伺服器位址。按 **Test connection**，連線成功後按 **Save**。選擇 **Sign in with browser**，在瀏覽器完成登入後回到 Open-Science。
 
-使用 Lab 模型的請求會經過配置的 Lab 伺服器。瀏覽器版不提供 Lab 登入。組織案例分享見[研究包教程](research-packages.md#organization-cases)。
+確認登入帳戶，在 **Models** 查看獲分配的模型，在 **Usage** 查看用量。選取可用的 Team 模型並傳送一個簡短問題。按 **Refresh models** 可以重新整理清單。若清單為空，請確認團隊是否已為此帳戶分配模型。
+
+使用 Team 模型的請求會經過配置的 Team 伺服器。瀏覽器版不提供 Team 登入。組織案例分享見[研究包教程](research-packages.md#organization-cases)。
 
 ## 重新整理提供商模型列表 {/* #refresh-models */}
 

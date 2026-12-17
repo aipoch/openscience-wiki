@@ -1,7 +1,7 @@
 ---
 title: "Delegation und Side Chat"
 last_update:
-  date: '2026-09-22'
+  date: '2026-12-17'
 ---
 
 # Delegation und Side Chat {/* #delegation-and-side-chat */}
@@ -33,7 +33,7 @@ Private **For me**-Lesezeichen sind ein anderes Lesewerkzeug; siehe [Lesebuchzei
 
 - **Modelleinstellungen:** Ein neues Side Chat erbt das aktuelle Hauptgesprächsmodell und den Argumentationsaufwand. Sie können sie in Side Chat ändern; die Auswahl gilt für den nächsten Versand. Codex Abonnements werden unterstützt. Überprüfen Sie den Selektor vor dem Senden.
 - **Übermittlung und Aktionen:** Gewöhnliche Antworten werden nicht automatisch an Main gesendet. Side Chat kann die Berechtigungen von Main nicht erteilen; Bestätigen Sie die Lieferung, bevor Sie Main auffordern, Maßnahmen zu ergreifen.
-- **Einen Tab schließen:** Lesen Sie **Close Side chat?**, bevor Sie bestätigen. Das Schließen stoppt diesen Side Chat und entfernt seinen Gesprächsverlauf. Mit **Cancel** behalten Sie ihn. Um nur zu Main zurückzukehren, wechseln Sie den Tab oder klappen den Vorschaubereich ein. Schlägt die Bereinigung fehl, erscheint der Tab mit einer Fehlermeldung erneut.
+- **Einen Tab schließen:** Lesen Sie **Close Side chat?**, bevor Sie bestätigen. Das Schließen stoppt diesen Side Chat und entfernt seinen Gesprächsverlauf. Mit **Cancel** behalten Sie ihn. Um nur zu Main zurückzukehren, wechseln Sie den Tab oder klappen den Vorschaubereich ein. Schlägt die Bereinigung fehl, erscheint der Tab mit einer Fehlermeldung erneut. Main sendet Nachrichten aus der Warteschlange auch bei offenem Side Chat. Aktivieren Sie **Don't ask again** und bestätigen Sie das Schließen, um künftige Rückfragen zu überspringen. **Cancel** ändert die Einstellung nicht.
 - **Die App neu starten:** Side-Chat-Verläufe und noch nicht an Main übermittelte Hinweise bleiben nur während der aktuellen App-Ausführung erhalten. Nach einem Neuladen der Oberfläche oder einem Projektwechsel kann dieser Arbeitsspeicherzustand wieder verbunden werden. Ein vollständiger Neustart der App löscht ihn. Übermitteln Sie wichtige Hinweise vor dem Beenden an Main oder speichern Sie sie in einem Bericht. Bereits in Main gespeicherte Nachrichten bleiben erhalten.
 - **Verfügbarkeit:** In v0.30.2 blockiert Main, das läuft oder auf die Genehmigung wartet, Side Chat nicht von selbst. Senden Sie zuerst mindestens eine Nachricht in Main. Nur schreibgeschützt importierte Sitzungen und nicht verfügbare Elternsitzungen können Side Chat nicht öffnen. Side Chat akzeptiert keine Dateianhänge. Folgen Sie der eigentlichen Button-Erklärung; Verbindungsprobleme werden in [Fehlerbehebung](troubleshooting.md) behandelt.
 

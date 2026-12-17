@@ -1,7 +1,7 @@
 ---
 title: "Sessions and branches"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -165,7 +165,7 @@ Use **Fork** when you need an independent working copy of a local or imported se
 
 ![New session information showing its source and inherited QC file](/img/open-science/v0311/fork-info.webp)
 
-Fork is available in the desktop app. Imported sessions remain read-only until you work in their fork. Project settings and memory are not a separate copied project. Old review or verification records describe their recorded versions; inspect any outdated status before treating them as current checks.
+For imported research in the local web app, use [Fork to continue](research-packages.md#web-package-transfer). The imported record stays read-only when you work in the copy. Project settings and memory are not a separate copied project. Old review or verification records describe their recorded versions; inspect any outdated status before treating them as current checks.
 
 ### Continue a QC calculation in the copy
 

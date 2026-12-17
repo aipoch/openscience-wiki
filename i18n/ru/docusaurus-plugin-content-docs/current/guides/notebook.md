@@ -1,7 +1,7 @@
 ---
 title: "Notebook и доказательства казни"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -313,7 +313,7 @@ cat("R home:", R.home(), "\n")
 
 ## Управление памятью и ресурсами Notebook {/* #memory-resources */}
 
-Отказ из-за памяти сохраняется у исходного вызова Notebook. Исчезновение уведомления ничего не повторяет. Освободите ненужную работу и используйте **Recheck and retry**, если доступно.
+Отказ из-за памяти сохраняется у исходного вызова Notebook. Исчезновение уведомления ничего не повторяет. Освободите ненужную работу и используйте **Recheck and retry**, если доступно. В предупреждении выберите **Manage Notebook resources** для просмотра других проектов. Перед остановкой проверьте проект сеанса.
 
 1. Откройте **Compute → Local computer → Notebook resources**. Найдите сеанс через **All projects** или **Current project**.
 2. Разверните сеанс для просмотра ядер и итогов. **Open session** открывает соответствующий разговор.

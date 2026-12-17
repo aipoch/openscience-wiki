@@ -1,7 +1,7 @@
 ---
 title: "对话与排队请求"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -103,10 +103,28 @@ original column-name mapping in the CSV/report.
 3. **Edit queued message** 恢复到 Composer；若已有草稿，按提示先保留/清空。
 4. **Remove queued message** 移除待发项，不取消已送达指令。
 5. 拖动手柄，或聚焦后用上下键调整顺序。
-6. **Send now** 请求按框架支持的方式送达。
-7. 确认它成为用户消息，Agent 已理解更改。
+6. 要在本轮补充指令，点击该条消息旁的 **Send now**。
+7. 核对回答是否采用了更正后的要求。
 
-阅读 **Sending… / Stopping… / Queued message will send after the current run finishes**；部分框架状态会延后。**Not saved** 还不是持久对话记录，关闭/刷新前保留重要文字。分支提示表示队列属于另一消息路径。发送失败先处理原项目，不要重复加入副本。
+留意 **Sending…** 和 **Stopping…**。如果显示 **Queued message will send after the current run finishes**，消息会等本轮结束后再发送。标有 **Not saved** 的文字还没存入对话，刷新或关闭前请先复制。如果出现分支提示，核对队列所属的分支。发送失败时，先处理队列中原有的消息，避免重复发送。
+
+### 在下一次工具调用前更正指令 {/* #send-now */}
+
+使用内置 Agent 时，展开队列，在需要更正的那条指令旁点 **Send now**。它会排在尚未开始的工具调用前，已执行的操作不会撤销。模型确认收到后，运行中的对话里会单独显示这条用户消息。确认未送达时，指令会等到下一轮。若送达状态不明，先复制队列中的文字并核对对话，再决定删除还是重发。
+
+<p className="example-label"><strong>案例演示</strong> 更正最后一个观测值</p>
+
+请 Agent 计算 2、4、6、8、12 的均值和中位数。在它计算时，把“将最后一个数从 12 改为 30”加入队列，点 **Send now**。核对回答，均值应从 6.4 变为 10，中位数仍为 6。交接结果时，把更正后的输入一并写清楚。
+
+<Screenshot src="/img/open-science/v142/queued.webp" alt="队列中的更正指令与 Send now 按钮" width={1440} height={1000} windowBounds={[389, 793, 891, 195]} href="/docs/img/open-science/v142/queued.webp" linkLabel="队列中的更正指令与 Send now 按钮" />
+
+<Screenshot src="/img/open-science/v142/ack.webp" alt="运行过程中单独显示的更正消息" width={1440} height={1000} windowBounds={[400, 84, 862, 228]} href="/docs/img/open-science/v142/ack.webp" linkLabel="运行过程中单独显示的更正消息" />
+
+### 找回草稿或重试当前回合 {/* #retry-turn */}
+
+追问还在准备时，可点 **Stop** 撤回并找回草稿。看到 **Message not sent**，先检查输入框中恢复的文字和附件，再发送。若提示 **Message delivery unconfirmed**，先查看对话里是否已有这条消息，避免重复发送。
+
+如果消息已提交，但最近一轮执行失败，先排除错误并检查已写入的文件或已执行的操作。点这轮的 **Retry**，应用会沿用原消息和原回合，保留已有输出、错误详情以及尚未发送的草稿和附件。需要改动原指令时，改用[编辑消息创建修订](sessions.md)。
 
 ### 在报告生成期间编辑和排序追问
 

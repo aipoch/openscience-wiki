@@ -1,7 +1,7 @@
 ---
 title: "Utilisation et activité des jetons"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 # Utilisation et activité des jetons {/* #token-usage-and-activity */}
@@ -55,9 +55,11 @@ Source: [Contrôles des panneaux d'utilisation et des cartes](https://github.com
 
 Passez à travers le graphique **Daily token usage** pour inspecter les dates successives et la ventilation de leur entrée, cache et sortie. Pour l'accès au clavier, utilisez **Tab / Maj + Tab** pour vous concentrer une journée, et **Échappement** pour fermer le détail. Comparer la date et les composants affichés; Ce graphique couvre toujours les derniers jours de 30 et ne reconstitue pas la télémétrie manquante du fournisseur.
 
-##  Lire les points et les coûts du modèle Lab {/* #lab-points */}
+## Points Team et coût des modèles {/* #lab-points */}
 
- Après [ connexion d'un compte Lab](providers.md#lab-account), inspectez **Models** et **Usage**. L'affichage distingue l'échelle des points, le portefeuille de l'organisation, l'allocation de membre et le solde effectif. Utilisez le solde effectif du montant actuellement disponible pour ce membre; le portefeuille de l'organisation à lui seul n'est pas une allocation personnelle.
+ Après [ connexion d'un compte Team](providers.md#lab-account), inspectez **Models** et **Usage**. L'affichage distingue l'échelle des points, le portefeuille de l'organisation, l'allocation de membre et le solde effectif. Utilisez le solde effectif du montant actuellement disponible pour ce membre; le portefeuille de l'organisation à lui seul n'est pas une allocation personnelle.
+
+Sous une réponse terminée, ouvrez **Calls** pour lire **Team points used this turn**. Dans **Context window**, choisissez un appel pour voir **Team points used**. Chaque appel signale sa consommation au serveur Team pour facturation. Un tiret indique une valeur indisponible. La déconnexion efface les totaux en cache local.
 
 Un modèle que le Agent actuel ne peut pas conduire reste visible avec une raison. Sélectionnez un modèle compatible ou modifiez délibérément le Agent, puis vérifiez la connexion. La visibilité dans le catalogue n'établit pas la disponibilité pour la session en cours.
 

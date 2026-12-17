@@ -1,7 +1,7 @@
 ---
 title: "Create and share a research film"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -64,7 +64,7 @@ Wait for export to finish, then reopen the saved file outside Open-Science. Chec
 1. In the intended branch, ask the Agent to use **3d-assets** to prepare a film-ready scene from the existing research outputs and publish it as an artifact. State which figures, models and explanations it should use. Inspect the scene and source evidence before continuing.
 2. Finish that response, then open **Generate research film → Film mode → Scene video**.
 3. If **This branch needs a film-ready 3D scene.** appears, return to the same branch and prepare or correct the scene. Selecting this mode alone does not create the prerequisite scene.
-4. Start generation when the requirements are met. Review the complete player, narration and scene navigation before exporting. A 3D presentation adds no new experimental evidence.
+4. Start generation when the requirements are met. Review the complete player, narration and scene navigation before exporting. A 3D presentation adds no new experimental evidence. Check the selected scene’s name, exhibits and controls in the player. If the scene lets you project a figure into the 3D view, try that control before sharing.
 
 The dialog suggests this request; adapt it to your materials:
 

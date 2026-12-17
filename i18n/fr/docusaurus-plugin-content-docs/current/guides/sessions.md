@@ -1,7 +1,7 @@
 ---
 title: "Sessions et sections"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -162,7 +162,7 @@ Utilisez **Fork** lorsque vous avez besoin d'une copie de travail indépendante 
 
 ![Nouvelle information de session montrant sa source et son fichier QC hérité](/img/open-science/v0311/fork-info.webp)
 
-La fourche est disponible dans l'application de bureau. Les sessions importées restent en lecture seule jusqu'à ce que vous travailliez dans leur fourche. Les paramètres et la mémoire du projet ne sont pas un projet séparé copié. les anciens dossiers d'examen ou de vérification décrivent leurs versions enregistrées; Inspecter tout statut obsolète avant de les traiter comme des vérifications actuelles.
+Dans le web local, utilisez [Fork to continue](research-packages.md#web-package-transfer) sur la session importée. Les sessions importées restent en lecture seule jusqu'à ce que vous travailliez dans leur fourche. Les paramètres et la mémoire du projet ne sont pas un projet séparé copié. les anciens dossiers d'examen ou de vérification décrivent leurs versions enregistrées; Inspecter tout statut obsolète avant de les traiter comme des vérifications actuelles.
 
 ### Continuer un calcul de QC dans la copie {/* #continue-a-qc-calculation-in-the-copy */}
 

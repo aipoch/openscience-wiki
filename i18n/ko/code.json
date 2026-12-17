@@ -1948,5 +1948,11 @@
   },
   "docs.outline.reference.v141.scope": {
     "message": "3D·브라우저 연구 영상, 세션 산출물, 논문 마인드맵, 연구 패키지 전달"
+  },
+  "docs.outline.reference.v142.title": {
+    "message": "v1.4.2"
+  },
+  "docs.outline.reference.v142.scope": {
+    "message": "실행 중 지시 변경, 재시도, Team 스킬 공유 및 예약 작업 권한"
   }
 }

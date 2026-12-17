@@ -1,7 +1,7 @@
 ---
 title: "Períodos de sesiones y ramas"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
@@ -162,7 +162,7 @@ Utilice **Fork** cuando necesite una copia de trabajo independiente de una sesi�
 
 ![Nueva información de sesión que muestra su fuente y archivo QC heredado](/img/open-science/v0311/fork-info.webp)
 
-Fork está disponible en la aplicación de escritorio. Las sesiones importadas permanecen solos hasta que trabajes en su tenedor. Los ajustes del proyecto y la memoria no son un proyecto copiado separado. Los registros antiguos de revisión o verificación describen sus versiones registradas; inspeccionar cualquier estado anticuado antes de tratarlos como cheques actuales.
+En la web local, usa [Fork to continue](research-packages.md#web-package-transfer) en el registro importado. Las sesiones importadas permanecen solos hasta que trabajes en su tenedor. Los ajustes del proyecto y la memoria no son un proyecto copiado separado. Los registros antiguos de revisión o verificación describen sus versiones registradas; inspeccionar cualquier estado anticuado antes de tratarlos como cheques actuales.
 
 ### Continuar un cálculo de QC en la copia {/* #continue-a-qc-calculation-in-the-copy */}
 

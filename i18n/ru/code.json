@@ -1958,5 +1958,11 @@
   },
   "docs.outline.reference.v141.scope": {
     "message": "3D-фильмы и браузер, артефакты сеанса, карты обзоров и передача исследований"
+  },
+  "docs.outline.reference.v142.title": {
+    "message": "v1.4.2"
+  },
+  "docs.outline.reference.v142.scope": {
+    "message": "Уточнения во время работы, повтор хода, общие навыки Team и права задач по расписанию"
   }
 }

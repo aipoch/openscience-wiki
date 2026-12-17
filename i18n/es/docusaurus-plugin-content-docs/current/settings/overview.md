@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "Sinopsis de la configuración"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-17'
 ---
 
 # Sinopsis de la configuración {/* #settings-overview */}
@@ -39,7 +39,7 @@ Esta búsqueda cubre los ajustes representativos en cada panel, no en cada campo
 |  | [Memoria](../guides/memory.md) | Notas de los proyectos y mundiales |
 | Conexiones | [Red](../guides/network.md) | Proxy, espejos de paquete y Notebook Reglas de acceso relajado / estricto |
 |  | [Remoto](../guides/remote-access.md) | Acceso del navegador, emparejamiento y dispositivos de confianza |
-|  | [Lab](../guides/providers.md#lab-account) | Inscripción de la organización de escritorio, modelos asignados y uso |
+|  | [Team](../guides/providers.md#lab-account) | Inscripción de la organización de escritorio, modelos asignados y uso |
 |  | [Credenciales](../tools/credentials.md) | Llaves, fichas, OAuth y recuperación credencial |
 |  | [Cálculo](../guides/remote-compute.md) | SSH · Slurm · Kubernetes · Hugging Face Jobs · Modal · Ray |
 | Espacio de trabajo | [Etiquetas](../guides/tags.md) | Etiquetas y Favoritos Ordenación |

@@ -1,7 +1,7 @@
 ---
 title: "Literature library and citations"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -211,7 +211,7 @@ The saved result is labeled **Based on abstract**. **Study limitations** reads *
 
 1. Open a saved **Paper overview**, or generate one from the reference's abstract or readable full text. Check **Based on abstract**, **Based on full text** or **Based on selected passages** before using it.
 2. Switch from **Text** to **Mind map**. The same overview is reused without another model request. Its five categories are **Research question**, **Study population**, **Research methods**, **Main findings** and **Study limitations**.
-3. Select a category or article-specific topic. Read the supporting quotation and source label, then return to the original abstract or indicated PDF page to verify the claim. Missing information is not a negative scientific finding.
+3. Select a category or article-specific topic. Read the supporting quotation and source label, then return to the original abstract or indicated PDF page to verify the claim. Missing information is not a negative scientific finding. In a narrow panel, look directly below the selected topic for its explanation. A node focused with the keyboard scrolls into view.
 4. Use the zoom controls to inspect the map. Choose **Export full overview as SVG** to save the complete overview, then reopen the SVG and check its text and sources.
 
 An older saved overview can lack article-specific topic data. Use **Regenerate** when you need a newly generated map; regeneration uses the selected model. Merely switching views or exporting the saved overview does not regenerate it.

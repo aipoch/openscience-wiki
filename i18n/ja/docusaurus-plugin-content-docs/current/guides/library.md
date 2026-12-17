@@ -1,7 +1,7 @@
 ---
 title: "文学ライブラリと引用"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -211,7 +211,7 @@ DOI と DOI のリンクは同じ論文を識別するので、ルックアッ�
 
 1. **Paper overview** の **Based on abstract / Based on full text / Based on selected passages** を確認します。
 2. **Text** から **Mind map** に切り替えます。同じ概観を再利用し追加のモデル要求はありません。分類は **Research question**、**Study population**、**Research methods**、**Main findings**、**Study limitations** です。
-3. 話題または分類を選び、引用と出典を原摘要や該当 PDF ページで確認します。未報告の情報は否定的な結果ではありません。
+3. 話題または分類を選び、引用と出典を原摘要や該当 PDF ページで確認します。未報告の情報は否定的な結果ではありません。 狭いパネルでは選択した項目の直下に説明が表示されます。キーボードで選択したノードまで自動でスクロールします。
 4. 拡大縮小し、**Export full overview as SVG** で全体を保存します。SVG の文字と出典を再確認してください。
 
 旧概観には論文固有の話題がない場合があります。**Regenerate** は選択モデルで再生成します。表示切替と保存済み概観のエクスポートは再生成ではありません。

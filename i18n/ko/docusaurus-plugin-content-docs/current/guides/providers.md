@@ -1,7 +1,7 @@
 ---
 title: "공급자 및 지역 모델 설정"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -69,7 +69,7 @@ import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
 | 분야 또는 통제 | 입력 및 동작 |
 | --- | --- |
 | `Provider type` | 공급자 가족을 선택하고 눈에 보이는 양식을 변경하십시오. |
-| `Name` / `Provider name` | 선택적인 전시 이름과 같은 `Lab gateway`; 모델 식별자가 아닌 |
+| `Name` / `Provider name` | 선택적인 전시 이름과 같은 `Research gateway`; 모델 식별자가 아닌 |
 | `Base URL` | 필수 게이트웨이 기본 주소입니다. HTTPS를 권장합니다. 검증한 원격 HTTP 사용자 지정 제공업체는 평문 경고와 함께 허용되며 저장 후 Agent/Notebook 접근을 공유합니다. 운영자의 실제 주소를 쓰세요. |
 | `API format` | 채팅 완료, 메시지, 또는 응답을 선택하십시오. 표시된 경로는 해당 프로토콜을 식별하는 데 도움이됩니다. |
 | `API key` | 원격 게이트에 필요한; 인증이 필요없는 로컬 루프백 게이트웨이에 대한 선택. 로컬 서버가 1개가 필요한 경우 실제 자격 증명을 입력하십시오. |
@@ -235,6 +235,10 @@ v0.34.1은 **gpt-6.1 솔**을 Codex 모델 카탈로그에 추가합니다. 모�
 
 v0.35.0은 **OpenCode 젠** 카탈로그를 확장하고 Jev 분류 지원을 추가합니다. 역할별 선택기 확인: 분류 작업에 사용할 수있는 모델은 Main 모델이 자동으로 없습니다. 설정된 Main 공급자를 유지하십시오. 분류 설정은 [모델](models.md#classification-models)에 덮여있다.
 
+### MiniMax M4 {/* #minimax-m4 */}
+
+새 연결의 기본값은 **MiniMax M4**입니다. 지역과 저장된 모델을 확인하세요. M4는 100만 토큰 컨텍스트, 이미지 입력, 추론 5단계를 지원하고 내장 Agent에서는 동영상도 받습니다.
+
 ## Requesty 추가 {/* #requesty */}
 
 1. **Settings → Model → Add provider**을 엽니다.
@@ -275,13 +279,15 @@ CodeBuddy 구독을 선택할 때 CodeBuddy 실행 시간을 사용하십시오.
 
 연결 검증 및 계정의 발견 모델에 대한 대기. 가능한 모델을 선택하고 더 긴 작업 전에 짧은 요청을 보냅니다. 사이트 또는 로그인이 잘못되면 계정 연결과 새로 고침하십시오. 저장된 공급자 행은 모델이 접근 할 수 없다는 것을 증명하지 않습니다.
 
-## Lab 계정 연결 {/* #lab-account */}
+## Team 계정 연결 {/* #lab-account */}
 
-데스크탑 앱과 실험실 서버 주소를 사용하여 조직에 의해 공급됩니다. **Settings → Lab → Connection**에서 **Server address**을 입력하면 **Test connection**를 사용하며 **Save**를 사용하십시오. **Sign in with browser**을 선택하고 조직의 서명을 완료하고 Open-Science로 돌아갑니다. sign-in 끝이 있을 때 허가 탭 닫습니다.
+Lab이 **Team**으로 바뀌었습니다. 업데이트 후 서버 주소를 다시 입력하고 한 번 로그인하세요. 기존 사례와 스킬은 같은 서버에 남습니다.
 
-**모델** 및 **사용량**을 할당한 계정을 확인합니다. 모델 컨트롤에서 사용할 수 있는 Lab 모델을 선택하고 작은 요청을 보냅니다. **Refresh models**는 할당된 명부를 업데이트합니다; 빈 목록은이 계정이 할당 된 실험실 모델이 없다는 것을 의미합니다. 다른 공급자가 사라지지 않습니다.
+데스크탑 앱과 Team 서버 주소를 사용하여 조직에 의해 공급됩니다. **Settings → Team → Connection**에서 **Server address**을 입력하면 **Test connection**를 사용하며 **Save**를 사용하십시오. **Sign in with browser**을 선택하고 조직의 서명을 완료하고 Open-Science로 돌아갑니다. sign-in 끝이 있을 때 허가 탭 닫습니다.
 
-Lab 모델을 사용하여 요청은 구성 된 Lab 서버를 통해 이동합니다. 브라우저 버전은 Lab sign-in을 제공하지 않습니다. 조직의 경우 공유는 [연구 패키지](research-packages.md#organization-cases)에 설명됩니다.
+**모델** 및 **사용량**을 할당한 계정을 확인합니다. 모델 컨트롤에서 사용할 수 있는 Team 모델을 선택하고 작은 요청을 보냅니다. **Refresh models**는 할당된 명부를 업데이트합니다; 빈 목록은이 계정이 할당 된 Team 모델이 없다는 것을 의미합니다. 다른 공급자가 사라지지 않습니다.
+
+Team 모델을 사용하여 요청은 구성 된 Team 서버를 통해 이동합니다. 브라우저 버전은 Team sign-in을 제공하지 않습니다. 조직의 경우 공유는 [연구 패키지](research-packages.md#organization-cases)에 설명됩니다.
 
 ## 공급자의 모델을 새로 고침 {/* #refresh-models */}
 

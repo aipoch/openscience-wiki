@@ -1,8 +1,10 @@
 ---
 title: "Planen einer Forschungsaufgabe"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Planen einer Forschungsaufgabe {/* #schedule-a-research-task */}
 
@@ -19,8 +21,10 @@ Führen Sie die beabsichtigte Aktion zunächst einmal im Projekt aus. Überprüf
 3. Für eine Nachricht schreiben Sie die Aufgabe unter **Instructions**. Wählen Sie unter **How to run** **Continue an existing conversation** oder **New conversation for each run**. Wählen Sie **Target conversation**, wenn Sie eines fortsetzen.
 4. Wählen Sie für ein Skript eine bestehende Konversation und deren **Language** aus: Python, R oder Shell. Geben Sie das komplette **Script** ein. Vermeiden Sie es, sich auf temporäre Variablen aus einem früheren Kernel zu verlassen; laden Sie die erforderlichen Eingaben explizit.
 5. **Repeat** auf **Once**, **Fixed interval**, **Daily** oder **Weekly** setzen. Überprüfen Sie die Startzeit, das Intervall oder gegebenenfalls die Wochentage und bestätigen Sie dann **Time zone** und **Next run**.
-6. Review **Execution permissions**. Verwenden Sie nur den Zugriff, den die Aufgabe benötigt. Eine vorhandene konversation kann ihren konversationsberechtigungen folgen; die berechtigungseinstellung eines zeitplans liefert keine anmeldeinformationen oder umgeht strenge netzwerkregeln.
+6. Prüfen Sie **Execution permissions**. Neue Aufgaben mit **New conversation for each run** starten mit **Full access**. Befehle, Dateiänderungen, Notebook-Code und Netzwerkanfragen laufen ohne Rückfrage. Wählen Sie für reine Textzusammenfassungen **Existing permissions only**. **Auto** erlaubt geeignete Aktionen automatisch. Beide Modi lehnen Aktionen ab, die noch eine Bestätigung erfordern. Gespeicherte Profile bleiben erhalten. **Follow conversation permissions** übernimmt die Rechte des Gesprächs. Prüfen Sie danach Rechte, Zugangsdaten und Netzwerkregeln.
 7. Unter **Advanced** optional eine Endzeit oder maximale Laufzahl festlegen. Überprüfen Sie bei Skripten das Ausführungs-Timeout. Wählen Sie **Create** und überprüfen Sie die gespeicherte Aufgabe und den nächsten Durchlauf.
+
+<Screenshot src="/img/open-science/v142/permissions.webp" alt="Berechtigungen mit voreingestelltem Full access" width={1440} height={1000} windowBounds={[406, 310, 628, 506]} href="/docs/img/open-science/v142/permissions.webp" linkLabel="Berechtigungen mit voreingestelltem Full access" />
 
 <p className="example-label"><strong>Beispiel</strong> Bereiten Sie eine wöchentliche Literatur Digest</p>
 

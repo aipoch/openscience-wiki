@@ -1,7 +1,7 @@
 ---
 title: "Provider and local model setup"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import ToolOperationGroup from '@site/src/components/ToolOperationGroup';
@@ -69,7 +69,7 @@ Start by selecting `Custom Gateway`. Changing the provider type can preserve the
 | Field or control | Input and behavior |
 | --- | --- |
 | `Provider type` | Selects the provider family and changes the visible form |
-| `Name` / `Provider name` | Optional display name, such as `Lab gateway`; not a model identifier |
+| `Name` / `Provider name` | Optional display name, such as `Research gateway`; not a model identifier |
 | `Base URL` | Required gateway base address. Prefer HTTPS. Remote HTTP is supported for a validated custom provider, with a plaintext warning and shared Agent/Notebook access after saving. Use the service operator’s actual address. |
 | `API format` | Select Chat Completions, Messages, or Responses; the displayed route helps identify the corresponding protocol |
 | `API key` | Required for remote gateways; optional for a local loopback gateway that needs no authentication. Enter a real credential if your local server requires one |
@@ -235,6 +235,10 @@ v0.34.1 adds **gpt-6.1-sol** to the Codex model catalog. Select it explicitly in
 
 v0.35.0 expands the **OpenCode Zen** catalog and adds Jev classification support. Check the role-specific picker: a model available for a classification task is not automatically the Main model. Keep your configured Main provider unless you deliberately change it; classification setup is covered in [Models](models.md#classification-models).
 
+### MiniMax M4 {/* #minimax-m4 */}
+
+New MiniMax connections default to **MiniMax M4**. Check the region and saved model before sending. M4 offers a 1M-token context, images and five reasoning levels. The built-in Agent also accepts video with M4.
+
 ## Add Requesty {/* #requesty */}
 
 1. Open **Settings → Model → Add provider**.
@@ -274,13 +278,15 @@ Choose the supported existing-login connection or browser sign-in flow shown by 
 
 Wait for connection verification and the account's discovered models. Select an available model and send a short request before a longer task. If the site or sign-in is wrong, correct that account connection and refresh it; a saved provider row does not prove that a model is accessible.
 
-## Connect a Lab account {/* #lab-account */}
+## Connect a Team account {/* #lab-account */}
 
-Use the desktop app and the Lab server address supplied by your organization. In **Settings → Lab → Connection**, enter **Server address**, use **Test connection**, then **Save**. Choose **Sign in with browser**, complete your organization's sign-in and return to Open-Science. The authorization tab closes when sign-in finishes.
+Lab is now **Team**. After upgrading, enter the server address and sign in again once. Existing cases and skills stay on the same server.
 
-Check the account, assigned **Models** and **Usage**. Select an available Lab model in the model controls and send a small request. **Refresh models** updates the assigned list; an empty list means this account has no assigned Lab models, not that your other providers disappeared.
+Use the desktop app and the Team server address supplied by your organization. In **Settings → Team → Connection**, enter **Server address**, use **Test connection**, then **Save**. Choose **Sign in with browser**, complete your organization's sign-in and return to Open-Science. The authorization tab closes when sign-in finishes.
 
-Requests using a Lab model go through the configured Lab server. The browser version does not provide Lab sign-in. Organization case sharing is described in [research packages](research-packages.md#organization-cases).
+Check the account, assigned **Models** and **Usage**. Select an available Team model in the model controls and send a small request. **Refresh models** updates the assigned list; an empty list means this account has no assigned Team models, not that your other providers disappeared.
+
+Requests using a Team model go through the configured Team server. The browser version does not provide Team sign-in. Organization case sharing is described in [research packages](research-packages.md#organization-cases).
 
 ## Refresh a provider's models {/* #refresh-models */}
 

@@ -2,14 +2,16 @@
 title: ".science 研究パッケージ"
 description: "そのファイルと証拠でセッションをエクスポートし、別のプロジェクトで研究記録をインポートし、検査します。"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science 研究パッケージ {/* #science-research-packages */}
 
-**.science** は会話分岐、ファイル、記録した証拠を引き継ぐ研究包です。インポートした履歴は読み取り専用です。続行するにはデスクトップの **Fork** またはローカル [CLI/MCP](#cli-package-transfer) で書込み可能なコピーを作ります。
+**.science** は会話の分岐、ファイル、証拠を引き継ぎます。読み取り専用で取り込み、デスクトップ、ローカル Web または [CLI/MCP](#cli-package-transfer) の **Fork** で作業用コピーを作成します。
 
 ## 共有するものを選ぶ {/* #choose-what-to-share */}
 
@@ -153,16 +155,24 @@ Web サイト開発者向けの [ブラウザーインポート SDK ガイド](h
 
 v1.0.5 から、認証済みの **local Web** で `.science` パッケージをアップロード・ダウンロードできます。リモート Web にこの権限は追加されません。[ウェブサイトからデスクトップへの転送](#browser-import)とは別の機能です。
 
-### ローカル Web で転送する {/* #web-package-transfer */}
+### ローカル Web でのインポート、ダウンロード、Fork {/* #web-package-transfer */}
 
 1. 対象のローカルワークスペースを開き、元のセッションが待機状態になるまで待ちます。メニューで **Export → Export Session package** を選び、内容を選択して **Choose save location…** を押すと、パッケージの準備が始まります。
 2. 準備完了後、ファイル名の横の **Download** を選び、ブラウザーで保存します。バックエンドでの準備完了だけではダウンロードは保存されません。共有前に `.science` ファイルを確認します。
-3. インポートはプロジェクトの入口からコンピューター上の `.science` ファイルを選択。アップロードと検証後、内容と保存先を確認して確定します。
-4. インポートした読み取り専用セッションのファイルを確認します。続行はデスクトップの **Fork to continue** またはローカル [CLI](#cli-package-transfer) を使います。Web UI に Fork はありません。
+3. 新しい会話で **Import previous research** を選び、`.science` ファイルを指定します。保存先と案内を確認します。**Session imported** が出たらプロジェクト名を確認し **Open imported Session** を選びます。
+4. ローカル Web で記録を確認し **Fork to continue** を選びます。**Fork completed** の後、新しいセッション番号とモデルを確認して送信します。所有者は同じで元の記録は読み取り専用です。ローカル [CLI](#cli-package-transfer) も使えます。
 
 ![準備が完了したパッケージとブラウザーの Download ボタン](/img/open-science/v105/package-download.webp)
 
 失敗した場合は、表示結果と保存先を確認してから再試行します。ファイルの受信やアップロードの成功はインポート完了とは異なります。
+
+<p className="example-label"><strong>実例</strong> コピーで入力を照合する</p>
+
+[修正例](composer.md#send-now)では最初の入力は 12 で終わり、回答は 30 を使います。コピーで 2、4、6、8、12 と 2、4、6、8、30 を表で比較し、平均 10 の根拠を確認します。
+
+<Screenshot src="/img/open-science/v142/imported.webp" alt="取り込んだ記録下の Fork to continue" width={1440} height={1000} windowBounds={[270, 876, 579, 114]} href="/docs/img/open-science/v142/imported.webp" linkLabel="取り込んだ記録下の Fork to continue" />
+
+<Screenshot src="/img/open-science/v142/fork-checked.webp" alt="コピーで比較した平均 6.4 と 10" width={1440} height={1000} windowBounds={[406, 131, 862, 291]} href="/docs/img/open-science/v142/fork-checked.webp" linkLabel="コピーで比較した平均 6.4 と 10" />
 
 ### CLI を使う {/* #cli-package-transfer */}
 
@@ -190,7 +200,7 @@ open-science session export SESSION_ID --project PROJECT_ID --output ./session.s
 
 既定期限は一時間で、**--timeout-ms** で延長できます。返されたパスとファイルを確認してください。
 
-[v1.4.1 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md)でツールの引数を確認してください。
+[v1.4.2 CLI 仕様](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md)でツールの引数を確認してください。
 
 ## マーケットプレースをシェアするリサーチケースを探す {/* #use-case-gallery */}
 
@@ -217,11 +227,11 @@ NotebookとComputeは、検証されたダイジェストを保持し、参照�
 
 インポートをキャンセルした場合は、そのまま処理しないで下さい。 タイムアウトが未確認の結果を残した場合、別のインポートを開始する前に、目的地のプロジェクトとインポートされたセッションを探します。 結果のセッションを開き、ファイルを調べます。 不足しているか無効なパッケージについては、ヘルプを要求するときに、intact `.science`ファイルを選択し、表示されたエラーまたは相関識別子を保持します。 以前の試みが既にセッションを作成しているかどうかをチェックせずに同じパッケージを繰り返しインポートしないでください。
 
-## 組織のケースを共有し、インポートする {/* #organization-cases */}
+## Team の事例を共有・インポートする {/* #organization-cases */}
 
-デスクトップアプリで[ラボへのサインイン](providers.md#lab-account)を初めて使用し、組織を確認します。 このページの**ユースケース**では、**Organization**を選択します。 ケース名または8文字の共有コードで検索します。 ケースを開き、著者、パッケージの要約、ファイルと省略を調べ、**インポート**を選択し、宛先プロジェクトを見直します。 受取された記録を開ける前に終わりに輸入を待って下さい; **Fork to continue** は、新しい解析に使用します。
+デスクトップアプリで[Teamへのサインイン](providers.md#lab-account)を初めて使用し、組織を確認します。 このページの**ユースケース**では、**Team**を選択します。 ケース名または8文字の共有コードで検索します。 ケースを開き、著者、パッケージの要約、ファイルと省略を調べ、**インポート**を選択し、宛先プロジェクトを見直します。 受取された記録を開ける前に終わりに輸入を待って下さい; **Fork to continue** は、新しい解析に使用します。
 
-独自のセッションを共有するには、研究パッケージエクスポートダイアログを開き、選択したコンテンツを確認します。 **Export and upload** を選択し、**Case name** と **Description** を入力し、**Confirm and upload** を選択します。 選択したパッケージを組織のラボサーバーに直接送信します。 **Share code**をコピーする前に**Session package uploaded**を待ってください。 確認する前に共有してはならない材料のパッケージをチェックしてください。 単独でのサインは、セッションをアップロードしません。
+独自のセッションを共有するには、研究パッケージエクスポートダイアログを開き、選択したコンテンツを確認します。 **Export and upload** を選択し、**Case name** と **Description** を入力し、**Confirm and upload** を選択します。 選択したパッケージを組織のTeamサーバーに直接送信します。 **Share code**をコピーする前に**Session package uploaded**を待ってください。 確認する前に共有してはならない材料のパッケージをチェックしてください。 単独でのサインは、セッションをアップロードしません。
 
 ## ホームページケースのダウンロードを回復する {/* #case-download-recovery */}
 

@@ -1,7 +1,7 @@
 ---
 title: "Notebookと実行証拠"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -313,7 +313,7 @@ Python または R で CSV を読み込み、変換して新しいファイル�
 
 ## Notebookメモリとリソースの管理 {/* #memory-resources */}
 
-メモリ不足の拒否は元の Notebook 呼び出しに記録されます。通知が消えても再実行されません。不要な作業を解放し、表示された **Recheck and retry** を使います。
+メモリ不足の拒否は元の Notebook 呼び出しに記録されます。通知が消えても再実行されません。不要な作業を解放し、表示された **Recheck and retry** を使います。 メモリ警告で **Manage Notebook resources** を選び、他のプロジェクトも確認します。停止前に所属プロジェクトを確認します。
 
 1. **Compute → Local computer → Notebook resources** を開き、**All projects** または **Current project** で対象セッションを探します。
 2. セッションを展開してカーネルと合計を確認します。**Open session** で対応する会話を開けます。

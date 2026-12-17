@@ -1,7 +1,7 @@
 ---
 title: "Notebook 与执行证据"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import PlatformGuide, {PlatformContent} from '@site/src/components/PlatformGuide';
@@ -302,7 +302,7 @@ Runtimes 的包清单描述已安装环境，Provenance 描述某个文件所捕
 
 ## 管理 Notebook 内存与资源 {/* #memory-resources */}
 
-执行前，Open-Science 会检查可用内存。提示消失不会自动重试被拒绝的请求。先释放不需要的工作，再使用界面提供的 **Recheck and retry**。内存拒绝会记录在原 Notebook 调用中，保留实际执行状态。手动终端需要先检查当前代码，再运行。
+执行前，Open-Science 会检查可用内存。提示消失不会自动重试被拒绝的请求。先释放不需要的工作，再使用界面提供的 **Recheck and retry**。内存拒绝会记录在原 Notebook 调用中，保留实际执行状态。手动终端需要先检查当前代码，再运行。 在内存不足提示中点 **Manage Notebook resources**，也能查看其他项目的会话。停止前先确认会话所属的项目。
 
 1. 打开 **Compute → Local computer → Notebook resources**，使用 **All projects** 或 **Current project** 找到目标会话。
 2. 展开会话查看内核详情和汇总，通过 **Open session** 打开所属对话，确认是否还需要保留正在执行的工作。

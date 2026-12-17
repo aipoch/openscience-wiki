@@ -2,7 +2,7 @@
 title: "Skill マーケットプレイス"
 description: "Skill市場からの研究方法を発見、インストール、更新、管理します。"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-17'
 ---
 
 # Skill マーケットプレイス {/* #skill-marketplace */}
@@ -54,7 +54,12 @@ Skillを会話で選択するには、[Skillsの使用](overview.md)を参照し
 
 インストールが完了しますが、タスクが実行できない場合は、エラーに名前付けられた不足している依存性またはツールを調べます。 ソフトウェア依存関係または[Connector セットアップ](../guides/connectors.md)の[ランタイムの設定](../guides/runtimes.md)をフォローして、意図した入力でタスクを再試行し、保存した結果を確認します。
 
-## 自分のSkillをマーケットプレースに提出する {/* #submit-a-skill */}
+## チームのスキルをインストール・共有する {/* #team-skills */}
+
+1. デスクトップで [Team にログイン](../guides/providers.md#lab-account)し、**Resource center → Skills → Marketplace → Team** を開きます。公式カタログしかない場合は接続を確認します。**Category** で絞り込み、バージョン、指示、ファイルを確認します。**Install** でチームから取得し、配布元のダイジェストと照合してインストールします。**Update** 前に上書きされる変更を確認します。
+2. 再配布できる個人スキルから非公開ファイルと認証情報を除き、**Installed** の操作メニューで **Share with team** を選びます。**Display name**、**Description**、**Category**、3 桁組の **Version**（例 1.0.0）を確認します。**Share with team** を確定するとチームにアップロードされます。**Team** で確認し、更新は **Update for team** でバージョンを上げます。
+
+## 公開マーケットにスキルを申請する {/* #submit-a-skill */}
 
 Marketplace の投稿は GitHub のリポジトリとメンテナーのレビューを使用します。 **Upload skills** はローカルアプリケーションにメソッドをインポートします。 Skillエディタで**Publish**は、ローカルSkillを保存します。 ネザーの行動は、公共の市場でそれをリストします。
 

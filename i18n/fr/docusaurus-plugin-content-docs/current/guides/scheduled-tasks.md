@@ -1,8 +1,10 @@
 ---
 title: "Planifier une tâche de recherche"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # Planifier une tâche de recherche {/* #schedule-a-research-task */}
 
@@ -19,8 +21,10 @@ Achever d'abord l'action prévue une fois dans le projet. Vérifiez les entrées
 3. Pour un message, écrivez la tâche sous **Instructions**. Sous **How to run**, choisissez **Continue an existing conversation** ou **New conversation for each run**. Sélectionnez **Target conversation** lorsque vous continuez.
 4. Pour un script, choisissez une conversation existante et son **Language**: Python, R ou Shell. Entrez le **Script** complet. Évitez de vous fier aux variables temporaires d'un noyau antérieur; chargez explicitement les entrées requises.
 5. Réglez **Repeat** à **Once**, **Fixed interval**, **Daily** ou **Weekly**. Vérifiez l'heure de début, l'intervalle ou les jours de semaine selon le cas, puis validez **Time zone** et **Next run**.
-6. Réviser **Execution permissions**. N'utiliser que l'accès aux besoins de la tâche. Une conversation existante peut suivre ses permissions de conversation ; le réglage de la permission d'un horaire ne fournit pas d'identifiants ou contourne les règles du réseau Strict.
+6. Vérifiez **Execution permissions**. Pour une nouvelle tâche, **New conversation for each run** utilise par défaut **Full access** et permet commandes, modifications de fichiers, code Notebook et requêtes réseau sans confirmation. Pour résumer du texte, choisissez **Existing permissions only**. **Auto** autorise automatiquement les actions admissibles. Ces deux modes refusent toute action nécessitant encore un accord. Les profils enregistrés restent actifs. **Follow conversation permissions** reprend les droits de la conversation. Vérifiez ensuite droits, identifiants et règles réseau.
 7. Dans le cadre de la **Advanced**, définissez en option un temps de fin ou un nombre maximal d'exécutions. Pour les scripts, revoyez le délai d'exécution. Choisissez **Create** et vérifiez la tâche enregistrée et la prochaine exécution.
+
+<Screenshot src="/img/open-science/v142/permissions.webp" alt="Autorisations avec Full access par défaut" width={1440} height={1000} windowBounds={[406, 310, 628, 506]} href="/docs/img/open-science/v142/permissions.webp" linkLabel="Autorisations avec Full access par défaut" />
 
 <p className="example-label"><strong>Exemple</strong> Préparer une synthèse bibliographique hebdomadaire</p>
 

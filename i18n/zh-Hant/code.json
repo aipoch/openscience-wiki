@@ -2815,5 +2815,11 @@
   },
   "docs.outline.reference.v141.scope": {
     "message": "3D 與瀏覽器影片、會話產物、概覽思維導圖和研究交接"
+  },
+  "docs.outline.reference.v142.title": {
+    "message": "v1.4.2"
+  },
+  "docs.outline.reference.v142.scope": {
+    "message": "執行中補充指令、原地重試、Team 技能分享與排程任務權限"
   }
 }

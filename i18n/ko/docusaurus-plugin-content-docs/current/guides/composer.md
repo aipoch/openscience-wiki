@@ -1,7 +1,7 @@
 ---
 title: "대화와 대기 중인 요청"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -104,9 +104,27 @@ original column-name mapping in the CSV/report.
 4. **Remove queued message**는 이미 전달된 지시가 아닙니다.
 5. 주문 손잡이를 드래그하십시오. 키보드 주문에 대 한, 초점을 맞추고, **- 연혁** 항목을 선택 하기 위해, **위/아래** 이동, 그 다음 **- 연혁** 그것을 드롭.
 6. **Send now**는 프레임 워크의 지원된 후속 경로를 통해 배송을 요청합니다.
-7. 텍스트는 사용자 메시지로 표시되며 에이전트는 변경 사항을 인정합니다.
+7. 답변에 수정 사항이 반영되었는지 확인하세요.
 
 **Sending…**, **Stopping…** 또는 **Queued 메시지는 현재 뛰기 끝 후에 보낼 것입니다**를 읽으십시오. 일부 프레임 워크는 배달을 중단합니다. **저장되지 않음**은 텍스트가 아직 튼튼한 성적표 메시지가 아닙니다. 닫히기 전에 중요한 종료 텍스트를 보존하십시오. 분기 경고는 큐가 다른 메시지 경로에 속한다는 것을 의미합니다. 중복을 추가하기 전에 기존 항목에 보내는 오류를 해결합니다.
+
+### 다음 도구 호출 전 지시 수정 {/* #send-now */}
+
+내장 Agent가 실행 중이면 대기열에서 수정 지시 옆의 **Send now**를 누르세요. 아직 시작하지 않은 도구 호출보다 우선하며 이미 실행한 작업은 되돌리지 않습니다. 모델이 수신하면 별도 사용자 메시지로 표시됩니다. 미전달이 확정되면 다음 턴까지 대기합니다. 불분명하면 내용을 복사하고 대화를 확인한 뒤 삭제하거나 다시 보내세요.
+
+<p className="example-label"><strong>실습 예시</strong> 마지막 관측값 수정</p>
+
+2, 4, 6, 8, 12의 평균과 중앙값을 요청하세요. 계산 중 12를 30으로 바꾸는 지시를 대기열에 넣고 **Send now**를 누르세요. 평균은 6.4에서 10으로 바뀌고 중앙값은 6입니다. 결과와 함께 수정된 입력도 전달하세요.
+
+<Screenshot src="/img/open-science/v142/queued.webp" alt="수정 지시와 Send now 버튼" width={1440} height={1000} windowBounds={[389, 793, 891, 195]} href="/docs/img/open-science/v142/queued.webp" linkLabel="수정 지시와 Send now 버튼" />
+
+<Screenshot src="/img/open-science/v142/ack.webp" alt="실행 중 표시되는 수정 메시지" width={1440} height={1000} windowBounds={[400, 84, 862, 228]} href="/docs/img/open-science/v142/ack.webp" linkLabel="실행 중 표시되는 수정 메시지" />
+
+### 초안 복구 또는 턴 재시도 {/* #retry-turn */}
+
+준비 중인 후속 메시지는 **Stop**으로 취소할 수 있습니다. **Message not sent**라면 복원된 내용과 첨부를 확인한 뒤 다시 보내세요. **Message delivery unconfirmed**라면 먼저 대화를 확인해 중복을 피하세요.
+
+마지막 턴이 실패했다면 원인을 해결하고 이미 수행된 작업과 파일을 확인하세요. **Retry**는 같은 메시지와 턴을 사용하며 기존 출력, 오류 정보, 미전송 초안과 첨부를 유지합니다. 요청을 바꾸려면 [원래 메시지를 수정](sessions.md)하세요.
 
 ### 보고서가 작성된 동안 편집 및 주문 후속 조치 {/* #edit-and-reorder-follow-ups-while-a-report-is-being-written */}
 

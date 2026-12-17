@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "Обзор настроек"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-17'
 ---
 
 # Обзор настроек {/* #settings-overview */}
@@ -39,7 +39,7 @@ last_update:
 |  | [Память](../guides/memory.md) | Opt-in глобальные и проектные заметки |
 | Подключения | [Сеть](../guides/network.md) | Proxy, зеркала пакетов и правила доступа Notebook Relaxed/Strict |
 |  | [Удалённый](../guides/remote-access.md) | Доступ к браузеру, сопряжение и доверенные устройства |
-|  | [Lab](../guides/providers.md#lab-account) | Регистрация организации рабочего стола, назначенные модели и использование |
+|  | [Team](../guides/providers.md#lab-account) | Регистрация организации рабочего стола, назначенные модели и использование |
 |  | [Учётные данные](../tools/credentials.md) | Ключи, токены, OAuth и восстановление учетных данных |
 |  | [Вычисления](../guides/remote-compute.md) | SSH · Slurm · Kubernetes · Hugging Face Jobs · Modal · Ray |
 | Пространство для работы | [Теги](../guides/tags.md) | Теги и любимые заказы |

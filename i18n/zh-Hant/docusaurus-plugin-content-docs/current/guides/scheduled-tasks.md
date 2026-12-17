@@ -1,8 +1,10 @@
 ---
 title: "安排定時研究任務"
 last_update:
-  date: '2026-11-19'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 # 安排定時研究任務 {/* #安排定时研究任务 */}
 
@@ -19,8 +21,10 @@ last_update:
 3. 消息任務在 **Instructions** 中填寫要求。通過 **How to run** 選擇 **Continue an existing conversation** 或 **New conversation for each run**；繼續已有會話時，再選擇 **Target conversation**。
 4. 腳本任務選擇已有會話，並在 **Language** 中選擇 Python、R 或 Shell，填寫完整的 **Script**。顯式讀取所需輸入，不要依賴舊內核中的臨時變量。
 5. **Repeat** 可選 **Once**、**Fixed interval**、**Daily** 或 **Weekly**。按需設置開始時間、間隔或星期，再覈對 **Time zone** 和 **Next run**。
-6. 檢查 **Execution permissions**，只授予任務所需權限。已有會話可沿用會話權限；定時任務的權限選擇不會提供賬戶憑據，也不會繞過 Strict 網絡規則。
+6. 檢查 **Execution permissions**。新建任務選擇 **New conversation for each run** 時，預設為 **Full access**，可直接執行命令、編輯檔案、執行 Notebook 程式碼和傳送網路請求。只需文字摘要時，選 **Existing permissions only**。**Auto** 會自動放行符合條件的操作。這兩種模式都會拒絕仍需核准的操作。既有任務保留已儲存的權限，**Follow conversation permissions** 則沿用目標對話的權限。儲存後再核對權限、憑證和網路規則。
 7. 在 **Advanced** 中按需設置結束時間或最大運行次數；腳本還可檢查執行超時。選擇 **Create**，確認已保存的任務及下一次運行時間。
+
+<Screenshot src="/img/open-science/v142/permissions.webp" alt="新增獨立任務預設選取 Full access，另有 Auto 和 Existing permissions only" width={1440} height={1000} windowBounds={[406, 310, 628, 506]} href="/docs/img/open-science/v142/permissions.webp" linkLabel="新增獨立任務預設選取 Full access，另有 Auto 和 Existing permissions only" />
 
 <p className="example-label"><strong>示例</strong> 準備每週文獻摘要</p>
 

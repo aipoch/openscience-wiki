@@ -2892,5 +2892,11 @@
   },
   "docs.outline.reference.v141.scope": {
     "message": "3D 与浏览器影片、会话产物、概览思维导图和研究交接"
+  },
+  "docs.outline.reference.v142.title": {
+    "message": "v1.4.2"
+  },
+  "docs.outline.reference.v142.scope": {
+    "message": "运行中补充指令、原地重试、Team 技能共享与定时任务权限"
   }
 }

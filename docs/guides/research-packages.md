@@ -2,14 +2,16 @@
 title: .science research packages
 description: Export a session with its files and evidence, then import and inspect the research record in another project.
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science research packages
 
-A **.science** research package brings conversation branches, files and recorded evidence together for a handover. Import it into a project to inspect read-only research history. To continue, use **Fork** in the desktop app or the local [CLI/MCP workflow](#cli-package-transfer) to create your own writable session.
+A **.science** package carries conversation branches, files and evidence. Import it as read-only history. Create a writable copy with **Fork** on desktop, in the local web app or via [CLI/MCP](#cli-package-transfer).
 
 ## Choose what to share
 
@@ -153,16 +155,24 @@ For website authors, the [browser-import SDK guide](https://github.com/aipoch/op
 
 From v1.0.5, the authenticated **local Web** workspace uses browser upload and download controls for `.science` packages. Remote web sessions do not gain this capability. The [website-to-desktop handoff](#browser-import) remains a separate flow.
 
-### Upload or download in local Web {/* #web-package-transfer */}
+### Import, download and Fork in the local web app {/* #web-package-transfer */}
 
 1. Open the intended local workspace. Wait until the source session is idle, then choose **Export → Export Session package** from its menu. Select the package contents and choose **Choose save location…** to prepare the package.
 2. Wait for the package to finish preparing. Select **Download** beside the completed package filename, then save it through the browser. A prepared backend package is not yet a saved browser download; check the downloaded `.science` file before sharing it.
-3. For import, use the project's package import control and select a `.science` file from your computer. Wait for upload and validation, review the package and destination project, then confirm the import.
-4. Open the imported session and inspect its files. The research record is read-only. To continue, choose **Fork to continue** in the desktop app or use the local [CLI](#cli-package-transfer). The Web interface does not provide Fork.
+3. On a new conversation page, select **Import previous research** and choose your `.science` file. Review the destination and any prompts. Wait for **Session imported**, check the project name, then choose **Open imported Session**.
+4. In the local web app, inspect the imported record and select **Fork to continue**. After **Fork completed**, check the new session number and model before sending your next request. The copy has the same owner. The source stays read-only. You can also use the local [CLI](#cli-package-transfer).
 
 ![A prepared research package with its browser Download button](/img/open-science/v105/package-download.webp)
 
 If upload, download or import fails, inspect the displayed result and destination before retrying. Do not treat a received file or successful upload as a completed import.
+
+<p className="example-label"><strong>Worked example</strong> Check the imported values in a working copy</p>
+
+In the [correction example](composer.md#send-now), the last number in the original request is 12 but the answer uses 30. In the copy, ask for a table comparing 2, 4, 6, 8, 12 with 2, 4, 6, 8, 30. Check which row explains the imported mean of 10.
+
+<Screenshot src="/img/open-science/v142/imported.webp" alt="Fork to continue below imported research" width={1440} height={1000} windowBounds={[270, 876, 579, 114]} href="/docs/img/open-science/v142/imported.webp" linkLabel="Fork to continue below imported research" />
+
+<Screenshot src="/img/open-science/v142/fork-checked.webp" alt="New comparison in the writable copy, with means 6.4 and 10" width={1440} height={1000} windowBounds={[406, 131, 862, 291]} href="/docs/img/open-science/v142/fork-checked.webp" linkLabel="New comparison in the writable copy, with means 6.4 and 10" />
 
 ### Use the CLI {/* #cli-package-transfer */}
 
@@ -188,7 +198,7 @@ To export an idle source session, choose an explicit `.science` output path:
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-The default deadline is one hour; **--timeout-ms** can extend it for a large transfer. Check the returned path and saved package. See the [v1.4.1 CLI contract](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md) for tool parameters.
+The default deadline is one hour; **--timeout-ms** can extend it for a large transfer. Check the returned path and saved package. See the [v1.4.2 CLI contract](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md) for tool parameters.
 
 ## Find a research case in Sharing marketplace {/* #use-case-gallery */}
 
@@ -214,11 +224,11 @@ Export through the normal Session package flow and wait for completion. Import t
 
 If an import is cancelled, do not treat it as completed. If a timeout leaves the outcome unconfirmed, look for the destination project and imported session before starting another import. Open any resulting session and inspect its files. For a missing or invalid package, select the intact `.science` file and keep the displayed error or correlation identifier when requesting help. Do not repeatedly import the same package without checking whether a previous attempt already created the session.
 
-## Share and import organization cases {/* #organization-cases */}
+## Share and import Team cases {/* #organization-cases */}
 
-First [sign in to Lab](providers.md#lab-account) in the desktop app and confirm your organization. In the home page's **Use Cases**, choose **Organization**. Search by case name or its eight-character share code. Open the case, inspect its author, package summary, included files and omissions, then choose **Import** and review the destination project. Wait for import to finish before opening the received record; use **Fork to continue** for new analysis.
+First [sign in to Team](providers.md#lab-account) in the desktop app and confirm your organization. In the home page's **Use Cases**, choose **Team**. Search by case name or its eight-character share code. Open the case, inspect its author, package summary, included files and omissions, then choose **Import** and review the destination project. Wait for import to finish before opening the received record; use **Fork to continue** for new analysis.
 
-To share your own session, open its research-package export dialog and review the selected contents. Choose **Export and upload**, enter **Case name** and **Description**, then **Confirm and upload**. This sends the selected package directly to the configured Lab server for your organization. Wait for **Session package uploaded** before copying its **Share code**. Check the package for material you should not share before confirming; signing in alone does not upload a session.
+To share your own session, open its research-package export dialog and review the selected contents. Choose **Export and upload**, enter **Case name** and **Description**, then **Confirm and upload**. This sends the selected package directly to the configured Team server for your organization. Wait for **Session package uploaded** before copying its **Share code**. Check the package for material you should not share before confirming; signing in alone does not upload a session.
 
 ## Recover a home-page case download {/* #case-download-recovery */}
 

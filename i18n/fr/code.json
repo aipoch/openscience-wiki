@@ -1959,5 +1959,11 @@
   },
   "docs.outline.reference.v141.scope": {
     "message": "3D et des films de navigateur, des artefacts de session, une vue d'ensemble des cartes mentales et des documents de recherche"
+  },
+  "docs.outline.reference.v142.title": {
+    "message": "v1.4.2"
+  },
+  "docs.outline.reference.v142.scope": {
+    "message": "Corrections en cours de tâche, nouvelle tentative, partage de Skills et autorisations des tâches planifiées"
   }
 }

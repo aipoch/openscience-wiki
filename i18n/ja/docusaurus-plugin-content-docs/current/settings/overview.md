@@ -2,7 +2,7 @@
 sidebar_position: 1
 title: "設定の概要"
 last_update:
-  date: '2026-11-23'
+  date: '2026-12-17'
 ---
 
 # 設定の概要 {/* #settings-overview */}
@@ -39,7 +39,7 @@ last_update:
 |  | [メモリ](../guides/memory.md) | オプトイン・グローバルとプロジェクトノート |
 | 接続 | [ネットワーク](../guides/network.md) | プロキシ、パッケージミラー、Notebookリラックス/厳格なアクセスルール |
 |  | [リモート](../guides/remote-access.md) | ブラウザアクセス、ペアリング、信頼できるデバイス |
-|  | [Lab](../guides/providers.md#lab-account) | デスクトップの組織のサインイン、割り当てられたモデルおよび使用法 |
+|  | [Team](../guides/providers.md#lab-account) | デスクトップの組織のサインイン、割り当てられたモデルおよび使用法 |
 |  | [資格情報](../tools/credentials.md) | キー、トークン、OAuth、クレデンシャルリカバリ |
 |  | [コンピュート](../guides/remote-compute.md) | SSH・Slurm・Kubernetes・ハッギングフェイスジョブ・モーダル・レイ |
 | ワークスペース | [タグ](../guides/tags.md) | タグとお気に入り 注文 |

@@ -2,14 +2,16 @@
 title: .science 研究包
 description: 将会话、文件和证据一起导出，再导入项目查看与交接研究记录。
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
+
+import Screenshot from '@site/src/components/Screenshot';
 
 import ExampleDownload from '@site/src/components/ExampleDownload';
 
 # .science 研究包
 
-**.science** 研究包把对话分支、文件和记录的证据放在一起，便于交接。导入项目后可以查看只读研究历史；需要继续时，在桌面应用中 **Fork**，或通过本地 [CLI/MCP 流程](#cli-package-transfer) 创建自己的可写会话。
+**.science** 研究包用于交接对话分支、文件和证据。导入后原记录只读。需要继续分析时，在桌面版、本地网页版或通过 [CLI/MCP](#cli-package-transfer) 使用 **Fork** 创建可写副本。
 
 ## 选择要分享的内容
 
@@ -153,16 +155,24 @@ Keep everything in English and return links to both new files.
 
 从 v1.0.5 起，经过身份验证的**本地 Web** 工作区通过浏览器上传、下载 `.science` 研究包。远程 Web 会话不因此获得这项能力。[网站向桌面应用传包](#browser-import)仍是另一条流程。
 
-### 在本地 Web 中上传或下载 {/* #web-package-transfer */}
+### 在本地网页版导入、下载和 Fork {/* #web-package-transfer */}
 
 1. 打开目标本地工作区，等待源会话空闲。在会话菜单选择 **Export → Export Session package**，选择包内材料，再点击 **Choose save location…** 准备研究包。
 2. 等待研究包准备完成，再点击已完成包文件名旁的 **Download**，通过浏览器保存。后台准备好研究包不等于浏览器已经保存下载；分享前确认实际下载到了 `.science` 文件。
-3. 导入时，使用项目的研究包导入入口，从电脑中选择一个 `.science` 文件。等待上传与校验，检查包内容和目标项目，再确认导入。
-4. 打开导入会话并检查文件。研究记录为只读；需要继续时，在桌面应用中点 **Fork to continue**，或使用本地 [CLI](#cli-package-transfer)。网页界面不提供 Fork。
+3. 在新对话页点 **Import previous research**，选择 `.science` 文件。核对目标项目并按画面提示操作。看到 **Session imported** 后，再确认项目名，点 **Open imported Session**。
+4. 在本地网页版检查导入记录，点 **Fork to continue**。看到 **Fork completed** 后，核对新会话编号和所选模型，再发送下一条请求。副本与原会话属于同一所有者，原件保持只读。也可以使用本地 [CLI](#cli-package-transfer)。
 
 ![研究包准备完成后显示浏览器 Download 按钮](/img/open-science/v105/package-download.webp)
 
 上传、下载或导入失败时，先检查界面结果与目标项目再重试。收到文件或上传成功，并不等于导入已经完成。
+
+<p className="example-label"><strong>案例演示</strong> 在副本中复核导入数据</p>
+
+在[更正指令的案例](composer.md#send-now)中，原提问的末项是 12，回答用的是更正后的 30。在副本中让 Agent 列表比较 2、4、6、8、12 和 2、4、6、8、30 两组数的均值与中位数。对照表中第二行就能解释导入记录里的均值 10。
+
+<Screenshot src="/img/open-science/v142/imported.webp" alt="导入记录底部的 Fork to continue 按钮" width={1440} height={1000} windowBounds={[270, 876, 579, 114]} href="/docs/img/open-science/v142/imported.webp" linkLabel="导入记录底部的 Fork to continue 按钮" />
+
+<Screenshot src="/img/open-science/v142/fork-checked.webp" alt="可写副本中新增的对照表，均值分别为 6.4 和 10" width={1440} height={1000} windowBounds={[406, 131, 862, 291]} href="/docs/img/open-science/v142/fork-checked.webp" linkLabel="可写副本中新增的对照表，均值分别为 6.4 和 10" />
 
 ### 使用 CLI {/* #cli-package-transfer */}
 
@@ -188,7 +198,7 @@ open-science session fork IMPORTED_SESSION_ID --project PROJECT_ID --json
 open-science session export SESSION_ID --project PROJECT_ID --output ./session.science --json
 ```
 
-默认期限为一小时，大型传输可通过 **--timeout-ms** 延长。检查返回路径及保存的研究包。工具参数见 [v1.4.1 CLI 文档](https://github.com/aipoch/open-science/blob/v1.4.1/packages/open-science/CLI.md)。
+默认期限为一小时，大型传输可通过 **--timeout-ms** 延长。检查返回路径及保存的研究包。工具参数见 [v1.4.2 CLI 文档](https://github.com/aipoch/open-science/blob/v1.4.2/packages/open-science/CLI.md)。
 
 ## 在 Sharing marketplace 中找研究案例 {/* #use-case-gallery */}
 
@@ -214,11 +224,11 @@ Notebook 与 Compute 运行在研究包中复用内容相同的证据，同时�
 
 取消导入不代表导入完成。超时使结果未确认时，先查找目标项目与导入会话，再决定是否重新导入；找到会话后，打开检查文件。研究包缺失或无效时，重新选择完整的 `.science` 文件，求助时保留界面错误或关联标识。不要在未检查前次结果的情况下反复导入同一个研究包。
 
-## 分享与导入组织案例 {/* #organization-cases */}
+## 分享与导入团队案例 {/* #organization-cases */}
 
-先在桌面版[登录 Lab](providers.md#lab-account)，确认所属组织。在首页 **Use Cases** 选择 **Organization**，按案例名称或八位分享码搜索。打开案例，检查作者、研究包摘要、包含文件和省略项，再选择 **Import** 并核对目标项目。等待导入完成后打开收到的记录；要继续分析，使用 **Fork to continue**。
+先在桌面版[登录 Team](providers.md#lab-account)，确认所属组织。在首页 **Use Cases** 选择 **Team**，按案例名称或八位分享码搜索。打开案例，检查作者、研究包摘要、包含文件和省略项，再选择 **Import** 并核对目标项目。等待导入完成后打开收到的记录；要继续分析，使用 **Fork to continue**。
 
-分享自己的会话时，打开研究包导出对话框，检查所选内容。选择 **Export and upload**，填写 **Case name** 和 **Description**，再点 **Confirm and upload**。这会把所选研究包直接发送到配置的 Lab 服务器，供组织使用。等待 **Session package uploaded** 后再复制 **Share code**。确认上传前，检查包内是否有不应共享的内容；仅登录账户不会自动上传会话。
+分享自己的会话时，打开研究包导出对话框，检查所选内容。选择 **Export and upload**，填写 **Case name** 和 **Description**，再点 **Confirm and upload**。这会把所选研究包直接发送到配置的 Team 服务器，供组织使用。等待 **Session package uploaded** 后再复制 **Share code**。确认上传前，检查包内是否有不应共享的内容；仅登录账户不会自动上传会话。
 
 ## 恢复首页案例下载 {/* #case-download-recovery */}
 

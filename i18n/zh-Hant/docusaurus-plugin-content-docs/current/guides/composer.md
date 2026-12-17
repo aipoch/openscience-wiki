@@ -1,7 +1,7 @@
 ---
 title: "對話與排隊請求"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -103,10 +103,28 @@ original column-name mapping in the CSV/report.
 3. **Edit queued message** 恢復到 Composer；若已有草稿，按提示先保留/清空。
 4. **Remove queued message** 移除待發項，不取消已送達指令。
 5. 拖動手柄，或聚焦後用上下鍵調整順序。
-6. **Send now** 請求按框架支援的方式送達。
-7. 確認它成為使用者訊息，Agent 已理解更改。
+6. 要在本輪補充指令，按該則訊息旁的 **Send now**。
+7. 核對回覆是否採用了修正後的要求。
 
-閱讀 **Sending… / Stopping… / Queued message will send after the current run finishes**；部分框架狀態會延後。**Not saved** 還不是持久對話記錄，關閉/重新整理前保留重要文字。分支提示表示佇列屬於另一訊息路徑。傳送失敗先處理原專案，不要重複加入副本。
+留意 **Sending…** 和 **Stopping…**。若顯示 **Queued message will send after the current run finishes**，訊息會等本輪結束後再傳送。標有 **Not saved** 的文字尚未存入對話，重新整理或關閉前請先複製。若出現分支提示，請核對佇列所屬的分支。傳送失敗時，先處理佇列中原有的訊息，以免重複傳送。
+
+### 在下一次工具呼叫前修正指令 {/* #send-now */}
+
+使用內建 Agent 時，展開佇列，在需要修正的那條指令旁按 **Send now**。它會排在尚未開始的工具呼叫前，已執行的操作不會撤銷。模型確認收到後，執行中的對話裡會單獨顯示這則使用者訊息。確認未送達時，指令會等到下一輪。若送達狀態不明，先複製佇列中的文字並核對對話，再決定刪除或重送。
+
+<p className="example-label"><strong>案例示範</strong> 修正最後一個觀測值</p>
+
+請 Agent 計算 2、4、6、8、12 的平均數和中位數。計算時，把「將最後一個數從 12 改為 30」加入佇列，按 **Send now**。核對回答，平均數應從 6.4 變為 10，中位數仍為 6。交接結果時，把修正後的輸入一併寫清楚。
+
+<Screenshot src="/img/open-science/v142/queued.webp" alt="佇列中的修正指令與 Send now 按鈕" width={1440} height={1000} windowBounds={[389, 793, 891, 195]} href="/docs/img/open-science/v142/queued.webp" linkLabel="佇列中的修正指令與 Send now 按鈕" />
+
+<Screenshot src="/img/open-science/v142/ack.webp" alt="執行過程中單獨顯示的修正訊息" width={1440} height={1000} windowBounds={[400, 84, 862, 228]} href="/docs/img/open-science/v142/ack.webp" linkLabel="執行過程中單獨顯示的修正訊息" />
+
+### 找回草稿或重試目前回合 {/* #retry-turn */}
+
+追問還在準備時，可按 **Stop** 撤回並找回草稿。看到 **Message not sent**，先檢查輸入框中還原的文字和附件，再傳送。若提示 **Message delivery unconfirmed**，先查看對話裡是否已有這則訊息，以免重複傳送。
+
+若訊息已送出，但最近一輪執行失敗，先排除錯誤並檢查已寫入的檔案或已執行的操作。按該輪的 **Retry**，應用程式會沿用原訊息和原回合，保留已有輸出、錯誤詳情及尚未傳送的草稿和附件。要更改原指令時，請[編輯訊息建立修訂](sessions.md)。
 
 ### 在報告生成期間編輯和排序追問 {/* #在报告生成期间编辑和排序追问 */}
 

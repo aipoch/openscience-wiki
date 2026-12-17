@@ -1,7 +1,7 @@
 ---
 title: "Unterhaltungen und wartende Anfragen"
 last_update:
-  date: '2026-12-03'
+  date: '2026-12-17'
 ---
 
 import Screenshot from '@site/src/components/Screenshot';
@@ -104,9 +104,27 @@ Verwenden Sie für eine laufende Aufgabe die Warteschlange, wenn Sie die nächst
 4. **Remove queued message** entfernt das ausstehende Element, keine bereits gelieferte Anweisung.
 5. Ziehen Sie den Reorder Handle. Für die Tastatur-Neuordnung, konzentrieren Sie es, drücken Sie **Raum**, um das Element zu holen, **Auf/Abwärts**, um es zu verschieben, dann **Raum**, um es fallen zu lassen.
 6. **Send now** fordert die Lieferung über den unterstützten Follow-up-Pfad des Frameworks.
-7. Bestätigen Sie, dass der Text als Benutzernachricht erscheint und der Agent die Änderung bestätigt.
+7. Prüfen Sie, ob die Antwort die Korrektur berücksichtigt.
 
 Lesen Sie **Sending…**, **Stopping…** oder **Queued Nachricht wird nach dem aktuellen Laufende gesendet**. Einige Rahmenstaaten verschieben die Lieferung. **Nicht gerettet** bedeutet, dass der Text noch keine dauerhafte Transkriptionsnachricht ist; Bewahren Sie wichtigen anhängigen Text vor dem Schließen / Neuladen auf. Eine Branch-Warnung bedeutet, dass die Warteschlange zu einem anderen Nachrichtenpfad gehört. Beheben Sie einen Sendefehler für das vorhandene Element, bevor Sie Duplikate hinzufügen.
+
+### Anweisung vor dem nächsten Werkzeugaufruf korrigieren {/* #send-now */}
+
+Wählen Sie beim integrierten Agent in der Warteschlange **Send now**. Die Korrektur geht noch ausstehenden Werkzeugaufrufen vor. Bereits ausgeführte Aktionen bleiben bestehen. Nach der Bestätigung erscheint eine eigene Nachricht. Bei bestätigter Nichtzustellung wartet sie auf die nächste Runde. Kopieren Sie bei unklarem Status den Text und prüfen Sie vor dem Löschen oder erneuten Senden den Verlauf.
+
+<p className="example-label"><strong>Praxisbeispiel</strong> Letzten Messwert korrigieren</p>
+
+Fragen Sie nach Mittelwert und Median von 2, 4, 6, 8, 12. Stellen Sie während der Berechnung die Korrektur von 12 auf 30 in die Warteschlange und wählen Sie **Send now**. Der Mittelwert steigt von 6,4 auf 10, der Median bleibt 6. Geben Sie die korrigierten Eingaben mit dem Ergebnis weiter.
+
+<Screenshot src="/img/open-science/v142/queued.webp" alt="Korrektur in der Warteschlange mit Send now" width={1440} height={1000} windowBounds={[389, 793, 891, 195]} href="/docs/img/open-science/v142/queued.webp" linkLabel="Korrektur in der Warteschlange mit Send now" />
+
+<Screenshot src="/img/open-science/v142/ack.webp" alt="Korrektur während der Ausführung" width={1440} height={1000} windowBounds={[400, 84, 862, 228]} href="/docs/img/open-science/v142/ack.webp" linkLabel="Korrektur während der Ausführung" />
+
+### Entwurf wiederherstellen oder erneut versuchen {/* #retry-turn */}
+
+Mit **Stop** können Sie eine noch in Vorbereitung befindliche Nachricht zurückholen. Prüfen Sie bei **Message not sent** Text und Anhänge. Sehen Sie bei **Message delivery unconfirmed** zuerst im Verlauf nach, um Doppelungen zu vermeiden.
+
+Beheben Sie beim letzten fehlgeschlagenen Schritt die Ursache und prüfen Sie bereits erstellte Dateien und Aktionen. **Retry** verwendet dieselbe Nachricht in derselben Runde und erhält Ausgaben, Fehlerdetails, Entwurf und Anhänge. Für einen geänderten Auftrag [bearbeiten Sie die Nachricht](sessions.md).
 
 ### Bearbeiten und Neubestellen von Follow-ups, während ein Bericht geschrieben wird {/* #edit-and-reorder-follow-ups-while-a-report-is-being-written */}
 
