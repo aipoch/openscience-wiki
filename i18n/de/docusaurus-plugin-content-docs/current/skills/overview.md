@@ -1,7 +1,7 @@
 ---
 title: "Skills"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skills {/* #skills */}
@@ -47,7 +47,7 @@ Beginnen Sie mit [Skill Verzeichnis](./directory.md), um eine Methode zu finden,
 
 Diese Aktivierungsregel installiert keine Abhängigkeiten, stellt keine Anmeldeinformationen bereit oder gewährt Betriebsberechtigungen. Die Specialist-Zuweisung ist ein separater Bereich: Überprüfen Sie **Used by** und die Fähigkeitsliste der Rolle.
 
-Das Verzeichnis enthält immer noch 24 public bundled Skills. Interne Unterstützung Skills sind keine zusätzlichen Methoden zur Auswahl. [Erforderliche Switch-Implementierung](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
+Im [Skill-Verzeichnis](directory.md) finden Sie die auswählbaren integrierten Skills. Interne Ressourcen erscheinen nicht in der Auswahlliste. [Erforderliche Switch-Implementierung](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
 
 Der Screenshot zeigt die Erklärung für **Customize**. Diese erforderlichen Skills bleiben aktiviert, auch wenn Sie andere optionale Methoden deaktivieren.
 

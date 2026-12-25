@@ -1,12 +1,12 @@
 ---
 title: "Skillディレクトリ"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skillディレクトリ {/* #skill-directory */}
 
-アプリケーションは **23はSkillsを束ねました** を提供します。 このディレクトリは、彼らがサポートする作業によってそれらをグループ化します。 配送方法の説明 外部モデル、依存性、またはサービスがインストールされていることを主張しません。
+AIPOCH Open-Science v1.4.7 では、利用者向けのディレクトリに **27 個の組み込みスキル** が掲載されています。以下の表では、作業別に、別途設定が必要なモデル、ソフトウェア、サービスを確認できます。
 
 アプリを通じて配布される方法については、[マーケットプレースインストールガイド](marketplace.md) を使用します。 以下のディレクトリは、研究方法を選ぶのに役立ちます。 マーケットプレースバージョンのライブ在庫ではありません。
 
@@ -17,9 +17,9 @@ last_update:
 3. 選択したランタイムとパッケージを調べます。 リモートワークでは、使用可能な Compute Host を選択し、送信する前に環境を検査します。
 4. 1つの境界線の実行を要求し、実際の出力を点検し、スケーリングする前に入出力/バージョンの参照を保って下さい。
 
-2つの追加のマニフェストエントリ、自己認識とスキルクレエーターは、内部フレームワークリソースです。 user-facing ディレクトリエントリではありません。 rnaseq-count-qc を含む個人または輸入 Skills は、24 のカウントとは別です。
+内部リソースの `self-awareness` と `skill-creator` は対象外です。`rnaseq-count-qc` など、個人で作成またはインポートしたスキルも含みません。
 
-3つの環境アプリケーションSkillsとカスタマイズ可能な滞在; [活性化ルール](overview.md#why-some-switches-cannot-be-turned-off) を参照してください。 [バンドルマニフェスト](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json) を使用して、ホストのセットアップと結果の配信のために、出荷されたメソッドと [遠隔計算](../guides/remote-compute.md) を識別します。
+3つの環境アプリケーションSkillsとカスタマイズ可能な滞在; [活性化ルール](overview.md#why-some-switches-cannot-be-turned-off) を参照してください。 [バンドルマニフェスト](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json) を使用して、ホストのセットアップと結果の配信のために、出荷されたメソッドと [遠隔計算](../guides/remote-compute.md) を識別します。
 
 ## 研究タスクでブラウズする {/* #browse-by-research-task */}
 
@@ -76,7 +76,10 @@ last_update:
 | [図コンポーザー](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/figure-composer/SKILL.md) · `figure-composer` | 1つのクレームと不変なデータバージョンリファレンス | Main 代理店、委任、プロットおよび検討 | マルチパネル図とレビュー反復 |
 | [ペーパー ナレーション](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/paper-narrative/SKILL.md) · `paper-narrative` | 原稿/抄録、キャプション、図鑑デッキ | グラウンドアーティファクトバージョンとレビューツール | ペーパーブリーフと注文された図引数 |
 | [DOCX Generation](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/docx-generation/SKILL.md) · `docx-generation` | Markdown レポートまたは既存の DOCX | Python 3.9+、Pandoc 3.12.1、付属コンバーター。依存関係を先に準備 | ネイティブの見出し、表、リストを含む DOCX。内容とレイアウトを確認 |
+| [PDF Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pdf-generation/SKILL.md) · `pdf-generation` | 報告書の内容、図表、既存の PDF | Python Notebook で作成には ReportLab、処理には pypdf または pdfplumber、ページ確認には pypdfium2 と Pillow を使用 | 作成または編集した PDF とレイアウト確認用のページ画像 |
+| [PPTX Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pptx-generation/SKILL.md) · `pptx-generation` | 分析結果、図表、PPTX/POTX テンプレート | Python Notebook で python-pptx と Pillow を使用。必要に応じて LibreOffice でスライドを描画 | 編集可能な PPTX。各スライドの内容と配置を確認 |
+| [3D Assets](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/3d-assets/SKILL.md) · `3d-assets` | セッション内の図表、データ、Notebook の結果 | Open-Science ワークスペースで対象ファイルにアクセスし、Artifact ツールを使用 | 単一の HTML ファイルで開けるプレビュー。必要に応じて編集用ソースを添付 |
 
 
 
-実装参照: [マニフェスト.json](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json).
+実装参照: [マニフェスト.json](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json).

@@ -1,7 +1,7 @@
 ---
 title: "Skills"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skills {/* #skills */}
@@ -47,7 +47,7 @@ Skill は、エージェントに反復可能なメソッドを与えます。�
 
 このアクティベーションルールは、依存関係をインストールせず、資格情報や権限付与の権限を付与しません。 Specialist の割り当ては別の規模です: **Used by** を点検し、役割の機能のリスト。
 
-ディレクトリには、24 パブリックバンドル Skills が含まれています。 Skillsをサポートしている内部は、選択する余計な方法ではありません。 [必要なスイッチの実装](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
+選択できる組み込みスキルは[スキル一覧](directory.md)で確認できます。内部リソースは選択画面に表示されません。[必要なスイッチの実装](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
 
 スクリーンショットは、説明を説明します **Customize**. . . . これらは、他のオプションメソッドを無効にしても、Skills が有効になっている必要があります。
 

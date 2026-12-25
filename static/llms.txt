@@ -96,7 +96,7 @@ Other published languages provide their own `llms-full.txt` under the correspond
 ## Skills
 
 - [Create a Skill and its supporting files](https://aipoch.com/docs/skills/create/): Turn a repeated RNA-seq check into a reusable method using the public example input. This method checks raw counts; it does not perform differential-expression testing.
-- [Skill directory](https://aipoch.com/docs/skills/directory/): The application provides 23 bundled Skills. This directory groups them by the work they support. Entries describe the shipped method; they do not claim that every external model, dependency or service is installed.
+- [Skill directory](https://aipoch.com/docs/skills/directory/): Browse the built-in Skills in AIPOCH Open-Science by task and check their inputs, dependencies and outputs.
 - [Manage and validate Skills](https://aipoch.com/docs/skills/manage/): Import a tested method from local files or GitHub, export copies and maintain installed Skills. Export a method first if you need to retain its current version.
 - [Skill marketplace](https://aipoch.com/docs/skills/marketplace/): Discover, install, update and manage research methods from the Skill marketplace.
 - [Skills](https://aipoch.com/docs/skills/overview/): A Skill gives the agent a repeatable method: when to use it, which inputs it needs, what to do, and how to check its outputs. Open-Science loads its instructions when needed. Installing a Skill does not install the scientific software described inside it.

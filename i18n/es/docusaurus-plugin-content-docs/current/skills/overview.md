@@ -1,7 +1,7 @@
 ---
 title: "Skills"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skills {/* #skills */}
@@ -47,7 +47,7 @@ Comience con [directorio Skill](./directory.md) para encontrar un método, o [re
 
 Esta regla de activación no instala dependencias, ofrece credenciales o autorizaciones de operación de concesión. La asignación Specialist es un alcance separado: inspeccionar **Used by** y la lista de capacidades del rol.
 
-El directorio todavía contiene 24 public packd Skills. El soporte interno Skills no son métodos adicionales para seleccionar. [Aplicación del conmutador necesario](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
+Consulta el [directorio de habilidades](directory.md) para ver qué habilidades integradas puedes seleccionar. Los recursos internos no aparecen en el selector. [Aplicación del conmutador necesario](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
 
 La captura muestra la explicación para **Customize**. Estos Skills requeridos permanecen habilitados incluso cuando usted deshabilita otros métodos opcionales.
 

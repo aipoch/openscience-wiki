@@ -1,12 +1,12 @@
 ---
 title: "Skill 目录"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skill 目录
 
-应用提供 **24 个内置 Skill**。本页按工作类型分类；条目描述随应用提供的方法，不表示所有外部模型、依赖和服务已经安装。
+AIPOCH Open-Science v1.4.7 提供 **27 个用户可见的内置 Skill**。下表按任务分类，列出各项方法所需的模型、软件和服务。部分依赖需要另行配置。
 
 安装应用分发的方法，见[市场安装说明](marketplace.md)。下方目录用于选择科研方法，不是市场版本的实时清单。
 
@@ -17,11 +17,11 @@ last_update:
 3. 检查所选运行环境和包。远程任务应先选择可用 Compute Host，核对环境后提交。
 4. 先运行小范围任务，检查实际输出并保留输入版本，再扩大规模。
 
-manifest 还有 self-awareness、skill-creator 两个内部资源，不作为用户目录条目。Personal 或 Imported 包（包括 rnaseq-count-qc）不计入这 24 个。
+目录不收录 `self-awareness` 和 `skill-creator` 这两项内部资源，也不计入个人创建或导入的 Skill，例如 `rnaseq-count-qc`。
 
-实现依据: [manifest.json](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json)。
+实现依据: [manifest.json](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json)。
 
-Environment 分组的三个应用 Skills 及 Customize 始终启用，见[启用规则](overview.md)。随应用提供的方法见[内置清单](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json)，主机设置和结果送达见[远程计算](../guides/remote-compute.md)。
+Environment 分组的三个应用 Skills 及 Customize 始终启用，见[启用规则](overview.md)。随应用提供的方法见[内置清单](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json)，主机设置和结果送达见[远程计算](../guides/remote-compute.md)。
 
 ## 按研究任务查找
 
@@ -78,5 +78,8 @@ Environment 分组的三个应用 Skills 及 Customize 始终启用，见[启用
 | [Figure Composer](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/figure-composer/SKILL.md) · `figure-composer` | 一条主张与不可变数据版本引用 | Main Agent、委派、绘图与复核 | 多面板图及复核记录 |
 | [Paper Narrative](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/paper-narrative/SKILL.md) · `paper-narrative` | 稿件或摘要、图注及完整图组 | 可追溯文件版本与复核工具 | 论文简报与图组论证顺序 |
 | [DOCX Generation](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/docx-generation/SKILL.md) · `docx-generation` | Markdown 报告或已有 DOCX | Python 3.9+、Pandoc 3.12.1 与内置转换器；先准备依赖 | 包含原生标题、表格和列表的 DOCX；检查内容与排版 |
+| [PDF Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pdf-generation/SKILL.md) · `pdf-generation` | 报告内容、图表或已有 PDF | 在 Python Notebook 中用 ReportLab 创建，用 pypdf 或 pdfplumber 处理，用 pypdfium2 和 Pillow 检查页面 | 新建或编辑后的 PDF 及供检查排版的页面预览 |
+| [PPTX Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pptx-generation/SKILL.md) · `pptx-generation` | 分析结果、图表或 PPTX/POTX 模板 | 在 Python Notebook 中使用 python-pptx 和 Pillow，可选用 LibreOffice 渲染幻灯片 | 可编辑的 PPTX，检查各页内容和排版 |
+| [3D Assets](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/3d-assets/SKILL.md) · `3d-assets` | 当前会话的图表、数据或 Notebook 结果 | 在 Open-Science 工作区中访问所选源文件并使用 Artifact 工具 | 可离线打开的单文件 HTML 预览，必要时另附可编辑源文件 |
 
 按具体方法准备依赖、权重和计算资源。小型 ProteinMPNN CLI 示例见[科学工具](../tools/scientific.md)，GPU 条件见[远程计算](../guides/remote-compute.md)；这些示例不覆盖全部蛋白预测或训练方法。

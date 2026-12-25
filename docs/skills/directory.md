@@ -1,12 +1,12 @@
 ---
 title: "Skill directory"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skill directory
 
-The application provides **24 bundled Skills**. This directory groups them by the work they support. Entries describe the shipped method; they do not claim that every external model, dependency or service is installed.
+AIPOCH Open-Science v1.4.7 includes **27 built-in Skills** in the user-facing directory. The tables below group them by task and list the models, software and services you may need to set up separately.
 
 For methods distributed through the app, use the [marketplace installation guide](marketplace.md). The directory below helps you choose a research method; it is not a live inventory of marketplace versions.
 
@@ -17,9 +17,9 @@ For methods distributed through the app, use the [marketplace installation guide
 3. Inspect the selected runtime and packages. For remote work, select a usable Compute Host and inspect its environment before submitting.
 4. Request one bounded run, inspect the actual output, and retain the input/version references before scaling up.
 
-Two additional manifest entries, self-awareness and skill-creator, are internal framework resources. They are not user-facing directory entries. Personal or imported Skills, including rnaseq-count-qc, are separate from the count of 24.
+The directory excludes two internal resources, `self-awareness` and `skill-creator`. It also excludes personal and imported Skills such as `rnaseq-count-qc`.
 
-The three Environment application Skills and Customize stay enabled; see [activation rules](overview.md#why-some-switches-cannot-be-turned-off). Use the [bundled manifest](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json) to identify shipped methods and [Remote compute](../guides/remote-compute.md) for host setup and result delivery.
+The three Environment application Skills and Customize stay enabled; see [activation rules](overview.md#why-some-switches-cannot-be-turned-off). Use the [bundled manifest](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json) to identify shipped methods and [Remote compute](../guides/remote-compute.md) for host setup and result delivery.
 
 ## Browse by research task
 
@@ -76,7 +76,10 @@ The three Environment application Skills and Customize stay enabled; see [activa
 | [Figure Composer](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/figure-composer/SKILL.md) · `figure-composer` | One claim and immutable data-version references | Main Agent, delegation, plotting and review | Multi-panel figure and review iterations |
 | [Paper Narrative](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/paper-narrative/SKILL.md) · `paper-narrative` | Manuscript/abstract, captions and ordered figure deck | Grounded artifact versions and review tools | Paper brief and an ordered figure argument |
 | [DOCX Generation](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/docx-generation/SKILL.md) · `docx-generation` | Markdown report or existing DOCX | Python 3.9+, Pandoc 3.12.1 and the bundled converter; dependencies must be prepared first | DOCX with native headings, tables and lists; inspect content and layout |
+| [PDF Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pdf-generation/SKILL.md) · `pdf-generation` | Report content, figures or an existing PDF | Python Notebook with ReportLab for creation, pypdf or pdfplumber for processing, and pypdfium2 and Pillow for page checks | New or edited PDF and rendered pages for layout review |
+| [PPTX Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pptx-generation/SKILL.md) · `pptx-generation` | Results, figures or a PPTX/POTX template | Python Notebook with python-pptx and Pillow. LibreOffice is optional for rendering. | Editable PPTX deck. Check slide layout and content. |
+| [3D Assets](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/3d-assets/SKILL.md) · `3d-assets` | Session figures, data or Notebook results | Open-Science workspace with access to the selected source files and Artifact tools | Self-contained HTML preview and separate editable source when needed |
 
 
 
-Implementation reference: [manifest.json](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json).
+Implementation reference: [manifest.json](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json).

@@ -1,7 +1,7 @@
 ---
 title: "Skills"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skills {/* #skills */}
@@ -47,7 +47,7 @@ Les fonctions d'application de base de support **Environnement & Packages**, **C
 
 Cette règle d'activation n'installe pas les dépendances, ne fournit pas d'identifiants ou de permissions d'exploitation de subvention. L'affectation Specialist est un champ d'application distinct : inspectez **Used by** et la liste des capacités du rôle.
 
-Le répertoire contient toujours 24 public groupé Skills. La prise en charge interne Skills ne sont pas des méthodes supplémentaires à sélectionner. [Mise en œuvre du commutateur nécessaire](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
+Consultez le [répertoire des compétences](directory.md) pour connaître les compétences intégrées disponibles. Les ressources internes ne figurent pas dans la liste de sélection. [Mise en œuvre du commutateur nécessaire](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
 
 La capture d'écran affiche l'explication de **Customize**. Ces Skills requis restent activés même lorsque vous désactivez d'autres méthodes optionnelles.
 
