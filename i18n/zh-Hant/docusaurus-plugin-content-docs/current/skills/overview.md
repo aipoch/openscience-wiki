@@ -1,7 +1,7 @@
 ---
 title: "Skills"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skills {/* #skills */}
@@ -47,7 +47,7 @@ Skill 為 Agent 提供可重複使用的方法，包括適用條件、輸入要�
 
 啟用規則不會自動安裝依賴、提供憑據或授權操作。Specialist 分配是獨立範圍，應檢查 **Used by** 和角色能力列表。
 
-公開目錄仍有 24 個內建 Skills，內部支援 Skill 不作為額外方法供選擇。[必需開關實現](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx)。
+可供選用的內建 Skill 請見[技能目錄](directory.md)。內部資源不會出現在選取清單中。[必需開關實現](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx)。
 
 下圖展示 **Customize** 的原因提示。關閉其他可選方法時，這些必需 Skill 仍保持啟用。
 

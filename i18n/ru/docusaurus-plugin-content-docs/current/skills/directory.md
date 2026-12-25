@@ -1,12 +1,12 @@
 ---
 title: "Директория Skill"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Директория Skill {/* #skill-directory */}
 
-Приложение предоставляет **24 в комплекте с Skills**. Этот каталог группирует их по работе, которую они поддерживают. Записи описывают отгруженный способ; Они не утверждают, что каждая внешняя модель, зависимость или услуга установлена.
+В пользовательском каталоге AIPOCH Open-Science v1.4.7 представлено **27 встроенных навыков**. В таблицах они сгруппированы по задачам. Для каждого навыка указаны модели, программы и сервисы, которые может потребоваться настроить отдельно.
 
 Для методов, распространяемых через приложение, используйте [Руководство по установке маркетплейс](marketplace.md). Справочник ниже поможет вам выбрать метод исследования; Это не живой инвентарь рыночных версий.
 
@@ -17,9 +17,9 @@ last_update:
 3. Проверьте выбранное время выполнения и пакеты. Для удаленной работы выберите удобный вычислительный хост и проверьте его среду перед отправкой.
 4. Запросите один ограниченный запуск, проверьте фактический вывод и сохраните ссылки на ввод/версию, прежде чем увеличивать масштаб.
 
-Два дополнительных явных элемента, самосознание и создание навыков, являются внутренними рамками. Они не являются входами в каталоги, ориентированными на пользователя. Личные или импортные Skills, включая rnaseq-count-qc, отделены от 24.
+В каталог не входят внутренние ресурсы `self-awareness` и `skill-creator`, а также навыки, созданные или импортированные пользователем, например `rnaseq-count-qc`.
 
-Включены три приложения Environment Skills и Customize Stay; См. [Правила активации](overview.md#why-some-switches-cannot-be-turned-off). Используйте [Связанный манифест](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json) для идентификации отгруженных методов и [Дистанционные вычисления](../guides/remote-compute.md) для настройки хоста и доставки результатов.
+Включены три приложения Environment Skills и Customize Stay; См. [Правила активации](overview.md#why-some-switches-cannot-be-turned-off). Используйте [Связанный манифест](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json) для идентификации отгруженных методов и [Дистанционные вычисления](../guides/remote-compute.md) для настройки хоста и доставки результатов.
 
 ## Просмотр по исследовательской задаче {/* #browse-by-research-task */}
 
@@ -76,7 +76,10 @@ last_update:
 | [Фигурный композитор](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/figure-composer/SKILL.md) · `figure-composer` | Одно утверждение и неизменные ссылки на передачу данных | Main Агент, делегирование, планирование и обзор | Многопанельная фигура и итерации обзора |
 | [Бумажный рассказчик](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/paper-narrative/SKILL.md) · `paper-narrative` | Рукопись/абстракт, подписи и упорядоченная колода фигур | Основанные версии артефактов и инструменты обзора | Бумажный бриф и упорядоченный аргумент фигуры |
 | [DOCX Generation](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/docx-generation/SKILL.md) · `docx-generation` | Отчёт Markdown или существующий DOCX | Python 3.9+, Pandoc 3.12.1 и встроенный конвертер; сначала подготовьте зависимости | DOCX с заголовками, таблицами и списками; проверьте содержимое и оформление |
+| [PDF Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pdf-generation/SKILL.md) · `pdf-generation` | Материалы отчёта, иллюстрации или готовый PDF | В блокноте Python используются ReportLab для создания, pypdf или pdfplumber для обработки, pypdfium2 и Pillow для проверки страниц | Новый или изменённый PDF и изображения страниц для проверки вёрстки |
+| [PPTX Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pptx-generation/SKILL.md) · `pptx-generation` | Результаты анализа, иллюстрации или шаблон PPTX/POTX | Блокнот Python с python-pptx и Pillow. Для просмотра слайдов можно использовать LibreOffice. | Редактируемая презентация PPTX. Проверьте содержимое и расположение элементов на слайдах. |
+| [3D Assets](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/3d-assets/SKILL.md) · `3d-assets` | Иллюстрации, данные или результаты из блокнота текущего сеанса | Рабочая область Open-Science с доступом к выбранным исходным файлам и инструментам Artifact | Автономный HTML-файл для просмотра и при необходимости отдельные редактируемые исходники |
 
 
 
-Ссылка на осуществление: [manifest.json](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json).
+Ссылка на осуществление: [manifest.json](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json).

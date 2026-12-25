@@ -1,7 +1,7 @@
 ---
 title: "Skills"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skills {/* #skills */}
@@ -47,7 +47,7 @@ Skill는 에이전트를 반복 가능한 방법을 제공합니다: 그것을 �
 
 이 활성화 규칙은 종속을 설치하지 않으며, 자격 증명 또는 보조 작업 권한을 제공합니다. Specialist 할당은 별도의 범위입니다: **Used by**과 역할의 기능 목록을 검사합니다.
 
-디렉토리는 여전히 24 공개 번들 Skills이 포함되어 있습니다. 내부 지원 Skills은 추가 방법을 선택하지 않습니다. [필수 스위치 구현](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
+선택할 수 있는 기본 제공 스킬은 [스킬 디렉터리](directory.md)에서 확인하세요. 내부 리소스는 선택 목록에 표시되지 않습니다. [필수 스위치 구현](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
 
 스크린 샷은 **Customize**에 대한 설명을 보여줍니다. 이 필요한 Skills은 다른 옵션 방법을 비활성화 할 때도 활성화됩니다.
 

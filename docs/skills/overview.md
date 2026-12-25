@@ -1,7 +1,7 @@
 ---
 title: "Skills"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skills
@@ -47,7 +47,7 @@ Start with [Skill directory](./directory.md) to find a method, or [recipes](./re
 
 This activation rule does not install dependencies, provide credentials or grant operation permissions. Specialist assignment is a separate scope: inspect **Used by** and the role's capability list.
 
-The directory still contains 24 public bundled Skills. Internal supporting Skills are not extra methods to select. [Required switch implementation](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
+The [Skill directory](directory.md) lists the built-in Skills you can select. Internal resources are hidden from the picker. [Required switch implementation](https://github.com/aipoch/open-science/blob/v0.27.0/src/renderer/src/pages/settings/RequiredSkillToggle.tsx).
 
 The screenshot shows the explanation for **Customize**. These required Skills remain enabled even when you disable other optional methods.
 

@@ -1,12 +1,12 @@
 ---
 title: "Skill Verzeichnis"
 last_update:
-  date: '2026-11-11'
+  date: '2026-12-25'
 ---
 
 # Skill Verzeichnis {/* #skill-directory */}
 
-Die Anwendung bietet **24 gebündelt Skills**. Dieses Verzeichnis gruppiert sie nach der Arbeit, die sie unterstützen. Angaben zur versandten Methode; Sie behaupten nicht, dass jedes externe Modell, jede Abhängigkeit oder jeder Dienst installiert ist.
+Das Verzeichnis von AIPOCH Open-Science v1.4.7 enthält **27 integrierte Skills**, die für Nutzer sichtbar sind. Die Tabellen ordnen sie nach Aufgaben und nennen Modelle, Programme und Dienste, die Sie bei Bedarf separat einrichten müssen.
 
 Für Methoden, die über die App verteilt werden, verwenden Sie das [Marktplatz-Installationsleitfaden](marketplace.md). Das unten stehende Verzeichnis hilft Ihnen bei der Auswahl einer Forschungsmethode; Es ist kein Live-Inventar von Marktplatzversionen.
 
@@ -17,9 +17,9 @@ Für Methoden, die über die App verteilt werden, verwenden Sie das [Marktplatz-
 3. Überprüfen Sie die ausgewählte Laufzeit und die Pakete. Wählen Sie für Remote-Arbeiten einen verwendbaren Compute-Host aus und inspizieren Sie dessen Umgebung, bevor Sie einreichen.
 4. Fordern Sie einen begrenzten Durchlauf an, prüfen Sie die tatsächliche Ausgabe und behalten Sie die Eingabe- / Versionsreferenzen bei, bevor Sie hochskalieren.
 
-Zwei zusätzliche manifeste Einträge, Selbst-Bewusstsein und Skill-Creator, sind interne Rahmenressourcen. Es handelt sich nicht um benutzerseitige Verzeichniseinträge. Persönliche oder importierte Skills, einschließlich rnaseq-count-qc, sind getrennt von der Anzahl von 24.
+Die internen Ressourcen `self-awareness` und `skill-creator` sowie selbst erstellte oder importierte Skills wie `rnaseq-count-qc` sind im Verzeichnis nicht enthalten.
 
-Die drei Environment-Anwendungen Skills und Customize bleiben aktiviert; siehe [Aktivierungsregeln](overview.md#why-some-switches-cannot-be-turned-off). Verwenden Sie [gebündeltes Manifest](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json), um versendete Methoden zu identifizieren, und [Remote Compute](../guides/remote-compute.md) für die Einrichtung des Hosts und die Auslieferung der Ergebnisse.
+Die drei Environment-Anwendungen Skills und Customize bleiben aktiviert; siehe [Aktivierungsregeln](overview.md#why-some-switches-cannot-be-turned-off). Verwenden Sie [gebündeltes Manifest](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json), um versendete Methoden zu identifizieren, und [Remote Compute](../guides/remote-compute.md) für die Einrichtung des Hosts und die Auslieferung der Ergebnisse.
 
 ## Durchsuchen nach Forschungsaufgabe {/* #browse-by-research-task */}
 
@@ -76,7 +76,10 @@ Die drei Environment-Anwendungen Skills und Customize bleiben aktiviert; siehe [
 | [Bildkomponist](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/figure-composer/SKILL.md) · `figure-composer` | Ein Anspruch und unveränderliche Datenversionsreferenzen | Main Agent, Delegation, Plot und Review | Multi-Panel Figur und Review Iterationen |
 | [Paper Narrative](https://github.com/aipoch/open-science/blob/v0.26.0/resources/skills/paper-narrative/SKILL.md) · `paper-narrative` | Manuskript/Abstract, Bildunterschriften und geordnetes Figurendeck | Geerdete Artefaktversionen und Review-Tools | Paper Brief und ein geordnetes Zahlenargument |
 | [DOCX Generation](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/docx-generation/SKILL.md) · `docx-generation` | Markdown-Bericht oder vorhandene DOCX-Datei | Python 3.9+, Pandoc 3.12.1 und mitgelieferter Konverter; Abhängigkeiten zuerst vorbereiten | DOCX mit nativen Überschriften, Tabellen und Listen; Inhalt und Layout prüfen |
+| [PDF Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pdf-generation/SKILL.md) · `pdf-generation` | Berichtsinhalte, Abbildungen oder vorhandene PDF-Datei | Python-Notebook mit ReportLab zum Erstellen, pypdf oder pdfplumber zum Verarbeiten und pypdfium2 und Pillow zur Seitenprüfung | Neue oder bearbeitete PDF-Datei und Seitenvorschau zur Layoutprüfung |
+| [PPTX Generation](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/pptx-generation/SKILL.md) · `pptx-generation` | Ergebnisse, Abbildungen oder PPTX-/POTX-Vorlage | Python-Notebook mit python-pptx und Pillow. LibreOffice ist für die Vorschau optional. | Bearbeitbare PPTX-Datei. Inhalt und Layout der Folien prüfen. |
+| [3D Assets](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/3d-assets/SKILL.md) · `3d-assets` | Abbildungen, Daten oder Notebook-Ergebnisse aus der Sitzung | Open-Science-Arbeitsbereich mit Zugriff auf die ausgewählten Quelldateien und Artifact-Werkzeuge | Eigenständige HTML-Vorschau und bei Bedarf separate bearbeitbare Quelldateien |
 
 
 
-Bezugsnummer der Durchführung: [manifest.json](https://github.com/aipoch/open-science/blob/v1.2.1/resources/skills/manifest.json).
+Bezugsnummer der Durchführung: [manifest.json](https://github.com/aipoch/open-science/blob/e7efccfbd6b505a7d5da9d72d5d1f4ab685b644e/resources/skills/manifest.json).
